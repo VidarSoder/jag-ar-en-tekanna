@@ -1,7 +1,7 @@
 {
  "label": "t7+a1+k5+free",
- "made": "2026-11-14 11:42",
- "seconds": 617,
+ "made": "2026-11-14 17:05",
+ "seconds": 599,
  "summary": {
   "all": {
    "boards": 117,
@@ -87,50 +87,50 @@
    },
    "free": {
     "boards": 117,
-    "e2e": 0.8335,
+    "e2e": 0.8436,
     "recall": 0.9147,
     "precision": 0.9799,
     "f1": 0.9323,
     "sizeRight": 0.8694,
     "sizeRightOfRef": 0.8171,
-    "legendRight": 0.7388,
-    "inventedShare": 0.2102,
+    "legendRight": 0.7812,
+    "inventedShare": 0.1686,
     "capColourErr": 0.1,
     "modelIoU": 0.8414,
     "madeUpKeys": 174,
     "refKeys": 9698,
     "chainKeys": 9137,
-    "legendsInvented": 1767,
-    "legendsPrinted": 10522,
+    "legendsInvented": 1486,
+    "legendsPrinted": 10740,
     "legends": {
-     "main characters": 0.7462,
-     "main words": 0.7251,
-     "shift characters": 0.8057,
+     "main characters": 0.7845,
+     "main words": 0.764,
+     "shift characters": 0.8499,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 36
    },
    "auto": {
     "boards": 117,
-    "e2e": 0.858,
+    "e2e": 0.8658,
     "recall": 0.9476,
     "precision": 0.9622,
     "f1": 0.9518,
     "sizeRight": 0.9107,
     "sizeRightOfRef": 0.872,
-    "legendRight": 0.7717,
-    "inventedShare": 0.1966,
+    "legendRight": 0.8046,
+    "inventedShare": 0.1682,
     "capColourErr": 0.1003,
     "modelIoU": 0.8333,
     "madeUpKeys": 349,
     "refKeys": 9698,
     "chainKeys": 9569,
-    "legendsInvented": 1820,
-    "legendsPrinted": 10911,
+    "legendsInvented": 1607,
+    "legendsPrinted": 11079,
     "legends": {
-     "main characters": 0.7779,
-     "main words": 0.726,
-     "shift characters": 0.8471,
+     "main characters": 0.8105,
+     "main words": 0.7461,
+     "shift characters": 0.8835,
      "shift words": 0.0476
     },
     "boardsWithMadeUpKeys": 56
@@ -222,50 +222,50 @@
    },
    "free": {
     "boards": 65,
-    "e2e": 0.7755,
+    "e2e": 0.7892,
     "recall": 0.8602,
     "precision": 0.9753,
     "f1": 0.8915,
     "sizeRight": 0.8093,
     "sizeRightOfRef": 0.7281,
-    "legendRight": 0.6679,
-    "inventedShare": 0.2495,
+    "legendRight": 0.7255,
+    "inventedShare": 0.1897,
     "capColourErr": 0.0898,
     "modelIoU": 0.8104,
     "madeUpKeys": 110,
     "refKeys": 5423,
     "chainKeys": 4865,
-    "legendsInvented": 1120,
-    "legendsPrinted": 5549,
+    "legendsInvented": 883,
+    "legendsPrinted": 5692,
     "legends": {
-     "main characters": 0.6853,
-     "main words": 0.6491,
-     "shift characters": 0.7258,
+     "main characters": 0.7413,
+     "main words": 0.696,
+     "shift characters": 0.7945,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 16
    },
    "auto": {
     "boards": 65,
-    "e2e": 0.8197,
+    "e2e": 0.8306,
     "recall": 0.9227,
     "precision": 0.9551,
     "f1": 0.9338,
     "sizeRight": 0.8712,
     "sizeRightOfRef": 0.8179,
-    "legendRight": 0.7252,
-    "inventedShare": 0.2236,
+    "legendRight": 0.7712,
+    "inventedShare": 0.183,
     "capColourErr": 0.0905,
     "modelIoU": 0.8004,
     "madeUpKeys": 221,
     "refKeys": 5423,
     "chainKeys": 5257,
-    "legendsInvented": 1161,
-    "legendsPrinted": 5930,
+    "legendsInvented": 967,
+    "legendsPrinted": 6047,
     "legends": {
-     "main characters": 0.7392,
-     "main words": 0.6575,
-     "shift characters": 0.7929,
+     "main characters": 0.7872,
+     "main words": 0.6926,
+     "shift characters": 0.8459,
      "shift words": 0.0526
     },
     "boardsWithMadeUpKeys": 31
@@ -357,50 +357,50 @@
    },
    "free": {
     "boards": 52,
-    "e2e": 0.906,
+    "e2e": 0.9117,
     "recall": 0.9827,
     "precision": 0.9857,
     "f1": 0.9832,
     "sizeRight": 0.9444,
     "sizeRightOfRef": 0.9284,
-    "legendRight": 0.8266,
-    "inventedShare": 0.161,
+    "legendRight": 0.8502,
+    "inventedShare": 0.1423,
     "capColourErr": 0.1127,
     "modelIoU": 0.8802,
     "madeUpKeys": 64,
     "refKeys": 4275,
     "chainKeys": 4272,
-    "legendsInvented": 647,
-    "legendsPrinted": 4973,
+    "legendsInvented": 603,
+    "legendsPrinted": 5048,
     "legends": {
-     "main characters": 0.8257,
-     "main words": 0.8078,
-     "shift characters": 0.9031,
+     "main characters": 0.8409,
+     "main words": 0.8379,
+     "shift characters": 0.9173,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 20
    },
    "auto": {
     "boards": 52,
-    "e2e": 0.9058,
+    "e2e": 0.9098,
     "recall": 0.9786,
     "precision": 0.9711,
     "f1": 0.9743,
     "sizeRight": 0.96,
     "sizeRightOfRef": 0.9396,
-    "legendRight": 0.8294,
-    "inventedShare": 0.163,
+    "legendRight": 0.846,
+    "inventedShare": 0.1498,
     "capColourErr": 0.1124,
     "modelIoU": 0.8745,
     "madeUpKeys": 128,
     "refKeys": 4275,
     "chainKeys": 4312,
-    "legendsInvented": 659,
-    "legendsPrinted": 4981,
+    "legendsInvented": 640,
+    "legendsPrinted": 5032,
     "legends": {
-     "main characters": 0.8284,
-     "main words": 0.8005,
-     "shift characters": 0.9132,
+     "main characters": 0.8409,
+     "main words": 0.8042,
+     "shift characters": 0.9294,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 25
@@ -608,11 +608,11 @@
      ],
      "legends": {
       "main words": [
-       22,
+       23,
        24
       ],
       "main characters": [
-       47,
+       48,
        57
       ],
       "shift characters": [
@@ -620,16 +620,16 @@
        21
       ]
      },
-     "legendRight": 0.8725,
-     "legendsInvented": 12,
-     "legendsPrinted": 101,
-     "inventedShare": 0.1188,
+     "legendRight": 0.8922,
+     "legendsInvented": 11,
+     "legendsPrinted": 102,
+     "inventedShare": 0.1078,
      "capColourErr": 0.0507,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9498,
+     "e2e": 0.9547,
      "modelIoU": 0.9451
     },
     "auto": {
@@ -648,11 +648,11 @@
      ],
      "legends": {
       "main words": [
-       22,
+       23,
        24
       ],
       "main characters": [
-       47,
+       48,
        57
       ],
       "shift characters": [
@@ -660,16 +660,16 @@
        21
       ]
      },
-     "legendRight": 0.8725,
-     "legendsInvented": 12,
-     "legendsPrinted": 101,
-     "inventedShare": 0.1188,
+     "legendRight": 0.8922,
+     "legendsInvented": 11,
+     "legendsPrinted": 102,
+     "inventedShare": 0.1078,
      "capColourErr": 0.0507,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9498,
+     "e2e": 0.9547,
      "modelIoU": 0.9451
     }
    },
@@ -716,6 +716,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 12,
+     "kept": 10,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -1234,29 +1239,29 @@
      ],
      "legends": {
       "main characters": [
-       18,
+       39,
        60
       ],
       "main words": [
-       0,
+       1,
        2
       ],
       "shift characters": [
-       7,
+       12,
        19
       ]
      },
-     "legendRight": 0.3086,
-     "legendsInvented": 5,
-     "legendsPrinted": 30,
-     "inventedShare": 0.1667,
+     "legendRight": 0.642,
+     "legendsInvented": 7,
+     "legendsPrinted": 59,
+     "inventedShare": 0.1186,
      "capColourErr": 0.1647,
      "missedLabels": [
       "Cmd",
       "Space"
      ],
      "madeUpLegends": [],
-     "e2e": 0.69,
+     "e2e": 0.7733,
      "modelIoU": 0.5627
     },
     "auto": {
@@ -1275,29 +1280,29 @@
      ],
      "legends": {
       "main characters": [
-       18,
+       39,
        60
       ],
       "main words": [
-       0,
+       1,
        2
       ],
       "shift characters": [
-       7,
+       12,
        19
       ]
      },
-     "legendRight": 0.3086,
-     "legendsInvented": 5,
-     "legendsPrinted": 30,
-     "inventedShare": 0.1667,
+     "legendRight": 0.642,
+     "legendsInvented": 7,
+     "legendsPrinted": 59,
+     "inventedShare": 0.1186,
      "capColourErr": 0.1647,
      "missedLabels": [
       "Cmd",
       "Space"
      ],
      "madeUpLegends": [],
-     "e2e": 0.69,
+     "e2e": 0.7733,
      "modelIoU": 0.5627
     }
    },
@@ -1344,6 +1349,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 59,
+     "kept": 0,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -1714,9 +1724,9 @@
       ]
      },
      "legendRight": 0.782,
-     "legendsInvented": 5,
-     "legendsPrinted": 115,
-     "inventedShare": 0.0435,
+     "legendsInvented": 7,
+     "legendsPrinted": 117,
+     "inventedShare": 0.0598,
      "capColourErr": 0.0479,
      "missedLabels": [
       "Power",
@@ -1827,6 +1837,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 16,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -2246,11 +2261,11 @@
      ],
      "legends": {
       "main words": [
-       6,
+       8,
        20
       ],
       "main characters": [
-       22,
+       62,
        85
       ],
       "shift words": [
@@ -2258,14 +2273,14 @@
        8
       ],
       "shift characters": [
-       8,
+       17,
        19
       ]
      },
-     "legendRight": 0.2727,
-     "legendsInvented": 72,
-     "legendsPrinted": 108,
-     "inventedShare": 0.6667,
+     "legendRight": 0.6591,
+     "legendsInvented": 31,
+     "legendsPrinted": 119,
+     "inventedShare": 0.2605,
      "capColourErr": 0.0803,
      "missedLabels": [
       "Cmd",
@@ -2274,7 +2289,7 @@
       "Pad Enter"
      ],
      "madeUpLegends": [],
-     "e2e": 0.7222,
+     "e2e": 0.8188,
      "modelIoU": 0.7389
     },
     "auto": {
@@ -2293,11 +2308,11 @@
      ],
      "legends": {
       "main words": [
-       6,
+       8,
        20
       ],
       "main characters": [
-       22,
+       62,
        85
       ],
       "shift words": [
@@ -2305,14 +2320,14 @@
        8
       ],
       "shift characters": [
-       8,
+       17,
        19
       ]
      },
-     "legendRight": 0.2727,
-     "legendsInvented": 72,
-     "legendsPrinted": 108,
-     "inventedShare": 0.6667,
+     "legendRight": 0.6591,
+     "legendsInvented": 31,
+     "legendsPrinted": 119,
+     "inventedShare": 0.2605,
      "capColourErr": 0.0803,
      "missedLabels": [
       "Cmd",
@@ -2321,7 +2336,7 @@
       "Pad Enter"
      ],
      "madeUpLegends": [],
-     "e2e": 0.7222,
+     "e2e": 0.8188,
      "modelIoU": 0.7389
     }
    },
@@ -2368,6 +2383,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 77,
+     "kept": 13,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -2750,15 +2770,15 @@
      ],
      "legends": {
       "main characters": [
-       19,
+       31,
        44
       ],
       "main words": [
-       0,
+       2,
        7
       ],
       "shift characters": [
-       5,
+       10,
        17
       ],
       "shift words": [
@@ -2766,10 +2786,10 @@
        1
       ]
      },
-     "legendRight": 0.3478,
-     "legendsInvented": 34,
-     "legendsPrinted": 58,
-     "inventedShare": 0.5862,
+     "legendRight": 0.6232,
+     "legendsInvented": 21,
+     "legendsPrinted": 65,
+     "inventedShare": 0.3231,
      "capColourErr": 0.0876,
      "missedLabels": [
       "Reset",
@@ -2777,9 +2797,9 @@
       "Space"
      ],
      "madeUpLegends": [
-      "(blank)"
+      "Pause"
      ],
-     "e2e": 0.5652,
+     "e2e": 0.634,
      "modelIoU": 0.7212
     },
     "auto": {
@@ -2798,15 +2818,15 @@
      ],
      "legends": {
       "main characters": [
-       19,
+       31,
        44
       ],
       "main words": [
-       0,
+       2,
        7
       ],
       "shift characters": [
-       5,
+       10,
        17
       ],
       "shift words": [
@@ -2814,10 +2834,10 @@
        1
       ]
      },
-     "legendRight": 0.3478,
-     "legendsInvented": 34,
-     "legendsPrinted": 58,
-     "inventedShare": 0.5862,
+     "legendRight": 0.6232,
+     "legendsInvented": 21,
+     "legendsPrinted": 65,
+     "inventedShare": 0.3231,
      "capColourErr": 0.0876,
      "missedLabels": [
       "Reset",
@@ -2825,9 +2845,9 @@
       "Space"
      ],
      "madeUpLegends": [
-      "(blank)"
+      "Pause"
      ],
-     "e2e": 0.5652,
+     "e2e": 0.634,
      "modelIoU": 0.7212
     }
    },
@@ -2874,6 +2894,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 34,
+     "kept": 14,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -3361,6 +3386,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 3,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -3643,25 +3673,25 @@
        10
       ],
       "main characters": [
-       45,
+       44,
        52
       ],
       "shift characters": [
-       20,
+       19,
        21
       ]
      },
-     "legendRight": 0.8675,
-     "legendsInvented": 7,
-     "legendsPrinted": 79,
-     "inventedShare": 0.0886,
+     "legendRight": 0.8434,
+     "legendsInvented": 10,
+     "legendsPrinted": 80,
+     "inventedShare": 0.125,
      "capColourErr": 0.0558,
      "missedLabels": [
       "Return",
       "Reset"
      ],
      "madeUpLegends": [],
-     "e2e": 0.7411,
+     "e2e": 0.735,
      "modelIoU": 0.6842
     },
     "auto": {
@@ -3756,6 +3786,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 13,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -4159,22 +4194,22 @@
      ],
      "legends": {
       "main words": [
-       1,
+       2,
        9
       ],
       "main characters": [
-       7,
+       14,
        53
       ],
       "shift characters": [
-       5,
+       8,
        21
       ]
      },
-     "legendRight": 0.1566,
-     "legendsInvented": 16,
-     "legendsPrinted": 29,
-     "inventedShare": 0.5517,
+     "legendRight": 0.2892,
+     "legendsInvented": 8,
+     "legendsPrinted": 32,
+     "inventedShare": 0.25,
      "capColourErr": 0.2726,
      "missedLabels": [
       "=",
@@ -4219,7 +4254,7 @@
       "Reset"
      ],
      "madeUpLegends": [],
-     "e2e": 0.3758,
+     "e2e": 0.409,
      "modelIoU": 0.8118
     },
     "auto": {
@@ -4355,6 +4390,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 12,
+     "kept": 8,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -4622,11 +4662,11 @@
      ],
      "legends": {
       "main words": [
-       21,
+       22,
        35
       ],
       "main characters": [
-       60,
+       59,
        73
       ],
       "shift characters": [
@@ -4635,9 +4675,9 @@
       ]
      },
      "legendRight": 0.7907,
-     "legendsInvented": 15,
-     "legendsPrinted": 117,
-     "inventedShare": 0.1282,
+     "legendsInvented": 17,
+     "legendsPrinted": 119,
+     "inventedShare": 0.1429,
      "capColourErr": 0.0703,
      "missedLabels": [
       "Command",
@@ -4750,6 +4790,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 6,
+     "kept": 20,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -5111,7 +5156,7 @@
        16
       ],
       "main characters": [
-       59,
+       60,
        91
       ],
       "shift characters": [
@@ -5119,10 +5164,10 @@
        22
       ]
      },
-     "legendRight": 0.6279,
-     "legendsInvented": 17,
+     "legendRight": 0.6357,
+     "legendsInvented": 16,
      "legendsPrinted": 98,
-     "inventedShare": 0.1735,
+     "inventedShare": 0.1633,
      "capColourErr": 0.0159,
      "missedLabels": [
       "F2",
@@ -5146,7 +5191,7 @@
       "Pad ."
      ],
      "madeUpLegends": [],
-     "e2e": 0.7341,
+     "e2e": 0.736,
      "modelIoU": 0.7303
     },
     "auto": {
@@ -5169,7 +5214,7 @@
        16
       ],
       "main characters": [
-       59,
+       60,
        91
       ],
       "shift characters": [
@@ -5177,10 +5222,10 @@
        22
       ]
      },
-     "legendRight": 0.6279,
-     "legendsInvented": 17,
+     "legendRight": 0.6357,
+     "legendsInvented": 16,
      "legendsPrinted": 98,
-     "inventedShare": 0.1735,
+     "inventedShare": 0.1633,
      "capColourErr": 0.0159,
      "missedLabels": [
       "F2",
@@ -5204,7 +5249,7 @@
       "Pad ."
      ],
      "madeUpLegends": [],
-     "e2e": 0.7341,
+     "e2e": 0.736,
      "modelIoU": 0.7303
     }
    },
@@ -5251,6 +5296,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 9,
+     "kept": 9,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -5524,24 +5574,24 @@
        68
       ],
       "main words": [
-       5,
+       7,
        11
       ],
       "shift characters": [
-       19,
+       18,
        21
       ]
      },
-     "legendRight": 0.85,
-     "legendsInvented": 12,
-     "legendsPrinted": 97,
-     "inventedShare": 0.1237,
+     "legendRight": 0.86,
+     "legendsInvented": 16,
+     "legendsPrinted": 102,
+     "inventedShare": 0.1569,
      "capColourErr": 0.0363,
      "missedLabels": [
       "Power"
      ],
      "madeUpLegends": [],
-     "e2e": 0.9042,
+     "e2e": 0.9067,
      "modelIoU": 0.8471
     },
     "auto": {
@@ -5564,24 +5614,24 @@
        68
       ],
       "main words": [
-       5,
+       7,
        11
       ],
       "shift characters": [
-       19,
+       18,
        21
       ]
      },
-     "legendRight": 0.85,
-     "legendsInvented": 12,
-     "legendsPrinted": 97,
-     "inventedShare": 0.1237,
+     "legendRight": 0.86,
+     "legendsInvented": 16,
+     "legendsPrinted": 102,
+     "inventedShare": 0.1569,
      "capColourErr": 0.0363,
      "missedLabels": [
       "Power"
      ],
      "madeUpLegends": [],
-     "e2e": 0.9042,
+     "e2e": 0.9067,
      "modelIoU": 0.8471
     }
    },
@@ -5628,6 +5678,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 25,
+     "kept": 5,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -5959,11 +6014,11 @@
      ],
      "legends": {
       "main characters": [
-       60,
+       62,
        69
       ],
       "main words": [
-       4,
+       7,
        11
       ],
       "shift characters": [
@@ -5971,10 +6026,10 @@
        21
       ]
      },
-     "legendRight": 0.8317,
-     "legendsInvented": 9,
-     "legendsPrinted": 93,
-     "inventedShare": 0.0968,
+     "legendRight": 0.8812,
+     "legendsInvented": 10,
+     "legendsPrinted": 99,
+     "inventedShare": 0.101,
      "capColourErr": 0.0139,
      "missedLabels": [
       "Power",
@@ -5982,7 +6037,7 @@
       "Pad 0"
      ],
      "madeUpLegends": [],
-     "e2e": 0.9069,
+     "e2e": 0.9193,
      "modelIoU": 0.9014
     },
     "auto": {
@@ -6001,11 +6056,11 @@
      ],
      "legends": {
       "main characters": [
-       60,
+       62,
        69
       ],
       "main words": [
-       4,
+       7,
        11
       ],
       "shift characters": [
@@ -6013,10 +6068,10 @@
        21
       ]
      },
-     "legendRight": 0.8317,
-     "legendsInvented": 9,
-     "legendsPrinted": 93,
-     "inventedShare": 0.0968,
+     "legendRight": 0.8812,
+     "legendsInvented": 10,
+     "legendsPrinted": 99,
+     "inventedShare": 0.101,
      "capColourErr": 0.0139,
      "missedLabels": [
       "Power",
@@ -6024,7 +6079,7 @@
       "Pad 0"
      ],
      "madeUpLegends": [],
-     "e2e": 0.9069,
+     "e2e": 0.9193,
      "modelIoU": 0.9014
     }
    },
@@ -6071,6 +6126,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 17,
+     "kept": 7,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -6347,26 +6407,26 @@
      ],
      "legends": {
       "main characters": [
-       44,
+       46,
        48
       ],
       "main words": [
-       5,
+       6,
        9
       ],
       "shift characters": [
-       19,
+       20,
        21
       ]
      },
-     "legendRight": 0.8718,
-     "legendsInvented": 5,
-     "legendsPrinted": 73,
-     "inventedShare": 0.0685,
+     "legendRight": 0.9231,
+     "legendsInvented": 3,
+     "legendsPrinted": 75,
+     "inventedShare": 0.04,
      "capColourErr": 0.0643,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9252,
+     "e2e": 0.938,
      "modelIoU": 0.8462
     },
     "auto": {
@@ -6457,6 +6517,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 6,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -6764,22 +6829,22 @@
      ],
      "legends": {
       "main characters": [
-       61,
+       62,
        68
       ],
       "main words": [
-       2,
+       4,
        9
       ],
       "shift characters": [
-       19,
+       20,
        21
       ]
      },
-     "legendRight": 0.8367,
-     "legendsInvented": 19,
-     "legendsPrinted": 102,
-     "inventedShare": 0.1863,
+     "legendRight": 0.8776,
+     "legendsInvented": 16,
+     "legendsPrinted": 103,
+     "inventedShare": 0.1553,
      "capColourErr": 0.0743,
      "missedLabels": [
       "Return",
@@ -6789,7 +6854,7 @@
      "madeUpLegends": [
       "`"
      ],
-     "e2e": 0.8813,
+     "e2e": 0.8916,
      "modelIoU": 0.7916
     },
     "auto": {
@@ -6808,22 +6873,22 @@
      ],
      "legends": {
       "main characters": [
-       61,
+       62,
        68
       ],
       "main words": [
-       2,
+       4,
        9
       ],
       "shift characters": [
-       19,
+       20,
        21
       ]
      },
-     "legendRight": 0.8367,
-     "legendsInvented": 19,
-     "legendsPrinted": 102,
-     "inventedShare": 0.1863,
+     "legendRight": 0.8776,
+     "legendsInvented": 16,
+     "legendsPrinted": 103,
+     "inventedShare": 0.1553,
      "capColourErr": 0.0743,
      "missedLabels": [
       "Return",
@@ -6833,7 +6898,7 @@
      "madeUpLegends": [
       "`"
      ],
-     "e2e": 0.8813,
+     "e2e": 0.8916,
      "modelIoU": 0.7916
     }
    },
@@ -6880,6 +6945,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 18,
+     "kept": 13,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -7197,7 +7267,7 @@
      ],
      "legends": {
       "main words": [
-       8,
+       11,
        23
       ],
       "main characters": [
@@ -7209,10 +7279,10 @@
        19
       ]
      },
-     "legendRight": 0.7031,
-     "legendsInvented": 28,
-     "legendsPrinted": 118,
-     "inventedShare": 0.2373,
+     "legendRight": 0.7266,
+     "legendsInvented": 26,
+     "legendsPrinted": 119,
+     "inventedShare": 0.2185,
      "capColourErr": 0.0346,
      "missedLabels": [
       "Ctrl",
@@ -7223,7 +7293,7 @@
       "Pad -"
      ],
      "madeUpLegends": [],
-     "e2e": 0.871,
+     "e2e": 0.8769,
      "modelIoU": 0.8907
     },
     "auto": {
@@ -7327,6 +7397,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 7,
+     "kept": 24,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -7709,6 +7784,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 11,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -7966,25 +8046,25 @@
        23
       ],
       "main characters": [
-       61,
+       62,
        82
       ],
       "shift characters": [
-       18,
+       19,
        22
       ]
      },
-     "legendRight": 0.7874,
-     "legendsInvented": 22,
-     "legendsPrinted": 122,
-     "inventedShare": 0.1803,
+     "legendRight": 0.8031,
+     "legendsInvented": 23,
+     "legendsPrinted": 125,
+     "inventedShare": 0.184,
      "capColourErr": 0.0316,
      "missedLabels": [
       "Space",
       "Right Cmd"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8818,
+     "e2e": 0.8857,
      "modelIoU": 0.8152
     },
     "auto": {
@@ -8076,6 +8156,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 6,
+     "kept": 24,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -8285,7 +8370,7 @@
        22
       ],
       "main characters": [
-       46,
+       45,
        58
       ],
       "shift characters": [
@@ -8293,16 +8378,16 @@
        21
       ]
      },
-     "legendRight": 0.8713,
-     "legendsInvented": 14,
+     "legendRight": 0.8614,
+     "legendsInvented": 15,
      "legendsPrinted": 102,
-     "inventedShare": 0.1373,
+     "inventedShare": 0.1471,
      "capColourErr": 0.0811,
      "missedLabels": [],
      "madeUpLegends": [
       "Del"
      ],
-     "e2e": 0.9522,
+     "e2e": 0.9497,
      "modelIoU": 0.9684
     },
     "auto": {
@@ -8390,6 +8475,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 40,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -8718,29 +8808,29 @@
      ],
      "legends": {
       "main words": [
-       23,
+       24,
        26
       ],
       "main characters": [
-       47,
+       48,
        73
       ],
       "shift characters": [
-       20,
+       19,
        21
       ]
      },
-     "legendRight": 0.75,
-     "legendsInvented": 16,
-     "legendsPrinted": 109,
-     "inventedShare": 0.1468,
+     "legendRight": 0.7583,
+     "legendsInvented": 21,
+     "legendsPrinted": 119,
+     "inventedShare": 0.1765,
      "capColourErr": 0.1177,
      "missedLabels": [
       "Pad -",
       "Pad ."
      ],
      "madeUpLegends": [],
-     "e2e": 0.8753,
+     "e2e": 0.8774,
      "modelIoU": 0.8222
     },
     "auto": {
@@ -8759,29 +8849,29 @@
      ],
      "legends": {
       "main words": [
-       23,
+       24,
        26
       ],
       "main characters": [
-       47,
+       48,
        73
       ],
       "shift characters": [
-       20,
+       19,
        21
       ]
      },
-     "legendRight": 0.75,
-     "legendsInvented": 16,
-     "legendsPrinted": 109,
-     "inventedShare": 0.1468,
+     "legendRight": 0.7583,
+     "legendsInvented": 21,
+     "legendsPrinted": 119,
+     "inventedShare": 0.1765,
      "capColourErr": 0.1177,
      "missedLabels": [
       "Pad -",
       "Pad ."
      ],
      "madeUpLegends": [],
-     "e2e": 0.8753,
+     "e2e": 0.8774,
      "modelIoU": 0.8222
     }
    },
@@ -8828,6 +8918,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 25,
+     "kept": 23,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -9180,7 +9275,7 @@
        49
       ],
       "main words": [
-       4,
+       8,
        10
       ],
       "shift characters": [
@@ -9188,10 +9283,10 @@
        20
       ]
      },
-     "legendRight": 0.8354,
-     "legendsInvented": 14,
+     "legendRight": 0.8861,
+     "legendsInvented": 10,
      "legendsPrinted": 80,
-     "inventedShare": 0.175,
+     "inventedShare": 0.125,
      "capColourErr": 0.1367,
      "missedLabels": [
       "Esc"
@@ -9200,31 +9295,31 @@
       "(blank)",
       "(blank)",
       "(blank)",
+      "P",
+      "W",
+      "O",
       "(blank)",
       "(blank)",
+      "T",
       "(blank)",
+      "D",
       "(blank)",
+      "A",
+      "S",
+      ";",
+      "L",
+      "F",
+      "J",
       "(blank)",
+      "G",
+      ",",
+      "C",
+      "Z",
+      "/",
+      ".",
       "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
+      "M",
+      "V",
       "(blank)",
       "(blank)",
       "(blank)",
@@ -9239,7 +9334,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7326,
+     "e2e": 0.7453,
      "modelIoU": 0.3707
     },
     "auto": {
@@ -9262,7 +9357,7 @@
        49
       ],
       "main words": [
-       4,
+       8,
        10
       ],
       "shift characters": [
@@ -9270,10 +9365,10 @@
        20
       ]
      },
-     "legendRight": 0.8354,
-     "legendsInvented": 14,
+     "legendRight": 0.8861,
+     "legendsInvented": 10,
      "legendsPrinted": 80,
-     "inventedShare": 0.175,
+     "inventedShare": 0.125,
      "capColourErr": 0.1367,
      "missedLabels": [
       "Esc"
@@ -9282,31 +9377,31 @@
       "(blank)",
       "(blank)",
       "(blank)",
+      "P",
+      "W",
+      "O",
       "(blank)",
       "(blank)",
+      "T",
       "(blank)",
+      "D",
       "(blank)",
+      "A",
+      "S",
+      ";",
+      "L",
+      "F",
+      "J",
       "(blank)",
+      "G",
+      ",",
+      "C",
+      "Z",
+      "/",
+      ".",
       "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
-      "(blank)",
+      "M",
+      "V",
       "(blank)",
       "(blank)",
       "(blank)",
@@ -9321,7 +9416,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7326,
+     "e2e": 0.7453,
      "modelIoU": 0.3707
     }
    },
@@ -9368,6 +9463,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 41,
+     "kept": 34,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -9743,7 +9843,7 @@
      ],
      "legends": {
       "main words": [
-       17,
+       18,
        28
       ],
       "main characters": [
@@ -9751,14 +9851,14 @@
        75
       ],
       "shift characters": [
-       18,
+       19,
        19
       ]
      },
-     "legendRight": 0.8361,
+     "legendRight": 0.8525,
      "legendsInvented": 16,
-     "legendsPrinted": 118,
-     "inventedShare": 0.1356,
+     "legendsPrinted": 120,
+     "inventedShare": 0.1333,
      "capColourErr": 0.0231,
      "missedLabels": [
       "Backspace",
@@ -9768,7 +9868,7 @@
      "madeUpLegends": [
       "Pause"
      ],
-     "e2e": 0.8854,
+     "e2e": 0.8895,
      "modelIoU": 0.7723
     },
     "auto": {
@@ -9853,6 +9953,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 13,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -10189,6 +10294,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 33,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -10389,22 +10499,22 @@
        30
       ],
       "main characters": [
-       46,
+       45,
        57
       ],
       "shift characters": [
-       20,
+       19,
        21
       ]
      },
-     "legendRight": 0.8704,
-     "legendsInvented": 10,
-     "legendsPrinted": 105,
-     "inventedShare": 0.0952,
+     "legendRight": 0.8519,
+     "legendsInvented": 12,
+     "legendsPrinted": 108,
+     "inventedShare": 0.1111,
      "capColourErr": 0.183,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.8455,
+     "e2e": 0.8408,
      "modelIoU": 0.9137
     },
     "auto": {
@@ -10489,6 +10599,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 7,
+     "kept": 36,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -10849,7 +10964,7 @@
      ],
      "legends": {
       "main characters": [
-       16,
+       15,
        42
       ],
       "shift characters": [
@@ -10857,10 +10972,10 @@
        6
       ]
      },
-     "legendRight": 0.3542,
-     "legendsInvented": 1,
-     "legendsPrinted": 18,
-     "inventedShare": 0.0556,
+     "legendRight": 0.3333,
+     "legendsInvented": 3,
+     "legendsPrinted": 19,
+     "inventedShare": 0.1579,
      "capColourErr": 0.1611,
      "missedLabels": [
       "LT3",
@@ -10880,7 +10995,7 @@
      "madeUpLegends": [
       "Bksp"
      ],
-     "e2e": 0.6231,
+     "e2e": 0.6179,
      "modelIoU": 0.6661
     },
     "auto": {
@@ -10899,7 +11014,7 @@
      ],
      "legends": {
       "main characters": [
-       16,
+       15,
        42
       ],
       "shift characters": [
@@ -10907,10 +11022,10 @@
        6
       ]
      },
-     "legendRight": 0.3542,
-     "legendsInvented": 1,
-     "legendsPrinted": 18,
-     "inventedShare": 0.0556,
+     "legendRight": 0.3333,
+     "legendsInvented": 3,
+     "legendsPrinted": 19,
+     "inventedShare": 0.1579,
      "capColourErr": 0.1611,
      "missedLabels": [
       "LT3",
@@ -10930,7 +11045,7 @@
      "madeUpLegends": [
       "Bksp"
      ],
-     "e2e": 0.6231,
+     "e2e": 0.6179,
      "modelIoU": 0.6661
     }
    },
@@ -10977,6 +11092,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 4,
+     "kept": 2,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -11374,7 +11494,7 @@
        40
       ],
       "main characters": [
-       60,
+       58,
        69
       ],
       "shift characters": [
@@ -11382,10 +11502,10 @@
        21
       ]
      },
-     "legendRight": 0.8385,
-     "legendsInvented": 12,
-     "legendsPrinted": 121,
-     "inventedShare": 0.0992,
+     "legendRight": 0.8231,
+     "legendsInvented": 17,
+     "legendsPrinted": 125,
+     "inventedShare": 0.136,
      "capColourErr": 0.0351,
      "missedLabels": [
       "5"
@@ -11397,7 +11517,7 @@
       "(blank)",
       "5"
      ],
-     "e2e": 0.6458,
+     "e2e": 0.6419,
      "modelIoU": 0.7349
     },
     "auto": {
@@ -11420,7 +11540,7 @@
        40
       ],
       "main characters": [
-       60,
+       58,
        69
       ],
       "shift characters": [
@@ -11428,10 +11548,10 @@
        21
       ]
      },
-     "legendRight": 0.8385,
-     "legendsInvented": 12,
-     "legendsPrinted": 121,
-     "inventedShare": 0.0992,
+     "legendRight": 0.8231,
+     "legendsInvented": 17,
+     "legendsPrinted": 125,
+     "inventedShare": 0.136,
      "capColourErr": 0.0351,
      "missedLabels": [
       "5"
@@ -11443,7 +11563,7 @@
       "(blank)",
       "5"
      ],
-     "e2e": 0.6458,
+     "e2e": 0.6419,
      "modelIoU": 0.7349
     }
    },
@@ -11490,6 +11610,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 13,
+     "kept": 43,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -11694,7 +11819,7 @@
        31
       ],
       "main characters": [
-       47,
+       48,
        54
       ],
       "shift characters": [
@@ -11702,10 +11827,10 @@
        21
       ]
      },
-     "legendRight": 0.9057,
-     "legendsInvented": 6,
+     "legendRight": 0.9151,
+     "legendsInvented": 5,
      "legendsPrinted": 104,
-     "inventedShare": 0.0577,
+     "inventedShare": 0.0481,
      "capColourErr": 0.2232,
      "missedLabels": [
       "Ctrl"
@@ -11715,7 +11840,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.9232,
+     "e2e": 0.9255,
      "modelIoU": 0.8443
     },
     "auto": {
@@ -11800,6 +11925,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 31,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -12112,7 +12242,7 @@
      ],
      "legends": {
       "main words": [
-       30,
+       29,
        34
       ],
       "main characters": [
@@ -12124,19 +12254,19 @@
        21
       ]
      },
-     "legendRight": 0.8952,
-     "legendsInvented": 13,
+     "legendRight": 0.8871,
+     "legendsInvented": 14,
      "legendsPrinted": 124,
-     "inventedShare": 0.1048,
+     "inventedShare": 0.1129,
      "capColourErr": 0.0417,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)",
       "*",
-      "(blank)",
-      "(blank)"
+      "=",
+      "⇧ Shift"
      ],
-     "e2e": 0.8642,
+     "e2e": 0.8622,
      "modelIoU": 0.6286
     },
     "auto": {
@@ -12221,6 +12351,11 @@
      22.1
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 29,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -12465,20 +12600,20 @@
        77
       ],
       "shift characters": [
-       20,
+       18,
        21
       ]
      },
-     "legendRight": 0.84,
-     "legendsInvented": 16,
+     "legendRight": 0.824,
+     "legendsInvented": 17,
      "legendsPrinted": 122,
-     "inventedShare": 0.1311,
+     "inventedShare": 0.1393,
      "capColourErr": 0.0829,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9342,
+     "e2e": 0.9302,
      "modelIoU": 0.9401
     },
     "auto": {
@@ -12563,6 +12698,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 25,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -12763,7 +12903,7 @@
        32
       ],
       "main characters": [
-       52,
+       53,
        54
       ],
       "shift characters": [
@@ -12771,14 +12911,14 @@
        21
       ]
      },
-     "legendRight": 0.972,
-     "legendsInvented": 1,
+     "legendRight": 0.9813,
+     "legendsInvented": 0,
      "legendsPrinted": 105,
-     "inventedShare": 0.0095,
+     "inventedShare": 0.0,
      "capColourErr": 0.2176,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9899,
+     "e2e": 0.9923,
      "modelIoU": 0.9878
     },
     "auto": {
@@ -12863,6 +13003,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 27,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -13093,7 +13238,7 @@
      ],
      "legends": {
       "main words": [
-       4,
+       5,
        6
       ],
       "main characters": [
@@ -13105,14 +13250,14 @@
        20
       ]
      },
-     "legendRight": 0.875,
+     "legendRight": 0.8875,
      "legendsInvented": 9,
-     "legendsPrinted": 79,
-     "inventedShare": 0.1139,
+     "legendsPrinted": 80,
+     "inventedShare": 0.1125,
      "capColourErr": 0.0248,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.933,
+     "e2e": 0.9361,
      "modelIoU": 0.9224
     },
     "auto": {
@@ -13197,6 +13342,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 23,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -13497,6 +13647,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 23,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -13805,6 +13960,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 36,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -14136,9 +14296,9 @@
       ]
      },
      "legendRight": 0.8672,
-     "legendsInvented": 10,
+     "legendsInvented": 9,
      "legendsPrinted": 122,
-     "inventedShare": 0.082,
+     "inventedShare": 0.0738,
      "capColourErr": 0.279,
      "missedLabels": [],
      "madeUpLegends": [],
@@ -14232,6 +14392,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 40,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -15031,6 +15196,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 2,
+     "kept": 81,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -15331,6 +15501,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 4,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -15546,7 +15721,7 @@
      ],
      "legends": {
       "main words": [
-       10,
+       17,
        31
       ],
       "main characters": [
@@ -15558,10 +15733,10 @@
        21
       ]
      },
-     "legendRight": 0.6768,
-     "legendsInvented": 12,
+     "legendRight": 0.7475,
+     "legendsInvented": 5,
      "legendsPrinted": 79,
-     "inventedShare": 0.1519,
+     "inventedShare": 0.0633,
      "capColourErr": 0.1078,
      "missedLabels": [
       "8",
@@ -15581,7 +15756,7 @@
       "Right"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8351,
+     "e2e": 0.8528,
      "modelIoU": 0.9669
     },
     "auto": {
@@ -15677,6 +15852,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 7,
+     "kept": 7,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -16214,6 +16394,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 0,
+     "kept": 41,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -16505,26 +16690,26 @@
      ],
      "legends": {
       "main words": [
-       15,
+       33,
        35
       ],
       "main characters": [
-       19,
+       57,
        72
       ],
       "shift characters": [
-       3,
+       19,
        21
       ]
      },
-     "legendRight": 0.2891,
-     "legendsInvented": 88,
-     "legendsPrinted": 125,
-     "inventedShare": 0.704,
+     "legendRight": 0.8516,
+     "legendsInvented": 14,
+     "legendsPrinted": 131,
+     "inventedShare": 0.1069,
      "capColourErr": 0.0612,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.8104,
+     "e2e": 0.951,
      "modelIoU": 0.9802
     },
     "auto": {
@@ -16543,26 +16728,26 @@
      ],
      "legends": {
       "main words": [
-       15,
+       33,
        35
       ],
       "main characters": [
-       19,
+       57,
        72
       ],
       "shift characters": [
-       3,
+       19,
        21
       ]
      },
-     "legendRight": 0.2891,
-     "legendsInvented": 88,
-     "legendsPrinted": 125,
-     "inventedShare": 0.704,
+     "legendRight": 0.8516,
+     "legendsInvented": 14,
+     "legendsPrinted": 131,
+     "inventedShare": 0.1069,
      "capColourErr": 0.0612,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.8104,
+     "e2e": 0.951,
      "modelIoU": 0.9802
     }
    },
@@ -16609,6 +16794,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 95,
+     "kept": 7,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -16846,11 +17036,11 @@
      ],
      "legends": {
       "main characters": [
-       49,
+       48,
        55
       ],
       "main words": [
-       20,
+       21,
        23
       ],
       "shift characters": [
@@ -16965,6 +17155,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 16,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -17216,7 +17411,7 @@
      ],
      "legends": {
       "main words": [
-       23,
+       24,
        27
       ],
       "main characters": [
@@ -17228,16 +17423,16 @@
        21
       ]
      },
-     "legendRight": 0.91,
-     "legendsInvented": 5,
-     "legendsPrinted": 96,
-     "inventedShare": 0.0521,
+     "legendRight": 0.92,
+     "legendsInvented": 6,
+     "legendsPrinted": 98,
+     "inventedShare": 0.0612,
      "capColourErr": 0.1832,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9482,
+     "e2e": 0.9507,
      "modelIoU": 0.8891
     },
     "auto": {
@@ -17335,6 +17530,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 9,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -17681,6 +17881,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 54,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -17894,7 +18099,7 @@
        57
       ],
       "main words": [
-       17,
+       18,
        24
       ],
       "shift characters": [
@@ -17902,14 +18107,14 @@
        21
       ]
      },
-     "legendRight": 0.8627,
-     "legendsInvented": 13,
+     "legendRight": 0.8725,
+     "legendsInvented": 12,
      "legendsPrinted": 101,
-     "inventedShare": 0.1287,
+     "inventedShare": 0.1188,
      "capColourErr": 0.0615,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9549,
+     "e2e": 0.9574,
      "modelIoU": 0.9814
     },
     "auto": {
@@ -17996,6 +18201,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 20,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -18196,7 +18406,7 @@
        10
       ],
       "main characters": [
-       46,
+       47,
        49
       ],
       "shift characters": [
@@ -18204,14 +18414,14 @@
        21
       ]
      },
-     "legendRight": 0.9375,
+     "legendRight": 0.95,
      "legendsInvented": 3,
-     "legendsPrinted": 78,
-     "inventedShare": 0.0385,
+     "legendsPrinted": 79,
+     "inventedShare": 0.038,
      "capColourErr": 0.0203,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9725,
+     "e2e": 0.9756,
      "modelIoU": 0.9524
     },
     "auto": {
@@ -18296,6 +18506,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 8,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -18596,6 +18811,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 45,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -19044,6 +19264,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 2,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -19554,7 +19779,7 @@
      "madeUpLegends": [
       "(blank)",
       "A",
-      "⇧ Shift",
+      "Z",
       "G",
       "H",
       "K"
@@ -19694,6 +19919,11 @@
      12.27
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 1,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -20326,18 +20556,18 @@
        16
       ],
       "main characters": [
-       7,
+       34,
        56
       ],
       "shift characters": [
-       3,
+       12,
        21
       ]
      },
-     "legendRight": 0.1075,
-     "legendsInvented": 34,
-     "legendsPrinted": 44,
-     "inventedShare": 0.7727,
+     "legendRight": 0.4946,
+     "legendsInvented": 5,
+     "legendsPrinted": 51,
+     "inventedShare": 0.098,
      "capColourErr": 0.0636,
      "missedLabels": [
       "Esc",
@@ -20386,7 +20616,7 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.402,
+     "e2e": 0.4987,
      "modelIoU": 0.6231
     },
     "auto": {
@@ -20409,18 +20639,18 @@
        16
       ],
       "main characters": [
-       7,
+       34,
        56
       ],
       "shift characters": [
-       3,
+       12,
        21
       ]
      },
-     "legendRight": 0.1075,
-     "legendsInvented": 34,
-     "legendsPrinted": 44,
-     "inventedShare": 0.7727,
+     "legendRight": 0.4946,
+     "legendsInvented": 5,
+     "legendsPrinted": 51,
+     "inventedShare": 0.098,
      "capColourErr": 0.0636,
      "missedLabels": [
       "Esc",
@@ -20469,7 +20699,7 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.402,
+     "e2e": 0.4987,
      "modelIoU": 0.6231
     }
    },
@@ -20516,6 +20746,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 47,
+     "kept": 4,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -20880,22 +21115,22 @@
      ],
      "legends": {
       "main words": [
-       9,
+       12,
        17
       ],
       "main characters": [
-       53,
+       58,
        80
       ],
       "shift characters": [
-       2,
+       5,
        20
       ]
      },
-     "legendRight": 0.547,
-     "legendsInvented": 36,
-     "legendsPrinted": 101,
-     "inventedShare": 0.3564,
+     "legendRight": 0.641,
+     "legendsInvented": 33,
+     "legendsPrinted": 110,
+     "inventedShare": 0.3,
      "capColourErr": 0.1085,
      "missedLabels": [
       "Blank 2",
@@ -20906,7 +21141,7 @@
       "Pad Enter"
      ],
      "madeUpLegends": [],
-     "e2e": 0.7808,
+     "e2e": 0.8043,
      "modelIoU": 0.8877
     },
     "auto": {
@@ -20925,22 +21160,22 @@
      ],
      "legends": {
       "main words": [
-       9,
+       12,
        17
       ],
       "main characters": [
-       53,
+       58,
        80
       ],
       "shift characters": [
-       2,
+       5,
        20
       ]
      },
-     "legendRight": 0.547,
-     "legendsInvented": 36,
-     "legendsPrinted": 101,
-     "inventedShare": 0.3564,
+     "legendRight": 0.641,
+     "legendsInvented": 33,
+     "legendsPrinted": 110,
+     "inventedShare": 0.3,
      "capColourErr": 0.1085,
      "missedLabels": [
       "Blank 2",
@@ -20951,7 +21186,7 @@
       "Pad Enter"
      ],
      "madeUpLegends": [],
-     "e2e": 0.7808,
+     "e2e": 0.8043,
      "modelIoU": 0.8877
     }
    },
@@ -20998,6 +21233,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 42,
+     "kept": 10,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -21194,7 +21434,7 @@
      ],
      "legends": {
       "main words": [
-       13,
+       14,
        16
       ],
       "main characters": [
@@ -21206,14 +21446,14 @@
        20
       ]
      },
-     "legendRight": 0.9419,
-     "legendsInvented": 4,
+     "legendRight": 0.9535,
+     "legendsInvented": 3,
      "legendsPrinted": 85,
-     "inventedShare": 0.0471,
+     "inventedShare": 0.0353,
      "capColourErr": 0.0559,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9827,
+     "e2e": 0.9856,
      "modelIoU": 0.989
     },
     "auto": {
@@ -21298,6 +21538,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 5,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -21500,7 +21745,7 @@
      ],
      "legends": {
       "main words": [
-       22,
+       23,
        29
       ],
       "main characters": [
@@ -21512,14 +21757,14 @@
        21
       ]
      },
-     "legendRight": 0.9109,
+     "legendRight": 0.9208,
      "legendsInvented": 10,
-     "legendsPrinted": 102,
-     "inventedShare": 0.098,
+     "legendsPrinted": 103,
+     "inventedShare": 0.0971,
      "capColourErr": 0.142,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9641,
+     "e2e": 0.9666,
      "modelIoU": 0.9573
     },
     "auto": {
@@ -21606,6 +21851,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 12,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -21971,24 +22221,24 @@
        47
       ],
       "shift characters": [
-       19,
+       20,
        20
       ]
      },
-     "legendRight": 0.95,
+     "legendRight": 0.9625,
      "legendsInvented": 4,
-     "legendsPrinted": 80,
-     "inventedShare": 0.05,
+     "legendsPrinted": 81,
+     "inventedShare": 0.0494,
      "capColourErr": 0.0561,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)",
-      "(blank)",
+      "-",
       "*",
       "/",
       "Num",
       "Home",
-      "(blank)",
+      "8",
       "PgUp",
       "+",
       "4",
@@ -21996,12 +22246,12 @@
       "6",
       "End",
       "2",
-      "(blank)",
-      "(blank)",
+      "PgDn",
+      "O",
       "Del",
-      "(blank)"
+      "⊞"
      ],
-     "e2e": 0.7928,
+     "e2e": 0.7959,
      "modelIoU": 0.5465
     },
     "auto": {
@@ -22028,24 +22278,24 @@
        47
       ],
       "shift characters": [
-       19,
+       20,
        20
       ]
      },
-     "legendRight": 0.95,
+     "legendRight": 0.9625,
      "legendsInvented": 4,
-     "legendsPrinted": 80,
-     "inventedShare": 0.05,
+     "legendsPrinted": 81,
+     "inventedShare": 0.0494,
      "capColourErr": 0.0561,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)",
-      "(blank)",
+      "-",
       "*",
       "/",
       "Num",
       "Home",
-      "(blank)",
+      "8",
       "PgUp",
       "+",
       "4",
@@ -22053,12 +22303,12 @@
       "6",
       "End",
       "2",
-      "(blank)",
-      "(blank)",
+      "PgDn",
+      "O",
       "Del",
-      "(blank)"
+      "⊞"
      ],
-     "e2e": 0.7928,
+     "e2e": 0.7959,
      "modelIoU": 0.5465
     }
    },
@@ -22105,6 +22355,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 20,
+     "kept": 5,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -22320,9 +22575,9 @@
       ]
      },
      "legendRight": 0.7333,
-     "legendsInvented": 13,
-     "legendsPrinted": 102,
-     "inventedShare": 0.1275,
+     "legendsInvented": 14,
+     "legendsPrinted": 103,
+     "inventedShare": 0.1359,
      "capColourErr": 0.0708,
      "missedLabels": [],
      "madeUpLegends": [],
@@ -22413,6 +22668,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 29,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -22646,11 +22906,11 @@
      ],
      "legends": {
       "main words": [
-       13,
+       14,
        16
       ],
       "main characters": [
-       48,
+       47,
        68
       ],
       "shift characters": [
@@ -22752,6 +23012,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 41,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -23112,6 +23377,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 22,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -23367,11 +23637,11 @@
      ],
      "legends": {
       "main words": [
-       12,
+       13,
        15
       ],
       "main characters": [
-       48,
+       47,
        67
       ],
       "shift characters": [
@@ -23380,9 +23650,9 @@
       ]
      },
      "legendRight": 0.7767,
-     "legendsInvented": 10,
-     "legendsPrinted": 101,
-     "inventedShare": 0.099,
+     "legendsInvented": 11,
+     "legendsPrinted": 103,
+     "inventedShare": 0.1068,
      "capColourErr": 0.1388,
      "missedLabels": [],
      "madeUpLegends": [],
@@ -23484,6 +23754,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 6,
+     "kept": 31,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -23735,9 +24010,9 @@
       ]
      },
      "legendRight": 0.8119,
-     "legendsInvented": 8,
-     "legendsPrinted": 98,
-     "inventedShare": 0.0816,
+     "legendsInvented": 7,
+     "legendsPrinted": 100,
+     "inventedShare": 0.07,
      "capColourErr": 0.1383,
      "missedLabels": [],
      "madeUpLegends": [
@@ -23836,6 +24111,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 7,
+     "kept": 10,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -24045,7 +24325,7 @@
        13
       ],
       "main characters": [
-       45,
+       47,
        52
       ],
       "shift characters": [
@@ -24053,16 +24333,16 @@
        20
       ]
      },
-     "legendRight": 0.8471,
-     "legendsInvented": 12,
+     "legendRight": 0.8706,
+     "legendsInvented": 10,
      "legendsPrinted": 84,
-     "inventedShare": 0.1429,
+     "inventedShare": 0.119,
      "capColourErr": 0.0936,
      "missedLabels": [],
      "madeUpLegends": [
       "Del"
      ],
-     "e2e": 0.9363,
+     "e2e": 0.9422,
      "modelIoU": 0.9359
     },
     "auto": {
@@ -24150,6 +24430,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 14,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -24372,8 +24657,8 @@
      },
      "legendRight": 0.7477,
      "legendsInvented": 16,
-     "legendsPrinted": 105,
-     "inventedShare": 0.1524,
+     "legendsPrinted": 107,
+     "inventedShare": 0.1495,
      "capColourErr": 0.1247,
      "missedLabels": [],
      "madeUpLegends": [
@@ -24468,6 +24753,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 6,
+     "kept": 18,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -24673,11 +24963,11 @@
      ],
      "legends": {
       "main words": [
-       13,
+       14,
        18
       ],
       "main characters": [
-       62,
+       64,
        81
       ],
       "shift characters": [
@@ -24685,14 +24975,14 @@
        21
       ]
      },
-     "legendRight": 0.8,
-     "legendsInvented": 13,
-     "legendsPrinted": 119,
-     "inventedShare": 0.1092,
+     "legendRight": 0.825,
+     "legendsInvented": 9,
+     "legendsPrinted": 120,
+     "inventedShare": 0.075,
      "capColourErr": 0.1389,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9341,
+     "e2e": 0.9404,
      "modelIoU": 0.9365
     },
     "auto": {
@@ -24782,6 +25072,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 9,
+     "kept": 12,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -25004,11 +25299,11 @@
      ],
      "legends": {
       "main words": [
-       17,
+       18,
        22
       ],
       "main characters": [
-       65,
+       67,
        86
       ],
       "shift characters": [
@@ -25016,16 +25311,16 @@
        19
       ]
      },
-     "legendRight": 0.7874,
-     "legendsInvented": 17,
-     "legendsPrinted": 122,
-     "inventedShare": 0.1393,
+     "legendRight": 0.811,
+     "legendsInvented": 13,
+     "legendsPrinted": 126,
+     "inventedShare": 0.1032,
      "capColourErr": 0.0961,
      "missedLabels": [],
      "madeUpLegends": [
       "F12"
      ],
-     "e2e": 0.9375,
+     "e2e": 0.9434,
      "modelIoU": 0.9856
     },
     "auto": {
@@ -25044,11 +25339,11 @@
      ],
      "legends": {
       "main words": [
-       17,
+       18,
        22
       ],
       "main characters": [
-       65,
+       67,
        86
       ],
       "shift characters": [
@@ -25056,16 +25351,16 @@
        19
       ]
      },
-     "legendRight": 0.7874,
-     "legendsInvented": 17,
-     "legendsPrinted": 122,
-     "inventedShare": 0.1393,
+     "legendRight": 0.811,
+     "legendsInvented": 13,
+     "legendsPrinted": 126,
+     "inventedShare": 0.1032,
      "capColourErr": 0.0961,
      "missedLabels": [],
      "madeUpLegends": [
       "F12"
      ],
-     "e2e": 0.9375,
+     "e2e": 0.9434,
      "modelIoU": 0.9856
     }
    },
@@ -25112,6 +25407,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 17,
+     "kept": 12,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -25335,7 +25635,7 @@
        21
       ],
       "main characters": [
-       46,
+       47,
        60
       ],
       "shift characters": [
@@ -25343,14 +25643,14 @@
        21
       ]
      },
-     "legendRight": 0.7843,
+     "legendRight": 0.7941,
      "legendsInvented": 8,
-     "legendsPrinted": 100,
-     "inventedShare": 0.08,
+     "legendsPrinted": 101,
+     "inventedShare": 0.0792,
      "capColourErr": 0.1253,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9287,
+     "e2e": 0.9312,
      "modelIoU": 0.9429
     },
     "auto": {
@@ -25448,6 +25748,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 7,
+     "kept": 9,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -26028,22 +26333,22 @@
      ],
      "legends": {
       "main words": [
-       2,
+       5,
        33
       ],
       "main characters": [
-       29,
+       37,
        53
       ],
       "shift characters": [
-       12,
+       14,
        22
       ]
      },
-     "legendRight": 0.3981,
-     "legendsInvented": 11,
-     "legendsPrinted": 54,
-     "inventedShare": 0.2037,
+     "legendRight": 0.5185,
+     "legendsInvented": 6,
+     "legendsPrinted": 62,
+     "inventedShare": 0.0968,
      "capColourErr": 0.0799,
      "missedLabels": [
       "Esc",
@@ -26076,7 +26381,7 @@
       "Win"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5202,
+     "e2e": 0.5503,
      "modelIoU": 0.8536
     },
     "auto": {
@@ -26095,22 +26400,22 @@
      ],
      "legends": {
       "main words": [
-       2,
+       5,
        33
       ],
       "main characters": [
-       29,
+       37,
        53
       ],
       "shift characters": [
-       12,
+       14,
        22
       ]
      },
-     "legendRight": 0.3981,
-     "legendsInvented": 11,
-     "legendsPrinted": 54,
-     "inventedShare": 0.2037,
+     "legendRight": 0.5185,
+     "legendsInvented": 6,
+     "legendsPrinted": 62,
+     "inventedShare": 0.0968,
      "capColourErr": 0.0799,
      "missedLabels": [
       "Esc",
@@ -26143,7 +26448,7 @@
       "Win"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5202,
+     "e2e": 0.5503,
      "modelIoU": 0.8536
     }
    },
@@ -26190,6 +26495,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 53,
+     "kept": 4,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -26502,6 +26812,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 9,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -26862,28 +27177,28 @@
      ],
      "legends": {
       "main words": [
-       1,
+       3,
        7
       ],
       "main characters": [
-       10,
+       40,
        50
       ],
       "shift characters": [
-       4,
+       16,
        18
       ]
      },
-     "legendRight": 0.2,
-     "legendsInvented": 41,
-     "legendsPrinted": 56,
-     "inventedShare": 0.7321,
+     "legendRight": 0.7867,
+     "legendsInvented": 10,
+     "legendsPrinted": 69,
+     "inventedShare": 0.1449,
      "capColourErr": 0.0769,
      "missedLabels": [
       "LBRC"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6688,
+     "e2e": 0.8154,
      "modelIoU": 0.57
     },
     "auto": {
@@ -26902,28 +27217,28 @@
      ],
      "legends": {
       "main words": [
-       1,
+       3,
        7
       ],
       "main characters": [
-       10,
+       40,
        50
       ],
       "shift characters": [
-       4,
+       16,
        18
       ]
      },
-     "legendRight": 0.2,
-     "legendsInvented": 41,
-     "legendsPrinted": 56,
-     "inventedShare": 0.7321,
+     "legendRight": 0.7867,
+     "legendsInvented": 10,
+     "legendsPrinted": 69,
+     "inventedShare": 0.1449,
      "capColourErr": 0.0769,
      "missedLabels": [
       "LBRC"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6688,
+     "e2e": 0.8154,
      "modelIoU": 0.57
     }
    },
@@ -26970,6 +27285,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 60,
+     "kept": 7,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -27370,8 +27690,8 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 37,
-     "legendsPrinted": 37,
+     "legendsInvented": 38,
+     "legendsPrinted": 38,
      "inventedShare": 1.0,
      "capColourErr": 0.1609,
      "missedLabels": [
@@ -27418,7 +27738,7 @@
       ";",
       "H",
       "(blank)",
-      "←"
+      "⟵"
      ],
      "e2e": 0.5703,
      "modelIoU": 0.8821
@@ -27439,8 +27759,8 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 37,
-     "legendsPrinted": 37,
+     "legendsInvented": 38,
+     "legendsPrinted": 38,
      "inventedShare": 1.0,
      "capColourErr": 0.1609,
      "missedLabels": [
@@ -27487,7 +27807,7 @@
       ";",
       "H",
       "(blank)",
-      "←"
+      "⟵"
      ],
      "e2e": 0.5703,
      "modelIoU": 0.8821
@@ -27536,6 +27856,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 4,
+     "kept": 37,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -27752,8 +28077,8 @@
      },
      "legendRight": 0.7596,
      "legendsInvented": 8,
-     "legendsPrinted": 102,
-     "inventedShare": 0.0784,
+     "legendsPrinted": 103,
+     "inventedShare": 0.0777,
      "capColourErr": 0.0908,
      "missedLabels": [],
      "madeUpLegends": [],
@@ -27844,6 +28169,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 25,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -28185,22 +28515,22 @@
      ],
      "legends": {
       "main words": [
-       32,
+       30,
        38
       ],
       "main characters": [
-       64,
+       58,
        71
       ],
       "shift characters": [
-       20,
+       15,
        21
       ]
      },
-     "legendRight": 0.8923,
-     "legendsInvented": 3,
+     "legendRight": 0.7923,
+     "legendsInvented": 13,
      "legendsPrinted": 121,
-     "inventedShare": 0.0248,
+     "inventedShare": 0.1074,
      "capColourErr": 0.3367,
      "missedLabels": [
       "Esc",
@@ -28218,7 +28548,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7759,
+     "e2e": 0.7509,
      "modelIoU": 0.6148
     },
     "auto": {
@@ -28237,22 +28567,22 @@
      ],
      "legends": {
       "main words": [
-       32,
+       30,
        38
       ],
       "main characters": [
-       64,
+       58,
        71
       ],
       "shift characters": [
-       20,
+       15,
        21
       ]
      },
-     "legendRight": 0.8923,
-     "legendsInvented": 3,
+     "legendRight": 0.7923,
+     "legendsInvented": 13,
      "legendsPrinted": 121,
-     "inventedShare": 0.0248,
+     "inventedShare": 0.1074,
      "capColourErr": 0.3367,
      "missedLabels": [
       "Esc",
@@ -28270,7 +28600,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7759,
+     "e2e": 0.7509,
      "modelIoU": 0.6148
     }
    },
@@ -28317,6 +28647,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 13,
+     "kept": 29,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -28517,18 +28852,18 @@
        32
       ],
       "main characters": [
-       49,
+       48,
        55
       ],
       "shift characters": [
-       20,
+       19,
        21
       ]
      },
-     "legendRight": 0.9074,
-     "legendsInvented": 4,
+     "legendRight": 0.8889,
+     "legendsInvented": 6,
      "legendsPrinted": 105,
-     "inventedShare": 0.0381,
+     "inventedShare": 0.0571,
      "capColourErr": 0.0638,
      "missedLabels": [],
      "madeUpLegends": [
@@ -28536,7 +28871,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.9449,
+     "e2e": 0.9403,
      "modelIoU": 0.912
     },
     "auto": {
@@ -28621,6 +28956,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 29,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -28906,22 +29246,22 @@
      ],
      "legends": {
       "main words": [
-       32,
+       31,
        37
       ],
       "main characters": [
-       57,
+       54,
        73
       ],
       "shift characters": [
-       5,
+       8,
        22
       ]
      },
-     "legendRight": 0.7121,
-     "legendsInvented": 26,
-     "legendsPrinted": 122,
-     "inventedShare": 0.2131,
+     "legendRight": 0.7045,
+     "legendsInvented": 23,
+     "legendsPrinted": 125,
+     "inventedShare": 0.184,
      "capColourErr": 0.0947,
      "missedLabels": [],
      "madeUpLegends": [
@@ -28936,7 +29276,7 @@
       "(blank)",
       "←"
      ],
-     "e2e": 0.8761,
+     "e2e": 0.8742,
      "modelIoU": 0.9087
     },
     "auto": {
@@ -28955,22 +29295,22 @@
      ],
      "legends": {
       "main words": [
-       32,
+       31,
        37
       ],
       "main characters": [
-       57,
+       54,
        73
       ],
       "shift characters": [
-       5,
+       8,
        22
       ]
      },
-     "legendRight": 0.7121,
-     "legendsInvented": 26,
-     "legendsPrinted": 122,
-     "inventedShare": 0.2131,
+     "legendRight": 0.7045,
+     "legendsInvented": 23,
+     "legendsPrinted": 125,
+     "inventedShare": 0.184,
      "capColourErr": 0.0947,
      "missedLabels": [],
      "madeUpLegends": [
@@ -28985,7 +29325,7 @@
       "(blank)",
       "←"
      ],
-     "e2e": 0.8761,
+     "e2e": 0.8742,
      "modelIoU": 0.9087
     }
    },
@@ -29032,6 +29372,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 22,
+     "kept": 26,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -29368,6 +29713,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 15,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -29615,11 +29965,11 @@
      ],
      "legends": {
       "main words": [
-       13,
+       16,
        24
       ],
       "main characters": [
-       62,
+       66,
        84
       ],
       "shift characters": [
@@ -29627,20 +29977,20 @@
        21
       ]
      },
-     "legendRight": 0.7442,
-     "legendsInvented": 24,
-     "legendsPrinted": 120,
-     "inventedShare": 0.2,
+     "legendRight": 0.7984,
+     "legendsInvented": 21,
+     "legendsPrinted": 124,
+     "inventedShare": 0.1694,
      "capColourErr": 0.004,
      "missedLabels": [
       "Pad ="
      ],
      "madeUpLegends": [
       "(blank)",
-      "Alt Gr",
-      "Alt"
+      "Cmd",
+      "Ctrl"
      ],
-     "e2e": 0.8207,
+     "e2e": 0.8343,
      "modelIoU": 0.8413
     },
     "auto": {
@@ -29659,11 +30009,11 @@
      ],
      "legends": {
       "main words": [
-       13,
+       16,
        24
       ],
       "main characters": [
-       62,
+       66,
        84
       ],
       "shift characters": [
@@ -29671,20 +30021,20 @@
        21
       ]
      },
-     "legendRight": 0.7442,
-     "legendsInvented": 24,
-     "legendsPrinted": 120,
-     "inventedShare": 0.2,
+     "legendRight": 0.7984,
+     "legendsInvented": 21,
+     "legendsPrinted": 124,
+     "inventedShare": 0.1694,
      "capColourErr": 0.004,
      "missedLabels": [
       "Pad ="
      ],
      "madeUpLegends": [
       "(blank)",
-      "Alt Gr",
-      "Alt"
+      "Cmd",
+      "Ctrl"
      ],
-     "e2e": 0.8207,
+     "e2e": 0.8343,
      "modelIoU": 0.8413
     }
    },
@@ -29731,6 +30081,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 19,
+     "kept": 15,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -29955,7 +30310,7 @@
      ],
      "legends": {
       "main words": [
-       16,
+       13,
        28
       ],
       "main characters": [
@@ -29967,14 +30322,14 @@
        21
       ]
      },
-     "legendRight": 0.7176,
-     "legendsInvented": 21,
-     "legendsPrinted": 123,
-     "inventedShare": 0.1707,
+     "legendRight": 0.6947,
+     "legendsInvented": 28,
+     "legendsPrinted": 130,
+     "inventedShare": 0.2154,
      "capColourErr": 0.0913,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9192,
+     "e2e": 0.9135,
      "modelIoU": 0.9776
     },
     "auto": {
@@ -29993,7 +30348,7 @@
      ],
      "legends": {
       "main words": [
-       16,
+       13,
        28
       ],
       "main characters": [
@@ -30005,14 +30360,14 @@
        21
       ]
      },
-     "legendRight": 0.7176,
-     "legendsInvented": 21,
-     "legendsPrinted": 123,
-     "inventedShare": 0.1707,
+     "legendRight": 0.6947,
+     "legendsInvented": 28,
+     "legendsPrinted": 130,
+     "inventedShare": 0.2154,
      "capColourErr": 0.0913,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9192,
+     "e2e": 0.9135,
      "modelIoU": 0.9776
     }
    },
@@ -30059,6 +30414,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 26,
+     "kept": 29,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -30354,8 +30714,8 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 27,
-     "legendsPrinted": 27,
+     "legendsInvented": 28,
+     "legendsPrinted": 28,
      "inventedShare": 1.0,
      "capColourErr": 0.0429,
      "missedLabels": [
@@ -30385,8 +30745,8 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 27,
-     "legendsPrinted": 27,
+     "legendsInvented": 28,
+     "legendsPrinted": 28,
      "inventedShare": 1.0,
      "capColourErr": 0.0429,
      "missedLabels": [
@@ -30444,6 +30804,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 1,
+     "kept": 27,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -30769,18 +31134,18 @@
        8
       ],
       "main characters": [
-       38,
+       37,
        70
       ],
       "shift characters": [
-       6,
+       9,
        22
       ]
      },
-     "legendRight": 0.44,
-     "legendsInvented": 9,
+     "legendRight": 0.46,
+     "legendsInvented": 7,
      "legendsPrinted": 54,
-     "inventedShare": 0.1667,
+     "inventedShare": 0.1296,
      "capColourErr": 0.0153,
      "missedLabels": [
       "Esc",
@@ -30822,7 +31187,7 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5159,
+     "e2e": 0.5209,
      "modelIoU": 0.9292
     },
     "auto": {
@@ -30911,6 +31276,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 9,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -31265,22 +31635,22 @@
      ],
      "legends": {
       "main words": [
-       0,
+       1,
        13
       ],
       "main characters": [
-       45,
+       46,
        62
       ],
       "shift characters": [
-       19,
+       20,
        21
       ]
      },
-     "legendRight": 0.6667,
+     "legendRight": 0.6979,
      "legendsInvented": 4,
-     "legendsPrinted": 69,
-     "inventedShare": 0.058,
+     "legendsPrinted": 72,
+     "inventedShare": 0.0556,
      "capColourErr": 0.088,
      "missedLabels": [
       "Esc",
@@ -31309,7 +31679,7 @@
       "Right"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5413,
+     "e2e": 0.5491,
      "modelIoU": 0.5906
     },
     "auto": {
@@ -31418,6 +31788,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 10,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -31714,22 +32089,22 @@
      ],
      "legends": {
       "main words": [
-       9,
+       8,
        13
       ],
       "main characters": [
-       43,
+       46,
        64
       ],
       "shift characters": [
-       17,
+       20,
        21
       ]
      },
-     "legendRight": 0.7041,
-     "legendsInvented": 9,
+     "legendRight": 0.7551,
+     "legendsInvented": 5,
      "legendsPrinted": 90,
-     "inventedShare": 0.1,
+     "inventedShare": 0.0556,
      "capColourErr": 0.1816,
      "missedLabels": [
       "F2",
@@ -31740,7 +32115,7 @@
       "Left"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6968,
+     "e2e": 0.7095,
      "modelIoU": 0.447
     },
     "auto": {
@@ -31759,22 +32134,22 @@
      ],
      "legends": {
       "main words": [
-       9,
+       8,
        13
       ],
       "main characters": [
-       43,
+       46,
        64
       ],
       "shift characters": [
-       17,
+       20,
        21
       ]
      },
-     "legendRight": 0.7041,
-     "legendsInvented": 9,
+     "legendRight": 0.7551,
+     "legendsInvented": 5,
      "legendsPrinted": 90,
-     "inventedShare": 0.1,
+     "inventedShare": 0.0556,
      "capColourErr": 0.1816,
      "missedLabels": [
       "F2",
@@ -31785,7 +32160,7 @@
       "Left"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6968,
+     "e2e": 0.7095,
      "modelIoU": 0.447
     }
    },
@@ -31832,6 +32207,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 10,
+     "kept": 19,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -32378,6 +32758,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 0,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -32661,7 +33046,7 @@
      ],
      "legends": {
       "main characters": [
-       0,
+       3,
        48
       ],
       "main words": [
@@ -32673,10 +33058,10 @@
        21
       ]
      },
-     "legendRight": 0.0,
-     "legendsInvented": 34,
+     "legendRight": 0.0385,
+     "legendsInvented": 31,
      "legendsPrinted": 34,
-     "inventedShare": 1.0,
+     "inventedShare": 0.9118,
      "capColourErr": 0.0458,
      "missedLabels": [
       "=",
@@ -32717,7 +33102,7 @@
      "madeUpLegends": [
       "Alt"
      ],
-     "e2e": 0.4535,
+     "e2e": 0.4631,
      "modelIoU": 0.8219
     },
     "auto": {
@@ -32815,6 +33200,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 4,
+     "kept": 30,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -33146,7 +33536,7 @@
      ],
      "legends": {
       "main characters": [
-       1,
+       22,
        59
       ],
       "main words": [
@@ -33154,14 +33544,14 @@
        6
       ],
       "shift characters": [
-       0,
+       9,
        21
       ]
      },
-     "legendRight": 0.0116,
-     "legendsInvented": 35,
-     "legendsPrinted": 36,
-     "inventedShare": 0.9722,
+     "legendRight": 0.3605,
+     "legendsInvented": 8,
+     "legendsPrinted": 39,
+     "inventedShare": 0.2051,
      "capColourErr": 0.0179,
      "missedLabels": [
       "7",
@@ -33204,7 +33594,7 @@
       "Up"
      ],
      "madeUpLegends": [],
-     "e2e": 0.45,
+     "e2e": 0.5372,
      "modelIoU": 0.829
     },
     "auto": {
@@ -33320,6 +33710,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 32,
+     "kept": 7,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -33620,6 +34015,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 9,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -33826,7 +34226,7 @@
        15
       ],
       "main characters": [
-       49,
+       50,
        50
       ],
       "shift characters": [
@@ -33834,16 +34234,16 @@
        20
       ]
      },
-     "legendRight": 0.9765,
+     "legendRight": 0.9882,
      "legendsInvented": 1,
-     "legendsPrinted": 84,
-     "inventedShare": 0.0119,
+     "legendsPrinted": 85,
+     "inventedShare": 0.0118,
      "capColourErr": 0.0634,
      "missedLabels": [],
      "madeUpLegends": [
       "Del"
      ],
-     "e2e": 0.9776,
+     "e2e": 0.9806,
      "modelIoU": 0.9567
     },
     "auto": {
@@ -33930,6 +34330,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 4,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -34144,7 +34549,7 @@
      ],
      "legends": {
       "main words": [
-       18,
+       21,
        24
       ],
       "main characters": [
@@ -34156,14 +34561,14 @@
        21
       ]
      },
-     "legendRight": 0.9167,
-     "legendsInvented": 7,
-     "legendsPrinted": 95,
-     "inventedShare": 0.0737,
+     "legendRight": 0.9479,
+     "legendsInvented": 6,
+     "legendsPrinted": 97,
+     "inventedShare": 0.0619,
      "capColourErr": 0.2497,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9597,
+     "e2e": 0.9675,
      "modelIoU": 0.9348
     },
     "auto": {
@@ -34253,6 +34658,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 6,
+     "kept": 14,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -34604,11 +35014,11 @@
      ],
      "legends": {
       "main words": [
-       29,
+       31,
        35
       ],
       "main characters": [
-       60,
+       62,
        67
       ],
       "shift characters": [
@@ -34616,14 +35026,14 @@
        21
       ]
      },
-     "legendRight": 0.8862,
-     "legendsInvented": 12,
+     "legendRight": 0.9187,
+     "legendsInvented": 8,
      "legendsPrinted": 121,
-     "inventedShare": 0.0992,
+     "inventedShare": 0.0661,
      "capColourErr": 0.1181,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9422,
+     "e2e": 0.9503,
      "modelIoU": 0.8922
     },
     "auto": {
@@ -34731,6 +35141,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 15,
+     "kept": 5,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -34982,11 +35397,11 @@
      ],
      "legends": {
       "main words": [
-       24,
+       26,
        28
       ],
       "main characters": [
-       50,
+       51,
        51
       ],
       "shift characters": [
@@ -34994,14 +35409,14 @@
        21
       ]
      },
-     "legendRight": 0.94,
-     "legendsInvented": 3,
-     "legendsPrinted": 97,
-     "inventedShare": 0.0309,
+     "legendRight": 0.97,
+     "legendsInvented": 2,
+     "legendsPrinted": 99,
+     "inventedShare": 0.0202,
      "capColourErr": 0.071,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9535,
+     "e2e": 0.961,
      "modelIoU": 0.8865
     },
     "auto": {
@@ -35020,11 +35435,11 @@
      ],
      "legends": {
       "main words": [
-       24,
+       26,
        28
       ],
       "main characters": [
-       50,
+       51,
        51
       ],
       "shift characters": [
@@ -35032,14 +35447,14 @@
        21
       ]
      },
-     "legendRight": 0.94,
-     "legendsInvented": 3,
-     "legendsPrinted": 97,
-     "inventedShare": 0.0309,
+     "legendRight": 0.97,
+     "legendsInvented": 2,
+     "legendsPrinted": 99,
+     "inventedShare": 0.0202,
      "capColourErr": 0.071,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9535,
+     "e2e": 0.961,
      "modelIoU": 0.8865
     }
    },
@@ -35086,6 +35501,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 13,
+     "kept": 1,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -35340,6 +35760,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 0,
+     "kept": 94,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -35542,7 +35967,7 @@
      ],
      "legends": {
       "main words": [
-       12,
+       13,
        22
       ],
       "main characters": [
@@ -35554,14 +35979,14 @@
        21
       ]
      },
-     "legendRight": 0.7692,
-     "legendsInvented": 10,
+     "legendRight": 0.7788,
+     "legendsInvented": 9,
      "legendsPrinted": 102,
-     "inventedShare": 0.098,
+     "inventedShare": 0.0882,
      "capColourErr": 0.0968,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9213,
+     "e2e": 0.9237,
      "modelIoU": 0.9161
     },
     "auto": {
@@ -35648,6 +36073,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 13,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -35856,11 +36286,11 @@
      ],
      "legends": {
       "main words": [
-       28,
+       29,
        33
       ],
       "main characters": [
-       58,
+       57,
        62
       ],
       "shift characters": [
@@ -35869,9 +36299,9 @@
       ]
      },
      "legendRight": 0.9138,
-     "legendsInvented": 15,
-     "legendsPrinted": 122,
-     "inventedShare": 0.123,
+     "legendsInvented": 14,
+     "legendsPrinted": 123,
+     "inventedShare": 0.1138,
      "capColourErr": 0.0586,
      "missedLabels": [
       "Pad 0"
@@ -35966,6 +36396,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 6,
+     "kept": 19,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -36287,6 +36722,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 15,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -36640,7 +37080,7 @@
      ],
      "legends": {
       "main characters": [
-       9,
+       39,
        52
       ],
       "main words": [
@@ -36648,14 +37088,14 @@
        10
       ],
       "shift characters": [
-       2,
+       16,
        21
       ]
      },
-     "legendRight": 0.1807,
-     "legendsInvented": 55,
-     "legendsPrinted": 70,
-     "inventedShare": 0.7857,
+     "legendRight": 0.7108,
+     "legendsInvented": 17,
+     "legendsPrinted": 76,
+     "inventedShare": 0.2237,
      "capColourErr": 0.0603,
      "missedLabels": [
       "\\",
@@ -36665,7 +37105,7 @@
       "Space"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5787,
+     "e2e": 0.7112,
      "modelIoU": 0.7467
     },
     "auto": {
@@ -36684,7 +37124,7 @@
      ],
      "legends": {
       "main characters": [
-       9,
+       39,
        52
       ],
       "main words": [
@@ -36692,14 +37132,14 @@
        10
       ],
       "shift characters": [
-       2,
+       16,
        21
       ]
      },
-     "legendRight": 0.1807,
-     "legendsInvented": 55,
-     "legendsPrinted": 70,
-     "inventedShare": 0.7857,
+     "legendRight": 0.7108,
+     "legendsInvented": 17,
+     "legendsPrinted": 76,
+     "inventedShare": 0.2237,
      "capColourErr": 0.0603,
      "missedLabels": [
       "\\",
@@ -36709,7 +37149,7 @@
       "Space"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5787,
+     "e2e": 0.7112,
      "modelIoU": 0.7467
     }
    },
@@ -36756,6 +37196,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 64,
+     "kept": 5,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -37056,6 +37501,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 31,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -37273,7 +37723,7 @@
      ],
      "legends": {
       "main words": [
-       22,
+       28,
        28
       ],
       "main characters": [
@@ -37285,14 +37735,14 @@
        21
       ]
      },
-     "legendRight": 0.93,
-     "legendsInvented": 5,
-     "legendsPrinted": 98,
-     "inventedShare": 0.051,
+     "legendRight": 0.99,
+     "legendsInvented": 0,
+     "legendsPrinted": 99,
+     "inventedShare": 0.0,
      "capColourErr": 0.166,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9678,
+     "e2e": 0.9828,
      "modelIoU": 0.9411
     },
     "auto": {
@@ -37384,6 +37834,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 8,
+     "kept": 2,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -37708,6 +38163,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 11,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -37959,7 +38419,7 @@
      ],
      "legends": {
       "main words": [
-       11,
+       12,
        16
       ],
       "main characters": [
@@ -37971,10 +38431,10 @@
        21
       ]
      },
-     "legendRight": 0.7614,
-     "legendsInvented": 9,
+     "legendRight": 0.7727,
+     "legendsInvented": 8,
      "legendsPrinted": 76,
-     "inventedShare": 0.1184,
+     "inventedShare": 0.1053,
      "capColourErr": 0.111,
      "missedLabels": [
       "Creature",
@@ -37998,7 +38458,7 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.813,
+     "e2e": 0.8158,
      "modelIoU": 0.9505
     },
     "auto": {
@@ -38098,6 +38558,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 9,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -38400,6 +38865,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 47,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -38596,7 +39066,7 @@
      ],
      "legends": {
       "main words": [
-       18,
+       19,
        29
       ],
       "main characters": [
@@ -38608,17 +39078,17 @@
        19
       ]
      },
-     "legendRight": 0.8542,
-     "legendsInvented": 9,
+     "legendRight": 0.8646,
+     "legendsInvented": 8,
      "legendsPrinted": 92,
-     "inventedShare": 0.0978,
+     "inventedShare": 0.087,
      "capColourErr": 0.0521,
      "missedLabels": [
       "Enter",
       "Right Shift"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8649,
+     "e2e": 0.8675,
      "modelIoU": 0.9345
     },
     "auto": {
@@ -38703,6 +39173,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 7,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -39042,20 +39517,20 @@
        39
       ],
       "main characters": [
-       55,
+       47,
        67
       ]
      },
-     "legendRight": 0.7642,
-     "legendsInvented": 19,
-     "legendsPrinted": 120,
-     "inventedShare": 0.1583,
+     "legendRight": 0.6887,
+     "legendsInvented": 29,
+     "legendsPrinted": 123,
+     "inventedShare": 0.2358,
      "capColourErr": 0.0774,
      "missedLabels": [
       "No cap 1"
      ],
      "madeUpLegends": [],
-     "e2e": 0.87,
+     "e2e": 0.8511,
      "modelIoU": 0.8581
     },
     "auto": {
@@ -39078,20 +39553,20 @@
        39
       ],
       "main characters": [
-       55,
+       47,
        67
       ]
      },
-     "legendRight": 0.7642,
-     "legendsInvented": 19,
-     "legendsPrinted": 120,
-     "inventedShare": 0.1583,
+     "legendRight": 0.6887,
+     "legendsInvented": 29,
+     "legendsPrinted": 123,
+     "inventedShare": 0.2358,
      "capColourErr": 0.0774,
      "missedLabels": [
       "No cap 1"
      ],
      "madeUpLegends": [],
-     "e2e": 0.87,
+     "e2e": 0.8511,
      "modelIoU": 0.8581
     }
    },
@@ -39138,6 +39613,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 19,
+     "kept": 52,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -39342,7 +39822,7 @@
        30
       ],
       "main characters": [
-       63,
+       64,
        73
       ],
       "shift characters": [
@@ -39350,17 +39830,17 @@
        19
       ]
      },
-     "legendRight": 0.8115,
-     "legendsInvented": 24,
+     "legendRight": 0.8197,
+     "legendsInvented": 23,
      "legendsPrinted": 125,
-     "inventedShare": 0.192,
+     "inventedShare": 0.184,
      "capColourErr": 0.0932,
      "missedLabels": [],
      "madeUpLegends": [
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.9273,
+     "e2e": 0.9293,
      "modelIoU": 0.926
     },
     "auto": {
@@ -39445,6 +39925,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 38,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -39749,6 +40234,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 30,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -40102,6 +40592,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 29,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -40360,14 +40855,14 @@
        6
       ],
       "shift characters": [
-       16,
+       17,
        17
       ]
      },
-     "legendRight": 0.8472,
-     "legendsInvented": 11,
+     "legendRight": 0.8611,
+     "legendsInvented": 10,
      "legendsPrinted": 72,
-     "inventedShare": 0.1528,
+     "inventedShare": 0.1389,
      "capColourErr": 0.0403,
      "missedLabels": [
       "ENT",
@@ -40378,7 +40873,7 @@
       "Enter",
       "(blank)"
      ],
-     "e2e": 0.8693,
+     "e2e": 0.8728,
      "modelIoU": 0.7071
     },
     "auto": {
@@ -40405,14 +40900,14 @@
        6
       ],
       "shift characters": [
-       16,
+       17,
        17
       ]
      },
-     "legendRight": 0.8472,
-     "legendsInvented": 11,
+     "legendRight": 0.8611,
+     "legendsInvented": 10,
      "legendsPrinted": 72,
-     "inventedShare": 0.1528,
+     "inventedShare": 0.1389,
      "capColourErr": 0.0403,
      "missedLabels": [
       "ENT",
@@ -40423,7 +40918,7 @@
       "Enter",
       "(blank)"
      ],
-     "e2e": 0.8693,
+     "e2e": 0.8728,
      "modelIoU": 0.7071
     }
    },
@@ -40470,6 +40965,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 1,
+     "kept": 11,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -40731,7 +41231,7 @@
        23
       ],
       "main characters": [
-       50,
+       49,
        60
       ],
       "shift characters": [
@@ -40739,7 +41239,7 @@
        21
       ]
      },
-     "legendRight": 0.8077,
+     "legendRight": 0.7981,
      "legendsInvented": 17,
      "legendsPrinted": 103,
      "inventedShare": 0.165,
@@ -40748,7 +41248,7 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9293,
+     "e2e": 0.9269,
      "modelIoU": 0.9512
     },
     "auto": {
@@ -40837,6 +41337,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 40,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -41157,7 +41662,7 @@
        34
       ],
       "main characters": [
-       65,
+       64,
        70
       ],
       "shift characters": [
@@ -41165,14 +41670,14 @@
        21
       ]
      },
-     "legendRight": 0.928,
-     "legendsInvented": 6,
+     "legendRight": 0.92,
+     "legendsInvented": 7,
      "legendsPrinted": 122,
-     "inventedShare": 0.0492,
+     "inventedShare": 0.0574,
      "capColourErr": 0.0416,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.7861,
+     "e2e": 0.7841,
      "modelIoU": 0.697
     },
     "auto": {
@@ -41257,6 +41762,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 51,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -41473,18 +41983,18 @@
        77
       ],
       "shift characters": [
-       12,
+       13,
        19
       ]
      },
-     "legendRight": 0.808,
-     "legendsInvented": 24,
-     "legendsPrinted": 130,
-     "inventedShare": 0.1846,
+     "legendRight": 0.816,
+     "legendsInvented": 22,
+     "legendsPrinted": 131,
+     "inventedShare": 0.1679,
      "capColourErr": 0.02,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.926,
+     "e2e": 0.9279,
      "modelIoU": 0.9143
     },
     "auto": {
@@ -41573,6 +42083,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 7,
+     "kept": 22,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -41873,6 +42388,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 8,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -42073,7 +42593,7 @@
        51
       ],
       "main words": [
-       12,
+       13,
        16
       ],
       "shift characters": [
@@ -42081,14 +42601,14 @@
        20
       ]
      },
-     "legendRight": 0.9195,
-     "legendsInvented": 6,
+     "legendRight": 0.931,
+     "legendsInvented": 5,
      "legendsPrinted": 86,
-     "inventedShare": 0.0698,
+     "inventedShare": 0.0581,
      "capColourErr": 0.0142,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9685,
+     "e2e": 0.9714,
      "modelIoU": 0.9546
     },
     "auto": {
@@ -42173,6 +42693,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 8,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -42473,6 +42998,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 6,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -42700,11 +43230,11 @@
        33
       ],
       "main characters": [
-       58,
+       59,
        75
       ],
       "shift characters": [
-       14,
+       16,
        18
       ],
       "shift words": [
@@ -42712,14 +43242,14 @@
        1
       ]
      },
-     "legendRight": 0.8189,
-     "legendsInvented": 13,
-     "legendsPrinted": 122,
-     "inventedShare": 0.1066,
+     "legendRight": 0.8425,
+     "legendsInvented": 12,
+     "legendsPrinted": 124,
+     "inventedShare": 0.0968,
      "capColourErr": 0.0904,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9401,
+     "e2e": 0.946,
      "modelIoU": 0.9505
     },
     "auto": {
@@ -42813,6 +43343,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 6,
+     "kept": 14,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -43082,15 +43617,15 @@
      ],
      "legends": {
       "main words": [
-       11,
+       14,
        15
       ],
       "main characters": [
-       43,
+       47,
        53
       ],
       "shift characters": [
-       11,
+       14,
        17
       ],
       "shift words": [
@@ -43098,14 +43633,14 @@
        1
       ]
      },
-     "legendRight": 0.7558,
-     "legendsInvented": 21,
-     "legendsPrinted": 87,
-     "inventedShare": 0.2414,
+     "legendRight": 0.8721,
+     "legendsInvented": 14,
+     "legendsPrinted": 89,
+     "inventedShare": 0.1573,
      "capColourErr": 0.1012,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9061,
+     "e2e": 0.9352,
      "modelIoU": 0.8831
     },
     "auto": {
@@ -43124,15 +43659,15 @@
      ],
      "legends": {
       "main words": [
-       11,
+       14,
        15
       ],
       "main characters": [
-       43,
+       47,
        53
       ],
       "shift characters": [
-       11,
+       14,
        17
       ],
       "shift words": [
@@ -43140,14 +43675,14 @@
        1
       ]
      },
-     "legendRight": 0.7558,
-     "legendsInvented": 21,
-     "legendsPrinted": 87,
-     "inventedShare": 0.2414,
+     "legendRight": 0.8721,
+     "legendsInvented": 14,
+     "legendsPrinted": 89,
+     "inventedShare": 0.1573,
      "capColourErr": 0.1012,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9061,
+     "e2e": 0.9352,
      "modelIoU": 0.8831
     }
    },
@@ -43194,6 +43729,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 15,
+     "kept": 11,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -43694,6 +44234,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 0,
+     "kept": 105,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -43904,7 +44449,7 @@
      ],
      "legends": {
       "main words": [
-       8,
+       9,
        14
       ],
       "main characters": [
@@ -43916,16 +44461,16 @@
        20
       ]
      },
-     "legendRight": 0.9,
-     "legendsInvented": 6,
+     "legendRight": 0.9125,
+     "legendsInvented": 5,
      "legendsPrinted": 78,
-     "inventedShare": 0.0769,
+     "inventedShare": 0.0641,
      "capColourErr": 0.0477,
      "missedLabels": [
       "Enter"
      ],
      "madeUpLegends": [],
-     "e2e": 0.9512,
+     "e2e": 0.9544,
      "modelIoU": 0.946
     },
     "auto": {
@@ -44010,6 +44555,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 1,
+     "kept": 6,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -44318,6 +44868,11 @@
      -0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 5,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -44520,7 +45075,7 @@
      ],
      "legends": {
       "main words": [
-       30,
+       31,
        36
       ],
       "main characters": [
@@ -44532,14 +45087,14 @@
        21
       ]
      },
-     "legendRight": 0.9352,
-     "legendsInvented": 6,
+     "legendRight": 0.9444,
+     "legendsInvented": 5,
      "legendsPrinted": 107,
-     "inventedShare": 0.0561,
+     "inventedShare": 0.0467,
      "capColourErr": 0.074,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9616,
+     "e2e": 0.9639,
      "modelIoU": 0.934
     },
     "auto": {
@@ -44626,6 +45181,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 7,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -44822,11 +45382,11 @@
      ],
      "legends": {
       "main words": [
-       3,
+       4,
        7
       ],
       "main characters": [
-       46,
+       47,
        53
       ],
       "shift characters": [
@@ -44834,14 +45394,14 @@
        20
       ]
      },
-     "legendRight": 0.85,
-     "legendsInvented": 11,
+     "legendRight": 0.875,
+     "legendsInvented": 9,
      "legendsPrinted": 79,
-     "inventedShare": 0.1392,
+     "inventedShare": 0.1139,
      "capColourErr": 0.1221,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9491,
+     "e2e": 0.9554,
      "modelIoU": 0.9464
     },
     "auto": {
@@ -44926,6 +45486,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 23,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -45241,11 +45806,11 @@
      ],
      "legends": {
       "main words": [
-       22,
+       23,
        25
       ],
       "main characters": [
-       47,
+       48,
        58
       ],
       "shift characters": [
@@ -45253,14 +45818,14 @@
        21
       ]
      },
-     "legendRight": 0.8558,
+     "legendRight": 0.875,
      "legendsInvented": 11,
-     "legendsPrinted": 100,
-     "inventedShare": 0.11,
+     "legendsPrinted": 102,
+     "inventedShare": 0.1078,
      "capColourErr": 0.0891,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9397,
+     "e2e": 0.9445,
      "modelIoU": 0.9031
     },
     "auto": {
@@ -45356,6 +45921,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 3,
+     "kept": 24,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -45670,7 +46240,7 @@
        35
       ],
       "main characters": [
-       62,
+       63,
        72
       ],
       "shift characters": [
@@ -45678,14 +46248,14 @@
        21
       ]
      },
-     "legendRight": 0.9062,
-     "legendsInvented": 4,
+     "legendRight": 0.9141,
+     "legendsInvented": 3,
      "legendsPrinted": 123,
-     "inventedShare": 0.0325,
+     "inventedShare": 0.0244,
      "capColourErr": 0.0665,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.944,
+     "e2e": 0.9459,
      "modelIoU": 0.9253
     },
     "auto": {
@@ -45775,6 +46345,11 @@
      0.0
     ],
     "library": true,
+    "legends": {
+     "read": 2,
+     "kept": 30,
+     "dropped": 0
+    },
     "frame": "step 1",
     "frames": [
      {
@@ -46209,7 +46784,7 @@
      ],
      "legends": {
       "main characters": [
-       29,
+       38,
        70
       ],
       "shift characters": [
@@ -46217,10 +46792,10 @@
        6
       ]
      },
-     "legendRight": 0.4605,
-     "legendsInvented": 19,
-     "legendsPrinted": 54,
-     "inventedShare": 0.3519,
+     "legendRight": 0.5789,
+     "legendsInvented": 24,
+     "legendsPrinted": 68,
+     "inventedShare": 0.3529,
      "capColourErr": 0.1952,
      "missedLabels": [
       "LRED",
@@ -46234,7 +46809,7 @@
       "RT3"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6904,
+     "e2e": 0.72,
      "modelIoU": 0.4928
     },
     "auto": {
@@ -46253,7 +46828,7 @@
      ],
      "legends": {
       "main characters": [
-       29,
+       38,
        70
       ],
       "shift characters": [
@@ -46261,10 +46836,10 @@
        6
       ]
      },
-     "legendRight": 0.4605,
-     "legendsInvented": 19,
-     "legendsPrinted": 54,
-     "inventedShare": 0.3519,
+     "legendRight": 0.5789,
+     "legendsInvented": 24,
+     "legendsPrinted": 68,
+     "inventedShare": 0.3529,
      "capColourErr": 0.1952,
      "missedLabels": [
       "LRED",
@@ -46278,7 +46853,7 @@
       "RT3"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6904,
+     "e2e": 0.72,
      "modelIoU": 0.4928
     }
    },
@@ -46325,6 +46900,11 @@
      0.0
     ],
     "library": false,
+    "legends": {
+     "read": 30,
+     "kept": 20,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {
@@ -46730,14 +47310,14 @@
      ],
      "legends": {
       "main characters": [
-       3,
+       5,
        52
       ]
      },
-     "legendRight": 0.0577,
+     "legendRight": 0.0962,
      "legendsInvented": 15,
-     "legendsPrinted": 18,
-     "inventedShare": 0.8333,
+     "legendsPrinted": 20,
+     "inventedShare": 0.75,
      "capColourErr": 0.1135,
      "missedLabels": [
       "LT2",
@@ -46750,7 +47330,7 @@
       "Del",
       "Enter ↵"
      ],
-     "e2e": 0.5548,
+     "e2e": 0.5645,
      "modelIoU": 0.4219
     },
     "auto": {
@@ -46769,14 +47349,14 @@
      ],
      "legends": {
       "main characters": [
-       3,
+       5,
        52
       ]
      },
-     "legendRight": 0.0577,
+     "legendRight": 0.0962,
      "legendsInvented": 15,
-     "legendsPrinted": 18,
-     "inventedShare": 0.8333,
+     "legendsPrinted": 20,
+     "inventedShare": 0.75,
      "capColourErr": 0.1135,
      "missedLabels": [
       "LT2",
@@ -46789,7 +47369,7 @@
       "Del",
       "Enter ↵"
      ],
-     "e2e": 0.5548,
+     "e2e": 0.5645,
      "modelIoU": 0.4219
     }
    },
@@ -46836,6 +47416,11 @@
      -0.0
     ],
     "library": false,
+    "legends": {
+     "read": 4,
+     "kept": 18,
+     "dropped": 0
+    },
     "frame": "keys",
     "frames": [
      {

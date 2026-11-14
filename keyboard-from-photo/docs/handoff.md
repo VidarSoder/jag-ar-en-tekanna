@@ -19,6 +19,40 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-14, 18:00 (where the points go; the free placing reads its own keys: 0.858 -> 0.866; laptop decks render).**
+- **Where e2e's points go** (t7+a1+k5, 117 boards, auto): legends 5.5 of the 14.2 missing points, the built model's
+  outline 4.4, sizes 2.2, keys 1.2. The median board is 0.909; the bottom 24 average 0.63 and hold 5.8 points. By
+  kind: standalone 105 boards 0.883, laptops 7 0.631 (outline 0.57, quad 0.75), home computers 4 0.627, splits 8
+  0.696 (quad 0.50). The owner asked for bigger wins; these are the levers, biggest first.
+- **The free placing reads its own keys** (`free_keys.legend_for`): every found key's legend comes from the key reader on
+  the found cap top itself (before: a matched key kept the layout's legend unless pass 2, on the layout's fitted
+  box, read otherwise at 0.9), and where the layout does not explain the board (`library()` false) a reading 0.5
+  sure is written in (`LOOSE`). On the 117 boards (t7+a1+k5+free): auto 0.858 -> **0.866** (public 0.820 -> 0.831,
+  private 0.906 -> 0.910), legends right 0.772 -> 0.805, invented legends 1,820 -> 1,607; 16 boards better, 2
+  worse (a private one -0.025, razer-blackwidow-chroma-box -0.019). Tried and left: also dropping a layout legend the
+  reader does not confirm (`FREE_DROP=1`: invented 1,133 but 7 boards up to 0.09 worse), gate 0.3, and pass 2's
+  own gate 0.7 (+0.0007, a board 0.03 worse) or 0.5 (13 boards worse). The variants' files are not kept; the
+  result is `results/t7+a1+k5+free.json` (and `runs/k5/end-to-end-free.json`) again. The page's chain (JS) does not
+  have the free placing yet.
+- **Laptop decks and home computers in the renders** (`training/synth/laptop_decks.py`, from seed 1,400,000): the
+  references draw a laptop as its whole top case (palm rest 117 mm on the MacBook Pro 15") and a home computer as the
+  whole computer; the renders drew MacBooks with 6-20 mm round the keys and no computer case, so the teacher's corners
+  on them land between. In seeds 1,400,000-1,499,999, 35 % of unnamed boards are laptops (55 % MacBooks, the rest a
+  75 % or full-size layout in a black, grey, silver or white deck), palm rest 70-130 mm with a trackpad (a decal with
+  no text, printed as its background) and some with speaker grilles, and 12 % home computers (Apple II/IIe/III deep
+  behind the keys, the IIc and BBC Micro round them, the C64's bread bin). A 200-board test on the Pro
+  (`~/seetangent/deck-test`) looked right on a sheet (corners on the deck's edge). **synth512h** renders on the 5070:
+  20,000 boards, 60,000 photos at 512 px from 1,400,000 (`render-p1/keep-512h.sh` from cron every 10 minutes, log
+  `synth512h.log`; about 4 hours). When done: a sheet, merge, stream to the Studio, and it joins the next t-run's
+  EXTRA with laptops and computers judged on their own on gold and the references.
+- **The labeller is stopped**: the Pro's Claude account hit its weekly limit at 06:21 (resets 2026-11-16 19:00); the
+  runner retries every 30 minutes. No real-reviewed-8 before then.
+- **t9** (Studio) at step ~6,200 of 12,000 at 17:00, about 2.1 s a step: done near 20:30. Judge it on gold head by head
+  against t7, then end to end (`FREE=1 KEYS=k5 check-run.sh reader t9`).
+- **Next levers**: t10 = the better of t7/t9 with synth512h (laptops, computers); the free placing in the page's
+  chain; body slots for splits (free-shapes stage B: their quads are 0.50); the key reader on real crops (legends are
+  still the biggest share).
+
 **2026-11-14, 12:30 (t9 trains on the Studio; k5, the key reader with numpad second functions).**
 - **t9** (Studio, started 11:22, 12,000 steps at about 1.94 s, about 6.5 h; watcher log in the session scratchpad
   `kb-reader-studio-t9.log`): `FROM=t7 REAL=real-reviewed-7 EXTRA="synth512f synth512g/synth512g-0 .. -3"

@@ -78,6 +78,7 @@ from legend_layouts import legend_layouts  # noqa: E402
 from spelling_styles import spelling_styles  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
 from language_stickers import language_stickers  # noqa: E402
+import laptop_decks  # noqa: E402
 from layout_mix import FIRST_SEED as SCENES_FROM, ODD_NAMED_SHARE, kinds, mixed_ref, odd, odd_kinds  # noqa: E402
 LIGHTS_FROM = 660000          # scene.js level 3: the lights people photograph boards in
 DESK_FROM = 681000            # scene.js level 4: a real desk (no pasted photos, capsule hands or balls)
@@ -285,6 +286,9 @@ def describe(seed, variety="photo", before=False):
     jrand = random.Random(f"jis-{seed}")
     if not look and not apple and seed >= JIS_FROM and jrand.random() < (JIS_LEAN if seed >= LEAN_FROM else JIS_SHARE):
         ref = jrand.choice(JIS)
+    deck = laptop_decks.drawn(seed, look)                    # a laptop's deck or a home computer (its own stream, from its seed)
+    if deck:
+        ref, apple = deck["ref"], deck["apple"]
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
@@ -336,6 +340,11 @@ def describe(seed, variety="photo", before=False):
         colours, shape = apple_look(arand, ref)
         c.update(colours)
         case.update({"colour": c["case"], **shape})
+    if deck:                                                  # its case as the deck's or the computer's
+        keys_as = laptop_decks.dress(seed, deck, case, c)
+        if keys_as:
+            profile, build_kind = keys_as
+            low, mechanism = True, MECHANISM.get(build_kind)
     kb = {"schema": "keyboard/1", "id": f"synth-{seed}",
           "form": {"size": catalog_layouts.form(ref)["size"] if catalog else size_of(ref) if not product else "other",
                    "arrangement": catalog_layouts.form(ref)["arrangement"] if catalog else
@@ -351,12 +360,14 @@ def describe(seed, variety="photo", before=False):
         kb["split"] = {"gapMm": None}
     full, _ = builder().expand(kb)
     keys = full["keys"]
+    if deck:                                                  # its trackpad and grilles, and what it is part of
+        laptop_decks.place(seed, deck, kb, full, PRODUCTS[ref]["pitchMm"] if product else 19.05)
     accents = []
     if look:                                                  # a named board's accents are its stock ones
         names = stock.get("accentKeys") if stock.get("accentCap") else []
     else:                                                     # Esc, Enter, the space bar or the arrows in an accent colour
         names = rand.choice([["esc"], ["esc", "enter"], ["enter"], ["space"], ["up", "down", "left", "right"]]) if rand.random() < 0.5 else []
-    if names and not apple:                                   # Apple boards come in one colour
+    if names and not apple and not deck:                      # Apple boards and laptops come in one colour
         for k in keys:
             main = ((k.get("legend") or {}).get("main") or "").lower()
             if (k.get("id") in names) or main in names:

@@ -61,7 +61,8 @@ The keys the teacher finds become the board, in the chain (`eval/end-to-end/chai
 
 **Built (2026-11-13)**: `eval/end-to-end/free_keys.py`, scored with `score.py --free` (placings `free` and `auto`). On
 the 65 public references auto gives e2e 0.765 -> 0.803 and made-up keys 733 -> 264 (the handoff has the boards);
-the layout is kept where it explains the photo or the key head plainly missed keys. Left: one description from both
+the layout is kept where it explains the photo or the key head plainly missed keys. On 2026-11-14 every found key's legend
+came from the key reader on its own cap top (`legend_for`): all 117 boards, auto 0.858 -> 0.866. Left: one description from both
 (the layout's keys the head missed kept, the found keys the layout lacks added), the page's chain in JavaScript.
 
 Scored end to end on the references against today's chain (new label `+free`). The ratchet: no standard board may get

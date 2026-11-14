@@ -15,8 +15,10 @@ it has is built whether the photo shows it or not. Here the teacher's own key he
    a row of keys no taller than ROW_U shares one line;
 3. each found key is matched one to one with the layout's keys where pass 2 put them, where step 1 put them, or
    laid on the found keys themselves as pass 2 lays them on marks (refit), whichever meets the most: a matched key
-   keeps the layout's legend (as pass 2 patched it), role, ISO place, profile row and colour; an unmatched key takes
-   the key reader's legend where it is sure, its role from the key head, the nearest layout key's profile row; a
+   keeps the layout's role, ISO place, profile row and colour, and its legend (as pass 2 patched it) unless the key
+   reader, reading the found cap top itself, says otherwise (legend_for: SURE, or LOOSE where the layout does not
+   explain the board, as a wrong layout's legends are wrong); an unmatched key takes the reader's legend where it is
+   LOOSE sure, its role from the key head, the nearest layout key's profile row; a
    layout key no found key took is kept only where pass 2's fit holds (KEEP_SHARE), the aligner marked it and no
    found key is near (two detectors say it is there);
 4. the case is step 1's: its border on each side is what is left between the keys and its edge, at least the
@@ -29,6 +31,7 @@ check scores both (placings "free" and "auto").
 
 import copy
 import math
+import os
 
 import numpy as np
 import torch
@@ -51,6 +54,11 @@ GEOMETRY = ("x", "y", "w", "h", "x2", "y2", "w2", "h2", "r", "rx", "ry", "shape"
 ROLE_SURE = 0.6                     # the key head's role this sure is written in
 KEEP_SHARE = 0.6                    # layout keys are kept (where the aligner marked them) only when the fit holds this well
 KEEP_APART_U = 0.7                  # and no found key is this near
+SURE = 0.9                          # the key reader this sure is written in over the layout's legend (chain.SURE)
+LOOSE = float(os.environ.get("FREE_LOOSE", 0.5))    # where no layout explains the board: the reader this sure is written in
+DROP = os.environ.get("FREE_DROP", "0") == "1"     # and a layout legend it does not confirm then goes (blank, not wrong; off:
+                                                   # on 2026-11-14 it cut invented legends 1,607 -> 1,133 but cost 7 boards
+                                                   # up to 0.09 e2e, where the layout was mostly right)
 FRAME_SHARE = 0.6                   # step 1's frame holds when at least this share of the found keys lie sanely on it
 BORDER_U = 0.4                      # the case border round the keys when the frame is made from them
 
@@ -233,7 +241,7 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     """The free key array as keyboard/1 (from step 1's expanded description, `full`, as pass 2 patched it), and how
     it was made. keys: the chain's keys (run()'s entries, with pass 2's fitCentre and onMark where it ran); found:
     find()'s keys, laid on the board (lay()); case: the board's case (W, D, front and back height, mm); plane: its cap
-    tops' plane (cap_plane). read_legend(quads) -> [(main, shift) or None]: the key reader on found keys no layout key took.
+    tops' plane (cap_plane). read_legend(quads) -> [{"main": (legend, p), "shift": ...}]: the key reader on every found key (legend_for).
     refit(found centres (photo px), layout keys) -> [(centre, quad) photo px] or None: the layout fitted to the found
     keys. how["shiftMm"]: where step 1's world lies in the free board's (its case grows where keys stick out of
     step 1's by more than the schema's -10 mm border), so step 1's camera draws the free board moved by it."""
@@ -282,15 +290,24 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
                              "r": 0, "from": k["index"], "assumedPlace": True})
     rows(out_keys)
     unmatched = [k for k in out_keys if "from" not in k]
-    reads = read_legend([found[k["found"]]["quad"] for k in unmatched]) if (read_legend and unmatched) else [None] * len(unmatched)
-    for k, got in zip(unmatched, reads):
-        k["read"] = got
+    stands = library(found_share, layout_share)                # the layout explains the photo: its legends hold
+    seen = [k for k in out_keys if "found" in k]
+    reads = read_legend([found[k["found"]]["quad"] for k in seen]) if (read_legend and seen) else [None] * len(seen)
+    for k, got in zip(seen, reads):
+        k["words"] = got
+    tally = {"read": 0, "kept": 0, "dropped": 0}
     kb = copy.deepcopy(full)
     lib = kb["keys"]
     new = []
     for k in sorted(out_keys, key=lambda k: (round(k["cy"], 2), k["cx"])):
         if "from" in k:
             key = {f: v for f, v in lib[k["from"]].items() if f not in GEOMETRY}
+            if k.get("words"):
+                legend = legend_for(key.get("legend") or {}, k["words"], stands, tally)
+                if legend:
+                    key["legend"] = legend
+                else:
+                    key.pop("legend", None)
         else:
             key = {}
             f = found[k["found"]]
@@ -301,9 +318,10 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
                 near = min(layout, key=lambda p: float(np.linalg.norm(np.asarray(p["at"]) - f["photoCentre"])))
                 if lib[near["index"]].get("profileRow"):
                     key["profileRow"] = lib[near["index"]]["profileRow"]
-            if k.get("read"):
-                main, shift = k["read"]
-                key["legend"] = {**({"main": main} if main else {}), **({"shift": shift} if shift else {})}
+            if k.get("words"):
+                legend = legend_for({}, k["words"], False, tally)
+                if legend:
+                    key["legend"] = legend
         x, y = k["cx"] - k["w"] / 2, k["cy"] - k["h"] / 2
         key.update(x=round(x, 3), y=round(y, 3), w=k["w"], h=k["h"])
         if k["r"]:
@@ -342,8 +360,35 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     how = {"found": len(found), "matched": len(pairs), "kept": len(kept), "new": len(unmatched), "keys": len(new),
            "layoutFrom": where, "foundShare": round(found_share, 4), "layoutShare": round(layout_share, 4),
            "pitchMm": [round(pitch[0], 2), round(pitch[1], 2)], "shiftMm": [round(float(shift[0]), 2), round(float(shift[1]), 2)],
-           "library": library(found_share, layout_share)}
+           "library": stands, "legends": tally}
     return kb, how
+
+
+def legend_for(legend, words, stands, tally):
+    """A found key's legend: the layout's (as pass 2 patched it; {} for a key the layout lacks) and the key reader's
+    reading of the found cap top, words {"main": (legend, p), "shift": ...}. The reader's legend is written in where
+    it is SURE; where the layout does not explain the board (stands False, or the key is not the layout's), also
+    where it is LOOSE sure, and with DROP a layout legend it did not confirm goes: a wrong layout's legends are wrong.
+    "?" (outside the vocabulary), a person's own print and blank are never written in (chain.patched)."""
+    out = dict(legend)
+    for which in ("main", "shift"):
+        value, p = words[which]
+        have = out.get(which) or ""
+        valid = bool(value) and value not in ("?", "<custom>")
+        if valid and value == have:
+            continue
+        if valid and (p >= SURE or (not stands and p >= LOOSE)):
+            out[which] = value
+            tally["read"] += 1
+            if which == "main":
+                out.pop("extra", None)                       # the layout's small legends belonged to its main one
+                out.pop("layout", None)
+        elif have and not stands and DROP:
+            out.pop(which)
+            tally["dropped"] += 1
+        elif have:
+            tally["kept"] += 1
+    return out
 
 
 def library(found_share, layout_share):

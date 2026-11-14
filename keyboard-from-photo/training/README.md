@@ -233,6 +233,8 @@ training/
 │   │                  F-row, multimedia keys) and retro pictures on a few caps, from the fonts' icons (icons.json)
 │   ├── spelling_styles.py  from seed 1300000: how a key reader's board spells its keys (word case, ⇧ ↵ ⇥ ⇪ alone or
 │   │                  with the word, Apple's words, nav keys, arrows, a media F-row), weighted as gold's references
+│   ├── laptop_decks.py  from seed 1400000: laptop decks (palm rest, trackpad, grilles; MacBooks and others) and home
+│   │                  computers (Apple II, IIc, III, C64, BBC Micro) as whole cases, leaned on in 1,400,000-1,499,999
 │   ├── case_controls.py  from seed 716000: knobs, dials, rollers, scroll wheels and buttons on 55 % of boards' cases
 │   │                  (top-right, a strip above the right end, top-left, a left column); describe.py control_labels
 │   │                  writes their tops to the board file's `controls`, scene.js their visibility to the rows' `controls`

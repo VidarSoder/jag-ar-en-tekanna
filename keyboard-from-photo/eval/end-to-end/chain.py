@@ -51,6 +51,7 @@ read_photo = _module("read_photo", PART / "training" / "reader" / "read-photo.py
 SEEN_PARTS = ["case", "deck", "decal", "key:", "switch:", "stab:"]   # what a photo can show of a built board
 PAD = (LONG_SIDE, 768)                                         # the aligner's canvas (train-aligner.py)
 SURE = 0.9                                                     # a key reader's legend this sure goes into the description
+                                                               # (0.7 on 2026-11-14: e2e +0.0007, a board 0.03 worse; 0.5: 13 worse)
 MATCH = 0.3                                                    # a key and a mark agree within this share of the pitch
 
 
@@ -419,8 +420,8 @@ def refit(centres, placed, corners_px, case):
 
 
 def read_quads(photo, readers, corners_px, case, quads):
-    """The key reader on cap tops given as photo quads: per quad (main, shift), each only where it is sure (SURE)
-    and in its vocabulary (as patched() writes legends in), or None when it is sure of neither."""
+    """The key reader on cap tops given as photo quads: per quad {"main": (legend, p), "shift": (legend, p)}, its
+    reading and how sure it is of each (free_keys.legend_for decides what is written in)."""
     _, _, _, hu = board_frame(corners_px, case[:2])
     boxes = []
     for q in quads:
@@ -430,12 +431,7 @@ def read_quads(photo, readers, corners_px, case, quads):
     xs = torch.from_numpy(np.stack([np.asarray(c, np.float32) for _, c in crops]) / 255).permute(0, 3, 1, 2).to(readers.device)
     with torch.no_grad():
         got = readers.keys(xs)
-    out = []
-    for n in range(len(quads)):
-        words = legend_words(got, n)
-        sure = {w: v for w, (v, p) in words.items() if p >= SURE and v and v not in ("?", "<custom>")}
-        out.append((sure.get("main", ""), sure.get("shift", "")) if sure else None)
-    return out
+    return [legend_words(got, n) for n in range(len(quads))]
 
 
 def second_pass(photo, readers, corners_px, case, keys):
