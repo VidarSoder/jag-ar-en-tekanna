@@ -233,6 +233,17 @@ def score(exam, stream, name):
     total["edge_px"] = round(float(np.mean(total["edge_px"])), 2) if total["edge_px"] else None
     out = {"name": name, "total": total, "cost": cost(stream), "photos": photos}
     EXAMS.mkdir(parents=True, exist_ok=True)
+    kept = EXAMS / name          # the exam's own records and masks, kept: the next exam's prepare wipes the folder
+    kept.mkdir(exist_ok=True)
+    with open(kept / "reviews.jsonl", "w") as f:
+        for r in jsonl(desk / "reviews.jsonl"):
+            if r["id"] in ids:
+                f.write(json.dumps(r) + "\n")
+    for pid in ids:
+        for p in (desk / "masks-fixed").glob(f"{pid}.*"):
+            shutil.copy2(p, kept / p.name)
+    if (desk / "progress.log").exists():
+        shutil.copy2(desk / "progress.log", kept / "progress.log")
     (EXAMS / f"{name}.score.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({"name": name, "total": total, "cost": out["cost"]}, indent=1))
 
