@@ -59,6 +59,23 @@ def opencode(usage):
     }
 
 
+def codex(usage):
+    """Codex CLI's per-response usage (its session file's `token_usage_record`, e.g. through a ChatGPT
+    plan on 2026-11-15): `input_tokens` is the whole prompt, the cached and cache-written tokens part of
+    it, as in the Responses API; `output_tokens` includes `reasoning_output_tokens` (its `total_tokens`
+    is input plus output)."""
+    total_in = _int(usage.get("input_tokens"))
+    cached = min(_int(usage.get("cached_input_tokens")), total_in)
+    written = min(_int(usage.get("cache_write_input_tokens")), total_in - cached)
+    return {
+        "input": total_in - cached - written,
+        "output": _int(usage.get("output_tokens")),
+        "cache_creation_input": written,
+        "cache_read_input": cached,
+        "reasoning": _int(usage.get("reasoning_output_tokens")),
+    }
+
+
 def generic(usage):
     """For providers without a dedicated rule: usage already uses the common field names."""
     return {
@@ -70,7 +87,7 @@ def generic(usage):
     }
 
 
-RULES = {"anthropic": anthropic, "openai": openai, "opencode": opencode, "generic": generic}
+RULES = {"anthropic": anthropic, "openai": openai, "opencode": opencode, "codex": codex, "generic": generic}
 
 
 def normalize(rule, usage):

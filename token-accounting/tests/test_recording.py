@@ -179,6 +179,12 @@ class OtherProviderTests(Base):
         responses_api = {"input_tokens": 50, "output_tokens": 9, "input_tokens_details": {"cached_tokens": 0}}
         self.assertEqual(providers.openai(responses_api)["input"], 50)
 
+    def test_codex_usage_normalized(self):
+        usage = {"input_tokens": 16253, "cached_input_tokens": 13184, "cache_write_input_tokens": 1000,
+                 "output_tokens": 50, "reasoning_output_tokens": 20, "total_tokens": 16303}
+        self.assertEqual(providers.codex(usage),
+                         {"input": 2069, "output": 50, "cache_creation_input": 1000, "cache_read_input": 13184, "reasoning": 20})
+
     def test_record_cli_and_duplicate_key_refused(self):
         code, _ = self.run_cli("record", "--provider", "openai", "--model", "gpt-5", "--request-id", "r1",
                                "--usage-json", '{"prompt_tokens": 10, "completion_tokens": 2}')
