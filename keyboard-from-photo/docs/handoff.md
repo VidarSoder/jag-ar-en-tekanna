@@ -58,15 +58,21 @@ the history.
     `results/t11+a1+k5+free.json`, `runs/t11/end-to-end-free.json`. Moved: razer-blackwidow-chroma 0.71 -> 0.79,
     powerbook-180c 0.77 -> 0.67, apple-ii-1977 0.53 -> 0.95.
   - **t13** (after t12): from t12 with the rest of synth768a as `synth768a-1..` at SHARES 0.4.
-- **The Pro's labeller** is stopped by the account's weekly limit since 14 Nov 06:21 (resets 16 Nov 19:00): 4,394 of
-  7,789 reviewed, 2,271 kept, 2,189 in real-reviewed-7.
-- **Codex as a second labeller** (the owner, 2026-11-15: the Pro's ChatGPT Plus plan may be used, a better model
-  preferred; not Cursor): `pro-labeller-codex.md`, `record-codex-usage.py` (every response's usage from Codex's
-  session file; ledger normalizer `codex`), `run-codex-on-pro.sh` (gpt-6-astra, high; no batch beside a Claude batch
-  or after UNTIL). Copied to the Pro's checkout, not committed there yet. First try (14:53, Codex's workspace-write
-  sandbox): it stopped correctly without a record, because **SAM 3 has no Metal inside the sandbox** (mask-auto and
-  mask-fix need it). Running Codex without its sandbox (as the Claude runner runs with bypassPermissions) needs the
-  owner's yes; the runner is stopped until then.
+- **The Pro's Claude labeller** stopped on the account's weekly limit on 14 Nov 06:21 at 4,394 of 7,789 reviewed
+  (2,271 kept, 2,189 in real-reviewed-7); since 15 Nov 19:20 it is stopped for good (the owner: "just use the codex
+  one"). Don't restart run-on-pro.sh unasked.
+- **Codex is the only labeller** (the owner, 2026-11-15: the Pro's ChatGPT Plus plan, not Cursor):
+  `pro-labeller-codex.md`, `record-codex-usage.py` (every response's usage from Codex's session file; ledger normalizer
+  `codex`), `run-codex-on-pro.sh` (model from `real-review/codex-settings`, exams in `real-review/codex-exams/` first).
+  SAM 3 has no Metal in Codex's sandbox, so it runs with SANDBOX=off, which **only the owner starts** (the runner
+  since 19:55 is pid 49715). gpt-6-astra's first batch: 8 good reviews for 78 % of the 5-hour window and 12 % of the
+  week.
+- **The labeller exam** (`codex-exam.py`, six photos Claude reviewed: three hard masks, nine fields, a cut-out, a
+  duplicate; `codex-exam.py table`): gpt-6.1-sol high 6/6, keep 5/6 (dropped the ErgoDox as cut off), masks IoU 0.995
+  (0.95 px), 1 wrong field, 7 extra (SA profiles Claude left uncertain), 4 % of the week; gpt-6-luna high kept the
+  cut-out, accepted two auto masks 12-15 px off, 4 wrong, 1 %; gpt-6.1-terra high stopped after 4 min without a record.
+  **gpt-6.1-sol high labels since 21:00**; the Codex brief got the exam's lessons. Next: audit sol's first real
+  batches (audit-reviews.py's reviewer table, a look at its fixed masks), and an exam again if the brief changes.
 
 **2026-11-15, 07:30 (t10 is the teacher, with the grown case: 0.866 -> 0.870; t11 trains from it with synth512i).**
 - **t10 against t7 on gold** (`runs/t10/gold-scores.json`): language 0.756 -> 0.773, standard 0.906 -> 0.925, size
