@@ -3,7 +3,7 @@ only the values a reviewer confirmed. Anything else (dropped photos, unfixable m
 reviewed yet) stays out.
 
     python make-reviewed-set.py --desk <training/data/real-review> --vocab <training/reader/vocab.json> --out <folder> \
-        [--leave-out <gold-leaks.txt>]
+        [--leave-out <gold-leaks.txt>] [--side 768]
 
 Before training on it, run training/real/gold-leak.py over the set on the Air (where the private gold is): a photo
 that is a gold picture goes in --leave-out and the set is made again.
@@ -12,6 +12,9 @@ Writes the set train-reader.py reads as an --extra: photos/ (the review desk's 5
 are), masks/ (a fixed mask put in the same letterbox, 0 / 255; a mask judged good is the desk's own), scenes.jsonl
 (id, seed, labels as vocab indices, area, no corners: reviews hold verdicts on corners, never coordinates) and
 report.json (the counts, and how far each new mask is from the old one, which also proves the letterbox lines up).
+With --side, the photos are letterboxed at that side from the desk's originals (originals/, as check-real.py letterboxed
+them at 512: grey, centred), and the masks with them: a fixed mask from its own full-size file, a good one (the desk's
+512 px mask) scaled up; the mask check against the old one is still made at 512.
 """
 
 import argparse
@@ -47,6 +50,16 @@ def letterbox(mask, side):
     return Image.fromarray(((np.asarray(out) > 127) * 255).astype(np.uint8))
 
 
+def letterbox_photo(im, side):
+    """A photo in the side x side grey square, as check-real.py letterboxes the desk's 512 px copies."""
+    w, h = im.size
+    scale = side / max(w, h)
+    nw, nh = round(w * scale), round(h * scale)
+    out = Image.new("RGB", (side, side), (128, 128, 128))
+    out.paste(im.resize((nw, nh), Image.BILINEAR), ((side - nw) // 2, (side - nh) // 2))
+    return out
+
+
 def labels_of(review, lists, tally):
     """The confirmed values as train-reader.py's labels; what is not confirmed is simply absent (-1 when trained)."""
     labels = {}
@@ -77,6 +90,8 @@ def main():
     ap.add_argument("--leave-out", type=Path, action="append", default=[],
                     help="a file of ids (the first word of each line) never to put in the set: gold-leak.py --ids-out's gold "
                          "pictures, made on the Air where the private gold is; may be given more than once")
+    ap.add_argument("--side", type=int, help="photos and masks at this side from the desk's originals (e.g. 768); "
+                    "default: the desk's 512 px copies as they are")
     a = ap.parse_args()
     never = {line.split()[0] for f in a.leave_out for line in f.read_text().splitlines() if line.strip() and not line.startswith("#")}
 
@@ -114,8 +129,21 @@ def main():
             mask = old
         new_on, old_on = np.asarray(mask) > 127, np.asarray(old) > 127
         ious[pid] = float((new_on & old_on).sum() / max(1, (new_on | old_on).sum()))
-        shutil.copyfile(a.desk / "train" / "photos" / f"{pid}.jpg", a.out / "photos" / f"{pid}.jpg")
-        mask.save(a.out / "masks" / f"{pid}.png")
+        if a.side:
+            original = a.desk / "originals" / f"{pid}.jpg"
+            if not original.exists():
+                left_out["no original for --side"] += 1
+                ious.pop(pid)
+                continue
+            letterbox_photo(Image.open(original).convert("RGB"), a.side).save(a.out / "photos" / f"{pid}.jpg", quality=92)
+            if verdict == "fixed":
+                big = letterbox(Image.open(a.desk / "masks-fixed" / f"{pid}.png").convert("L"), a.side)
+            else:
+                big = Image.fromarray(((np.asarray(mask.resize((a.side, a.side), Image.BILINEAR)) > 127) * 255).astype(np.uint8))
+            big.save(a.out / "masks" / f"{pid}.png")
+        else:
+            shutil.copyfile(a.desk / "train" / "photos" / f"{pid}.jpg", a.out / "photos" / f"{pid}.jpg")
+            mask.save(a.out / "masks" / f"{pid}.png")
         labels = labels_of(review, lists, tally)
         tally["labels per photo"][len([k for k in labels if k in lists])] += 1
         rows.append({"id": pid, "seed": seeds[pid], "labels": labels, "area": round(float(new_on.mean()), 4), "corners": None})

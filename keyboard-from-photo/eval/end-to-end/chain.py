@@ -31,7 +31,7 @@ for p in ("building", "training/reader", "training/keys", "eval/references"):
     if str(PART / p) not in sys.path:
         sys.path.insert(0, str(PART / p))
 
-from aligner import LONG_SIDE, PITCH_MM, GAP_U, AlignNet, _apply, cap_boxes, fit, peaks, snap  # noqa: E402
+from aligner import LONG_SIDE, PITCH_MM, GAP_U, AlignNet, _apply, _nearest, cap_boxes, fit, peaks, snap  # noqa: E402
 from viewing.camera import TOP_DOWN, Camera  # noqa: E402
 from keycrops import cut, straighten  # noqa: E402
 from keynet import VOCAB as KEY_VOCAB, KeyNet  # noqa: E402
@@ -58,6 +58,12 @@ GROW_MOST = 6.0                                                # (the case at mo
 GROW_MARKS = 12                                                # marks it needs on the case to judge
 GROW_GAIN = 0.05                                               # the grown case kept if pass 2's keys and marks agree this much better
                                                                # (agreement both ways: a dense field of marks lays every key on one)
+HALF_TURNS = range(-90, 91, 10)                                # a split layout's half fitted at each of these turns on the board (deg):
+                                                               # halves lie splayed, even crossed, and aligner.fit finds no turn
+HALF_CUT_U = 0.4                                               # a split board's layout cut in two at a gap across at least this wide
+HALF_LINK = 1.6                                                # marks within this many pitches of each other are one half's
+HALF_TRUST = 0.7                                               # a fit by halves whose keys and marks agree this well stands where the
+                                                               # key head failed, even when step 1's corners failed the mask check
 
 
 class Readers:
@@ -237,6 +243,130 @@ def agreement(marks, centres, pitch, tolerance=MATCH):
     return {"keysOnMarks": round(keys_on, 4), "marksOnKeys": round(marks_on, 4), "agreement": round((keys_on + marks_on) / 2, 4), "marks": int(len(marks))}
 
 
+def layout_halves(placed, split=False):
+    """A split layout's halves: its keys (run()'s entries) in two groups standing apart (free_keys.apart_groups on
+    their u boxes, each round its turned centre), left to right; on a board step 1 calls split, whose layout draws
+    its halves closer (the library's lotus58 and split_3x5_3 half a key apart), cut at the widest gap across of at
+    least HALF_CUT_U, as the builder cuts it (from-description.js bodies). None for a layout of one piece."""
+    import free_keys
+    boxes = [{"x": k["centreU"][0] - k["u"][2] / 2, "y": k["centreU"][1] - k["u"][3] / 2, "w": k["u"][2], "h": k["u"][3]}
+             for k in placed]
+    groups = free_keys.apart_groups(boxes)
+    if groups and len(groups) == 2:
+        return groups
+    if not split or groups or len(placed) < 8:
+        return None
+    order = sorted(range(len(boxes)), key=lambda i: boxes[i]["x"])
+    best = None
+    reach = -math.inf                                         # the furthest right a key left of the cut reaches
+    for n in range(1, len(order)):
+        reach = max(reach, boxes[order[n - 1]]["x"] + boxes[order[n - 1]]["w"])
+        gap = boxes[order[n]]["x"] - reach
+        if min(n, len(order) - n) >= free_keys.APART_SHARE * len(order) and gap >= HALF_CUT_U and (best is None or gap > best[0]):
+            best = (gap, n)
+    return None if best is None else [sorted(order[:best[1]]), sorted(order[best[1]:])]
+
+
+def mark_halves(marks, pitch):
+    """The marks (board px) in two groups standing apart: linked within HALF_LINK pitches, the two biggest groups
+    (the smaller at least a fifth of the marks), every other mark with the nearer; None when they are one group."""
+    m = np.asarray(marks, float)
+    if len(m) < 12:
+        return None
+    near = np.linalg.norm(m[:, None] - m[None], axis=-1) < HALF_LINK * pitch
+    parent = list(range(len(m)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i, j in zip(*np.nonzero(np.triu(near, 1))):
+        parent[root(i)] = root(j)
+    groups = {}
+    for i in range(len(m)):
+        groups.setdefault(root(i), []).append(i)
+    groups = sorted(groups.values(), key=len, reverse=True)
+    if len(groups) < 2 or len(groups[1]) < 0.2 * len(m):
+        return None
+    a, b = groups[0], groups[1]
+    for g in groups[2:]:
+        (a if _nearest(m[g], m[a])[1].min() <= _nearest(m[g], m[b])[1].min() else b).extend(g)
+    return a, b
+
+
+def fit_turned(marks, u, px_per_mm):
+    """aligner.fit with the marks turned round their middle by each of HALF_TURNS: the homography (u -> board px)
+    whose keys and marks find each other most, both ways; None when no turn lays six keys on marks."""
+    m = np.asarray(marks, float)
+    c = m.mean(0)
+    pitch = PITCH_MM * px_per_mm
+    best = (-1, None)
+    for deg in HALF_TURNS:
+        t = math.radians(deg)
+        cs, sn = math.cos(t), math.sin(t)
+        T = np.array([[cs, -sn, c[0] - cs * c[0] + sn * c[1]], [sn, cs, c[1] - sn * c[0] - cs * c[1]], [0, 0, 1]])
+        g, _ = fit(_apply(T, m), u, px_per_mm)
+        if g is None:
+            continue
+        g = np.linalg.inv(T) @ g
+        q = _apply(g, u)
+        both = int((_nearest(q, m)[1] < MATCH * pitch).sum() + (_nearest(m, q)[1] < MATCH * pitch).sum())
+        if both > best[0]:
+            best = (both, g)
+    return best[1]
+
+
+def split_said(kb):
+    """Whether the description says the board is split (form.split, as step 1 read it)."""
+    return ((kb or {}).get("form") or {}).get("split") == "split"
+
+
+def fit_halves(marks, placed, px_per_mm, split=False):
+    """A split layout laid on the marks half by half (pass 2's one homography lays one rectangle, so a split
+    board's halves, apart and splayed, land in the gap): each half of the layout (layout_halves) fitted on its own
+    to the marks of one half of the board (mark_halves), at the best turn (fit_turned), its keys snapped to its own
+    marks; the halves paired with the marks' groups whichever way the keys and marks agree best. Returns per key
+    its centre and cap-top box (board px), or None for a layout or marks not in two halves."""
+    halves = layout_halves(placed, split)
+    pitch = PITCH_MM * px_per_mm
+    groups = mark_halves(marks, pitch) if halves else None
+    if not groups:
+        return None
+    m = np.asarray(marks, float)
+    laid = {}
+    for h, keys in enumerate(halves):
+        u = [placed[i]["centreU"] for i in keys]
+        for s, group in enumerate(groups):
+            g = fit_turned(m[group], u, px_per_mm)
+            if g is None:
+                continue
+            at = _apply(g, u) + snap(g, u, m[group], px_per_mm)
+            boxes = []
+            for i, c in zip(keys, u):                         # the cap top round its turned centre (a thumb key turns)
+                w, d = placed[i]["u"][2] - GAP_U, placed[i]["u"][3] - GAP_U
+                q = _apply(g, [[c[0] - w / 2, c[1] - d / 2], [c[0] + w / 2, c[1] - d / 2], [c[0] + w / 2, c[1] + d / 2], [c[0] - w / 2, c[1] + d / 2]])
+                q = q - _apply(g, [c])[0]
+                boxes.append(q)
+            laid[h, s] = (at, boxes)
+    best = None
+    for pairing in ((0, 1), (1, 0)):
+        if (0, pairing[0]) not in laid or (1, pairing[1]) not in laid:
+            continue
+        centres = np.zeros((len(placed), 2))
+        boxes = [None] * len(placed)
+        for h, s in enumerate(pairing):
+            at, bx = laid[h, s]
+            for n, i in enumerate(halves[h]):
+                centres[i] = at[n]
+                q = bx[n] + at[n]
+                boxes[i] = (*q.min(0), *q.max(0))
+        score = agreement(m, centres, pitch)["agreement"]
+        if best is None or score > best[0]:
+            best = (score, centres, boxes)
+    return None if best is None else (best[1], best[2])
+
+
 def legend_words(net_out, i):
     """The key reader's main and shift legend for crop i and how sure it is of each."""
     out = {}
@@ -311,8 +441,10 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
             out["description"] = patched(full, keys, readers.label)
     out.setdefault("description", full)
     if free and outline and readers.key_input:
+        halved = (out.get("secondPass") or {}).get("halves") or {}   # each half laid on its own marks: the corners only straighten
         out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px, seen,
-                                trusted=guard is None or guard["holds"] or corners_from != "step 1")
+                                trusted=guard is None or guard["holds"] or corners_from != "step 1",
+                                halved=bool(halved.get("kept") and halved["halves"] >= HALF_TRUST))
     return out
 
 
@@ -329,7 +461,7 @@ def lay(photo, readers, builder, kb, corners_px, outline, pass2):
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
     keys = key_entries(full, caps, tops, cam)
     return {"full": full, "built": built, "case": case, "cam": cam, "found": found, "tops": tops, "keys": keys,
-            "pass2": second_pass(photo, readers, corners_px, case, keys) if pass2 else None}
+            "pass2": second_pass(photo, readers, corners_px, case, keys, split_said(kb)) if pass2 else None}
 
 
 def grown_case(laid, corners_px):
@@ -407,14 +539,15 @@ def key_entries(full, caps, tops, cam):
     return keys
 
 
-def free_pass(photo, readers, builder, description, keys, case, cam, tops, corners_px, seen=None, trusted=True):
+def free_pass(photo, readers, builder, description, keys, case, cam, tops, corners_px, seen=None, trusted=True, halved=False):
     """The free key array (free_keys.py) on the photo: found by the step-1 run's key head, written as keyboard/1,
     built, and drawn back through a camera from the same corners on the free board's own case. Returns its
     description, how it was made, its keys (as run()'s), case, camera and silhouette; or {"failed": why}.
     The keys are laid through step 1's frame when it holds, else through the best of the candidate frames
     (frames.py: step 1's corners, the peak-decoded ones, the mask's quad, a frame from the keys); seen: what step 1's
     pixel head saw (frames.read), None when read elsewhere; trusted: False when the chain's corners failed the mask
-    check and nothing replaced them, so the layout's fit through them is not kept (how["library"])."""
+    check and nothing replaced them, so the layout's fit through them is not kept (how["library"]), unless halved: pass 2
+    laid a split layout half by half on its own marks (HALF_TRUST) and the key head found under HEAD_SAW of its keys."""
     import free_keys
     import frames
     found = free_keys.find(readers, photo)
@@ -459,14 +592,17 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
         plane = step["plane"]
     read_legend = (lambda quads: read_quads(photo, readers, corners_px, case, quads)) if readers.keys is not None else None
     made = free_keys.free_description(description, keys, readers, found, case, cam, plane, photo, read_legend,
-                                      refit=lambda centres, placed: refit(centres, placed, corners_px, case))
+                                      refit=lambda centres, placed: refit(centres, placed, corners_px, case, split_said(description)))
     if made is None:
         return {"failed": "no keys on the board"}
     kb, how = made
     how["frame"] = chosen["name"]
     how["frames"] = [{k: f[k] for k in ("name", "share", "pitch", "spread", "guard") if k in f} for f in tried]
-    if not trusted and how["library"]:                       # the layout's fit went through corners the mask rejects
-        how["library"], how["libraryWhy"] = False, "the corners failed the mask check"
+    head_failed = how["foundShare"] and how["layoutShare"] / how["foundShare"] < free_keys.HEAD_SAW
+    if not trusted and how["library"] and not (halved and head_failed):   # the layout's fit went through corners the mask
+        how["library"], how["libraryWhy"] = False, "the corners failed the mask check"   # rejects (unless laid half by half
+    elif not trusted and how["library"]:                                   # where the key head failed: each half found its
+        how["libraryWhy"] = "fitted half by half where the key head failed"  # own marks)
     how["offCase"] = head_found - len(found)
     how["caseMm"] = [round(case[0], 1), round(case[1], 1)]
     errors = sorted(e.message for e in read_photo.SCHEMA.iter_errors(kb))
@@ -484,7 +620,7 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
             "camera": cam2, "silhouette": silhouette(built, cam2)}
 
 
-def refit(centres, placed, corners_px, case):
+def refit(centres, placed, corners_px, case, split=False):
     """The layout's keys (run()'s entries) laid on the found keys' centres (photo px) as pass 2 lays them on the
     aligner's marks (aligner.fit, snap, on the board straightened through step 1's corners): per key its centre and
     cap-top quad in photo px, or None when the fit fails."""
@@ -494,11 +630,16 @@ def refit(centres, placed, corners_px, case):
     marks = straighten.apply(hu, np.asarray(centres, float))
     u = [k["centreU"] for k in placed]
     g, _ = fit(marks, u, px_per_mm)
-    if g is None:
+    halves = fit_halves(marks, placed, px_per_mm, split)      # a split layout: half by half, where that agrees better
+    if g is None and halves is None:
         return None
-    offsets = snap(g, u, marks, px_per_mm)
-    at = _apply(g, u) + offsets
-    boxes = cap_boxes(g, [k["u"] for k in placed], offsets)
+    if g is not None:
+        offsets = snap(g, u, marks, px_per_mm)
+        at = _apply(g, u) + offsets
+        boxes = cap_boxes(g, [k["u"] for k in placed], offsets)
+    pitch = PITCH_MM * px_per_mm
+    if halves is not None and (g is None or agreement(marks, halves[0], pitch)["agreement"] > agreement(marks, at, pitch)["agreement"]):
+        at, boxes = halves
     back = np.linalg.inv(hu)
     return [(straighten.apply(back, [c])[0], straighten.apply(back, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]))
             for c, (x0, y0, x1, y1) in zip(at, boxes)]
@@ -519,7 +660,7 @@ def read_quads(photo, readers, corners_px, case, quads):
     return [legend_words(got, n) for n in range(len(quads))]
 
 
-def second_pass(photo, readers, corners_px, case, keys):
+def second_pass(photo, readers, corners_px, case, keys, split=False):
     """Pass 2 on the chain's keys: the aligner's marks on the board straightened through step 1's corners,
     the layout fitted to them and each key snapped to its mark; then each key cut where the fit puts it
     and read. Fills each key's "fitQuad", "fitCentre", "onMark" and "read" in place; returns the marks'
@@ -533,11 +674,21 @@ def second_pass(photo, readers, corners_px, case, keys):
     u = [k["centreU"] for k in placed]
     g, share = fit(marks, u, px_per_mm)
     back = np.linalg.inv(hu)
-    if g is None:
+    halves = fit_halves(marks, placed, px_per_mm, split)      # a split layout: half by half, where that agrees better
+    if g is None and halves is None:
         return {"secondPass": {"fit": False, "share": 0.0, **agreement(marks, [], pitch)}, "marksPx": straighten.apply(back, marks).round(1).tolist() if len(marks) else []}
-    offsets = snap(g, u, marks, px_per_mm)
-    centres = _apply(g, u) + offsets
-    boxes = cap_boxes(g, [k["u"] for k in placed], offsets)
+    split = None
+    if g is not None:
+        offsets = snap(g, u, marks, px_per_mm)
+        centres = _apply(g, u) + offsets
+        boxes = cap_boxes(g, [k["u"] for k in placed], offsets)
+    if halves is not None:
+        one = agreement(marks, centres, pitch)["agreement"] if g is not None else 0.0
+        two = agreement(marks, halves[0], pitch)["agreement"]
+        split = {"one": one, "halves": two, "kept": two > one}
+        if two > one:
+            centres, boxes = halves
+            share = float((np.linalg.norm(centres[:, None] - np.asarray(marks)[None], axis=-1).min(1) < MATCH * pitch).mean())
     near = np.linalg.norm(centres[:, None] - np.asarray(marks)[None], axis=-1).min(1) < MATCH * pitch if len(marks) else np.zeros(len(placed), bool)
     for k, (x0, y0, x1, y1), c, on in zip(placed, boxes, centres, near):
         k["fitQuad"] = straighten.apply(back, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]).round(2).tolist()
@@ -556,7 +707,7 @@ def second_pass(photo, readers, corners_px, case, keys):
         out_crops = crops
     else:
         out_crops = None
-    return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch)},
+    return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch), **({"halves": split} if split else {})},
             "marksPx": straighten.apply(back, marks).round(1).tolist(), "crops": out_crops}
 
 

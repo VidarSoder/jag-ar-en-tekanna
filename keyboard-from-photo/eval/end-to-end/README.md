@@ -23,6 +23,23 @@ check one step at a time; this checks the whole chain, as the page runs it, agai
    while the layout library's case is the keyboard's alone; without it pass 2 straightened a squashed board.
    On t10: the 2006 MacBook 0.35 -> 0.86, the iBook G4 0.50 -> 0.82, the MacBook Air 11" 0.53 -> 0.69, the
    Apple II+ 0.27 -> 0.93; t7's corners sit round the keys and never grow it on the public boards.
+   **Split boards** (since 2026-11-15; the eight split boards 0.699 -> 0.763 on t10, all boards 0.870 -> 0.877):
+   - *the fit by halves* (`fit_halves`): a layout that falls in two halves (groups of keys at least 1 u apart, or
+     on a board step 1 calls split, cut at its widest gap across) is laid on the aligner's marks half by half, each
+     half on its own group of marks at the turn (every 10 degrees, -90 to 90) where keys and marks find each other
+     most, kept where it agrees better than the one homography (in pass 2, and in the free placing's refit). A fit by
+     halves that agrees at least 0.7 stands where the key head found under 0.45 of the layout's keys, even when step
+     1's corners failed the mask check. Ergodox 0.45 -> 0.77 (the head found 31 of its 76 keys);
+   - *bodies from the found keys* (`free_keys.apart_groups`, `body_outline`): found keys in groups at least 1 u
+     apart, each with at least a fifth of them, are bodies of their own in the free description (`bodies[]`, each a
+     shell 5 mm round the convex hull of its keys), so the built model is two halves, not one tray over the gap:
+     Corne 0.59 -> 0.68, Lily58 0.82 -> 0.87;
+   - *sizes against the photo's own 1 u keys* (`free_keys.one_u_top`): a free key is 1 u plus its top's excess
+     over the 30 % quantile of the found tops' widths, in pitches. On tall sculpted caps the key head takes in the
+     caps' sides, and the fixed gap made 1 u keys 1.25 to 2 u: Apple II 0.43 -> 0.53 (sizes right 0.09 -> 0.46).
+     The Lisa lost (0.62 -> 0.57: sizes 0.24 -> 0.56, but fewer keys matched).
+   Not yet: the Voyager (its halves lie too close to tell apart), the Moonlander (0.70), a Kinesis whose fit by
+   halves (0.67) loses to its free keys (0.58) in auto.
 2. **Drawn back on the photo**: a camera is recovered from the four corners (a pinhole through the photo's
    centre; its focal from the corners' homography, held between 0.5 and 4 times the photo's long side, as a
    photo from straight above cannot tell it), so each built cap top lands where the chain puts it, at its

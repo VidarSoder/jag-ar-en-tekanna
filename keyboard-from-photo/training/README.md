@@ -273,6 +273,9 @@ training/
 │   │                  (personalise.py's first 24 boards' own keys, with their labels)
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up (PURPOSE=keys: the second pass's)
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
+│   ├── make-many-studio.sh  make-many.sh on the Mac Studio (beside a t-run and Darkbloom, nice 10), in a fresh copy
+│   │                  under keyboard-training/render/ (its node: the Pro's binary in keyboard-training/tools/);
+│   │                  about 8 photos a second at 768 px
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)
 │   ├── make-many-linux.sh  pass-2 sets on a Linux box with no display GPU (the 5070's WSL: Chrome on SwiftShader),
 │   │                  several parts at once, each into data/<name>-<part>/

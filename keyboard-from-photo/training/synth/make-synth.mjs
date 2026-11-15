@@ -39,8 +39,20 @@ const port = 4900 + Math.floor(Math.random() * 50);
 const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", PART], { stdio: "ignore" });
 const profile = mkdtempSync(join(tmpdir(), "kb-synth-"));   // Chrome's own profile: over 1 GB after a run, so removed when it ends
 const chrome = spawn(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", `--remote-debugging-port=${port + 100}`,
-  `--user-data-dir=${profile}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore" });
-const stop = () => { chrome.kill("SIGKILL"); server.kill(); rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
+  `--user-data-dir=${profile}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore", detached: true });
+// Chrome and its helpers (a process group of their own) killed together, then its profile removed: on the Studio its GPU
+// helper still wrote into the profile after the main process died, the removal threw and every chunk was drawn again.
+const stop = () => {
+  try { process.kill(-chrome.pid, "SIGKILL"); } catch { chrome.kill("SIGKILL"); }
+  server.kill();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); return; } catch (err) {
+      if (attempt === 2) console.error(`could not remove Chrome's profile ${profile}: ${err.code}`);
+      const until = Date.now() + 1000;
+      while (Date.now() < until);                       // the exit handler cannot wait asynchronously
+    }
+  }
+};
 process.on("exit", stop);
 
 try {

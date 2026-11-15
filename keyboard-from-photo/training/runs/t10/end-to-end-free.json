@@ -1,7 +1,7 @@
 {
  "label": "t10+a1+k5+free",
- "made": "2026-11-15 06:23",
- "seconds": 639,
+ "made": "2026-11-15 13:50",
+ "seconds": 3501,
  "summary": {
   "all": {
    "boards": 117,
@@ -16,7 +16,7 @@
     "f1": 0.7207,
     "sizeRight": 0.8813,
     "sizeRightOfRef": 0.6763,
-    "legendRight": 0.5274,
+    "legendRight": 0.5273,
     "inventedShare": 0.3905,
     "capColourErr": 0.092,
     "modelIoU": 0.8303,
@@ -26,8 +26,8 @@
     "legendsInvented": 2503,
     "legendsPrinted": 8694,
     "legends": {
-     "main characters": 0.5244,
-     "main words": 0.5035,
+     "main characters": 0.5242,
+     "main words": 0.5039,
      "shift characters": 0.5919,
      "shift words": 0.0
     },
@@ -35,108 +35,108 @@
    },
    "fit": {
     "boards": 117,
-    "e2e": 0.8301,
-    "recall": 0.8888,
-    "precision": 0.8929,
-    "f1": 0.8903,
-    "sizeRight": 0.9186,
-    "sizeRightOfRef": 0.8456,
-    "legendRight": 0.7609,
-    "inventedShare": 0.1894,
-    "capColourErr": 0.0919,
+    "e2e": 0.8387,
+    "recall": 0.9018,
+    "precision": 0.9057,
+    "f1": 0.9032,
+    "sizeRight": 0.9265,
+    "sizeRightOfRef": 0.8562,
+    "legendRight": 0.7698,
+    "inventedShare": 0.1898,
+    "capColourErr": 0.0921,
     "modelIoU": 0.8303,
-    "layoutLegendRight": 0.7254,
-    "layoutLegendsInvented": 2075,
-    "madeUpKeys": 765,
+    "layoutLegendRight": 0.7325,
+    "layoutLegendsInvented": 2126,
+    "madeUpKeys": 662,
     "refKeys": 9698,
     "chainKeys": 9505,
-    "legendsInvented": 1653,
-    "legendsPrinted": 10714,
+    "legendsInvented": 1695,
+    "legendsPrinted": 10846,
     "legends": {
-     "main characters": 0.7745,
-     "main words": 0.7186,
-     "shift characters": 0.8376,
+     "main characters": 0.7828,
+     "main words": 0.7203,
+     "shift characters": 0.8508,
      "shift words": 0.0476
     },
-    "boardsWithMadeUpKeys": 71
+    "boardsWithMadeUpKeys": 70
    },
    "aligned": {
     "boards": 117,
-    "e2e": 0.8398,
-    "recall": 0.9047,
-    "precision": 0.9101,
-    "f1": 0.9068,
-    "sizeRight": 0.9363,
-    "sizeRightOfRef": 0.8609,
-    "legendRight": 0.765,
-    "inventedShare": 0.205,
-    "capColourErr": 0.093,
+    "e2e": 0.8458,
+    "recall": 0.9127,
+    "precision": 0.9181,
+    "f1": 0.9148,
+    "sizeRight": 0.9372,
+    "sizeRightOfRef": 0.8668,
+    "legendRight": 0.7728,
+    "inventedShare": 0.1988,
+    "capColourErr": 0.0933,
     "modelIoU": 0.8303,
-    "madeUpKeys": 736,
+    "madeUpKeys": 667,
     "refKeys": 9698,
     "chainKeys": 9613,
-    "legendsInvented": 1780,
-    "legendsPrinted": 10887,
+    "legendsInvented": 1788,
+    "legendsPrinted": 10973,
     "legends": {
-     "main characters": 0.7772,
-     "main words": 0.7256,
-     "shift characters": 0.8426,
+     "main characters": 0.7841,
+     "main words": 0.7291,
+     "shift characters": 0.8535,
      "shift words": 0.0476
     },
     "boardsWithMadeUpKeys": 70
    },
    "free": {
     "boards": 117,
-    "e2e": 0.8488,
-    "recall": 0.9152,
-    "precision": 0.9773,
-    "f1": 0.9328,
-    "sizeRight": 0.8816,
-    "sizeRightOfRef": 0.8291,
-    "legendRight": 0.7821,
-    "inventedShare": 0.1692,
-    "capColourErr": 0.0932,
-    "modelIoU": 0.8487,
-    "madeUpKeys": 175,
+    "e2e": 0.8539,
+    "recall": 0.9165,
+    "precision": 0.9744,
+    "f1": 0.933,
+    "sizeRight": 0.9162,
+    "sizeRightOfRef": 0.8488,
+    "legendRight": 0.7843,
+    "inventedShare": 0.1667,
+    "capColourErr": 0.0931,
+    "modelIoU": 0.848,
+    "madeUpKeys": 183,
     "refKeys": 9698,
-    "chainKeys": 9146,
-    "legendsInvented": 1522,
-    "legendsPrinted": 10791,
+    "chainKeys": 9166,
+    "legendsInvented": 1535,
+    "legendsPrinted": 10826,
     "legends": {
-     "main characters": 0.7855,
-     "main words": 0.7666,
-     "shift characters": 0.8494,
+     "main characters": 0.7879,
+     "main words": 0.7675,
+     "shift characters": 0.8512,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 40
    },
    "auto": {
     "boards": 117,
-    "e2e": 0.8699,
-    "recall": 0.9517,
-    "precision": 0.9609,
-    "f1": 0.9537,
-    "sizeRight": 0.9154,
-    "sizeRightOfRef": 0.8793,
-    "legendRight": 0.8054,
-    "inventedShare": 0.172,
-    "capColourErr": 0.0939,
-    "modelIoU": 0.8399,
-    "madeUpKeys": 358,
+    "e2e": 0.8772,
+    "recall": 0.957,
+    "precision": 0.9589,
+    "f1": 0.9567,
+    "sizeRight": 0.9324,
+    "sizeRightOfRef": 0.897,
+    "legendRight": 0.8075,
+    "inventedShare": 0.1736,
+    "capColourErr": 0.0938,
+    "modelIoU": 0.8447,
+    "madeUpKeys": 375,
     "refKeys": 9698,
-    "chainKeys": 9619,
-    "legendsInvented": 1668,
-    "legendsPrinted": 11170,
+    "chainKeys": 9684,
+    "legendsInvented": 1733,
+    "legendsPrinted": 11257,
     "legends": {
-     "main characters": 0.8126,
-     "main words": 0.7531,
-     "shift characters": 0.8744,
+     "main characters": 0.8148,
+     "main words": 0.7539,
+     "shift characters": 0.8767,
      "shift words": 0.0476
     },
     "boardsWithMadeUpKeys": 61
    },
-   "agreement": 0.8829,
-   "readCapColourErr": 0.1131
+   "agreement": 0.8902,
+   "readCapColourErr": 0.1125
   },
   "public": {
    "boards": 65,
@@ -151,18 +151,18 @@
     "f1": 0.6604,
     "sizeRight": 0.8323,
     "sizeRightOfRef": 0.5946,
-    "legendRight": 0.4511,
-    "inventedShare": 0.4533,
+    "legendRight": 0.4512,
+    "inventedShare": 0.4529,
     "capColourErr": 0.0838,
     "modelIoU": 0.8055,
     "madeUpKeys": 1745,
     "refKeys": 5423,
     "chainKeys": 5366,
-    "legendsInvented": 1509,
+    "legendsInvented": 1508,
     "legendsPrinted": 4501,
     "legends": {
      "main characters": 0.4569,
-     "main words": 0.438,
+     "main words": 0.4389,
      "shift characters": 0.5095,
      "shift words": 0.0
     },
@@ -170,108 +170,108 @@
    },
    "fit": {
     "boards": 65,
-    "e2e": 0.8072,
-    "recall": 0.8837,
-    "precision": 0.892,
-    "f1": 0.8871,
-    "sizeRight": 0.8927,
-    "sizeRightOfRef": 0.8143,
-    "legendRight": 0.7341,
-    "inventedShare": 0.2115,
-    "capColourErr": 0.0851,
+    "e2e": 0.8138,
+    "recall": 0.8934,
+    "precision": 0.9017,
+    "f1": 0.8968,
+    "sizeRight": 0.8919,
+    "sizeRightOfRef": 0.8197,
+    "legendRight": 0.741,
+    "inventedShare": 0.2061,
+    "capColourErr": 0.085,
     "modelIoU": 0.8055,
-    "layoutLegendRight": 0.6954,
-    "layoutLegendsInvented": 1316,
-    "madeUpKeys": 492,
+    "layoutLegendRight": 0.7008,
+    "layoutLegendsInvented": 1333,
+    "madeUpKeys": 441,
     "refKeys": 5423,
     "chainKeys": 5318,
-    "legendsInvented": 1070,
-    "legendsPrinted": 5940,
+    "legendsInvented": 1085,
+    "legendsPrinted": 6004,
     "legends": {
-     "main characters": 0.7566,
-     "main words": 0.6575,
-     "shift characters": 0.7954,
+     "main characters": 0.7652,
+     "main words": 0.66,
+     "shift characters": 0.8053,
      "shift words": 0.0526
     },
     "boardsWithMadeUpKeys": 44
    },
    "aligned": {
     "boards": 65,
-    "e2e": 0.8148,
-    "recall": 0.8936,
-    "precision": 0.9018,
-    "f1": 0.8969,
-    "sizeRight": 0.8993,
-    "sizeRightOfRef": 0.8238,
-    "legendRight": 0.7395,
-    "inventedShare": 0.2109,
-    "capColourErr": 0.0851,
+    "e2e": 0.8215,
+    "recall": 0.9035,
+    "precision": 0.9118,
+    "f1": 0.9069,
+    "sizeRight": 0.8991,
+    "sizeRightOfRef": 0.8299,
+    "legendRight": 0.7463,
+    "inventedShare": 0.2062,
+    "capColourErr": 0.085,
     "modelIoU": 0.8055,
-    "madeUpKeys": 478,
+    "madeUpKeys": 426,
     "refKeys": 5423,
     "chainKeys": 5366,
-    "legendsInvented": 1112,
-    "legendsPrinted": 6018,
+    "legendsInvented": 1130,
+    "legendsPrinted": 6082,
     "legends": {
-     "main characters": 0.7595,
-     "main words": 0.6692,
-     "shift characters": 0.8045,
+     "main characters": 0.7675,
+     "main words": 0.6767,
+     "shift characters": 0.8103,
      "shift words": 0.0526
     },
     "boardsWithMadeUpKeys": 44
    },
    "free": {
     "boards": 65,
-    "e2e": 0.7974,
-    "recall": 0.8601,
-    "precision": 0.9701,
-    "f1": 0.8917,
-    "sizeRight": 0.8309,
-    "sizeRightOfRef": 0.7485,
-    "legendRight": 0.7281,
-    "inventedShare": 0.1907,
-    "capColourErr": 0.0851,
-    "modelIoU": 0.8203,
-    "madeUpKeys": 113,
+    "e2e": 0.8009,
+    "recall": 0.8622,
+    "precision": 0.9646,
+    "f1": 0.8918,
+    "sizeRight": 0.8767,
+    "sizeRightOfRef": 0.7673,
+    "legendRight": 0.732,
+    "inventedShare": 0.1827,
+    "capColourErr": 0.085,
+    "modelIoU": 0.8132,
+    "madeUpKeys": 122,
     "refKeys": 5423,
-    "chainKeys": 4869,
-    "legendsInvented": 925,
-    "legendsPrinted": 5748,
+    "chainKeys": 4889,
+    "legendsInvented": 918,
+    "legendsPrinted": 5763,
     "legends": {
-     "main characters": 0.7444,
-     "main words": 0.696,
-     "shift characters": 0.7962,
+     "main characters": 0.7483,
+     "main words": 0.6985,
+     "shift characters": 0.7995,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 21
    },
    "auto": {
     "boards": 65,
-    "e2e": 0.8353,
-    "recall": 0.9276,
-    "precision": 0.9494,
-    "f1": 0.9344,
-    "sizeRight": 0.8795,
-    "sizeRightOfRef": 0.8286,
-    "legendRight": 0.7717,
-    "inventedShare": 0.1919,
-    "capColourErr": 0.0862,
-    "modelIoU": 0.8072,
-    "madeUpKeys": 250,
+    "e2e": 0.8433,
+    "recall": 0.9368,
+    "precision": 0.9454,
+    "f1": 0.9393,
+    "sizeRight": 0.8967,
+    "sizeRightOfRef": 0.8468,
+    "legendRight": 0.7756,
+    "inventedShare": 0.1911,
+    "capColourErr": 0.0861,
+    "modelIoU": 0.81,
+    "madeUpKeys": 269,
     "refKeys": 5423,
-    "chainKeys": 5311,
-    "legendsInvented": 1050,
-    "legendsPrinted": 6136,
+    "chainKeys": 5376,
+    "legendsInvented": 1094,
+    "legendsPrinted": 6202,
     "legends": {
-     "main characters": 0.7906,
-     "main words": 0.6926,
-     "shift characters": 0.8318,
+     "main characters": 0.7942,
+     "main words": 0.6951,
+     "shift characters": 0.836,
      "shift words": 0.0526
     },
-    "boardsWithMadeUpKeys": 36
+    "boardsWithMadeUpKeys": 37
    },
-   "agreement": 0.8689,
-   "readCapColourErr": 0.1137
+   "agreement": 0.8785,
+   "readCapColourErr": 0.1135
   },
   "private": {
    "boards": 52,
@@ -280,23 +280,23 @@
    "quadIoU": 0.9118,
    "camera": {
     "boards": 52,
-    "e2e": 0.7658,
+    "e2e": 0.7657,
     "recall": 0.7967,
     "precision": 0.7965,
     "f1": 0.7961,
     "sizeRight": 0.9426,
     "sizeRightOfRef": 0.7785,
-    "legendRight": 0.622,
-    "inventedShare": 0.3121,
+    "legendRight": 0.6217,
+    "inventedShare": 0.3125,
     "capColourErr": 0.102,
     "modelIoU": 0.8612,
     "madeUpKeys": 836,
     "refKeys": 4275,
     "chainKeys": 4247,
-    "legendsInvented": 994,
+    "legendsInvented": 995,
     "legendsPrinted": 4193,
     "legends": {
-     "main characters": 0.6124,
+     "main characters": 0.6121,
      "main words": 0.5747,
      "shift characters": 0.6922,
      "shift words": 0.0
@@ -305,76 +305,76 @@
    },
    "fit": {
     "boards": 52,
-    "e2e": 0.8586,
-    "recall": 0.8952,
-    "precision": 0.8941,
-    "f1": 0.8944,
-    "sizeRight": 0.9509,
-    "sizeRightOfRef": 0.8847,
-    "legendRight": 0.7942,
-    "inventedShare": 0.1619,
-    "capColourErr": 0.1004,
+    "e2e": 0.8698,
+    "recall": 0.9123,
+    "precision": 0.9107,
+    "f1": 0.9113,
+    "sizeRight": 0.9697,
+    "sizeRightOfRef": 0.9018,
+    "legendRight": 0.8056,
+    "inventedShare": 0.1695,
+    "capColourErr": 0.1011,
     "modelIoU": 0.8612,
-    "layoutLegendRight": 0.7626,
-    "layoutLegendsInvented": 759,
-    "madeUpKeys": 273,
+    "layoutLegendRight": 0.7718,
+    "layoutLegendsInvented": 793,
+    "madeUpKeys": 221,
     "refKeys": 4275,
     "chainKeys": 4187,
-    "legendsInvented": 583,
-    "legendsPrinted": 4774,
+    "legendsInvented": 610,
+    "legendsPrinted": 4842,
     "legends": {
-     "main characters": 0.7979,
-     "main words": 0.7851,
-     "shift characters": 0.889,
+     "main characters": 0.8057,
+     "main words": 0.786,
+     "shift characters": 0.9062,
      "shift words": 0.0
     },
-    "boardsWithMadeUpKeys": 27
+    "boardsWithMadeUpKeys": 26
    },
    "aligned": {
     "boards": 52,
-    "e2e": 0.8712,
-    "recall": 0.9186,
-    "precision": 0.9205,
-    "f1": 0.919,
-    "sizeRight": 0.9825,
-    "sizeRightOfRef": 0.9071,
-    "legendRight": 0.7967,
-    "inventedShare": 0.1976,
-    "capColourErr": 0.1028,
+    "e2e": 0.8762,
+    "recall": 0.9243,
+    "precision": 0.9259,
+    "f1": 0.9246,
+    "sizeRight": 0.9848,
+    "sizeRightOfRef": 0.9129,
+    "legendRight": 0.8056,
+    "inventedShare": 0.1895,
+    "capColourErr": 0.1036,
     "modelIoU": 0.8612,
-    "madeUpKeys": 258,
+    "madeUpKeys": 241,
     "refKeys": 4275,
     "chainKeys": 4247,
-    "legendsInvented": 668,
-    "legendsPrinted": 4869,
+    "legendsInvented": 658,
+    "legendsPrinted": 4891,
     "legends": {
-     "main characters": 0.8003,
-     "main words": 0.7869,
-     "shift characters": 0.889,
+     "main characters": 0.8057,
+     "main words": 0.786,
+     "shift characters": 0.9062,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 26
    },
    "free": {
     "boards": 52,
-    "e2e": 0.913,
-    "recall": 0.9841,
-    "precision": 0.9863,
-    "f1": 0.9843,
-    "sizeRight": 0.9449,
-    "sizeRightOfRef": 0.9298,
+    "e2e": 0.9201,
+    "recall": 0.9845,
+    "precision": 0.9866,
+    "f1": 0.9846,
+    "sizeRight": 0.9656,
+    "sizeRightOfRef": 0.9508,
     "legendRight": 0.8491,
-    "inventedShare": 0.1424,
-    "capColourErr": 0.1035,
-    "modelIoU": 0.8843,
-    "madeUpKeys": 62,
+    "inventedShare": 0.1467,
+    "capColourErr": 0.1033,
+    "modelIoU": 0.8915,
+    "madeUpKeys": 61,
     "refKeys": 4275,
     "chainKeys": 4277,
-    "legendsInvented": 597,
-    "legendsPrinted": 5043,
+    "legendsInvented": 617,
+    "legendsPrinted": 5063,
     "legends": {
-     "main characters": 0.8392,
-     "main words": 0.8434,
+     "main characters": 0.8395,
+     "main words": 0.8424,
      "shift characters": 0.9142,
      "shift words": 0.0
     },
@@ -382,31 +382,31 @@
    },
    "auto": {
     "boards": 52,
-    "e2e": 0.9132,
-    "recall": 0.9817,
-    "precision": 0.9753,
-    "f1": 0.9779,
-    "sizeRight": 0.9603,
-    "sizeRightOfRef": 0.9426,
+    "e2e": 0.9195,
+    "recall": 0.9823,
+    "precision": 0.9758,
+    "f1": 0.9784,
+    "sizeRight": 0.9769,
+    "sizeRightOfRef": 0.9598,
     "legendRight": 0.8471,
-    "inventedShare": 0.1472,
-    "capColourErr": 0.1036,
-    "modelIoU": 0.8808,
-    "madeUpKeys": 108,
+    "inventedShare": 0.1516,
+    "capColourErr": 0.1034,
+    "modelIoU": 0.888,
+    "madeUpKeys": 106,
     "refKeys": 4275,
     "chainKeys": 4308,
-    "legendsInvented": 618,
-    "legendsPrinted": 5034,
+    "legendsInvented": 639,
+    "legendsPrinted": 5055,
     "legends": {
-     "main characters": 0.8412,
-     "main words": 0.8188,
+     "main characters": 0.8416,
+     "main words": 0.8179,
      "shift characters": 0.9263,
      "shift words": 0.0
     },
-    "boardsWithMadeUpKeys": 25
+    "boardsWithMadeUpKeys": 24
    },
-   "agreement": 0.9005,
-   "readCapColourErr": 0.1123
+   "agreement": 0.9048,
+   "readCapColourErr": 0.1112
   }
  },
  "boards": [
@@ -720,6 +720,7 @@
      "kept": 8,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -1243,6 +1244,7 @@
      "kept": 14,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "keys",
     "frames": [
      {
@@ -1588,10 +1590,10 @@
      "precision": 1.0,
      "f1": 0.9706,
      "madeUp": 0,
-     "sizeRight": 0.9394,
-     "sizeRightOfRef": 0.8857,
+     "sizeRight": 0.9495,
+     "sizeRightOfRef": 0.8952,
      "sizeErrU": [
-      0.0152,
+      0.0126,
       0.0
      ],
      "legends": {
@@ -1626,7 +1628,7 @@
       "Pad 0"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8506,
+     "e2e": 0.853,
      "modelIoU": 0.7641
     },
     "auto": {
@@ -1751,6 +1753,7 @@
      "kept": 14,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -2112,10 +2115,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.8962,
-     "sizeRightOfRef": 0.8962,
+     "sizeRight": 0.9151,
+     "sizeRightOfRef": 0.9151,
      "sizeErrU": [
-      0.0259,
+      0.0212,
       0.0094
      ],
      "legends": {
@@ -2143,7 +2146,7 @@
      "capColourErr": 0.0978,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.8753,
+     "e2e": 0.88,
      "modelIoU": 0.9233
     },
     "auto": {
@@ -2154,10 +2157,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.8962,
-     "sizeRightOfRef": 0.8962,
+     "sizeRight": 0.9151,
+     "sizeRightOfRef": 0.9151,
      "sizeErrU": [
-      0.0259,
+      0.0212,
       0.0094
      ],
      "legends": {
@@ -2185,7 +2188,7 @@
      "capColourErr": 0.0978,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.8753,
+     "e2e": 0.88,
      "modelIoU": 0.9233
     }
    },
@@ -2258,6 +2261,7 @@
      "kept": 13,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -2315,7 +2319,7 @@
     "standard": "other"
    },
    "focalFound": false,
-   "modelIoU": 0.5162,
+   "modelIoU": 0.5163,
    "quadIoU": 0.7947,
    "placings": {
     "camera": {
@@ -2408,39 +2412,39 @@
      ],
      "madeUpLegends": [
       "1",
-      "W",
+      "2",
       "3",
-      "4",
-      "5",
+      "3",
       "5",
       "6",
+      "5",
+      "6",
+      "9",
       "8",
-      "8",
-      "0",
-      ":",
+      "9",
       "-",
       "RESET",
       "ESC",
       "Q",
       "W",
-      "E",
+      "W",
       "R",
+      "T",
       "5",
-      "Y",
-      "7",
+      "6",
+      "I",
       "8",
-      "O",
       "P",
       "REPT",
       "RETURN",
-      "CTRL",
+      "Ctrl",
+      "A",
       "A",
       "S",
       "D",
-      "F",
-      "G",
-      "H",
-      "J",
+      "R",
+      "T",
+      "Y",
       "K",
       "L",
       ";",
@@ -2448,46 +2452,46 @@
       "→",
       "SHIFT",
       "Z",
+      "Z",
       "X",
-      "C",
       "V",
-      "B",
+      "V",
       "N",
       "M",
       ",",
-      "⟵",
+      ".",
       "/",
       "SHIFT",
       "(blank)"
      ],
-     "e2e": 0.129,
-     "modelIoU": 0.5162
+     "e2e": 0.1291,
+     "modelIoU": 0.5163
     },
     "fit": {
      "refKeys": 52,
      "chainKeys": 52,
-     "matched": 34,
-     "recall": 0.6538,
-     "precision": 0.6538,
-     "f1": 0.6538,
-     "madeUp": 18,
-     "sizeRight": 0.9706,
+     "matched": 35,
+     "recall": 0.6731,
+     "precision": 0.6731,
+     "f1": 0.6731,
+     "madeUp": 17,
+     "sizeRight": 0.9429,
      "sizeRightOfRef": 0.6346,
      "sizeErrU": [
-      0.0147,
+      0.0286,
       0.0
      ],
      "legends": {
       "main characters": [
-       17,
+       16,
        44
       ],
       "main words": [
-       1,
+       0,
        7
       ],
       "shift characters": [
-       6,
+       5,
        17
       ],
       "shift words": [
@@ -2495,85 +2499,83 @@
        1
       ]
      },
-     "legendRight": 0.3478,
-     "legendsInvented": 25,
+     "legendRight": 0.3043,
+     "legendsInvented": 28,
      "legendsPrinted": 49,
-     "inventedShare": 0.5102,
-     "capColourErr": 0.0994,
+     "inventedShare": 0.5714,
+     "capColourErr": 0.0962,
      "missedLabels": [
       "1",
-      "-",
+      ":",
       "Esc",
       "O",
       "Return",
-      "Ctrl",
       "F",
       "G",
       "H",
       "J",
       "L",
-      ";",
-      "Right",
+      "Left",
       "M",
       ",",
+      ".",
       "/",
       "Right Shift",
       "Space"
      ],
      "madeUpLegends": [
+      "1",
+      "3",
+      "6",
+      "-",
+      "RESET",
       "W",
       "5",
-      ":",
-      "RESET",
-      "Q",
-      "5",
-      "Y",
-      "7",
+      "6",
+      "I",
       "8",
-      "O",
-      "REPT",
-      "CTRL",
-      "F",
-      "←",
-      "→",
-      "/",
+      "P",
+      "Ctrl",
+      "A",
+      "R",
+      "SHIFT",
       "SHIFT",
       "(blank)"
      ],
-     "e2e": 0.5381,
-     "modelIoU": 0.5162,
+     "e2e": 0.5321,
+     "modelIoU": 0.5163,
      "layoutLegends": {
-      "legendRight": 0.2609,
-      "legendsInvented": 31,
-      "legendsPrinted": 49,
-      "inventedShare": 0.6327
+      "legendRight": 0.0435,
+      "legendsInvented": 45,
+      "legendsPrinted": 48,
+      "inventedShare": 0.9375
      }
     },
     "aligned": {
      "refKeys": 52,
      "chainKeys": 52,
-     "matched": 34,
-     "recall": 0.6538,
-     "precision": 0.6538,
-     "f1": 0.6538,
-     "madeUp": 18,
-     "sizeRight": 0.9706,
+     "matched": 35,
+     "recall": 0.6731,
+     "precision": 0.6731,
+     "f1": 0.6731,
+     "madeUp": 17,
+     "sizeRight": 0.9429,
      "sizeRightOfRef": 0.6346,
      "sizeErrU": [
-      0.0147,
+      0.0286,
       0.0
      ],
      "legends": {
       "main characters": [
-       17,
+       16,
        44
       ],
       "main words": [
-       1,
+       0,
        7
       ],
       "shift characters": [
-       6,
+       5,
        17
       ],
       "shift words": [
@@ -2581,71 +2583,69 @@
        1
       ]
      },
-     "legendRight": 0.3478,
-     "legendsInvented": 25,
+     "legendRight": 0.3043,
+     "legendsInvented": 28,
      "legendsPrinted": 49,
-     "inventedShare": 0.5102,
-     "capColourErr": 0.0994,
+     "inventedShare": 0.5714,
+     "capColourErr": 0.0962,
      "missedLabels": [
       "1",
-      "-",
+      ":",
       "Esc",
       "O",
       "Return",
-      "Ctrl",
       "F",
       "G",
       "H",
       "J",
       "L",
-      ";",
-      "Right",
+      "Left",
       "M",
       ",",
+      ".",
       "/",
       "Right Shift",
       "Space"
      ],
      "madeUpLegends": [
+      "1",
+      "3",
+      "6",
+      "-",
+      "RESET",
       "W",
       "5",
-      ":",
-      "RESET",
-      "Q",
-      "5",
-      "Y",
-      "7",
+      "6",
+      "I",
       "8",
-      "O",
-      "REPT",
-      "CTRL",
-      "F",
-      "←",
-      "→",
-      "/",
+      "P",
+      "Ctrl",
+      "A",
+      "R",
+      "SHIFT",
       "SHIFT",
       "(blank)"
      ],
-     "e2e": 0.5381,
-     "modelIoU": 0.5162
+     "e2e": 0.5321,
+     "modelIoU": 0.5163
     },
     "free": {
      "refKeys": 52,
      "chainKeys": 50,
-     "matched": 32,
-     "recall": 0.6154,
-     "precision": 0.64,
-     "f1": 0.6275,
-     "madeUp": 18,
-     "sizeRight": 0.0938,
-     "sizeRightOfRef": 0.0577,
+     "matched": 35,
+     "recall": 0.6731,
+     "precision": 0.7,
+     "f1": 0.6863,
+     "madeUp": 15,
+     "sizeRight": 0.4571,
+     "sizeRightOfRef": 0.3077,
      "sizeErrU": [
-      0.4297,
-      0.0
+      0.2214,
+      0.0071
      ],
      "legends": {
       "main characters": [
-       21,
+       27,
        44
       ],
       "main words": [
@@ -2653,7 +2653,7 @@
        7
       ],
       "shift characters": [
-       3,
+       4,
        17
       ],
       "shift words": [
@@ -2661,13 +2661,12 @@
        1
       ]
      },
-     "legendRight": 0.3913,
-     "legendsInvented": 12,
-     "legendsPrinted": 39,
-     "inventedShare": 0.3077,
-     "capColourErr": 0.0954,
+     "legendRight": 0.4928,
+     "legendsInvented": 10,
+     "legendsPrinted": 44,
+     "inventedShare": 0.2273,
+     "capColourErr": 0.0962,
      "missedLabels": [
-      "2",
       "3",
       "4",
       "5",
@@ -2680,19 +2679,16 @@
       "-",
       "T",
       "I",
-      "P",
-      "L",
+      "Return",
       "Left",
       "Right",
-      "/",
       "Right Shift",
       "Space"
      ],
      "madeUpLegends": [
-      "2",
       "3",
+      "T",
       "5",
-      "Y",
       "6",
       "7",
       "8",
@@ -2701,33 +2697,31 @@
       "REPT",
       "*",
       "=",
-      "P",
       "→",
-      "L",
       "←",
-      "/",
+      "→",
       "(blank)"
      ],
-     "e2e": 0.4309,
-     "modelIoU": 0.6471
+     "e2e": 0.5332,
+     "modelIoU": 0.6458
     },
     "auto": {
      "refKeys": 52,
      "chainKeys": 50,
-     "matched": 32,
-     "recall": 0.6154,
-     "precision": 0.64,
-     "f1": 0.6275,
-     "madeUp": 18,
-     "sizeRight": 0.0938,
-     "sizeRightOfRef": 0.0577,
+     "matched": 35,
+     "recall": 0.6731,
+     "precision": 0.7,
+     "f1": 0.6863,
+     "madeUp": 15,
+     "sizeRight": 0.4571,
+     "sizeRightOfRef": 0.3077,
      "sizeErrU": [
-      0.4297,
-      0.0
+      0.2214,
+      0.0071
      ],
      "legends": {
       "main characters": [
-       21,
+       27,
        44
       ],
       "main words": [
@@ -2735,7 +2729,7 @@
        7
       ],
       "shift characters": [
-       3,
+       4,
        17
       ],
       "shift words": [
@@ -2743,13 +2737,12 @@
        1
       ]
      },
-     "legendRight": 0.3913,
-     "legendsInvented": 12,
-     "legendsPrinted": 39,
-     "inventedShare": 0.3077,
-     "capColourErr": 0.0954,
+     "legendRight": 0.4928,
+     "legendsInvented": 10,
+     "legendsPrinted": 44,
+     "inventedShare": 0.2273,
+     "capColourErr": 0.0962,
      "missedLabels": [
-      "2",
       "3",
       "4",
       "5",
@@ -2762,19 +2755,16 @@
       "-",
       "T",
       "I",
-      "P",
-      "L",
+      "Return",
       "Left",
       "Right",
-      "/",
       "Right Shift",
       "Space"
      ],
      "madeUpLegends": [
-      "2",
       "3",
+      "T",
       "5",
-      "Y",
       "6",
       "7",
       "8",
@@ -2783,15 +2773,13 @@
       "REPT",
       "*",
       "=",
-      "P",
       "→",
-      "L",
       "←",
-      "/",
+      "→",
       "(blank)"
      ],
-     "e2e": 0.4309,
-     "modelIoU": 0.6471
+     "e2e": 0.5332,
+     "modelIoU": 0.6458
     }
    },
    "corners": {
@@ -2805,7 +2793,7 @@
     },
     "peakMass": [
      0.5825,
-     0.9934,
+     0.9935,
      0.9999,
      1.0
     ]
@@ -2813,15 +2801,15 @@
    "secondPass": {
     "fit": true,
     "share": 0.7885,
-    "keysOnMarks": 0.8462,
-    "marksOnKeys": 0.6939,
-    "agreement": 0.77,
+    "keysOnMarks": 0.8654,
+    "marksOnKeys": 0.7143,
+    "agreement": 0.7898,
     "marks": 49
    },
    "caseGrown": {
     "bezelMm": {
      "left": 120.9,
-     "top": 178.6,
+     "top": 178.5,
      "right": 45.7,
      "bottom": 45.6
     },
@@ -2831,11 +2819,11 @@
     ],
     "share": [
      0.7885,
-     0.6731
+     0.5385
     ],
     "agreement": [
-     0.77,
-     0.7062
+     0.7898,
+     0.5437
     ],
     "kept": false
    },
@@ -2855,14 +2843,15 @@
     ],
     "shiftMm": [
      -0.0,
-     40.43
+     40.39
     ],
     "library": false,
     "legends": {
-     "read": 46,
-     "kept": 18,
+     "read": 32,
+     "kept": 13,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -2888,7 +2877,7 @@
      111.2
     ]
    },
-   "readCapColourErr": 0.0488
+   "readCapColourErr": 0.0497
   },
   {
    "id": "apple-ii-plus-bilby",
@@ -2920,7 +2909,7 @@
     "standard": "other"
    },
    "focalFound": true,
-   "modelIoU": 0.7793,
+   "modelIoU": 0.779,
    "quadIoU": 0.8452,
    "placings": {
     "camera": {
@@ -3002,8 +2991,8 @@
       "←",
       "V"
      ],
-     "e2e": 0.5629,
-     "modelIoU": 0.7793
+     "e2e": 0.5628,
+     "modelIoU": 0.779
     },
     "fit": {
      "refKeys": 52,
@@ -3044,8 +3033,8 @@
      "capColourErr": 0.0551,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9292,
-     "modelIoU": 0.7793,
+     "e2e": 0.9291,
+     "modelIoU": 0.779,
      "layoutLegends": {
       "legendRight": 0.9855,
       "legendsInvented": 2,
@@ -3092,8 +3081,8 @@
      "capColourErr": 0.0551,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9292,
-     "modelIoU": 0.7793
+     "e2e": 0.9291,
+     "modelIoU": 0.779
     },
     "free": {
      "refKeys": 52,
@@ -3103,10 +3092,10 @@
      "precision": 1.0,
      "f1": 0.5352,
      "madeUp": 0,
-     "sizeRight": 1.0,
-     "sizeRightOfRef": 0.3654,
+     "sizeRight": 0.9474,
+     "sizeRightOfRef": 0.3462,
      "sizeErrU": [
-      0.0,
+      0.0132,
       0.0
      ],
      "legends": {
@@ -3168,8 +3157,8 @@
       "Space"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5069,
-     "modelIoU": 0.7793
+     "e2e": 0.502,
+     "modelIoU": 0.779
     },
     "auto": {
      "refKeys": 52,
@@ -3210,8 +3199,8 @@
      "capColourErr": 0.0551,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9292,
-     "modelIoU": 0.7793
+     "e2e": 0.9291,
+     "modelIoU": 0.779
     }
    },
    "corners": {
@@ -3224,7 +3213,7 @@
      "holds": true
     },
     "peakMass": [
-     0.9833,
+     0.9834,
      0.988,
      0.9999,
      0.8783
@@ -3241,7 +3230,7 @@
    "caseGrown": {
     "bezelMm": {
      "left": 81.5,
-     "top": 313.3,
+     "top": 313.1,
      "right": 85.1,
      "bottom": 50.7
     },
@@ -3254,7 +3243,7 @@
      0.8654
     ],
     "agreement": [
-     0.7353,
+     0.7473,
      0.9114
     ],
     "kept": true
@@ -3271,11 +3260,11 @@
     "layoutShare": 0.3654,
     "pitchMm": [
      21.9,
-     27.28
+     27.29
     ],
     "shiftMm": [
      -0.0,
-     -0.0
+     0.0
     ],
     "library": true,
     "legends": {
@@ -3283,6 +3272,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -3290,7 +3280,7 @@
       "share": 1.0,
       "pitch": [
        21.9,
-       27.28
+       27.29
       ],
       "spread": 0.0,
       "guard": {
@@ -3305,10 +3295,10 @@
     "offCase": 0,
     "caseMm": [
      423.8,
-     459.2
+     459.1
     ]
    },
-   "readCapColourErr": 0.0522
+   "readCapColourErr": 0.0524
   },
   {
    "id": "apple-iic-plus-top",
@@ -3541,10 +3531,10 @@
      "precision": 1.0,
      "f1": 0.9839,
      "madeUp": 0,
-     "sizeRight": 0.8197,
-     "sizeRightOfRef": 0.7937,
+     "sizeRight": 0.6721,
+     "sizeRightOfRef": 0.6508,
      "sizeErrU": [
-      0.0615,
+      0.0984,
       0.0
      ],
      "legends": {
@@ -3571,7 +3561,7 @@
       "Reset"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8133,
+     "e2e": 0.7776,
      "modelIoU": 0.6443
     },
     "auto": {
@@ -3692,6 +3682,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -3717,7 +3708,7 @@
      136.0
     ]
    },
-   "readCapColourErr": 0.0371
+   "readCapColourErr": 0.0369
   },
   {
    "id": "apple-iie-bilby",
@@ -4111,10 +4102,10 @@
      "precision": 1.0,
      "f1": 0.5349,
      "madeUp": 0,
-     "sizeRight": 0.0,
-     "sizeRightOfRef": 0.0,
+     "sizeRight": 0.5217,
+     "sizeRightOfRef": 0.1905,
      "sizeErrU": [
-      0.8587,
+      0.25,
       0.0109
      ],
      "legends": {
@@ -4179,7 +4170,7 @@
       "Reset"
      ],
      "madeUpLegends": [],
-     "e2e": 0.409,
+     "e2e": 0.4567,
      "modelIoU": 0.8361
     },
     "auto": {
@@ -4323,7 +4314,7 @@
     ],
     "agreement": [
      0.6527,
-     0.4697
+     0.4773
     ],
     "kept": false
    },
@@ -4351,6 +4342,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -4610,10 +4602,10 @@
      "precision": 1.0,
      "f1": 0.9668,
      "madeUp": 0,
-     "sizeRight": 0.9314,
-     "sizeRightOfRef": 0.8716,
+     "sizeRight": 0.9412,
+     "sizeRightOfRef": 0.8807,
      "sizeErrU": [
-      0.0172,
+      0.0147,
       0.0
      ],
      "legends": {
@@ -4645,7 +4637,7 @@
       "Pad +"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8808,
+     "e2e": 0.8831,
      "modelIoU": 0.8707
     },
     "auto": {
@@ -4749,6 +4741,7 @@
      "kept": 18,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -4774,7 +4767,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.2076
+   "readCapColourErr": 0.2077
   },
   {
    "id": "apple-keyboard-aluminium-numpad",
@@ -5225,6 +5218,7 @@
      "kept": 18,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -5610,6 +5604,7 @@
      "kept": 6,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -5952,8 +5947,8 @@
      "sizeRight": 0.9744,
      "sizeRightOfRef": 0.9383,
      "sizeErrU": [
-      0.0096,
-      0.0032
+      0.0128,
+      0.0
      ],
      "legends": {
       "main characters": [
@@ -5994,8 +5989,8 @@
      "sizeRight": 0.9744,
      "sizeRightOfRef": 0.9383,
      "sizeErrU": [
-      0.0096,
-      0.0032
+      0.0128,
+      0.0
      ],
      "legends": {
       "main characters": [
@@ -6086,7 +6081,7 @@
      16.22
     ],
     "shiftMm": [
-     -0.0,
+     0.0,
      0.0
     ],
     "library": false,
@@ -6095,6 +6090,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -6502,6 +6498,7 @@
      "kept": 9,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -6956,6 +6953,7 @@
      "kept": 6,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -7402,6 +7400,7 @@
      "kept": 25,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -7427,7 +7426,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.1611
+   "readCapColourErr": 0.1618
   },
   {
    "id": "apple-wireless-keyboard-swedish",
@@ -7632,11 +7631,11 @@
      "precision": 1.0,
      "f1": 0.6833,
      "madeUp": 0,
-     "sizeRight": 0.6585,
-     "sizeRightOfRef": 0.3418,
+     "sizeRight": 0.8049,
+     "sizeRightOfRef": 0.4177,
      "sizeErrU": [
-      0.0636,
-      0.0488
+      0.0087,
+      0.061
      ],
      "legends": {
       "main words": [
@@ -7698,7 +7697,7 @@
       "Right Alt"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5976,
+     "e2e": 0.6165,
      "modelIoU": 0.8598
     },
     "auto": {
@@ -7787,6 +7786,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -8211,6 +8211,7 @@
      "kept": 27,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -8527,6 +8528,7 @@
      "kept": 40,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -8841,10 +8843,10 @@
      "precision": 1.0,
      "f1": 0.9898,
      "madeUp": 0,
-     "sizeRight": 0.8866,
-     "sizeRightOfRef": 0.8687,
+     "sizeRight": 0.8969,
+     "sizeRightOfRef": 0.8788,
      "sizeErrU": [
-      0.0258,
+      0.0232,
       0.0052
      ],
      "legends": {
@@ -8871,7 +8873,7 @@
       "Pad ."
      ],
      "madeUpLegends": [],
-     "e2e": 0.8565,
+     "e2e": 0.859,
      "modelIoU": 0.8093
     },
     "auto": {
@@ -8882,10 +8884,10 @@
      "precision": 1.0,
      "f1": 0.9898,
      "madeUp": 0,
-     "sizeRight": 0.8866,
-     "sizeRightOfRef": 0.8687,
+     "sizeRight": 0.8969,
+     "sizeRightOfRef": 0.8788,
      "sizeErrU": [
-      0.0258,
+      0.0232,
       0.0052
      ],
      "legends": {
@@ -8912,7 +8914,7 @@
       "Pad ."
      ],
      "madeUpLegends": [],
-     "e2e": 0.8565,
+     "e2e": 0.859,
      "modelIoU": 0.8093
     }
    },
@@ -8985,6 +8987,7 @@
      "kept": 21,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -9010,7 +9013,7 @@
      130.3
     ]
    },
-   "readCapColourErr": 0.0527
+   "readCapColourErr": 0.0526
   },
   {
    "id": "atreus-and-anne-pro-2",
@@ -9311,11 +9314,11 @@
      "precision": 0.5941,
      "f1": 0.7407,
      "madeUp": 41,
-     "sizeRight": 0.9833,
-     "sizeRightOfRef": 0.9672,
+     "sizeRight": 1.0,
+     "sizeRightOfRef": 0.9836,
      "sizeErrU": [
       0.0,
-      0.0042
+      0.0
      ],
      "legends": {
       "main characters": [
@@ -9382,8 +9385,8 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7394,
-     "modelIoU": 0.3764
+     "e2e": 0.7663,
+     "modelIoU": 0.4674
     },
     "auto": {
      "refKeys": 61,
@@ -9393,11 +9396,11 @@
      "precision": 0.5941,
      "f1": 0.7407,
      "madeUp": 41,
-     "sizeRight": 0.9833,
-     "sizeRightOfRef": 0.9672,
+     "sizeRight": 1.0,
+     "sizeRightOfRef": 0.9836,
      "sizeErrU": [
       0.0,
-      0.0042
+      0.0
      ],
      "legends": {
       "main characters": [
@@ -9464,8 +9467,8 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7394,
-     "modelIoU": 0.3764
+     "e2e": 0.7663,
+     "modelIoU": 0.4674
     }
    },
    "corners": {
@@ -9506,8 +9509,8 @@
      16.97
     ],
     "shiftMm": [
-     0.0,
-     -0.0
+     -6.47,
+     -2.82
     ],
     "library": false,
     "legends": {
@@ -9515,6 +9518,10 @@
      "kept": 33,
      "dropped": 0
     },
+    "bodies": [
+     41,
+     60
+    ],
     "frame": "keys",
     "frames": [
      {
@@ -10132,6 +10139,7 @@
      "kept": 12,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -10354,10 +10362,10 @@
      "precision": 0.9905,
      "f1": 0.9952,
      "madeUp": 1,
-     "sizeRight": 0.9423,
-     "sizeRightOfRef": 0.9423,
+     "sizeRight": 0.9327,
+     "sizeRightOfRef": 0.9327,
      "sizeErrU": [
-      0.0144,
+      0.0168,
       0.0
      ],
      "legends": {
@@ -10383,7 +10391,7 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9135,
+     "e2e": 0.9111,
      "modelIoU": 0.8745
     },
     "auto": {
@@ -10472,6 +10480,7 @@
      "kept": 36,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -10674,10 +10683,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.6667,
-     "sizeRightOfRef": 0.6667,
+     "sizeRight": 0.977,
+     "sizeRightOfRef": 0.977,
      "sizeErrU": [
-      0.0833,
+      0.0057,
       0.0029
      ],
      "legends": {
@@ -10701,8 +10710,8 @@
      "capColourErr": 0.1676,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.8604,
-     "modelIoU": 0.9138
+     "e2e": 0.9373,
+     "modelIoU": 0.9113
     },
     "auto": {
      "refKeys": 87,
@@ -10790,6 +10799,7 @@
      "kept": 35,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -11184,11 +11194,11 @@
      "precision": 0.9714,
      "f1": 0.8831,
      "madeUp": 1,
-     "sizeRight": 0.9412,
-     "sizeRightOfRef": 0.7619,
+     "sizeRight": 0.9706,
+     "sizeRightOfRef": 0.7857,
      "sizeErrU": [
-      0.0,
-      0.0147
+      0.0074,
+      0.0
      ],
      "legends": {
       "main characters": [
@@ -11218,8 +11228,8 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.5909,
-     "modelIoU": 0.3646
+     "e2e": 0.6834,
+     "modelIoU": 0.7106
     },
     "auto": {
      "refKeys": 42,
@@ -11229,11 +11239,11 @@
      "precision": 0.9714,
      "f1": 0.8831,
      "madeUp": 1,
-     "sizeRight": 0.9412,
-     "sizeRightOfRef": 0.7619,
+     "sizeRight": 0.9706,
+     "sizeRightOfRef": 0.7857,
      "sizeErrU": [
-      0.0,
-      0.0147
+      0.0074,
+      0.0
      ],
      "legends": {
       "main characters": [
@@ -11263,8 +11273,8 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.5909,
-     "modelIoU": 0.3646
+     "e2e": 0.6834,
+     "modelIoU": 0.7106
     }
    },
    "corners": {
@@ -11305,8 +11315,8 @@
      18.81
     ],
     "shiftMm": [
-     -0.0,
-     0.0
+     -4.12,
+     -4.17
     ],
     "library": false,
     "legends": {
@@ -11314,6 +11324,10 @@
      "kept": 8,
      "dropped": 0
     },
+    "bodies": [
+     21,
+     14
+    ],
     "frame": "keys",
     "frames": [
      {
@@ -11665,11 +11679,11 @@
      "precision": 0.9649,
      "f1": 0.9821,
      "madeUp": 4,
-     "sizeRight": 0.0545,
-     "sizeRightOfRef": 0.0545,
+     "sizeRight": 0.9636,
+     "sizeRightOfRef": 0.9636,
      "sizeErrU": [
       0.0045,
-      0.3773
+      0.0159
      ],
      "legends": {
       "main words": [
@@ -11697,8 +11711,8 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.6767,
-     "modelIoU": 0.8087
+     "e2e": 0.901,
+     "modelIoU": 0.7968
     },
     "auto": {
      "refKeys": 110,
@@ -11708,11 +11722,11 @@
      "precision": 0.9649,
      "f1": 0.9821,
      "madeUp": 4,
-     "sizeRight": 0.0545,
-     "sizeRightOfRef": 0.0545,
+     "sizeRight": 0.9636,
+     "sizeRightOfRef": 0.9636,
      "sizeErrU": [
       0.0045,
-      0.3773
+      0.0159
      ],
      "legends": {
       "main words": [
@@ -11740,8 +11754,8 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.6767,
-     "modelIoU": 0.8087
+     "e2e": 0.901,
+     "modelIoU": 0.7968
     }
    },
    "corners": {
@@ -11783,7 +11797,7 @@
     ],
     "shiftMm": [
      0.0,
-     -0.0
+     0.0
     ],
     "library": false,
     "legends": {
@@ -11791,6 +11805,7 @@
      "kept": 45,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -11983,10 +11998,10 @@
      "precision": 0.9885,
      "f1": 0.9885,
      "madeUp": 1,
-     "sizeRight": 0.9535,
-     "sizeRightOfRef": 0.9425,
+     "sizeRight": 0.9651,
+     "sizeRightOfRef": 0.954,
      "sizeErrU": [
-      0.0116,
+      0.0087,
       0.0
      ],
      "legends": {
@@ -12014,7 +12029,7 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9215,
+     "e2e": 0.9244,
      "modelIoU": 0.8401
     },
     "auto": {
@@ -12103,6 +12118,7 @@
      "kept": 34,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -12546,6 +12562,7 @@
      "kept": 24,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -12768,10 +12785,10 @@
      "precision": 0.9811,
      "f1": 0.9905,
      "madeUp": 2,
-     "sizeRight": 0.9712,
-     "sizeRightOfRef": 0.9712,
+     "sizeRight": 0.9423,
+     "sizeRightOfRef": 0.9423,
      "sizeErrU": [
-      0.0072,
+      0.0144,
       0.0
      ],
      "legends": {
@@ -12798,8 +12815,8 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.9289,
-     "modelIoU": 0.9381
+     "e2e": 0.9217,
+     "modelIoU": 0.938
     },
     "auto": {
      "refKeys": 104,
@@ -12887,6 +12904,7 @@
      "kept": 24,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -13075,10 +13093,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 1.0,
-     "sizeRightOfRef": 1.0,
+     "sizeRight": 0.977,
+     "sizeRightOfRef": 0.977,
      "sizeErrU": [
-      0.0,
+      0.0057,
       0.0
      ],
      "legends": {
@@ -13102,7 +13120,7 @@
      "capColourErr": 0.1928,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9919,
+     "e2e": 0.9861,
      "modelIoU": 0.9861
     },
     "auto": {
@@ -13191,6 +13209,7 @@
      "kept": 27,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -13248,7 +13267,7 @@
     "standard": "ansi"
    },
    "focalFound": true,
-   "modelIoU": 0.8791,
+   "modelIoU": 0.8795,
    "quadIoU": 0.9428,
    "placings": {
     "camera": {
@@ -13318,8 +13337,8 @@
       "Caps Lock",
       "A"
      ],
-     "e2e": 0.7105,
-     "modelIoU": 0.8791
+     "e2e": 0.7106,
+     "modelIoU": 0.8795
     },
     "fit": {
      "refKeys": 61,
@@ -13356,8 +13375,8 @@
      "capColourErr": 0.0184,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9417,
-     "modelIoU": 0.8791,
+     "e2e": 0.9418,
+     "modelIoU": 0.8795,
      "layoutLegends": {
       "legendRight": 0.8625,
       "legendsInvented": 10,
@@ -13400,8 +13419,8 @@
      "capColourErr": 0.0184,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9417,
-     "modelIoU": 0.8791
+     "e2e": 0.9418,
+     "modelIoU": 0.8795
     },
     "free": {
      "refKeys": 61,
@@ -13411,10 +13430,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9344,
-     "sizeRightOfRef": 0.9344,
+     "sizeRight": 0.9508,
+     "sizeRightOfRef": 0.9508,
      "sizeErrU": [
-      0.0164,
+      0.0123,
       0.0
      ],
      "legends": {
@@ -13438,8 +13457,8 @@
      "capColourErr": 0.0184,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9363,
-     "modelIoU": 0.9232
+     "e2e": 0.9404,
+     "modelIoU": 0.9233
     },
     "auto": {
      "refKeys": 61,
@@ -13476,8 +13495,8 @@
      "capColourErr": 0.0184,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9417,
-     "modelIoU": 0.8791
+     "e2e": 0.9418,
+     "modelIoU": 0.8795
     }
    },
    "corners": {
@@ -13491,7 +13510,7 @@
     },
     "peakMass": [
      1.0,
-     0.9998,
+     0.9999,
      1.0,
      1.0
     ]
@@ -13515,7 +13534,7 @@
     "layoutShare": 1.0,
     "pitchMm": [
      19.88,
-     22.11
+     22.09
     ],
     "shiftMm": [
      -0.0,
@@ -13527,6 +13546,7 @@
      "kept": 22,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -13534,7 +13554,7 @@
       "share": 1.0,
       "pitch": [
        19.88,
-       22.11
+       22.09
       ],
       "spread": 0.0846,
       "guard": {
@@ -13552,7 +13572,7 @@
      111.2
     ]
    },
-   "readCapColourErr": 0.0275
+   "readCapColourErr": 0.0278
   },
   {
    "id": "ducky-one-2-mini-purple",
@@ -13831,6 +13851,7 @@
      "kept": 24,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -14025,10 +14046,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9851,
-     "sizeRightOfRef": 0.9851,
+     "sizeRight": 1.0,
+     "sizeRightOfRef": 1.0,
      "sizeErrU": [
-      0.0037,
+      0.0,
       0.0
      ],
      "legends": {
@@ -14052,7 +14073,7 @@
      "capColourErr": 0.1253,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9442,
+     "e2e": 0.948,
      "modelIoU": 0.8966
     },
     "auto": {
@@ -14143,6 +14164,7 @@
      "kept": 36,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -14463,10 +14485,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9722,
-     "sizeRightOfRef": 0.9722,
+     "sizeRight": 0.963,
+     "sizeRightOfRef": 0.963,
      "sizeErrU": [
-      0.0093,
+      0.0116,
       0.0
      ],
      "legends": {
@@ -14490,7 +14512,7 @@
      "capColourErr": 0.2647,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9434,
+     "e2e": 0.9411,
      "modelIoU": 0.9265
     },
     "auto": {
@@ -14584,6 +14606,7 @@
      "kept": 41,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -15181,11 +15204,11 @@
      "precision": 0.9619,
      "f1": 0.9665,
      "madeUp": 4,
-     "sizeRight": 0.5644,
-     "sizeRightOfRef": 0.5481,
+     "sizeRight": 0.6733,
+     "sizeRightOfRef": 0.6538,
      "sizeErrU": [
-      0.1386,
-      0.0198
+      0.1089,
+      0.0149
      ],
      "legends": {},
      "legendRight": null,
@@ -15204,7 +15227,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7887,
+     "e2e": 0.8151,
      "modelIoU": 0.6737
     },
     "auto": {
@@ -15215,11 +15238,11 @@
      "precision": 0.9619,
      "f1": 0.9665,
      "madeUp": 4,
-     "sizeRight": 0.5644,
-     "sizeRightOfRef": 0.5481,
+     "sizeRight": 0.6733,
+     "sizeRightOfRef": 0.6538,
      "sizeErrU": [
-      0.1386,
-      0.0198
+      0.1089,
+      0.0149
      ],
      "legends": {},
      "legendRight": null,
@@ -15238,7 +15261,7 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7887,
+     "e2e": 0.8151,
      "modelIoU": 0.6737
     }
    },
@@ -15311,6 +15334,7 @@
      "kept": 119,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "keys",
     "frames": [
      {
@@ -15657,6 +15681,7 @@
      "kept": 5,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -16000,6 +16025,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -16025,7 +16051,7 @@
      130.3
     ]
    },
-   "readCapColourErr": 0.1321
+   "readCapColourErr": 0.1318
   },
   {
    "id": "ergodox-wood",
@@ -16182,51 +16208,29 @@
     "fit": {
      "refKeys": 76,
      "chainKeys": 76,
-     "matched": 43,
-     "recall": 0.5658,
-     "precision": 0.5658,
-     "f1": 0.5658,
-     "madeUp": 33,
-     "sizeRight": 0.907,
-     "sizeRightOfRef": 0.5132,
+     "matched": 65,
+     "recall": 0.8553,
+     "precision": 0.8553,
+     "f1": 0.8553,
+     "madeUp": 11,
+     "sizeRight": 0.9846,
+     "sizeRightOfRef": 0.8421,
      "sizeErrU": [
-      0.0233,
-      0.0349
+      0.0,
+      0.0154
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 55,
-     "legendsPrinted": 55,
+     "legendsInvented": 85,
+     "legendsPrinted": 85,
      "inventedShare": 1.0,
-     "capColourErr": 0.2257,
+     "capColourErr": 0.2256,
      "missedLabels": [
-      "L00",
-      "L10",
-      "L20",
       "LT1",
       "LT2",
       "LT4",
       "LT5",
       "LT6",
-      "R00",
-      "R03",
-      "R04",
-      "R10",
-      "R11",
-      "R12",
-      "R13",
-      "R20",
-      "R21",
-      "R24",
-      "R32",
-      "R33",
-      "R41",
-      "R43",
-      "R44",
-      "R50",
-      "R51",
-      "R53",
-      "R61",
       "RT1",
       "RT2",
       "RT5",
@@ -16235,28 +16239,6 @@
       "RT6"
      ],
      "madeUpLegends": [
-      "→",
-      "6",
-      "7",
-      "0",
-      "Symb",
-      "Y",
-      "I",
-      "S",
-      "H",
-      "J",
-      "'",
-      "(blank)",
-      "N",
-      "M",
-      ".",
-      "`",
-      "'",
-      "↑",
-      "↓",
-      "[",
-      "]",
-      "Symb",
       "Menu",
       "Alt",
       "Esc",
@@ -16269,63 +16251,41 @@
       "Tab",
       "Enter"
      ],
-     "e2e": 0.5456,
+     "e2e": 0.7725,
      "modelIoU": 0.5375,
      "layoutLegends": {
       "legendRight": null,
-      "legendsInvented": 55,
-      "legendsPrinted": 55,
+      "legendsInvented": 85,
+      "legendsPrinted": 85,
       "inventedShare": 1.0
      }
     },
     "aligned": {
      "refKeys": 76,
      "chainKeys": 76,
-     "matched": 43,
-     "recall": 0.5658,
-     "precision": 0.5658,
-     "f1": 0.5658,
-     "madeUp": 33,
-     "sizeRight": 0.907,
-     "sizeRightOfRef": 0.5132,
+     "matched": 65,
+     "recall": 0.8553,
+     "precision": 0.8553,
+     "f1": 0.8553,
+     "madeUp": 11,
+     "sizeRight": 0.9846,
+     "sizeRightOfRef": 0.8421,
      "sizeErrU": [
-      0.0233,
-      0.0349
+      0.0,
+      0.0154
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 55,
-     "legendsPrinted": 55,
+     "legendsInvented": 85,
+     "legendsPrinted": 85,
      "inventedShare": 1.0,
-     "capColourErr": 0.2257,
+     "capColourErr": 0.2256,
      "missedLabels": [
-      "L00",
-      "L10",
-      "L20",
       "LT1",
       "LT2",
       "LT4",
       "LT5",
       "LT6",
-      "R00",
-      "R03",
-      "R04",
-      "R10",
-      "R11",
-      "R12",
-      "R13",
-      "R20",
-      "R21",
-      "R24",
-      "R32",
-      "R33",
-      "R41",
-      "R43",
-      "R44",
-      "R50",
-      "R51",
-      "R53",
-      "R61",
       "RT1",
       "RT2",
       "RT5",
@@ -16334,28 +16294,6 @@
       "RT6"
      ],
      "madeUpLegends": [
-      "→",
-      "6",
-      "7",
-      "0",
-      "Symb",
-      "Y",
-      "I",
-      "S",
-      "H",
-      "J",
-      "'",
-      "(blank)",
-      "N",
-      "M",
-      ".",
-      "`",
-      "'",
-      "↑",
-      "↓",
-      "[",
-      "]",
-      "Symb",
       "Menu",
       "Alt",
       "Esc",
@@ -16368,7 +16306,7 @@
       "Tab",
       "Enter"
      ],
-     "e2e": 0.5456,
+     "e2e": 0.7725,
      "modelIoU": 0.5375
     },
     "free": {
@@ -16444,64 +16382,30 @@
     },
     "auto": {
      "refKeys": 76,
-     "chainKeys": 31,
-     "matched": 31,
-     "recall": 0.4079,
-     "precision": 1.0,
-     "f1": 0.5794,
-     "madeUp": 0,
-     "sizeRight": 0.9032,
-     "sizeRightOfRef": 0.3684,
+     "chainKeys": 76,
+     "matched": 65,
+     "recall": 0.8553,
+     "precision": 0.8553,
+     "f1": 0.8553,
+     "madeUp": 11,
+     "sizeRight": 0.9846,
+     "sizeRightOfRef": 0.8421,
      "sizeErrU": [
-      0.0081,
-      0.0161
+      0.0,
+      0.0154
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 35,
-     "legendsPrinted": 35,
+     "legendsInvented": 85,
+     "legendsPrinted": 85,
      "inventedShare": 1.0,
-     "capColourErr": 0.2273,
+     "capColourErr": 0.2256,
      "missedLabels": [
-      "L00",
-      "L01",
-      "L04",
-      "L13",
-      "L14",
-      "L60",
       "LT1",
       "LT2",
-      "LT3",
       "LT4",
       "LT5",
       "LT6",
-      "R00",
-      "R01",
-      "R02",
-      "R03",
-      "R04",
-      "R10",
-      "R11",
-      "R12",
-      "R13",
-      "R14",
-      "R20",
-      "R23",
-      "R24",
-      "R31",
-      "R32",
-      "R33",
-      "R34",
-      "R40",
-      "R41",
-      "R43",
-      "R44",
-      "R50",
-      "R52",
-      "R53",
-      "R60",
-      "R61",
-      "R62",
       "RT1",
       "RT2",
       "RT5",
@@ -16509,9 +16413,21 @@
       "RT3",
       "RT6"
      ],
-     "madeUpLegends": [],
-     "e2e": 0.4497,
-     "modelIoU": 0.2717
+     "madeUpLegends": [
+      "Menu",
+      "Alt",
+      "Esc",
+      "Home",
+      "PgUp",
+      "(blank)",
+      "Bksp",
+      "End",
+      "PgDn",
+      "Tab",
+      "Enter"
+     ],
+     "e2e": 0.7725,
+     "modelIoU": 0.5375
     }
    },
    "corners": {
@@ -16532,11 +16448,16 @@
    },
    "secondPass": {
     "fit": true,
-    "share": 0.4868,
-    "keysOnMarks": 0.5132,
-    "marksOnKeys": 0.5652,
-    "agreement": 0.5392,
-    "marks": 69
+    "share": 0.8026,
+    "keysOnMarks": 0.8026,
+    "marksOnKeys": 0.8841,
+    "agreement": 0.8433,
+    "marks": 69,
+    "halves": {
+     "one": 0.5392,
+     "halves": 0.8433,
+     "kept": true
+    }
    },
    "caseGrown": {
     "bezelMm": {
@@ -16550,12 +16471,12 @@
      0.635
     ],
     "share": [
-     0.4868,
-     0.3684
+     0.8026,
+     0.6974
     ],
     "agreement": [
-     0.5392,
-     0.4215
+     0.8433,
+     0.7978
     ],
     "kept": false
    },
@@ -16577,12 +16498,13 @@
      0.0,
      -0.0
     ],
-    "library": false,
+    "library": true,
     "legends": {
      "read": 0,
      "kept": 35,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "keys",
     "frames": [
      {
@@ -16643,14 +16565,14 @@
       "spread": 0.0262
      }
     ],
-    "libraryWhy": "the corners failed the mask check",
+    "libraryWhy": "fitted half by half where the key head failed",
     "offCase": 0,
     "caseMm": [
      364.9,
      148.0
     ]
    },
-   "readCapColourErr": 0.1732
+   "readCapColourErr": 0.1572
   },
   {
    "id": "filco-majestouch-105-top",
@@ -16955,6 +16877,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -17294,6 +17217,7 @@
      "kept": 17,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -17537,10 +17461,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9875,
-     "sizeRightOfRef": 0.9875,
+     "sizeRight": 0.975,
+     "sizeRightOfRef": 0.975,
      "sizeErrU": [
-      0.0031,
+      0.0063,
       0.0
      ],
      "legends": {
@@ -17564,7 +17488,7 @@
      "capColourErr": 0.1658,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9469,
+     "e2e": 0.9438,
      "modelIoU": 0.8903
     },
     "auto": {
@@ -17666,6 +17590,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -18030,6 +17955,7 @@
      "kept": 50,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -18235,10 +18161,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.939,
-     "sizeRightOfRef": 0.939,
+     "sizeRight": 0.9756,
+     "sizeRightOfRef": 0.9756,
      "sizeErrU": [
-      0.0183,
+      0.0091,
       0.0
      ],
      "legends": {
@@ -18262,7 +18188,7 @@
      "capColourErr": 0.067,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9513,
+     "e2e": 0.9604,
      "modelIoU": 0.9836
     },
     "auto": {
@@ -18356,6 +18282,7 @@
      "kept": 18,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -18381,7 +18308,7 @@
      130.3
     ]
    },
-   "readCapColourErr": 0.1608
+   "readCapColourErr": 0.1609
   },
   {
    "id": "hhkb-pro-2-angled",
@@ -18660,6 +18587,7 @@
      "kept": 8,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -18964,6 +18892,7 @@
      "kept": 45,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -19332,7 +19261,7 @@
       "⇧ Shift"
      ],
      "e2e": 0.883,
-     "modelIoU": 0.7457
+     "modelIoU": 0.7456
     },
     "auto": {
      "refKeys": 102,
@@ -19442,6 +19371,7 @@
      "kept": 1,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -19467,7 +19397,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.135
+   "readCapColourErr": 0.1349
   },
   {
    "id": "ibook-g3-clamshell-blue",
@@ -19856,15 +19786,15 @@
     "free": {
      "refKeys": 77,
      "chainKeys": 8,
-     "matched": 4,
-     "recall": 0.0519,
-     "precision": 0.5,
-     "f1": 0.0941,
-     "madeUp": 4,
-     "sizeRight": 0.0,
-     "sizeRightOfRef": 0.0,
+     "matched": 2,
+     "recall": 0.026,
+     "precision": 0.25,
+     "f1": 0.0471,
+     "madeUp": 6,
+     "sizeRight": 0.5,
+     "sizeRightOfRef": 0.013,
      "sizeErrU": [
-      0.4375,
+      0.125,
       0.0
      ],
      "legends": {
@@ -19873,7 +19803,7 @@
        12
       ],
       "main characters": [
-       0,
+       1,
        52
       ],
       "shift characters": [
@@ -19881,10 +19811,10 @@
        21
       ]
      },
-     "legendRight": 0.0,
-     "legendsInvented": 4,
-     "legendsPrinted": 4,
-     "inventedShare": 1.0,
+     "legendRight": 0.0118,
+     "legendsInvented": 1,
+     "legendsPrinted": 2,
+     "inventedShare": 0.5,
      "capColourErr": 0.0601,
      "missedLabels": [
       "Esc",
@@ -19905,6 +19835,8 @@
       "2",
       "3",
       "4",
+      "5",
+      "6",
       "7",
       "9",
       "0",
@@ -19926,10 +19858,10 @@
       "]",
       "\\",
       "Caps Lock",
-      "A",
       "S",
       "D",
       "F",
+      "G",
       "H",
       "J",
       "K",
@@ -19963,12 +19895,14 @@
      ],
      "madeUpLegends": [
       "W",
-      "A",
+      "R",
+      "T",
       "G",
+      "V",
       "H"
      ],
-     "e2e": 0.0993,
-     "modelIoU": 0.3032
+     "e2e": 0.0942,
+     "modelIoU": 0.3048
     },
     "auto": {
      "refKeys": 77,
@@ -20124,7 +20058,7 @@
      12.23
     ],
     "shiftMm": [
-     -0.0,
+     0.0,
      -0.0
     ],
     "library": true,
@@ -20133,6 +20067,7 @@
      "kept": 0,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -20190,7 +20125,7 @@
     "standard": "ansi"
    },
    "focalFound": true,
-   "modelIoU": 0.8847,
+   "modelIoU": 0.8855,
    "quadIoU": 0.9032,
    "placings": {
     "camera": {
@@ -20204,7 +20139,7 @@
      "sizeRight": 0.6102,
      "sizeRightOfRef": 0.439,
      "sizeErrU": [
-      0.1737,
+      0.1653,
       0.1441
      ],
      "legends": {
@@ -20227,7 +20162,7 @@
      "inventedShare": 1.0,
      "capColourErr": 0.0413,
      "missedLabels": [
-      "Esc",
+      "Blank Esc",
       "Blank F12",
       "`",
       "1",
@@ -20273,22 +20208,22 @@
       "▲",
       "▶"
      ],
-     "e2e": 0.5141,
-     "modelIoU": 0.8847
+     "e2e": 0.5143,
+     "modelIoU": 0.8855
     },
     "fit": {
      "refKeys": 82,
      "chainKeys": 79,
-     "matched": 76,
-     "recall": 0.9268,
-     "precision": 0.962,
-     "f1": 0.9441,
-     "madeUp": 3,
-     "sizeRight": 0.7763,
+     "matched": 75,
+     "recall": 0.9146,
+     "precision": 0.9494,
+     "f1": 0.9317,
+     "madeUp": 4,
+     "sizeRight": 0.7867,
      "sizeRightOfRef": 0.7195,
      "sizeErrU": [
-      0.0428,
-      0.0987
+      0.03,
+      0.1
      ],
      "legends": {
       "main words": [
@@ -20305,45 +20240,47 @@
       ]
      },
      "legendRight": 0.7097,
-     "legendsInvented": 20,
-     "legendsPrinted": 93,
-     "inventedShare": 0.2151,
-     "capColourErr": 0.0408,
+     "legendsInvented": 19,
+     "legendsPrinted": 92,
+     "inventedShare": 0.2065,
+     "capColourErr": 0.0409,
      "missedLabels": [
       "Esc",
       "F6",
       "Blank F12",
       "\\",
+      "Shift",
       "Left",
       "Right"
      ],
      "madeUpLegends": [
       "F7",
       "↩",
+      "⇧",
       "\\"
      ],
-     "e2e": 0.8145,
-     "modelIoU": 0.8847,
+     "e2e": 0.8116,
+     "modelIoU": 0.8855,
      "layoutLegends": {
       "legendRight": 0.6667,
-      "legendsInvented": 24,
-      "legendsPrinted": 93,
-      "inventedShare": 0.2581
+      "legendsInvented": 23,
+      "legendsPrinted": 92,
+      "inventedShare": 0.25
      }
     },
     "aligned": {
      "refKeys": 82,
      "chainKeys": 79,
-     "matched": 76,
-     "recall": 0.9268,
-     "precision": 0.962,
-     "f1": 0.9441,
-     "madeUp": 3,
-     "sizeRight": 0.7763,
+     "matched": 75,
+     "recall": 0.9146,
+     "precision": 0.9494,
+     "f1": 0.9317,
+     "madeUp": 4,
+     "sizeRight": 0.7867,
      "sizeRightOfRef": 0.7195,
      "sizeErrU": [
-      0.0428,
-      0.0987
+      0.03,
+      0.1
      ],
      "legends": {
       "main words": [
@@ -20360,25 +20297,27 @@
       ]
      },
      "legendRight": 0.7097,
-     "legendsInvented": 20,
-     "legendsPrinted": 93,
-     "inventedShare": 0.2151,
-     "capColourErr": 0.0408,
+     "legendsInvented": 19,
+     "legendsPrinted": 92,
+     "inventedShare": 0.2065,
+     "capColourErr": 0.0409,
      "missedLabels": [
       "Esc",
       "F6",
       "Blank F12",
       "\\",
+      "Shift",
       "Left",
       "Right"
      ],
      "madeUpLegends": [
       "F7",
       "↩",
+      "⇧",
       "\\"
      ],
-     "e2e": 0.8145,
-     "modelIoU": 0.8847
+     "e2e": 0.8116,
+     "modelIoU": 0.8855
     },
     "free": {
      "refKeys": 82,
@@ -20388,11 +20327,11 @@
      "precision": 1.0,
      "f1": 0.6218,
      "madeUp": 0,
-     "sizeRight": 0.8108,
-     "sizeRightOfRef": 0.3659,
+     "sizeRight": 0.973,
+     "sizeRightOfRef": 0.439,
      "sizeErrU": [
       0.0068,
-      0.0541
+      0.0135
      ],
      "legends": {
       "main words": [
@@ -20404,14 +20343,14 @@
        56
       ],
       "shift characters": [
-       12,
+       11,
        21
       ]
      },
-     "legendRight": 0.5161,
-     "legendsInvented": 1,
+     "legendRight": 0.5054,
+     "legendsInvented": 2,
      "legendsPrinted": 49,
-     "inventedShare": 0.0204,
+     "inventedShare": 0.0408,
      "capColourErr": 0.0417,
      "missedLabels": [
       "Esc",
@@ -20461,22 +20400,22 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5957,
-     "modelIoU": 0.8789
+     "e2e": 0.6117,
+     "modelIoU": 0.8806
     },
     "auto": {
      "refKeys": 82,
      "chainKeys": 79,
-     "matched": 76,
-     "recall": 0.9268,
-     "precision": 0.962,
-     "f1": 0.9441,
-     "madeUp": 3,
-     "sizeRight": 0.7763,
+     "matched": 75,
+     "recall": 0.9146,
+     "precision": 0.9494,
+     "f1": 0.9317,
+     "madeUp": 4,
+     "sizeRight": 0.7867,
      "sizeRightOfRef": 0.7195,
      "sizeErrU": [
-      0.0428,
-      0.0987
+      0.03,
+      0.1
      ],
      "legends": {
       "main words": [
@@ -20493,25 +20432,27 @@
       ]
      },
      "legendRight": 0.7097,
-     "legendsInvented": 20,
-     "legendsPrinted": 93,
-     "inventedShare": 0.2151,
-     "capColourErr": 0.0408,
+     "legendsInvented": 19,
+     "legendsPrinted": 92,
+     "inventedShare": 0.2065,
+     "capColourErr": 0.0409,
      "missedLabels": [
       "Esc",
       "F6",
       "Blank F12",
       "\\",
+      "Shift",
       "Left",
       "Right"
      ],
      "madeUpLegends": [
       "F7",
       "↩",
+      "⇧",
       "\\"
      ],
-     "e2e": 0.8145,
-     "modelIoU": 0.8847
+     "e2e": 0.8116,
+     "modelIoU": 0.8855
     }
    },
    "corners": {
@@ -20534,14 +20475,14 @@
     "fit": true,
     "share": 0.6835,
     "keysOnMarks": 0.6835,
-    "marksOnKeys": 0.8571,
-    "agreement": 0.7703,
-    "marks": 63
+    "marksOnKeys": 0.871,
+    "agreement": 0.7773,
+    "marks": 62
    },
    "caseGrown": {
     "bezelMm": {
      "left": 8.0,
-     "top": 40.1,
+     "top": 40.0,
      "right": 8.0,
      "bottom": 121.6
     },
@@ -20550,12 +20491,12 @@
      0.472
     ],
     "share": [
-     0.481,
+     0.5063,
      0.6835
     ],
     "agreement": [
-     0.5681,
-     0.7703
+     0.598,
+     0.7773
     ],
     "kept": true
    },
@@ -20575,14 +20516,15 @@
     ],
     "shiftMm": [
      -0.0,
-     0.0
+     -0.0
     ],
     "library": true,
     "legends": {
-     "read": 3,
-     "kept": 2,
+     "read": 2,
+     "kept": 3,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -20605,10 +20547,10 @@
     "offCase": 0,
     "caseMm": [
      292.2,
-     276
+     275.9
     ]
    },
-   "readCapColourErr": 0.109
+   "readCapColourErr": 0.11
   },
   {
    "id": "imac-g3-keyboard",
@@ -21053,6 +20995,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -21357,6 +21300,7 @@
      "kept": 5,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -21669,6 +21613,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -21726,8 +21671,8 @@
     "standard": "ansi"
    },
    "focalFound": true,
-   "modelIoU": 0.4823,
-   "quadIoU": 0.6528,
+   "modelIoU": 0.4819,
+   "quadIoU": 0.6532,
    "placings": {
     "camera": {
      "refKeys": 61,
@@ -21841,8 +21786,8 @@
       "Ctrl",
       "←"
      ],
-     "e2e": 0.3025,
-     "modelIoU": 0.4823
+     "e2e": 0.3024,
+     "modelIoU": 0.4819
     },
     "fit": {
      "refKeys": 61,
@@ -21883,8 +21828,8 @@
       "Del",
       "→"
      ],
-     "e2e": 0.815,
-     "modelIoU": 0.4823,
+     "e2e": 0.8149,
+     "modelIoU": 0.4819,
      "layoutLegends": {
       "legendRight": 0.8875,
       "legendsInvented": 7,
@@ -21931,8 +21876,8 @@
       "Del",
       "→"
      ],
-     "e2e": 0.815,
-     "modelIoU": 0.4823
+     "e2e": 0.8149,
+     "modelIoU": 0.4819
     },
     "free": {
      "refKeys": 61,
@@ -21942,11 +21887,11 @@
      "precision": 0.7625,
      "f1": 0.8652,
      "madeUp": 19,
-     "sizeRight": 0.7213,
-     "sizeRightOfRef": 0.7213,
+     "sizeRight": 0.6557,
+     "sizeRightOfRef": 0.6557,
      "sizeErrU": [
-      0.0861,
-      0.0041
+      0.1066,
+      0.0
      ],
      "legends": {
       "main words": [
@@ -21989,8 +21934,8 @@
       "Del",
       "⊞"
      ],
-     "e2e": 0.7576,
-     "modelIoU": 0.4815
+     "e2e": 0.7411,
+     "modelIoU": 0.481
     },
     "auto": {
      "refKeys": 61,
@@ -22000,11 +21945,11 @@
      "precision": 0.7625,
      "f1": 0.8652,
      "madeUp": 19,
-     "sizeRight": 0.7213,
-     "sizeRightOfRef": 0.7213,
+     "sizeRight": 0.6557,
+     "sizeRightOfRef": 0.6557,
      "sizeErrU": [
-      0.0861,
-      0.0041
+      0.1066,
+      0.0
      ],
      "legends": {
       "main words": [
@@ -22047,8 +21992,8 @@
       "Del",
       "⊞"
      ],
-     "e2e": 0.7576,
-     "modelIoU": 0.4815
+     "e2e": 0.7411,
+     "modelIoU": 0.481
     }
    },
    "corners": {
@@ -22086,7 +22031,7 @@
     "layoutShare": 0.9531,
     "pitchMm": [
      14.43,
-     12.72
+     12.71
     ],
     "shiftMm": [
      -0.0,
@@ -22098,6 +22043,7 @@
      "kept": 3,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -22105,9 +22051,9 @@
       "share": 1.0,
       "pitch": [
        14.43,
-       12.72
+       12.71
       ],
-      "spread": 0.1614,
+      "spread": 0.1616,
       "guard": {
        "convex": true,
        "outside": 0.081,
@@ -22123,7 +22069,7 @@
      111.2
     ]
    },
-   "readCapColourErr": 0.0625
+   "readCapColourErr": 0.0627
   },
   {
    "id": "keychron-k2-top",
@@ -22410,6 +22356,7 @@
      "kept": 25,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -22651,10 +22598,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9524,
-     "sizeRightOfRef": 0.9524,
+     "sizeRight": 0.9762,
+     "sizeRightOfRef": 0.9762,
      "sizeErrU": [
-      0.0119,
+      0.006,
       0.0
      ],
      "legends": {
@@ -22678,8 +22625,8 @@
      "capColourErr": 0.0492,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.8912,
-     "modelIoU": 0.8602
+     "e2e": 0.897,
+     "modelIoU": 0.8593
     },
     "auto": {
      "refKeys": 84,
@@ -22769,6 +22716,7 @@
      "kept": 46,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -23073,6 +23021,7 @@
      "kept": 21,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -23310,10 +23259,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9878,
-     "sizeRightOfRef": 0.9878,
+     "sizeRight": 0.9756,
+     "sizeRightOfRef": 0.9756,
      "sizeErrU": [
-      0.003,
+      0.0061,
       0.0
      ],
      "legends": {
@@ -23337,7 +23286,7 @@
      "capColourErr": 0.1176,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9153,
+     "e2e": 0.9122,
      "modelIoU": 0.9062
     },
     "auto": {
@@ -23439,6 +23388,7 @@
      "kept": 30,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -23799,6 +23749,7 @@
      "kept": 13,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -23996,10 +23947,10 @@
      "precision": 0.9851,
      "f1": 0.9925,
      "madeUp": 1,
-     "sizeRight": 0.9848,
-     "sizeRightOfRef": 0.9848,
+     "sizeRight": 0.9545,
+     "sizeRightOfRef": 0.9545,
      "sizeErrU": [
-      0.0038,
+      0.0114,
       0.0
      ],
      "legends": {
@@ -24025,8 +23976,8 @@
      "madeUpLegends": [
       "Del"
      ],
-     "e2e": 0.9461,
-     "modelIoU": 0.9364
+     "e2e": 0.9385,
+     "modelIoU": 0.9363
     },
     "auto": {
      "refKeys": 66,
@@ -24117,6 +24068,7 @@
      "kept": 13,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -24431,6 +24383,7 @@
      "kept": 14,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -24753,6 +24706,7 @@
      "kept": 15,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -24778,7 +24732,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.1647
+   "readCapColourErr": 0.165
   },
   {
    "id": "keychron-q6-wrist-rest",
@@ -24862,16 +24816,16 @@
     "fit": {
      "refKeys": 109,
      "chainKeys": 105,
-     "matched": 103,
-     "recall": 0.945,
-     "precision": 0.981,
-     "f1": 0.9626,
-     "madeUp": 2,
-     "sizeRight": 0.9903,
-     "sizeRightOfRef": 0.9358,
+     "matched": 104,
+     "recall": 0.9541,
+     "precision": 0.9905,
+     "f1": 0.972,
+     "madeUp": 1,
+     "sizeRight": 0.9904,
+     "sizeRightOfRef": 0.945,
      "sizeErrU": [
       0.0024,
-      0.0097
+      0.0096
      ],
      "legends": {
       "main words": [
@@ -24888,29 +24842,27 @@
       ]
      },
      "legendRight": 0.7874,
-     "legendsInvented": 12,
-     "legendsPrinted": 119,
-     "inventedShare": 0.1008,
-     "capColourErr": 0.0881,
+     "legendsInvented": 13,
+     "legendsPrinted": 120,
+     "inventedShare": 0.1083,
+     "capColourErr": 0.0884,
      "missedLabels": [
       "F1",
-      "F5",
       "Pad O",
       "Pad Tri",
       "Pad Sq",
       "Pad X"
      ],
      "madeUpLegends": [
-      "F4",
       "F12"
      ],
-     "e2e": 0.9183,
+     "e2e": 0.9229,
      "modelIoU": 0.9872,
      "layoutLegends": {
       "legendRight": 0.7638,
-      "legendsInvented": 22,
-      "legendsPrinted": 119,
-      "inventedShare": 0.1849
+      "legendsInvented": 23,
+      "legendsPrinted": 120,
+      "inventedShare": 0.1917
      }
     },
     "aligned": {
@@ -24967,10 +24919,10 @@
      "precision": 0.9909,
      "f1": 0.9954,
      "madeUp": 1,
-     "sizeRight": 0.9817,
-     "sizeRightOfRef": 0.9817,
+     "sizeRight": 0.9908,
+     "sizeRightOfRef": 0.9908,
      "sizeErrU": [
-      0.0023,
+      0.0,
       0.0092
      ],
      "legends": {
@@ -24996,7 +24948,7 @@
      "madeUpLegends": [
       "F12"
      ],
-     "e2e": 0.9438,
+     "e2e": 0.9461,
      "modelIoU": 0.9873
     },
     "auto": {
@@ -25007,10 +24959,10 @@
      "precision": 0.9909,
      "f1": 0.9954,
      "madeUp": 1,
-     "sizeRight": 0.9817,
-     "sizeRightOfRef": 0.9817,
+     "sizeRight": 0.9908,
+     "sizeRightOfRef": 0.9908,
      "sizeErrU": [
-      0.0023,
+      0.0,
       0.0092
      ],
      "legends": {
@@ -25036,7 +24988,7 @@
      "madeUpLegends": [
       "F12"
      ],
-     "e2e": 0.9438,
+     "e2e": 0.9461,
      "modelIoU": 0.9873
     }
    },
@@ -25087,6 +25039,7 @@
      "kept": 10,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -25112,7 +25065,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.0731
+   "readCapColourErr": 0.0729
   },
   {
    "id": "keychron-v1-rtings",
@@ -25427,6 +25380,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -25452,7 +25406,7 @@
      130.3
     ]
    },
-   "readCapColourErr": 0.1261
+   "readCapColourErr": 0.1259
   },
   {
    "id": "kinesis-advantage-kb500",
@@ -25503,7 +25457,7 @@
      ],
      "legends": {
       "main words": [
-       0,
+       1,
        33
       ],
       "main characters": [
@@ -25515,10 +25469,10 @@
        22
       ]
      },
-     "legendRight": 0.0,
-     "legendsInvented": 39,
+     "legendRight": 0.0093,
+     "legendsInvented": 38,
      "legendsPrinted": 40,
-     "inventedShare": 0.975,
+     "inventedShare": 0.95,
      "capColourErr": 0.0662,
      "missedLabels": [
       "F1",
@@ -25581,8 +25535,8 @@
       "F1",
       "F2",
       "F3",
-      "F7",
-      "F5",
+      "F4",
+      "F6",
       "F6",
       "F7",
       "F8",
@@ -25634,388 +25588,248 @@
       "Enter",
       "(blank)"
      ],
-     "e2e": 0.3327,
+     "e2e": 0.335,
      "modelIoU": 0.9237
     },
     "fit": {
      "refKeys": 86,
      "chainKeys": 86,
-     "matched": 46,
-     "recall": 0.5349,
-     "precision": 0.5349,
-     "f1": 0.5349,
-     "madeUp": 40,
-     "sizeRight": 0.3261,
-     "sizeRightOfRef": 0.1744,
+     "matched": 74,
+     "recall": 0.8605,
+     "precision": 0.8605,
+     "f1": 0.8605,
+     "madeUp": 12,
+     "sizeRight": 0.2162,
+     "sizeRightOfRef": 0.186,
      "sizeErrU": [
-      0.1172,
-      0.1543
+      0.1399,
+      0.1696
      ],
      "legends": {
       "main words": [
-       2,
+       6,
        33
       ],
       "main characters": [
-       16,
+       50,
        53
       ],
       "shift characters": [
-       7,
+       20,
        22
       ]
      },
-     "legendRight": 0.2315,
-     "legendsInvented": 33,
-     "legendsPrinted": 58,
-     "inventedShare": 0.569,
-     "capColourErr": 0.0464,
+     "legendRight": 0.7037,
+     "legendsInvented": 16,
+     "legendsPrinted": 92,
+     "inventedShare": 0.1739,
+     "capColourErr": 0.0456,
      "missedLabels": [
       "Esc",
-      "F1",
-      "F4",
-      "F12",
-      "ScrLk",
+      "F7",
       "Program",
-      "=",
-      "3",
       "5",
-      "Tab",
-      "R",
-      "Caps Lock",
-      "A",
-      "F",
-      "Shift",
-      "Z",
-      "V",
-      "`",
-      "Right",
-      "6",
-      "8",
-      "-",
-      "Y",
-      "I",
-      "Backslash",
-      "H",
-      "K",
-      "'",
-      "N",
-      ",",
-      "Right Shift",
-      "Down",
       "Ctrl",
-      "Backspace",
+      "Alt",
+      "Home",
       "End",
+      "Win",
       "Right Ctrl",
       "PgUp",
-      "PgDn",
-      "Enter",
-      "Space"
+      "PgDn"
      ],
      "madeUpLegends": [
       "F6",
       "F7",
-      "F8",
       "F9",
-      "F10",
-      "(blank)",
-      "3",
-      "4",
       "5",
-      "6",
-      "7",
-      "-",
-      "R",
-      "T",
-      "Y",
-      "U",
-      "\\",
-      "Caps",
-      "F",
-      "G",
-      "H",
-      "J",
-      "'",
-      "Shift",
-      "V",
-      "B",
-      "N",
-      "M",
-      "Shift",
-      "←",
-      "→",
-      "↑",
       "Alt",
       "Win",
-      "Home",
-      "PgUp",
+      "Ctrl",
+      "Bksp",
+      "Del",
       "End",
       "PgDn",
-      "Enter",
       "(blank)"
      ],
-     "e2e": 0.4661,
+     "e2e": 0.6685,
      "modelIoU": 0.9237,
      "layoutLegends": {
-      "legendRight": 0.1574,
-      "legendsInvented": 41,
-      "legendsPrinted": 58,
-      "inventedShare": 0.7069
+      "legendRight": 0.7037,
+      "legendsInvented": 16,
+      "legendsPrinted": 92,
+      "inventedShare": 0.1739
      }
     },
     "aligned": {
      "refKeys": 86,
      "chainKeys": 86,
-     "matched": 46,
-     "recall": 0.5349,
-     "precision": 0.5349,
-     "f1": 0.5349,
-     "madeUp": 40,
-     "sizeRight": 0.3261,
-     "sizeRightOfRef": 0.1744,
+     "matched": 74,
+     "recall": 0.8605,
+     "precision": 0.8605,
+     "f1": 0.8605,
+     "madeUp": 12,
+     "sizeRight": 0.2162,
+     "sizeRightOfRef": 0.186,
      "sizeErrU": [
-      0.1172,
-      0.1543
+      0.1399,
+      0.1696
      ],
      "legends": {
       "main words": [
-       2,
+       6,
        33
       ],
       "main characters": [
-       16,
+       50,
        53
       ],
       "shift characters": [
-       7,
+       20,
        22
       ]
      },
-     "legendRight": 0.2315,
-     "legendsInvented": 33,
-     "legendsPrinted": 58,
-     "inventedShare": 0.569,
-     "capColourErr": 0.0464,
+     "legendRight": 0.7037,
+     "legendsInvented": 16,
+     "legendsPrinted": 92,
+     "inventedShare": 0.1739,
+     "capColourErr": 0.0456,
      "missedLabels": [
       "Esc",
-      "F1",
-      "F4",
-      "F12",
-      "ScrLk",
+      "F7",
       "Program",
-      "=",
-      "3",
       "5",
-      "Tab",
-      "R",
-      "Caps Lock",
-      "A",
-      "F",
-      "Shift",
-      "Z",
-      "V",
-      "`",
-      "Right",
-      "6",
-      "8",
-      "-",
-      "Y",
-      "I",
-      "Backslash",
-      "H",
-      "K",
-      "'",
-      "N",
-      ",",
-      "Right Shift",
-      "Down",
       "Ctrl",
-      "Backspace",
+      "Alt",
+      "Home",
       "End",
+      "Win",
       "Right Ctrl",
       "PgUp",
-      "PgDn",
-      "Enter",
-      "Space"
+      "PgDn"
      ],
      "madeUpLegends": [
       "F6",
       "F7",
-      "F8",
       "F9",
-      "F10",
-      "(blank)",
-      "3",
-      "4",
       "5",
-      "6",
-      "7",
-      "-",
-      "R",
-      "T",
-      "Y",
-      "U",
-      "\\",
-      "Caps",
-      "F",
-      "G",
-      "H",
-      "J",
-      "'",
-      "Shift",
-      "V",
-      "B",
-      "N",
-      "M",
-      "Shift",
-      "←",
-      "→",
-      "↑",
       "Alt",
       "Win",
-      "Home",
-      "PgUp",
+      "Ctrl",
+      "Bksp",
+      "Del",
       "End",
       "PgDn",
-      "Enter",
       "(blank)"
      ],
-     "e2e": 0.4661,
+     "e2e": 0.6685,
      "modelIoU": 0.9237
     },
     "free": {
      "refKeys": 86,
-     "chainKeys": 61,
-     "matched": 60,
-     "recall": 0.6977,
-     "precision": 0.9836,
-     "f1": 0.8163,
-     "madeUp": 1,
-     "sizeRight": 0.0,
-     "sizeRightOfRef": 0.0,
+     "chainKeys": 81,
+     "matched": 77,
+     "recall": 0.8953,
+     "precision": 0.9506,
+     "f1": 0.9222,
+     "madeUp": 4,
+     "sizeRight": 0.1558,
+     "sizeRightOfRef": 0.1395,
      "sizeErrU": [
-      0.203,
-      0.1942
+      0.1847,
+      0.1506
      ],
      "legends": {
       "main words": [
-       4,
+       7,
        33
       ],
       "main characters": [
-       41,
+       49,
        53
       ],
       "shift characters": [
-       15,
+       19,
        22
       ]
      },
-     "legendRight": 0.5556,
-     "legendsInvented": 8,
-     "legendsPrinted": 68,
-     "inventedShare": 0.1176,
-     "capColourErr": 0.0505,
+     "legendRight": 0.6944,
+     "legendsInvented": 14,
+     "legendsPrinted": 89,
+     "inventedShare": 0.1573,
+     "capColourErr": 0.044,
      "missedLabels": [
       "Esc",
-      "F1",
-      "F2",
-      "F3",
       "F4",
-      "F5",
-      "F6",
       "F7",
-      "F8",
       "F9",
-      "F10",
-      "F11",
-      "F12",
-      "ScrLk",
-      "Pause",
-      "Keypad",
       "Program",
       "=",
-      "1",
       "5",
-      "T",
-      "Right",
-      "Backslash",
       "Backspace",
-      "Home",
-      "Enter"
+      "Home"
      ],
      "madeUpLegends": [
-      "(blank)"
+      "F6",
+      "F8",
+      "5",
+      "Ctrl"
      ],
-     "e2e": 0.5739,
-     "modelIoU": 0.9237
+     "e2e": 0.5767,
+     "modelIoU": 0.5508
     },
     "auto": {
      "refKeys": 86,
-     "chainKeys": 61,
-     "matched": 60,
-     "recall": 0.6977,
-     "precision": 0.9836,
-     "f1": 0.8163,
-     "madeUp": 1,
-     "sizeRight": 0.0,
-     "sizeRightOfRef": 0.0,
+     "chainKeys": 81,
+     "matched": 77,
+     "recall": 0.8953,
+     "precision": 0.9506,
+     "f1": 0.9222,
+     "madeUp": 4,
+     "sizeRight": 0.1558,
+     "sizeRightOfRef": 0.1395,
      "sizeErrU": [
-      0.203,
-      0.1942
+      0.1847,
+      0.1506
      ],
      "legends": {
       "main words": [
-       4,
+       7,
        33
       ],
       "main characters": [
-       41,
+       49,
        53
       ],
       "shift characters": [
-       15,
+       19,
        22
       ]
      },
-     "legendRight": 0.5556,
-     "legendsInvented": 8,
-     "legendsPrinted": 68,
-     "inventedShare": 0.1176,
-     "capColourErr": 0.0505,
+     "legendRight": 0.6944,
+     "legendsInvented": 14,
+     "legendsPrinted": 89,
+     "inventedShare": 0.1573,
+     "capColourErr": 0.044,
      "missedLabels": [
       "Esc",
-      "F1",
-      "F2",
-      "F3",
       "F4",
-      "F5",
-      "F6",
       "F7",
-      "F8",
       "F9",
-      "F10",
-      "F11",
-      "F12",
-      "ScrLk",
-      "Pause",
-      "Keypad",
       "Program",
       "=",
-      "1",
       "5",
-      "T",
-      "Right",
-      "Backslash",
       "Backspace",
-      "Home",
-      "Enter"
+      "Home"
      ],
      "madeUpLegends": [
-      "(blank)"
+      "F6",
+      "F8",
+      "5",
+      "Ctrl"
      ],
-     "e2e": 0.5739,
-     "modelIoU": 0.9237
+     "e2e": 0.5767,
+     "modelIoU": 0.5508
     }
    },
    "corners": {
@@ -26036,11 +25850,16 @@
    },
    "secondPass": {
     "fit": true,
-    "share": 0.4651,
-    "keysOnMarks": 0.5349,
-    "marksOnKeys": 0.5269,
-    "agreement": 0.5309,
-    "marks": 93
+    "share": 0.8488,
+    "keysOnMarks": 0.8488,
+    "marksOnKeys": 0.8065,
+    "agreement": 0.8276,
+    "marks": 93,
+    "halves": {
+     "one": 0.5309,
+     "halves": 0.8276,
+     "kept": true
+    }
    },
    "caseGrown": {
     "bezelMm": {
@@ -26054,39 +25873,43 @@
      0.81
     ],
     "share": [
-     0.4651,
-     1.0
+     0.8488,
+     0.6977
     ],
     "agreement": [
-     0.5309,
-     0.507
+     0.8276,
+     0.7573
     ],
     "kept": false
    },
    "keysRead": 86,
    "free": {
     "found": 61,
-    "matched": 35,
-    "kept": 0,
-    "new": 26,
-    "keys": 61,
+    "matched": 54,
+    "kept": 20,
+    "new": 7,
+    "keys": 81,
     "layoutFrom": "fitCentre",
-    "foundShare": 0.5738,
-    "layoutShare": 0.407,
+    "foundShare": 0.8852,
+    "layoutShare": 0.6279,
     "pitchMm": [
      13.41,
      15.55
     ],
     "shiftMm": [
-     0.0,
-     0.0
+     -1.44,
+     -31.44
     ],
     "library": false,
     "legends": {
-     "read": 38,
-     "kept": 10,
+     "read": 4,
+     "kept": 12,
      "dropped": 0
     },
+    "bodies": [
+     39,
+     42
+    ],
     "frame": "step 1",
     "frames": [
      {
@@ -26112,7 +25935,7 @@
      187.4
     ]
    },
-   "readCapColourErr": 0.0743
+   "readCapColourErr": 0.0733
   },
   {
    "id": "leopold-fc660c-top",
@@ -26284,10 +26107,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9848,
-     "sizeRightOfRef": 0.9848,
+     "sizeRight": 0.9697,
+     "sizeRightOfRef": 0.9697,
      "sizeErrU": [
-      0.0038,
+      0.0076,
       0.0
      ],
      "legends": {
@@ -26311,7 +26134,7 @@
      "capColourErr": 0.0388,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.962,
+     "e2e": 0.9582,
      "modelIoU": 0.9455
     },
     "auto": {
@@ -26403,6 +26226,7 @@
      "kept": 9,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -26460,7 +26284,7 @@
     "standard": "none"
    },
    "focalFound": true,
-   "modelIoU": 0.1028,
+   "modelIoU": 0.1026,
    "quadIoU": 0.5119,
    "placings": {
     "camera": {
@@ -26615,8 +26439,8 @@
       "AltGr",
       "Win"
      ],
-     "e2e": 0.0257,
-     "modelIoU": 0.1028
+     "e2e": 0.0256,
+     "modelIoU": 0.1026
     },
     "fit": {
      "refKeys": 58,
@@ -26772,7 +26596,7 @@
       "Win"
      ],
      "e2e": 0.0342,
-     "modelIoU": 0.1028,
+     "modelIoU": 0.1026,
      "layoutLegends": {
       "legendRight": 0.0,
       "legendsInvented": 2,
@@ -26934,7 +26758,7 @@
       "Win"
      ],
      "e2e": 0.0342,
-     "modelIoU": 0.1028
+     "modelIoU": 0.1026
     },
     "free": {
      "refKeys": 58,
@@ -26944,15 +26768,15 @@
      "precision": 1.0,
      "f1": 0.9913,
      "madeUp": 0,
-     "sizeRight": 0.9298,
-     "sizeRightOfRef": 0.9138,
+     "sizeRight": 0.9123,
+     "sizeRightOfRef": 0.8966,
      "sizeErrU": [
-      0.0088,
-      0.0219
+      0.0132,
+      0.0132
      ],
      "legends": {
       "main words": [
-       3,
+       2,
        7
       ],
       "main characters": [
@@ -26964,17 +26788,17 @@
        18
       ]
      },
-     "legendRight": 0.7867,
-     "legendsInvented": 2,
-     "legendsPrinted": 61,
-     "inventedShare": 0.0328,
-     "capColourErr": 0.0885,
+     "legendRight": 0.7733,
+     "legendsInvented": 12,
+     "legendsPrinted": 70,
+     "inventedShare": 0.1714,
+     "capColourErr": 0.0754,
      "missedLabels": [
       "LBRC"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8145,
-     "modelIoU": 0.5662
+     "e2e": 0.8713,
+     "modelIoU": 0.824
     },
     "auto": {
      "refKeys": 58,
@@ -26984,15 +26808,15 @@
      "precision": 1.0,
      "f1": 0.9913,
      "madeUp": 0,
-     "sizeRight": 0.9298,
-     "sizeRightOfRef": 0.9138,
+     "sizeRight": 0.9123,
+     "sizeRightOfRef": 0.8966,
      "sizeErrU": [
-      0.0088,
-      0.0219
+      0.0132,
+      0.0132
      ],
      "legends": {
       "main words": [
-       3,
+       2,
        7
       ],
       "main characters": [
@@ -27004,17 +26828,17 @@
        18
       ]
      },
-     "legendRight": 0.7867,
-     "legendsInvented": 2,
-     "legendsPrinted": 61,
-     "inventedShare": 0.0328,
-     "capColourErr": 0.0885,
+     "legendRight": 0.7733,
+     "legendsInvented": 12,
+     "legendsPrinted": 70,
+     "inventedShare": 0.1714,
+     "capColourErr": 0.0754,
      "missedLabels": [
       "LBRC"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8145,
-     "modelIoU": 0.5662
+     "e2e": 0.8713,
+     "modelIoU": 0.824
     }
    },
    "corners": {
@@ -27027,7 +26851,7 @@
      "holds": false
     },
     "peakMass": [
-     0.8912,
+     0.8913,
      0.986,
      0.9971,
      0.8109
@@ -27043,7 +26867,7 @@
    },
    "caseGrown": {
     "bezelMm": {
-     "left": 230.8,
+     "left": 230.9,
      "top": 8.0,
      "right": 8.0,
      "bottom": 40.7
@@ -27065,35 +26889,39 @@
    "keysRead": 60,
    "free": {
     "found": 57,
-    "matched": 1,
+    "matched": 57,
     "kept": 0,
-    "new": 56,
+    "new": 0,
     "keys": 57,
     "layoutFrom": "refitCentre",
-    "foundShare": 0.0175,
-    "layoutShare": 0.0167,
+    "foundShare": 1.0,
+    "layoutShare": 0.95,
     "pitchMm": [
      19.53,
      15.26
     ],
     "shiftMm": [
-     0.0,
-     -0.0
+     -3.48,
+     -0.69
     ],
     "library": false,
     "legends": {
-     "read": 60,
-     "kept": 1,
+     "read": 1,
+     "kept": 14,
      "dropped": 0
     },
+    "bodies": [
+     28,
+     29
+    ],
     "frame": "keys",
     "frames": [
      {
       "name": "step 1",
       "share": 0.6667,
       "pitch": [
-       21.98,
-       21.98
+       22.01,
+       22.01
       ],
       "spread": 0.0,
       "guard": {
@@ -27146,13 +26974,14 @@
       "spread": 0.0735
      }
     ],
+    "libraryWhy": "the corners failed the mask check",
     "offCase": 0,
     "caseMm": [
      374.9,
      147.0
     ]
    },
-   "readCapColourErr": 0.6183
+   "readCapColourErr": 0.6065
   },
   {
    "id": "lisa-2-museum",
@@ -27423,130 +27252,158 @@
     "free": {
      "refKeys": 76,
      "chainKeys": 53,
-     "matched": 46,
-     "recall": 0.6053,
-     "precision": 0.8679,
-     "f1": 0.7132,
-     "madeUp": 7,
-     "sizeRight": 0.2391,
-     "sizeRightOfRef": 0.1447,
+     "matched": 39,
+     "recall": 0.5132,
+     "precision": 0.7358,
+     "f1": 0.6047,
+     "madeUp": 14,
+     "sizeRight": 0.5641,
+     "sizeRightOfRef": 0.2895,
      "sizeErrU": [
-      0.1793,
-      0.1087
+      0.0705,
+      0.0513
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 49,
-     "legendsPrinted": 49,
+     "legendsInvented": 40,
+     "legendsPrinted": 40,
      "inventedShare": 1.0,
-     "capColourErr": 0.1933,
+     "capColourErr": 0.1931,
      "missedLabels": [
       "2",
+      "6",
+      "9",
       "-",
       "=",
       "Backspace",
-      "]",
+      "E",
+      "T",
+      "Y",
+      "U",
+      "[",
       "\\",
       "Caps Lock",
       "S",
       "D",
+      "F",
+      "G",
+      "H",
       "J",
+      "K",
       "L",
       ";",
-      "'",
       "Return",
       "Shift",
       "C",
-      "V",
-      "B",
-      "N",
-      "M",
       ",",
       "/",
       "Right Shift",
       "Space",
+      "Enter",
       "Right Option",
       "Pad Clear",
       "Pad a",
       "Pad b",
-      "Pad e",
-      "Pad 2"
+      "Pad 5",
+      "Pad 6",
+      "Pad e"
      ],
      "madeUpLegends": [
+      "7",
+      "6",
+      "I",
+      "U",
+      "Y",
+      "T",
       "(blank)",
-      "O",
       "(blank)",
-      "K",
-      "J",
-      ";",
-      "(blank)"
+      "E",
+      "L",
+      "F",
+      "(blank)",
+      "/",
+      "⟵"
      ],
-     "e2e": 0.6226,
-     "modelIoU": 0.9194
+     "e2e": 0.568,
+     "modelIoU": 0.7731
     },
     "auto": {
      "refKeys": 76,
      "chainKeys": 53,
-     "matched": 46,
-     "recall": 0.6053,
-     "precision": 0.8679,
-     "f1": 0.7132,
-     "madeUp": 7,
-     "sizeRight": 0.2391,
-     "sizeRightOfRef": 0.1447,
+     "matched": 39,
+     "recall": 0.5132,
+     "precision": 0.7358,
+     "f1": 0.6047,
+     "madeUp": 14,
+     "sizeRight": 0.5641,
+     "sizeRightOfRef": 0.2895,
      "sizeErrU": [
-      0.1793,
-      0.1087
+      0.0705,
+      0.0513
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 49,
-     "legendsPrinted": 49,
+     "legendsInvented": 40,
+     "legendsPrinted": 40,
      "inventedShare": 1.0,
-     "capColourErr": 0.1933,
+     "capColourErr": 0.1931,
      "missedLabels": [
       "2",
+      "6",
+      "9",
       "-",
       "=",
       "Backspace",
-      "]",
+      "E",
+      "T",
+      "Y",
+      "U",
+      "[",
       "\\",
       "Caps Lock",
       "S",
       "D",
+      "F",
+      "G",
+      "H",
       "J",
+      "K",
       "L",
       ";",
-      "'",
       "Return",
       "Shift",
       "C",
-      "V",
-      "B",
-      "N",
-      "M",
       ",",
       "/",
       "Right Shift",
       "Space",
+      "Enter",
       "Right Option",
       "Pad Clear",
       "Pad a",
       "Pad b",
-      "Pad e",
-      "Pad 2"
+      "Pad 5",
+      "Pad 6",
+      "Pad e"
      ],
      "madeUpLegends": [
+      "7",
+      "6",
+      "I",
+      "U",
+      "Y",
+      "T",
       "(blank)",
-      "O",
       "(blank)",
-      "K",
-      "J",
-      ";",
-      "(blank)"
+      "E",
+      "L",
+      "F",
+      "(blank)",
+      "/",
+      "⟵"
      ],
-     "e2e": 0.6226,
-     "modelIoU": 0.9194
+     "e2e": 0.568,
+     "modelIoU": 0.7731
     }
    },
    "corners": {
@@ -27609,8 +27466,8 @@
      14.94
     ],
     "shiftMm": [
-     0.0,
-     0.0
+     -2.31,
+     -9.31
     ],
     "library": false,
     "legends": {
@@ -27618,6 +27475,10 @@
      "kept": 48,
      "dropped": 0
     },
+    "bodies": [
+     40,
+     13
+    ],
     "frame": "step 1",
     "frames": [
      {
@@ -27643,7 +27504,7 @@
      111.2
     ]
    },
-   "readCapColourErr": 0.1899
+   "readCapColourErr": 0.1894
   },
   {
    "id": "lofree-flow-windowscentral",
@@ -27812,10 +27673,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9881,
-     "sizeRightOfRef": 0.9881,
+     "sizeRight": 1.0,
+     "sizeRightOfRef": 1.0,
      "sizeErrU": [
-      0.003,
+      0.0,
       0.0
      ],
      "legends": {
@@ -27839,7 +27700,7 @@
      "capColourErr": 0.0719,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9291,
+     "e2e": 0.932,
      "modelIoU": 0.9781
     },
     "auto": {
@@ -27930,6 +27791,7 @@
      "kept": 24,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -28243,11 +28105,11 @@
      "precision": 0.945,
      "f1": 0.945,
      "madeUp": 6,
-     "sizeRight": 0.767,
-     "sizeRightOfRef": 0.7248,
+     "sizeRight": 0.7184,
+     "sizeRightOfRef": 0.6789,
      "sizeErrU": [
-      0.0583,
-      0.0194
+      0.0752,
+      0.0049
      ],
      "legends": {
       "main words": [
@@ -28284,8 +28146,8 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7706,
-     "modelIoU": 0.6513
+     "e2e": 0.7591,
+     "modelIoU": 0.6512
     },
     "auto": {
      "refKeys": 109,
@@ -28295,11 +28157,11 @@
      "precision": 0.945,
      "f1": 0.945,
      "madeUp": 6,
-     "sizeRight": 0.767,
-     "sizeRightOfRef": 0.7248,
+     "sizeRight": 0.7184,
+     "sizeRightOfRef": 0.6789,
      "sizeErrU": [
-      0.0583,
-      0.0194
+      0.0752,
+      0.0049
      ],
      "legends": {
       "main words": [
@@ -28336,8 +28198,8 @@
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.7706,
-     "modelIoU": 0.6513
+     "e2e": 0.7591,
+     "modelIoU": 0.6512
     }
    },
    "corners": {
@@ -28387,6 +28249,7 @@
      "kept": 29,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -28694,6 +28557,7 @@
      "kept": 27,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -28981,11 +28845,11 @@
      "precision": 0.9244,
      "f1": 0.9607,
      "madeUp": 9,
-     "sizeRight": 0.9364,
-     "sizeRightOfRef": 0.9364,
+     "sizeRight": 0.9727,
+     "sizeRightOfRef": 0.9727,
      "sizeErrU": [
-      0.0068,
-      0.0182
+      0.0045,
+      0.0091
      ],
      "legends": {
       "main words": [
@@ -29018,8 +28882,8 @@
       "(blank)",
       "←"
      ],
-     "e2e": 0.8742,
-     "modelIoU": 0.9104
+     "e2e": 0.8833,
+     "modelIoU": 0.9105
     },
     "auto": {
      "refKeys": 110,
@@ -29029,11 +28893,11 @@
      "precision": 0.9244,
      "f1": 0.9607,
      "madeUp": 9,
-     "sizeRight": 0.9364,
-     "sizeRightOfRef": 0.9364,
+     "sizeRight": 0.9727,
+     "sizeRightOfRef": 0.9727,
      "sizeErrU": [
-      0.0068,
-      0.0182
+      0.0045,
+      0.0091
      ],
      "legends": {
       "main words": [
@@ -29066,8 +28930,8 @@
       "(blank)",
       "←"
      ],
-     "e2e": 0.8742,
-     "modelIoU": 0.9104
+     "e2e": 0.8833,
+     "modelIoU": 0.9105
     }
    },
    "corners": {
@@ -29117,6 +28981,7 @@
      "kept": 25,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -29174,7 +29039,7 @@
     "standard": "iso"
    },
    "focalFound": true,
-   "modelIoU": 0.9431,
+   "modelIoU": 0.943,
    "quadIoU": 0.9803,
    "placings": {
     "camera": {
@@ -29221,7 +29086,7 @@
       "Pause"
      ],
      "e2e": 0.9542,
-     "modelIoU": 0.9431
+     "modelIoU": 0.943
     },
     "fit": {
      "refKeys": 85,
@@ -29267,7 +29132,7 @@
       "Pause"
      ],
      "e2e": 0.9542,
-     "modelIoU": 0.9431,
+     "modelIoU": 0.943,
      "layoutLegends": {
       "legendRight": 0.8738,
       "legendsInvented": 8,
@@ -29319,7 +29184,7 @@
       "Pause"
      ],
      "e2e": 0.9542,
-     "modelIoU": 0.9431
+     "modelIoU": 0.943
     },
     "free": {
      "refKeys": 85,
@@ -29329,10 +29194,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.9765,
-     "sizeRightOfRef": 0.9765,
+     "sizeRight": 0.9882,
+     "sizeRightOfRef": 0.9882,
      "sizeErrU": [
-      0.0029,
+      0.0,
       0.0118
      ],
      "legends": {
@@ -29360,8 +29225,8 @@
      "capColourErr": 0.1596,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9556,
-     "modelIoU": 0.9431
+     "e2e": 0.9585,
+     "modelIoU": 0.943
     },
     "auto": {
      "refKeys": 85,
@@ -29407,7 +29272,7 @@
       "Pause"
      ],
      "e2e": 0.9542,
-     "modelIoU": 0.9431
+     "modelIoU": 0.943
     }
    },
    "corners": {
@@ -29445,7 +29310,7 @@
     "layoutShare": 0.9659,
     "pitchMm": [
      19.91,
-     20.0
+     19.99
     ],
     "shiftMm": [
      0.0,
@@ -29457,6 +29322,7 @@
      "kept": 14,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -29464,9 +29330,9 @@
       "share": 1.0,
       "pitch": [
        19.91,
-       20.0
+       19.99
       ],
-      "spread": 0.0626,
+      "spread": 0.0625,
       "guard": {
        "convex": true,
        "outside": 0.002,
@@ -29482,7 +29348,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.0744
+   "readCapColourErr": 0.0754
   },
   {
    "id": "logitech-mx-keys-top",
@@ -29968,6 +29834,7 @@
      "kept": 15,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -30302,6 +30169,7 @@
      "kept": 30,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -30327,7 +30195,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.0586
+   "readCapColourErr": 0.0585
   },
   {
    "id": "lotus-58-oppi",
@@ -30617,8 +30485,8 @@
       "RBIG"
      ],
      "madeUpLegends": [],
-     "e2e": 0.851,
-     "modelIoU": 0.6533
+     "e2e": 0.8739,
+     "modelIoU": 0.7449
     },
     "auto": {
      "refKeys": 58,
@@ -30650,8 +30518,8 @@
       "RBIG"
      ],
      "madeUpLegends": [],
-     "e2e": 0.851,
-     "modelIoU": 0.6533
+     "e2e": 0.8739,
+     "modelIoU": 0.7449
     }
    },
    "corners": {
@@ -30714,8 +30582,8 @@
      19.48
     ],
     "shiftMm": [
-     0.0,
-     -0.0
+     -5.1,
+     -3.16
     ],
     "library": false,
     "legends": {
@@ -30723,6 +30591,10 @@
      "kept": 28,
      "dropped": 0
     },
+    "bodies": [
+     26,
+     25
+    ],
     "frame": "keys",
     "frames": [
      {
@@ -31235,6 +31107,7 @@
      "kept": 10,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -31567,11 +31440,11 @@
      "precision": 0.963,
      "f1": 0.7879,
      "madeUp": 2,
-     "sizeRight": 0.6346,
-     "sizeRightOfRef": 0.4231,
+     "sizeRight": 0.9038,
+     "sizeRightOfRef": 0.6026,
      "sizeErrU": [
-      0.0907,
-      0.025
+      0.0378,
+      0.0135
      ],
      "legends": {
       "main words": [
@@ -31624,8 +31497,8 @@
       "Enter ↵",
       "⊞"
      ],
-     "e2e": 0.6533,
-     "modelIoU": 0.7253
+     "e2e": 0.6973,
+     "modelIoU": 0.7215
     },
     "auto": {
      "refKeys": 78,
@@ -31761,6 +31634,7 @@
      "kept": 10,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -31960,9 +31834,9 @@
       ]
      },
      "legendRight": 0.6429,
-     "legendsInvented": 11,
+     "legendsInvented": 10,
      "legendsPrinted": 84,
-     "inventedShare": 0.131,
+     "inventedShare": 0.119,
      "capColourErr": 0.1186,
      "missedLabels": [
       "Esc",
@@ -31979,11 +31853,11 @@
       "Left"
      ],
      "madeUpLegends": [
-      "F4",
+      "F3",
       "3",
       "W",
       "caps lock",
-      "S",
+      "A",
       "shift",
       "shift",
       "⌥",
@@ -31993,72 +31867,68 @@
      "e2e": 0.7202,
      "modelIoU": 0.7147,
      "layoutLegends": {
-      "legendRight": 0.5714,
-      "legendsInvented": 18,
+      "legendRight": 0.5816,
+      "legendsInvented": 16,
       "legendsPrinted": 84,
-      "inventedShare": 0.2143
+      "inventedShare": 0.1905
      }
     },
     "aligned": {
      "refKeys": 80,
      "chainKeys": 78,
-     "matched": 68,
-     "recall": 0.85,
-     "precision": 0.8718,
-     "f1": 0.8608,
-     "madeUp": 10,
-     "sizeRight": 0.7794,
-     "sizeRightOfRef": 0.6625,
+     "matched": 70,
+     "recall": 0.875,
+     "precision": 0.8974,
+     "f1": 0.8861,
+     "madeUp": 8,
+     "sizeRight": 0.8143,
+     "sizeRightOfRef": 0.7125,
      "sizeErrU": [
-      0.0205,
-      0.0934
+      0.0056,
+      0.085
      ],
      "legends": {
       "main words": [
-       2,
+       8,
        13
       ],
       "main characters": [
-       42,
+       40,
        64
       ],
       "shift characters": [
-       19,
+       14,
        21
       ]
      },
-     "legendRight": 0.6429,
-     "legendsInvented": 11,
-     "legendsPrinted": 84,
-     "inventedShare": 0.131,
-     "capColourErr": 0.1186,
+     "legendRight": 0.6327,
+     "legendsInvented": 14,
+     "legendsPrinted": 85,
+     "inventedShare": 0.1647,
+     "capColourErr": 0.1188,
      "missedLabels": [
-      "Esc",
+      "F1",
+      "F3",
+      "F5",
       "`",
-      "Tab",
-      "Caps Lock",
-      "A",
-      "Shift",
-      "Right Shift",
-      "Fn",
+      "1",
+      "3",
+      "4",
+      "5",
       "Blank Left",
-      "Up",
-      "Blank Right",
-      "Left"
+      "Right"
      ],
      "madeUpLegends": [
+      "esc",
+      "F1",
+      "F2",
+      "F3",
       "F4",
-      "3",
-      "W",
-      "caps lock",
-      "S",
-      "shift",
-      "shift",
-      "⌥",
-      "▼",
-      "▶"
+      "F5",
+      "`",
+      "4"
      ],
-     "e2e": 0.7202,
+     "e2e": 0.7365,
      "modelIoU": 0.7147
     },
     "free": {
@@ -32073,7 +31943,7 @@
      "sizeRightOfRef": 0.675,
      "sizeErrU": [
       0.0412,
-      0.0854
+      0.0785
      ],
      "legends": {
       "main words": [
@@ -32120,7 +31990,7 @@
      "sizeRightOfRef": 0.675,
      "sizeErrU": [
       0.0412,
-      0.0854
+      0.0785
      ],
      "legends": {
       "main words": [
@@ -32221,10 +32091,11 @@
     ],
     "library": false,
     "legends": {
-     "read": 10,
+     "read": 9,
      "kept": 20,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "keys",
     "frames": [
      {
@@ -32292,7 +32163,7 @@
      128.7
     ]
    },
-   "readCapColourErr": 0.072
+   "readCapColourErr": 0.0738
   },
   {
    "id": "macbook-white-2006",
@@ -32531,11 +32402,11 @@
      "precision": 1.0,
      "f1": 0.2472,
      "madeUp": 0,
-     "sizeRight": 0.5455,
-     "sizeRightOfRef": 0.0769,
+     "sizeRight": 1.0,
+     "sizeRightOfRef": 0.141,
      "sizeErrU": [
       0.0,
-      0.1136
+      0.0
      ],
      "legends": {
       "main words": [
@@ -32626,8 +32497,8 @@
       "Up"
      ],
      "madeUpLegends": [],
-     "e2e": 0.3341,
-     "modelIoU": 0.8509
+     "e2e": 0.3504,
+     "modelIoU": 0.8521
     },
     "auto": {
      "refKeys": 78,
@@ -32741,6 +32612,7 @@
      "kept": 0,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -32766,7 +32638,7 @@
      268.7
     ]
    },
-   "readCapColourErr": 0.1041
+   "readCapColourErr": 0.104
   },
   {
    "id": "macintosh-plus-keyboard",
@@ -33208,6 +33080,7 @@
      "kept": 25,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -33543,7 +33416,7 @@
      "sizeRightOfRef": 0.3788,
      "sizeErrU": [
       0.0588,
-      0.0294
+      0.0221
      ],
      "legends": {
       "main characters": [
@@ -33599,8 +33472,8 @@
       "Right"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5631,
-     "modelIoU": 0.7982
+     "e2e": 0.47,
+     "modelIoU": 0.4257
     },
     "auto": {
      "refKeys": 66,
@@ -33732,8 +33605,8 @@
      22.49
     ],
     "shiftMm": [
-     0.0,
-     0.0
+     -1.82,
+     -55.94
     ],
     "library": true,
     "legends": {
@@ -33741,6 +33614,10 @@
      "kept": 5,
      "dropped": 0
     },
+    "bodies": [
+     27,
+     7
+    ],
     "frame": "step 1",
     "frames": [
      {
@@ -34045,6 +33922,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -34359,6 +34237,7 @@
      "kept": 3,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -34686,6 +34565,7 @@
      "kept": 14,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -34711,7 +34591,7 @@
      130.3
     ]
    },
-   "readCapColourErr": 0.384
+   "readCapColourErr": 0.3843
   },
   {
    "id": "meletrix-zoom98-kfa",
@@ -35027,11 +34907,11 @@
      "precision": 0.9904,
      "f1": 0.9952,
      "madeUp": 1,
-     "sizeRight": 0.9709,
-     "sizeRightOfRef": 0.9709,
+     "sizeRight": 0.9903,
+     "sizeRightOfRef": 0.9903,
      "sizeErrU": [
       0.0024,
-      0.0049
+      0.0
      ],
      "legends": {
       "main words": [
@@ -35056,7 +34936,7 @@
      "madeUpLegends": [
       "ScrLk"
      ],
-     "e2e": 0.9465,
+     "e2e": 0.9513,
      "modelIoU": 0.893
     },
     "auto": {
@@ -35067,11 +34947,11 @@
      "precision": 0.9904,
      "f1": 0.9952,
      "madeUp": 1,
-     "sizeRight": 0.9709,
-     "sizeRightOfRef": 0.9709,
+     "sizeRight": 0.9903,
+     "sizeRightOfRef": 0.9903,
      "sizeErrU": [
       0.0024,
-      0.0049
+      0.0
      ],
      "legends": {
       "main words": [
@@ -35096,7 +34976,7 @@
      "madeUpLegends": [
       "ScrLk"
      ],
-     "e2e": 0.9465,
+     "e2e": 0.9513,
      "modelIoU": 0.893
     }
    },
@@ -35147,6 +35027,7 @@
      "kept": 3,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -35506,6 +35387,7 @@
      "kept": 1,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -35531,7 +35413,7 @@
      130.3
     ]
    },
-   "readCapColourErr": 0.0987
+   "readCapColourErr": 0.0986
   },
   {
    "id": "monsgeek-m1-hlplanet",
@@ -35670,10 +35552,10 @@
      "precision": 0.988,
      "f1": 0.9939,
      "madeUp": 1,
-     "sizeRight": 1.0,
-     "sizeRightOfRef": 1.0,
+     "sizeRight": 0.9878,
+     "sizeRightOfRef": 0.9878,
      "sizeErrU": [
-      0.0,
+      0.003,
       0.0
      ],
      "legends": {},
@@ -35686,7 +35568,7 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9881,
+     "e2e": 0.985,
      "modelIoU": 0.9646
     },
     "auto": {
@@ -35697,10 +35579,10 @@
      "precision": 0.988,
      "f1": 0.9939,
      "madeUp": 1,
-     "sizeRight": 1.0,
-     "sizeRightOfRef": 1.0,
+     "sizeRight": 0.9878,
+     "sizeRightOfRef": 0.9878,
      "sizeErrU": [
-      0.0,
+      0.003,
       0.0
      ],
      "legends": {},
@@ -35713,7 +35595,7 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.9881,
+     "e2e": 0.985,
      "modelIoU": 0.9646
     }
    },
@@ -35764,6 +35646,7 @@
      "kept": 94,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -36076,6 +35959,7 @@
      "kept": 17,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -36282,10 +36166,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.8173,
-     "sizeRightOfRef": 0.8173,
+     "sizeRight": 0.7981,
+     "sizeRightOfRef": 0.7981,
      "sizeErrU": [
-      0.0048,
+      0.0096,
       0.0481
      ],
      "legends": {
@@ -36309,7 +36193,7 @@
      "capColourErr": 0.0848,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9226,
+     "e2e": 0.9178,
      "modelIoU": 0.9592
     },
     "auto": {
@@ -36402,6 +36286,7 @@
      "kept": 17,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -36719,6 +36604,7 @@
      "kept": 15,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -37030,11 +36916,11 @@
      "precision": 0.9839,
      "f1": 0.976,
      "madeUp": 1,
-     "sizeRight": 0.6721,
-     "sizeRightOfRef": 0.6508,
+     "sizeRight": 0.6557,
+     "sizeRightOfRef": 0.6349,
      "sizeErrU": [
-      0.127,
-      0.0041
+      0.1311,
+      0.0
      ],
      "legends": {
       "main characters": [
@@ -37062,8 +36948,8 @@
      "madeUpLegends": [
       "\\"
      ],
-     "e2e": 0.7858,
-     "modelIoU": 0.7575
+     "e2e": 0.7819,
+     "modelIoU": 0.7577
     },
     "auto": {
      "refKeys": 63,
@@ -37177,9 +37063,10 @@
     "library": true,
     "legends": {
      "read": 10,
-     "kept": 4,
+     "kept": 3,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -37484,6 +37371,7 @@
      "kept": 28,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -37816,6 +37704,7 @@
      "kept": 3,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -38144,6 +38033,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -38552,6 +38442,7 @@
      "kept": 9,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -38858,6 +38749,7 @@
      "kept": 48,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -39046,11 +38938,11 @@
      "precision": 1.0,
      "f1": 0.9252,
      "madeUp": 0,
-     "sizeRight": 0.7353,
-     "sizeRightOfRef": 0.6329,
+     "sizeRight": 0.7206,
+     "sizeRightOfRef": 0.6203,
      "sizeErrU": [
-      0.0418,
-      0.1029
+      0.0386,
+      0.0993
      ],
      "legends": {
       "main words": [
@@ -39085,7 +38977,7 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8292,
+     "e2e": 0.826,
      "modelIoU": 0.9357
     },
     "auto": {
@@ -39165,7 +39057,7 @@
      18.68
     ],
     "shiftMm": [
-     0.0,
+     -0.0,
      0.0
     ],
     "library": true,
@@ -39174,6 +39066,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -39519,11 +39412,11 @@
      "precision": 0.9906,
      "f1": 0.9767,
      "madeUp": 1,
-     "sizeRight": 0.6286,
-     "sizeRightOfRef": 0.6055,
+     "sizeRight": 0.619,
+     "sizeRightOfRef": 0.5963,
      "sizeErrU": [
-      0.0976,
-      0.0167
+      0.1,
+      0.0095
      ],
      "legends": {
       "main words": [
@@ -39549,7 +39442,7 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.7153,
+     "e2e": 0.713,
      "modelIoU": 0.6188
     },
     "auto": {
@@ -39560,11 +39453,11 @@
      "precision": 0.9906,
      "f1": 0.9767,
      "madeUp": 1,
-     "sizeRight": 0.6286,
-     "sizeRightOfRef": 0.6055,
+     "sizeRight": 0.619,
+     "sizeRightOfRef": 0.5963,
      "sizeErrU": [
-      0.0976,
-      0.0167
+      0.1,
+      0.0095
      ],
      "legends": {
       "main words": [
@@ -39590,7 +39483,7 @@
      "madeUpLegends": [
       "(blank)"
      ],
-     "e2e": 0.7153,
+     "e2e": 0.713,
      "modelIoU": 0.6188
     }
    },
@@ -39663,6 +39556,7 @@
      "kept": 50,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -39688,7 +39582,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.0404
+   "readCapColourErr": 0.0405
   },
   {
    "id": "razer-huntsman-elite-german",
@@ -39969,6 +39863,7 @@
      "kept": 33,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -40299,6 +40194,7 @@
      "kept": 29,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -40633,6 +40529,7 @@
      "kept": 37,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -40709,7 +40606,7 @@
      ],
      "legends": {
       "main characters": [
-       7,
+       6,
        49
       ],
       "main words": [
@@ -40721,10 +40618,10 @@
        17
       ]
      },
-     "legendRight": 0.125,
-     "legendsInvented": 38,
+     "legendRight": 0.1111,
+     "legendsInvented": 39,
      "legendsPrinted": 47,
-     "inventedShare": 0.8085,
+     "inventedShare": 0.8298,
      "capColourErr": 0.0401,
      "missedLabels": [
       "GRV",
@@ -40761,7 +40658,7 @@
       "R",
       "T",
       "Y",
-      "P",
+      ";",
       "Bksp",
       "G",
       "H",
@@ -40778,269 +40675,133 @@
       "(blank)",
       "Win"
      ],
-     "e2e": 0.5215,
+     "e2e": 0.518,
      "modelIoU": 0.7643
     },
     "fit": {
      "refKeys": 58,
      "chainKeys": 60,
-     "matched": 1,
-     "recall": 0.0172,
-     "precision": 0.0167,
-     "f1": 0.0169,
-     "madeUp": 59,
-     "sizeRight": 0.0,
-     "sizeRightOfRef": 0.0,
+     "matched": 52,
+     "recall": 0.8966,
+     "precision": 0.8667,
+     "f1": 0.8814,
+     "madeUp": 8,
+     "sizeRight": 0.9808,
+     "sizeRightOfRef": 0.8793,
      "sizeErrU": [
       0.0,
-      0.5
+      0.0096
      ],
      "legends": {
       "main characters": [
-       0,
+       23,
        49
       ],
       "main words": [
-       0,
+       1,
        6
       ],
       "shift characters": [
-       0,
+       17,
        17
       ]
      },
-     "legendRight": 0.0,
-     "legendsInvented": 0,
-     "legendsPrinted": 0,
-     "inventedShare": 0.0,
-     "capColourErr": 0.0562,
+     "legendRight": 0.5694,
+     "legendsInvented": 26,
+     "legendsPrinted": 67,
+     "inventedShare": 0.3881,
+     "capColourErr": 0.0908,
      "missedLabels": [
-      "GRV",
-      "ESC",
-      "LGT",
       "LUP",
-      "N1",
-      "Q",
-      "A",
-      "Z",
-      "N2",
-      "W",
-      "R",
-      "X",
-      "N3",
-      "F",
-      "S",
-      "C",
-      "N4",
-      "P",
-      "T",
-      "V",
-      "N5",
-      "G",
-      "D",
-      "B",
       "CTRL",
       "ALT",
       "CART",
       "DOWN",
-      "ENT",
-      "N6",
-      "J",
-      "H",
-      "K",
-      "N7",
-      "L",
-      "N",
-      "M",
-      "N8",
-      "U",
-      "E",
-      "COMM",
-      "N9",
-      "Y",
-      "I",
-      "DOT",
-      "N0",
-      "SCLN",
-      "O",
-      "SLSH",
-      "EQL",
-      "RLT",
-      "BSLS",
-      "RUP",
-      "FN2",
-      "FN1",
-      "CARET",
-      "BIG"
+      "ENT"
      ],
      "madeUpLegends": [
-      "`",
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "0",
-      "`",
-      "Esc",
-      "Q",
-      "W",
-      "E",
-      "R",
-      "T",
-      "Y",
-      "U",
-      "I",
-      "O",
-      "P",
-      "Bksp",
       "Tab",
       "A",
-      "S",
-      "D",
-      "F",
-      "G",
-      "H",
-      "J",
-      "K",
-      "L",
-      ";",
-      "'",
-      "Shift",
-      "Z",
       "X",
       "C",
       "V",
       "B",
       "Mute",
-      "(blank)",
-      "N",
-      "M",
-      ",",
-      ".",
-      "/",
-      "Shift",
-      "Win",
-      "Alt",
-      "Ctrl",
-      "(blank)",
-      "Enter",
-      "(blank)",
-      "Ctrl",
-      "AltGr",
-      "Win"
+      "(blank)"
      ],
-     "e2e": 0.1953,
+     "e2e": 0.7736,
      "modelIoU": 0.7643,
      "layoutLegends": {
-      "legendRight": 0.0,
-      "legendsInvented": 0,
-      "legendsPrinted": 0,
-      "inventedShare": 0.0
+      "legendRight": 0.4583,
+      "legendsInvented": 33,
+      "legendsPrinted": 66,
+      "inventedShare": 0.5
      }
     },
     "aligned": {
      "refKeys": 58,
      "chainKeys": 60,
-     "matched": 35,
-     "recall": 0.6034,
-     "precision": 0.5833,
-     "f1": 0.5932,
-     "madeUp": 25,
-     "sizeRight": 1.0,
-     "sizeRightOfRef": 0.6034,
+     "matched": 52,
+     "recall": 0.8966,
+     "precision": 0.8667,
+     "f1": 0.8814,
+     "madeUp": 8,
+     "sizeRight": 0.9808,
+     "sizeRightOfRef": 0.8793,
      "sizeErrU": [
       0.0,
-      0.0
+      0.0096
      ],
      "legends": {
       "main characters": [
-       7,
+       23,
        49
       ],
       "main words": [
-       2,
+       1,
        6
       ],
       "shift characters": [
-       0,
+       17,
        17
       ]
      },
-     "legendRight": 0.125,
-     "legendsInvented": 38,
-     "legendsPrinted": 47,
-     "inventedShare": 0.8085,
-     "capColourErr": 0.0401,
+     "legendRight": 0.5694,
+     "legendsInvented": 26,
+     "legendsPrinted": 67,
+     "inventedShare": 0.3881,
+     "capColourErr": 0.0908,
      "missedLabels": [
-      "GRV",
-      "N1",
-      "N2",
-      "N3",
-      "N4",
-      "N5",
-      "G",
-      "D",
+      "LUP",
       "CTRL",
+      "ALT",
+      "CART",
       "DOWN",
-      "ENT",
-      "N6",
-      "N7",
-      "N8",
-      "N9",
-      "Y",
-      "N0",
-      "SCLN",
-      "EQL",
-      "RLT",
-      "BSLS",
-      "RUP",
-      "BIG"
+      "ENT"
      ],
      "madeUpLegends": [
-      "`",
-      "1",
-      "3",
-      "6",
-      "W",
-      "E",
-      "R",
-      "T",
-      "Y",
-      "P",
-      "Bksp",
-      "G",
-      "H",
-      "J",
-      "K",
+      "Tab",
+      "A",
+      "X",
+      "C",
+      "V",
+      "B",
       "Mute",
-      "(blank)",
-      "N",
-      ".",
-      "Win",
-      "(blank)",
-      "Enter",
-      "(blank)",
-      "(blank)",
-      "Win"
+      "(blank)"
      ],
-     "e2e": 0.5215,
+     "e2e": 0.7736,
      "modelIoU": 0.7643
     },
     "free": {
      "refKeys": 58,
      "chainKeys": 59,
-     "matched": 56,
-     "recall": 0.9655,
-     "precision": 0.9492,
-     "f1": 0.9573,
-     "madeUp": 3,
+     "matched": 57,
+     "recall": 0.9828,
+     "precision": 0.9661,
+     "f1": 0.9744,
+     "madeUp": 2,
      "sizeRight": 1.0,
-     "sizeRightOfRef": 0.9655,
+     "sizeRightOfRef": 0.9828,
      "sizeErrU": [
       0.0,
       0.0
@@ -41063,29 +40824,27 @@
      "legendsInvented": 15,
      "legendsPrinted": 72,
      "inventedShare": 0.2083,
-     "capColourErr": 0.0479,
+     "capColourErr": 0.048,
      "missedLabels": [
-      "ENT",
-      "BIG"
+      "ENT"
      ],
      "madeUpLegends": [
       "(blank)",
-      "Enter",
-      "(blank)"
+      "Enter"
      ],
-     "e2e": 0.8583,
-     "modelIoU": 0.7187
+     "e2e": 0.8849,
+     "modelIoU": 0.7908
     },
     "auto": {
      "refKeys": 58,
      "chainKeys": 59,
-     "matched": 56,
-     "recall": 0.9655,
-     "precision": 0.9492,
-     "f1": 0.9573,
-     "madeUp": 3,
+     "matched": 57,
+     "recall": 0.9828,
+     "precision": 0.9661,
+     "f1": 0.9744,
+     "madeUp": 2,
      "sizeRight": 1.0,
-     "sizeRightOfRef": 0.9655,
+     "sizeRightOfRef": 0.9828,
      "sizeErrU": [
       0.0,
       0.0
@@ -41108,18 +40867,16 @@
      "legendsInvented": 15,
      "legendsPrinted": 72,
      "inventedShare": 0.2083,
-     "capColourErr": 0.0479,
+     "capColourErr": 0.048,
      "missedLabels": [
-      "ENT",
-      "BIG"
+      "ENT"
      ],
      "madeUpLegends": [
       "(blank)",
-      "Enter",
-      "(blank)"
+      "Enter"
      ],
-     "e2e": 0.8583,
-     "modelIoU": 0.7187
+     "e2e": 0.8849,
+     "modelIoU": 0.7908
     }
    },
    "corners": {
@@ -41140,11 +40897,16 @@
    },
    "secondPass": {
     "fit": true,
-    "share": 1.0,
-    "keysOnMarks": 1.0,
-    "marksOnKeys": 0.0161,
-    "agreement": 0.5081,
-    "marks": 62
+    "share": 0.7333,
+    "keysOnMarks": 0.7333,
+    "marksOnKeys": 0.7258,
+    "agreement": 0.7296,
+    "marks": 62,
+    "halves": {
+     "one": 0.5081,
+     "halves": 0.7296,
+     "kept": true
+    }
    },
    "free": {
     "found": 59,
@@ -41160,15 +40922,19 @@
      19.04
     ],
     "shiftMm": [
-     0.0,
-     -0.0
+     -5.46,
+     2.84
     ],
     "library": false,
     "legends": {
-     "read": 17,
+     "read": 11,
      "kept": 18,
      "dropped": 0
     },
+    "bodies": [
+     29,
+     30
+    ],
     "frame": "keys",
     "frames": [
      {
@@ -41236,7 +41002,7 @@
      122.4
     ]
    },
-   "readCapColourErr": 0.1176
+   "readCapColourErr": 0.0728
   },
   {
    "id": "steelseries-apex-7-tkl-desk",
@@ -41552,6 +41318,7 @@
      "kept": 39,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -41874,11 +41641,11 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 0.5385,
-     "sizeRightOfRef": 0.5385,
+     "sizeRight": 0.5096,
+     "sizeRightOfRef": 0.5096,
      "sizeErrU": [
-      0.1707,
-      0.0577
+      0.1851,
+      0.0168
      ],
      "legends": {
       "main words": [
@@ -41901,7 +41668,7 @@
      "capColourErr": 0.0345,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.7846,
+     "e2e": 0.7774,
      "modelIoU": 0.688
     },
     "auto": {
@@ -41990,6 +41757,7 @@
      "kept": 49,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -42310,6 +42078,7 @@
      "kept": 23,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -42614,6 +42383,7 @@
      "kept": 8,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -42918,6 +42688,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -43106,10 +42877,10 @@
      "precision": 1.0,
      "f1": 1.0,
      "madeUp": 0,
-     "sizeRight": 1.0,
-     "sizeRightOfRef": 1.0,
+     "sizeRight": 0.9851,
+     "sizeRightOfRef": 0.9851,
      "sizeErrU": [
-      0.0,
+      0.0037,
       0.0
      ],
      "legends": {
@@ -43133,7 +42904,7 @@
      "capColourErr": 0.1237,
      "missedLabels": [],
      "madeUpLegends": [],
-     "e2e": 0.9875,
+     "e2e": 0.9838,
      "modelIoU": 0.9732
     },
     "auto": {
@@ -43222,6 +42993,7 @@
      "kept": 5,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -43566,6 +43338,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -43951,6 +43724,7 @@
      "kept": 11,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -44249,11 +44023,11 @@
      "precision": 0.7586,
      "f1": 0.7586,
      "madeUp": 21,
-     "sizeRight": 0.8788,
-     "sizeRightOfRef": 0.6667,
+     "sizeRight": 0.9545,
+     "sizeRightOfRef": 0.7241,
      "sizeErrU": [
-      0.0265,
-      0.0038
+      0.0114,
+      0.0
      ],
      "legends": {
       "main words": [
@@ -44320,8 +44094,8 @@
       "`",
       "(blank)"
      ],
-     "e2e": 0.7199,
-     "modelIoU": 0.7815
+     "e2e": 0.7343,
+     "modelIoU": 0.7816
     },
     "auto": {
      "refKeys": 87,
@@ -44459,6 +44233,7 @@
      "kept": 105,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -44779,6 +44554,7 @@
      "kept": 7,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -45091,6 +44867,7 @@
      "kept": 5,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -45194,13 +44971,13 @@
     "fit": {
      "refKeys": 88,
      "chainKeys": 87,
-     "matched": 86,
-     "recall": 0.9773,
-     "precision": 0.9885,
-     "f1": 0.9829,
-     "madeUp": 1,
+     "matched": 87,
+     "recall": 0.9886,
+     "precision": 1.0,
+     "f1": 0.9943,
+     "madeUp": 0,
      "sizeRight": 1.0,
-     "sizeRightOfRef": 0.9773,
+     "sizeRightOfRef": 0.9886,
      "sizeErrU": [
       0.0,
       0.0
@@ -45220,24 +44997,21 @@
       ]
      },
      "legendRight": 0.9259,
-     "legendsInvented": 5,
-     "legendsPrinted": 105,
-     "inventedShare": 0.0476,
-     "capColourErr": 0.0596,
+     "legendsInvented": 6,
+     "legendsPrinted": 106,
+     "inventedShare": 0.0566,
+     "capColourErr": 0.0592,
      "missedLabels": [
-      "F1",
-      "F5"
+      "F1"
      ],
-     "madeUpLegends": [
-      "F4"
-     ],
-     "e2e": 0.9557,
+     "madeUpLegends": [],
+     "e2e": 0.9614,
      "modelIoU": 0.9367,
      "layoutLegends": {
       "legendRight": 0.7963,
-      "legendsInvented": 18,
-      "legendsPrinted": 104,
-      "inventedShare": 0.1731
+      "legendsInvented": 19,
+      "legendsPrinted": 105,
+      "inventedShare": 0.181
      }
     },
     "aligned": {
@@ -45321,13 +45095,13 @@
     "auto": {
      "refKeys": 88,
      "chainKeys": 87,
-     "matched": 86,
-     "recall": 0.9773,
-     "precision": 0.9885,
-     "f1": 0.9829,
-     "madeUp": 1,
+     "matched": 87,
+     "recall": 0.9886,
+     "precision": 1.0,
+     "f1": 0.9943,
+     "madeUp": 0,
      "sizeRight": 1.0,
-     "sizeRightOfRef": 0.9773,
+     "sizeRightOfRef": 0.9886,
      "sizeErrU": [
       0.0,
       0.0
@@ -45347,18 +45121,15 @@
       ]
      },
      "legendRight": 0.9259,
-     "legendsInvented": 5,
-     "legendsPrinted": 105,
-     "inventedShare": 0.0476,
-     "capColourErr": 0.0596,
+     "legendsInvented": 6,
+     "legendsPrinted": 106,
+     "inventedShare": 0.0566,
+     "capColourErr": 0.0592,
      "missedLabels": [
-      "F1",
-      "F5"
+      "F1"
      ],
-     "madeUpLegends": [
-      "F4"
-     ],
-     "e2e": 0.9557,
+     "madeUpLegends": [],
+     "e2e": 0.9614,
      "modelIoU": 0.9367
     }
    },
@@ -45392,7 +45163,7 @@
     "kept": 0,
     "new": 1,
     "keys": 88,
-    "layoutFrom": "centre",
+    "layoutFrom": "fitCentre",
     "foundShare": 0.9886,
     "layoutShare": 1.0,
     "pitchMm": [
@@ -45409,6 +45180,7 @@
      "kept": 4,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -45434,7 +45206,7 @@
      135.1
     ]
    },
-   "readCapColourErr": 0.1122
+   "readCapColourErr": 0.1133
   },
   {
    "id": "wooting-60he-black-mat",
@@ -45713,6 +45485,7 @@
      "kept": 26,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -46100,6 +45873,7 @@
      "kept": 20,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -46523,6 +46297,7 @@
      "kept": 30,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "step 1",
     "frames": [
      {
@@ -46849,11 +46624,11 @@
      "precision": 0.2333,
      "f1": 0.2121,
      "madeUp": 46,
-     "sizeRight": 0.6429,
-     "sizeRightOfRef": 0.125,
+     "sizeRight": 0.7857,
+     "sizeRightOfRef": 0.1528,
      "sizeErrU": [
       0.0,
-      0.1429
+      0.1071
      ],
      "legends": {
       "main characters": [
@@ -46866,10 +46641,10 @@
       ]
      },
      "legendRight": 0.0,
-     "legendsInvented": 17,
-     "legendsPrinted": 17,
+     "legendsInvented": 19,
+     "legendsPrinted": 19,
      "inventedShare": 1.0,
-     "capColourErr": 0.2258,
+     "capColourErr": 0.2167,
      "missedLabels": [
       "L00",
       "L01",
@@ -46878,12 +46653,15 @@
       "L04",
       "L10",
       "L11",
+      "L12",
       "L13",
+      "L14",
       "L20",
       "L21",
       "L22",
       "L23",
       "L24",
+      "L30",
       "L31",
       "L32",
       "L33",
@@ -46892,7 +46670,6 @@
       "L41",
       "L42",
       "L43",
-      "L44",
       "L50",
       "L51",
       "L52",
@@ -46904,27 +46681,25 @@
       "R00",
       "R01",
       "R10",
+      "R11",
       "R12",
       "R20",
       "R21",
-      "R23",
+      "R22",
       "R24",
       "R30",
-      "R33",
       "R34",
       "R40",
       "R41",
-      "R42",
       "R43",
       "R44",
+      "R50",
       "R52",
       "R53",
       "R54",
       "R60",
-      "R61",
       "R62",
       "R63",
-      "R64",
       "RRED",
       "RT1",
       "RT2",
@@ -46939,18 +46714,17 @@
       "5",
       "Play",
       "Play",
-      "0",
       "-",
+      "Q",
       "W",
       "E",
       "R",
       "T",
+      "Y",
       "U",
-      "I",
       "P",
       "[",
       "Caps",
-      "S",
       "D",
       "F",
       "G",
@@ -46964,7 +46738,6 @@
       "C",
       "V",
       "B",
-      "↓",
       "↑",
       "N",
       "M",
@@ -46973,12 +46746,14 @@
       "/",
       "→",
       "Win",
+      "L2",
       "Alt",
-      "AltGr",
+      "(blank)",
+      "Enter",
       "L1",
       "Bksp"
      ],
-     "e2e": 0.1419,
+     "e2e": 0.1488,
      "modelIoU": 0.2304
     },
     "free": {
@@ -46989,15 +46764,15 @@
      "precision": 1.0,
      "f1": 0.9333,
      "madeUp": 0,
-     "sizeRight": 0.9841,
-     "sizeRightOfRef": 0.8611,
+     "sizeRight": 0.9683,
+     "sizeRightOfRef": 0.8472,
      "sizeErrU": [
-      0.004,
+      0.0079,
       0.0
      ],
      "legends": {
       "main characters": [
-       36,
+       37,
        70
       ],
       "shift characters": [
@@ -47005,11 +46780,11 @@
        6
       ]
      },
-     "legendRight": 0.5263,
-     "legendsInvented": 22,
-     "legendsPrinted": 62,
-     "inventedShare": 0.3548,
-     "capColourErr": 0.2117,
+     "legendRight": 0.5395,
+     "legendsInvented": 32,
+     "legendsPrinted": 73,
+     "inventedShare": 0.4384,
+     "capColourErr": 0.2137,
      "missedLabels": [
       "LRED",
       "LT1",
@@ -47022,8 +46797,8 @@
       "RT3"
      ],
      "madeUpLegends": [],
-     "e2e": 0.7047,
-     "modelIoU": 0.4983
+     "e2e": 0.6961,
+     "modelIoU": 0.4644
     },
     "auto": {
      "refKeys": 72,
@@ -47033,15 +46808,15 @@
      "precision": 1.0,
      "f1": 0.9333,
      "madeUp": 0,
-     "sizeRight": 0.9841,
-     "sizeRightOfRef": 0.8611,
+     "sizeRight": 0.9683,
+     "sizeRightOfRef": 0.8472,
      "sizeErrU": [
-      0.004,
+      0.0079,
       0.0
      ],
      "legends": {
       "main characters": [
-       36,
+       37,
        70
       ],
       "shift characters": [
@@ -47049,11 +46824,11 @@
        6
       ]
      },
-     "legendRight": 0.5263,
-     "legendsInvented": 22,
-     "legendsPrinted": 62,
-     "inventedShare": 0.3548,
-     "capColourErr": 0.2117,
+     "legendRight": 0.5395,
+     "legendsInvented": 32,
+     "legendsPrinted": 73,
+     "inventedShare": 0.4384,
+     "capColourErr": 0.2137,
      "missedLabels": [
       "LRED",
       "LT1",
@@ -47066,8 +46841,8 @@
       "RT3"
      ],
      "madeUpLegends": [],
-     "e2e": 0.7047,
-     "modelIoU": 0.4983
+     "e2e": 0.6961,
+     "modelIoU": 0.4644
     }
    },
    "corners": {
@@ -47081,7 +46856,7 @@
     },
     "peakMass": [
      1.0,
-     0.9994,
+     0.9995,
      0.5826,
      0.4254
     ]
@@ -47096,35 +46871,39 @@
    },
    "free": {
     "found": 63,
-    "matched": 27,
+    "matched": 53,
     "kept": 0,
-    "new": 36,
+    "new": 10,
     "keys": 63,
     "layoutFrom": "refitCentre",
-    "foundShare": 0.4286,
-    "layoutShare": 0.45,
+    "foundShare": 0.8413,
+    "layoutShare": 0.8833,
     "pitchMm": [
      20.11,
      21.28
     ],
     "shiftMm": [
-     -0.0,
-     -0.0
+     -4.12,
+     -6.54
     ],
     "library": false,
     "legends": {
-     "read": 30,
-     "kept": 16,
+     "read": 11,
+     "kept": 26,
      "dropped": 0
     },
+    "bodies": [
+     32,
+     31
+    ],
     "frame": "keys",
     "frames": [
      {
       "name": "step 1",
       "share": 0.2857,
       "pitch": [
-       11.12,
-       11.12
+       11.11,
+       11.11
       ],
       "spread": 0.0,
       "guard": {
@@ -47522,11 +47301,11 @@
      "precision": 0.96,
      "f1": 0.9412,
      "madeUp": 2,
-     "sizeRight": 0.8542,
-     "sizeRightOfRef": 0.7885,
+     "sizeRight": 0.9167,
+     "sizeRightOfRef": 0.8462,
      "sizeErrU": [
-      0.0,
-      0.0365
+      0.0208,
+      0.0052
      ],
      "legends": {
       "main characters": [
@@ -47549,7 +47328,7 @@
       "⟵",
       "Del"
      ],
-     "e2e": 0.5531,
+     "e2e": 0.5675,
      "modelIoU": 0.4248
     },
     "auto": {
@@ -47560,11 +47339,11 @@
      "precision": 0.96,
      "f1": 0.9412,
      "madeUp": 2,
-     "sizeRight": 0.8542,
-     "sizeRightOfRef": 0.7885,
+     "sizeRight": 0.9167,
+     "sizeRightOfRef": 0.8462,
      "sizeErrU": [
-      0.0,
-      0.0365
+      0.0208,
+      0.0052
      ],
      "legends": {
       "main characters": [
@@ -47587,7 +47366,7 @@
       "⟵",
       "Del"
      ],
-     "e2e": 0.5531,
+     "e2e": 0.5675,
      "modelIoU": 0.4248
     }
    },
@@ -47660,6 +47439,7 @@
      "kept": 21,
      "dropped": 0
     },
+    "bodies": null,
     "frame": "keys",
     "frames": [
      {

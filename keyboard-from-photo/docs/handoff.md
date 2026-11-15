@@ -19,6 +19,39 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-15, 14:00 (split boards in the chain: 0.870 -> 0.877; t11 better on gold; 768 px renders for t12).**
+- **The 5070 went offline about 09:20** (tailnet: last seen then): synth512j stopped part way (cron keeper on that box
+  carries on when it is back), and the end-to-end checks ran on the Pro's CPU instead (about 47 s a board, 59 min for
+  all 117 with the private gold copied to `~/seetangent/e2e/.../eval/gold/private`). The owner (2026-11-15): the
+  pipeline must handle boards that are not one flat rectangle with a standard layout.
+- **Split boards** (`eval/end-to-end/README.md`, "Split boards"): the fit by halves (`chain.fit_halves`), bodies from
+  the found keys (`free_keys.apart_groups`, `body_outline`) and free key sizes against the photo's own 1 u tops
+  (`free_keys.one_u_top`). t10 end to end **0.8699 -> 0.8772** (public 0.835 -> 0.843, private 0.913 -> 0.920; 10
+  boards better by over 0.01, 3 worse: the Lisa -0.055, two private -0.017 and -0.011); results/t10+a1+k5+free.json
+  is this chain now. The eight split boards 0.699 -> 0.763; Ergodox 0.45 -> 0.77, Corne 0.59 -> 0.68, Apple II
+  0.43 -> 0.53. Open: the Voyager (halves too close for the 1 u gap), the Moonlander, auto choosing the Kinesis's
+  free keys (0.58) over its fit by halves (0.67), the Lisa's lost matches.
+- **t11** (from t10, synth512i): gold against t10: language 0.774 -> 0.795, build 0.748 -> 0.761, ref 0.874 ->
+  0.880, colour error 0.097 -> 0.091, standard 0.925 -> 0.922, the rest equal; key finding equal (public recall 0.829
+  vs 0.828). Laptops (14 photos) worse on standard 0.79 -> 0.43 and language 0.45 -> 0.36. (compare-heads.json's
+  "keys private 0.0" is the Studio scoring no private photos, not a loss.) End to end next, on the Pro, on this
+  chain, against t10's 0.8772.
+- **768 px** (the owner: "why wouldn't we do bigger renders? seems like a nobrainer"): step 1 reads 512 px, a key is
+  about 20 px wide there; language, profile and build are the weakest heads. Done today:
+  - `training/synth/make-many-studio.sh` (new): renders on the Studio, about 8 photos a second at 768 px (node: the
+    Pro's binary copied to `keyboard-training/tools/`); **synth768a** (seeds 1,560,000-1,599,999, 40,000 boards,
+    120,000 photos) renders there now, done near 20:00.
+  - `make-synth.mjs`: Chrome in its own process group, killed whole; on the Studio its GPU helper kept writing to the
+    profile after the main process died, the removal threw and every chunk was drawn again.
+  - `make-reviewed-set.py --side 768` (new): **real-reviewed-7-768** (the same 2,189 photos, from the desk's
+    originals; masks checked on an overlay) on the Pro SSD and the Studio.
+  - `reader-studio.sh`: `INPUT` (the scene side) and `SHARES` ("<set>=<share>").
+  - **t12** (next, when synth768a is done): `INPUT=768 FROM=<t10 or t11, the end-to-end winner> REAL=real-reviewed-7-768
+    EXTRA="<t11's sets> synth768a" SHARES="synth768a=0.4"`, at MEM=small with a higher CAP (768 px scene batches;
+    the owner allows up to 100 GB). Judge it on gold against the 512 px teacher.
+- **The Pro's labeller** is stopped by the account's weekly limit since 14 Nov 06:21 (resets 16 Nov 19:00): 4,394 of
+  7,789 reviewed, 2,271 kept, 2,189 in real-reviewed-7.
+
 **2026-11-15, 07:30 (t10 is the teacher, with the grown case: 0.866 -> 0.870; t11 trains from it with synth512i).**
 - **t10 against t7 on gold** (`runs/t10/gold-scores.json`): language 0.756 -> 0.773, standard 0.906 -> 0.925, size
   0.912 -> 0.925, profile 0.711 -> 0.799, build 0.712 -> 0.748, exposure 0.873 -> 0.890, outline 0.938 -> 0.941, corner

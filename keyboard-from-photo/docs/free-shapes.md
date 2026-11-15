@@ -71,6 +71,11 @@ the Pro.
 
 ### B. Several bodies (one model change)
 
+**Built in the chain first (2026-11-15, no training)**: the free description's found keys in groups standing apart
+become `bodies[]` (each a shell round its keys' hull), and a split layout is fitted half by half on the aligner's
+marks (`eval/end-to-end/README.md`, "Split boards"): the eight split boards 0.699 -> 0.763. Body slots in the teacher
+are still the way to halves that lie close together (the Voyager) and to bodies without keys (palm rests).
+
 - Fix the split description first (the chain bug above), so a reading of "split" builds.
 - Step 1 grows **body slots**: up to 4 learned queries, each with presence, its own mask and four corners (a small
   DETR-style head on the backbone, matched to the truth by the Hungarian algorithm), so a split board, a board with a

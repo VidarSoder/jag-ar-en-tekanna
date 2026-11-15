@@ -10,8 +10,8 @@ it has is built whether the photo shows it or not. Here the teacher's own key he
    (a twisted quad, or under FRAME_SHARE of the keys landing as cap tops can, as on a split board), the frame is made
    from the keys themselves (corners_from_keys);
 2. each key keeps its place in that frame's mm, so the built key lands where it was found; its size in u comes from
-   the pitch measured on the keys themselves (pitch_of: neighbours' spacing in each key's own frame), its cap top
-   plus the gap round a cap (aligner.GAP_U), snapped to the sizes keys are made in; a turn under TURN_DEG is none;
+   the pitch measured on the keys themselves (pitch_of: neighbours' spacing in each key's own frame): 1 u plus its
+   top's excess over a 1 u key's top on this photo (one_u_top), snapped to the sizes keys are made in; a turn under TURN_DEG is none;
    a row of keys no taller than ROW_U shares one line;
 3. each found key is matched one to one with the layout's keys where pass 2 put them, where step 1 put them, or
    laid on the found keys themselves as pass 2 lays them on marks (refit), whichever meets the most: a matched key
@@ -42,6 +42,7 @@ from finder import ROLES, decode, image_order, letterbox, short_side  # noqa: E4
 
 THRESHOLD = 0.5                     # a key head peak this sure is a key (score-finder.py's default)
 SIZES_U = (1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 6, 6.25, 7)   # widths keys are made in
+ONE_U_SHARE = 0.3                   # the found tops' widths at this quantile are a 1 u key's (corners_from_keys's too)
 SNAP_U = 0.2                        # a measured width this close to one of them is it; else to the nearest quarter
 HEIGHTS_U = (1, 2)
 TURN_DEG = 5                        # a key turned less than this is straight
@@ -61,6 +62,9 @@ DROP = os.environ.get("FREE_DROP", "0") == "1"     # and a layout legend it does
                                                    # up to 0.09 e2e, where the layout was mostly right)
 FRAME_SHARE = 0.6                   # step 1's frame holds when at least this share of the found keys lie sanely on it
 BORDER_U = 0.4                      # the case border round the keys when the frame is made from them
+APART_U = 1.0                       # groups of found keys this far apart (edge to edge, u) are bodies of their own
+APART_SHARE = 0.2                   # each holding at least this share of the keys (a smaller group joins the nearest)
+BODY_BORDER_MM = 5.0                # a body's shell round its keys (split halves are thin: a PCB, a slim case)
 
 
 @torch.no_grad()
@@ -146,6 +150,17 @@ def pitch_of(keys):
     px = float(np.median(across)) if len(across) >= 5 else own
     py = float(np.median(down)) if len(down) >= 5 else px
     return px, py
+
+
+def one_u_top(keys, pitch):
+    """A 1 u key's top (mm across, mm down) as the key head draws it on this photo: most keys are 1 u, so the widths'
+    ONE_U_SHARE quantile and the depths' median. A key is 1 u plus its top's excess over that, in pitches. Where the
+    head draws cap tops (a flat modern cap) this is the pitch less the gap round a cap, the sizes as GAP_U gives them;
+    on tall sculpted caps seen from the front (vintage boards) the head takes in their sides too, and a gap of GAP_U
+    made their 1 u keys 1.25 to 2 u (gold's Apple II, IIe and Lisa, 2026-11-15)."""
+    if len(keys) < 8:
+        return pitch[0] * (1 - GAP_U), pitch[1] * (1 - GAP_U)
+    return float(np.quantile([k["w"] for k in keys], ONE_U_SHARE)), float(np.median([k["d"] for k in keys]))
 
 
 def snapped(v, sizes):
@@ -248,6 +263,7 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     W, D = case[0], case[1]
     found = dedupe([f for f in found if sane(f)])
     pitch = pitch_of(found)                                   # for sizes only: the places stay in step 1's mm
+    one = one_u_top(found, pitch)                             # a 1 u key's top as the head draws it on this photo
     placed = [k for k in keys if k["state"] != "empty"]
     best = None                                               # the layout where pass 2 put it, or step 1: whichever the found keys meet
     if refit is not None:                                     # the layout laid on the found keys, as pass 2 lays it on marks
@@ -266,7 +282,7 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     out_keys = []
     for i, f in enumerate(found):
         entry = {"cx": f["centre"][0] / PITCH_MM, "cy": (D - f["centre"][1]) / PITCH_MM,
-                 "w": snapped(f["w"] / pitch[0] + GAP_U, SIZES_U), "h": snapped(f["d"] / pitch[1] + GAP_U, HEIGHTS_U),
+                 "w": snapped(1 + (f["w"] - one[0]) / pitch[0], SIZES_U), "h": snapped(1 + (f["d"] - one[1]) / pitch[1], HEIGHTS_U),
                  "r": round(-f["turn"], 1) if abs(f["turn"]) >= TURN_DEG else 0, "found": i, "sure": f["sure"]}
         if i in pairs:
             entry["from"] = layout[pairs[i]]["index"]
@@ -348,7 +364,28 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
         kb.pop(drop, None)
     kb.setdefault("case", {})["bezelMm"] = bezel
     kb["case"].pop("outlineMm", None)
+    apart = apart_groups(new)                                 # a split board's halves (or a keypad standing apart)
+    if apart:
+        kb["bodies"] = []
+        names = ("left", "right") if len(apart) == 2 else tuple(f"body-{n + 1}" for n in range(len(apart)))
+        outlines = []
+        for name, members in zip(names, apart):
+            outline = body_outline([new[i] for i in members], BODY_BORDER_MM)
+            outlines.append(outline)
+            kb["bodies"].append({"id": name, "role": name if len(apart) == 2 else "other",
+                                 "shell": {"outline": "polygon", "outlineMm": outline}})
+            for i in members:
+                new[i]["body"] = name
+        kb.setdefault("form", {})["split"] = "split"
+        kb.pop("split", None)                                 # the bodies say where the halves are
+        pts = np.concatenate(outlines)
+        left, front = -pts[:, 0].min(), pts[:, 1].max() - (gy1 - gy0) * PITCH_MM   # the keys' grid inside the bodies' extent
+        shift = (left - gx0 * PITCH_MM, front - (D - gy1 * PITCH_MM))
     prov = kb.setdefault("provenance", {})
+    if apart:
+        prov["/bodies"] = {"source": "seen", "by": readers.label, "note": (
+            f"{len(apart)} groups of found keys standing at least {APART_U} u apart, each its own body; its shell "
+            f"{BODY_BORDER_MM} mm round its keys.")}
     for path in [p for p in prov if p.startswith("/keys")]:
         del prov[path]
     label = readers.label
@@ -360,8 +397,71 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     how = {"found": len(found), "matched": len(pairs), "kept": len(kept), "new": len(unmatched), "keys": len(new),
            "layoutFrom": where, "foundShare": round(found_share, 4), "layoutShare": round(layout_share, 4),
            "pitchMm": [round(pitch[0], 2), round(pitch[1], 2)], "shiftMm": [round(float(shift[0]), 2), round(float(shift[1]), 2)],
-           "library": stands, "legends": tally}
+           "library": stands, "legends": tally, "bodies": [len(m) for m in apart] if apart else None}
     return kb, how
+
+
+def key_corners(key):
+    """A description key's four corners (u, y down), turned by its r round (rx, ry) as the builder turns it
+    (from-description.js keyCorners)."""
+    x, y, w, h = key["x"], key["y"], key["w"], key["h"]
+    pts = np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], float)
+    r = key.get("r") or 0
+    if r:
+        a, c = math.radians(r), np.array([key.get("rx", x), key.get("ry", y)], float)
+        d = pts - c
+        pts = c + np.c_[d[:, 0] * math.cos(a) - d[:, 1] * math.sin(a), d[:, 0] * math.sin(a) + d[:, 1] * math.cos(a)]
+    return pts
+
+
+def apart_groups(keys):
+    """The keys (a description's, in u) in groups standing at least APART_U apart, edge to edge (their turned
+    boxes), each of at least APART_SHARE of the keys (a smaller group, a stray key, joins the group nearest it);
+    sorted left to right. None when they make one group: a board of one body."""
+    if len(keys) < 8:
+        return None
+    boxes = np.array([np.r_[c.min(0), c.max(0)] for c in map(key_corners, keys)])
+    gap = lambda a, b: max(a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3])   # noqa: E731  (<= 0: they touch)
+    parent = list(range(len(keys)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i in range(len(keys)):
+        for j in range(i + 1, len(keys)):
+            if gap(boxes[i], boxes[j]) < APART_U:
+                parent[root(i)] = root(j)
+    groups = {}
+    for i in range(len(keys)):
+        groups.setdefault(root(i), []).append(i)
+    big = [g for g in groups.values() if len(g) >= APART_SHARE * len(keys)]
+    if len(big) < 2:
+        return None
+    for g in groups.values():
+        if len(g) < APART_SHARE * len(keys):
+            near = min(big, key=lambda b: min(gap(boxes[i], boxes[j]) for i in g for j in b))
+            near.extend(g)
+    return sorted((sorted(g) for g in big), key=lambda g: boxes[g, 0].min())
+
+
+def body_outline(keys, border_mm):
+    """A body's shell outline (mm in the layout frame, y down, counter-clockwise as drawn): the convex hull of its
+    keys' corners grown by border_mm on every side (the hull of each corner's square of that half-width)."""
+    pts = np.concatenate([key_corners(k) for k in keys]) * PITCH_MM
+    pts = np.concatenate([pts + [dx, dy] for dx in (-border_mm, border_mm) for dy in (-border_mm, border_mm)])
+    pts = sorted(map(tuple, np.round(pts, 2)))
+    cross = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])   # noqa: E731
+    hull = []
+    for seq in (pts, pts[::-1]):                              # Andrew's monotone chain: lower half, then upper
+        part = []
+        for p in seq:
+            while len(part) >= 2 and cross(part[-2], part[-1], p) <= 0:
+                part.pop()
+            part.append(p)
+        hull.extend(part[:-1])
+    return [[float(x), float(y)] for x, y in hull]
 
 
 def legend_for(legend, words, stands, tally):

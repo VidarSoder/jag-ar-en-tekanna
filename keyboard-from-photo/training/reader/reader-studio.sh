@@ -51,7 +51,9 @@ FROM=${FROM:-t1-large-dinov3}                       # the run to start from; REA
 KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024"}   # keys-cycles-1024: the 5070's path-traced chunks merged (keys-c9a, ...)
 SCENES="synth512v2 synth512e meshes"                # under $DATA; real-photos/train goes as real-train
 # EXTRA: more scene sets already in the Studio's data/ (names, space-separated: EXTRA="synth512f"), each an --extra
-# that joins the synthetic draws by its size
+# that joins the synthetic draws by its size; SHARES="<set>=<share> ..." gives sets their own share of the draws instead
+# (SHARES="synth768a=0.4": the 768 px renders drawn 40 % of the time, whatever their size against the 512 px sets)
+# INPUT: the scene photos' side (default 512); the sets drawn at another size are resized to it (train-reader Scenes)
 DEV=Desktop/develop
 R=$DEV/jag-ar-en-tekanna                            # paths relative to the Studio's home
 T=$DEV/keyboard-training
@@ -120,10 +122,11 @@ case $CMD in
     exit 0 ;;
 esac
 
-ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
+ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input ${INPUT:-512} --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
   --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/${REAL:-real-train} --share $D/${REAL:-real-train}=${REAL_SHARE:-0.1} \
   ${MASKS:+--extra $D/$MASKS --share $D/$MASKS=${MASK_SHARE:-0.1}} \
   $(for e in ${EXTRA:-}; do printf -- '--extra %s ' $D/$e; done) \
+  $(for e in ${SHARES:-}; do printf -- '--share %s ' $D/$e; done) \
   --keys KEYS --key-input 1024 --key-share ${KEY_SHARE:-0.5} --key-held 30 --key-real $D/real-finder/${KEY_REAL:-finder-boxes.jsonl} \
   --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY --save-every $SAVE_EVERY"
 ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH_MPS_LOW_WATERMARK_RATIO=$(python3 -c "print(round(0.8 * $CAP, 2))")"
