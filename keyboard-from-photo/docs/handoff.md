@@ -40,17 +40,33 @@ the history.
   about 20 px wide there; language, profile and build are the weakest heads. Done today:
   - `training/synth/make-many-studio.sh` (new): renders on the Studio, about 8 photos a second at 768 px (node: the
     Pro's binary copied to `keyboard-training/tools/`); **synth768a** (seeds 1,560,000-1,599,999, 40,000 boards,
-    120,000 photos) renders there now, done near 20:00.
+    120,000 photos) renders there now, done near 20:00 (about 3 photos a second beside t12; the renders barely
+    use the GPU, so the owner (2026-11-15) wants the Studio's GPU, not its CPU, kept busy: Darkbloom uses the CPU).
   - `make-synth.mjs`: Chrome in its own process group, killed whole; on the Studio its GPU helper kept writing to the
     profile after the main process died, the removal threw and every chunk was drawn again.
   - `make-reviewed-set.py --side 768` (new): **real-reviewed-7-768** (the same 2,189 photos, from the desk's
     originals; masks checked on an overlay) on the Pro SSD and the Studio.
   - `reader-studio.sh`: `INPUT` (the scene side) and `SHARES` ("<set>=<share>").
-  - **t12** (next, when synth768a is done): `INPUT=768 FROM=<t10 or t11, the end-to-end winner> REAL=real-reviewed-7-768
-    EXTRA="<t11's sets> synth768a" SHARES="synth768a=0.4"`, at MEM=small with a higher CAP (768 px scene batches;
-    the owner allows up to 100 GB). Judge it on gold against the 512 px teacher.
+  - **t12** (Studio, started 14:24, the GPU at 100 %, Darkbloom up): `INPUT=768 FROM=t11 REAL=real-reviewed-7-768
+    REAL_SHARE=0.2 EXTRA="<t11's sets> synth768a/synth768a-0" SHARES="synth768a/synth768a-0=0.1"`, KEY_REAL, KEY_SHARE,
+    LR, STEPS and EVERY as t11, MEM=medium CAP=0.36 (python 69 GB). 3.4 s a step (t11 2.0), ends about 01:45.
+    **synth768a-0**: the first 10,500 photos (seeds 1,560,000-1,563,499), hard links in `data/synth768a/`; more would
+    repeat too often in one run (12,000 steps of 32 scene photos). FROM=t11 before its end-to-end check ended (t11
+    ahead of t10 on gold, and on the first 43 boards end to end 0.851 -> 0.854). Judge it on gold against t11.
+  - **t11 end to end** (all 117, this chain, the Pro): auto **0.8764** against t10's 0.8772 (public 0.842 / 0.843,
+    private 0.919 / 0.920; fit 0.839 -> 0.843): level, so t11 (better on gold) is the line to build on.
+    `results/t11+a1+k5+free.json`, `runs/t11/end-to-end-free.json`. Moved: razer-blackwidow-chroma 0.71 -> 0.79,
+    powerbook-180c 0.77 -> 0.67, apple-ii-1977 0.53 -> 0.95.
+  - **t13** (after t12): from t12 with the rest of synth768a as `synth768a-1..` at SHARES 0.4.
 - **The Pro's labeller** is stopped by the account's weekly limit since 14 Nov 06:21 (resets 16 Nov 19:00): 4,394 of
   7,789 reviewed, 2,271 kept, 2,189 in real-reviewed-7.
+- **Codex as a second labeller** (the owner, 2026-11-15: the Pro's ChatGPT Plus plan may be used, a better model
+  preferred; not Cursor): `pro-labeller-codex.md`, `record-codex-usage.py` (every response's usage from Codex's
+  session file; ledger normalizer `codex`), `run-codex-on-pro.sh` (gpt-6-astra, high; no batch beside a Claude batch
+  or after UNTIL). Copied to the Pro's checkout, not committed there yet. First try (14:53, Codex's workspace-write
+  sandbox): it stopped correctly without a record, because **SAM 3 has no Metal inside the sandbox** (mask-auto and
+  mask-fix need it). Running Codex without its sandbox (as the Claude runner runs with bypassPermissions) needs the
+  owner's yes; the runner is stopped until then.
 
 **2026-11-15, 07:30 (t10 is the teacher, with the grown case: 0.866 -> 0.870; t11 trains from it with synth512i).**
 - **t10 against t7 on gold** (`runs/t10/gold-scores.json`): language 0.756 -> 0.773, standard 0.906 -> 0.925, size
