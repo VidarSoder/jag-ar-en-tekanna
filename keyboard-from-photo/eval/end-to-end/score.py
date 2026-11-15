@@ -161,6 +161,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
            **({"corners": {k: got["reading"][k] for k in ("cornersFrom", "guard", "peakMass") if k in got["reading"]}} if "guard" in got["reading"] else {})}
     if "secondPass" in got:
         row["secondPass"] = got["secondPass"]
+    if "caseGrown" in got:                                 # chain.grown_case: the case grown to the marks
+        row["caseGrown"] = got["caseGrown"]
         reads = [k for k in keys if k.get("read")]
         row["keysRead"] = len(reads)
     placed = {how: (keys, cs, outline["modelIoU"]) for how, cs in centres.items()}

@@ -53,6 +53,11 @@ PAD = (LONG_SIDE, 768)                                         # the aligner's c
 SURE = 0.9                                                     # a key reader's legend this sure goes into the description
                                                                # (0.7 on 2026-11-14: e2e +0.0007, a board 0.03 worse; 0.5: 13 worse)
 MATCH = 0.3                                                    # a key and a mark agree within this share of the pitch
+GROW_BELOW = 0.88                                              # the marks span less than this of the keys' extent: grow the case
+GROW_MOST = 6.0                                                # (the case at most this many times its size on an axis)
+GROW_MARKS = 12                                                # marks it needs on the case to judge
+GROW_GAIN = 0.05                                               # the grown case kept if pass 2's keys and marks agree this much better
+                                                               # (agreement both ways: a dense field of marks lays every key on one)
 
 
 class Readers:
@@ -279,6 +284,42 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
                     corners_px, corners_from = np.asarray(alt, float), name
                     break
     kb = read_photo.describe(builder, picked, colours, readers.name)
+    do_pass2 = pass2 and readers.aligner is not None
+    laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
+    grown = None
+    if do_pass2:
+        grown = grown_case(laid, corners_px)
+        if grown:                                            # a deck or computer round the keys: the case grown to the marks
+            kb2 = {**kb, "case": {**(kb.get("case") or {}), "bezelMm": grown["bezelMm"]}}
+            laid2 = lay(photo, readers, builder, kb2, corners_px, outline, do_pass2)
+            before, after = laid["pass2"]["secondPass"], laid2["pass2"]["secondPass"]
+            grown.update(share=[before["share"], after["share"]], agreement=[before["agreement"], after["agreement"]],
+                         kept=after["agreement"] >= before["agreement"] + GROW_GAIN)
+            if grown["kept"]:
+                laid = laid2
+    full, built, case, cam, found, tops, keys = (laid[k] for k in ("full", "built", "case", "cam", "found", "tops", "keys"))
+    out = {"reading": {"picked": picked, "sure": sure, "colours": colours, "cornersPx": corners_px.round(2).tolist(),
+                       "cornersFrom": corners_from,
+                       **({"cornersStep1Px": (np.asarray(corners, float) * [w, h]).round(2).tolist(), "guard": guard,
+                           "cornersPeakPx": (np.asarray(seen["cornersPeak"]) * [w, h]).round(2).tolist(), "peakMass": seen["peakMass"]} if seen else {})},
+           "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
+    if grown:
+        out["caseGrown"] = grown
+    if do_pass2:
+        out.update(laid["pass2"])
+        if readers.keys is not None:
+            out["description"] = patched(full, keys, readers.label)
+    out.setdefault("description", full)
+    if free and outline and readers.key_input:
+        out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px, seen,
+                                trusted=guard is None or guard["holds"] or corners_from != "step 1")
+    return out
+
+
+def lay(photo, readers, builder, kb, corners_px, outline, pass2):
+    """A description built and laid through the corners: the expanded description, the built board, its case (W, D,
+    front and back heights, mm), the camera and the focal it found, the cap tops, the keys (key_entries) and, with
+    pass2, pass 2 on them (second_pass, which fills the keys' fit in place)."""
     full, _ = builder.expand(kb)
     built = builder.build(full, keep=SEEN_PARTS, parts=True, mesh=outline)
     c = built.parts["case"]
@@ -287,20 +328,64 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
     tops = cap_tops(built) if outline else {}
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
     keys = key_entries(full, caps, tops, cam)
-    out = {"reading": {"picked": picked, "sure": sure, "colours": colours, "cornersPx": corners_px.round(2).tolist(),
-                       "cornersFrom": corners_from,
-                       **({"cornersStep1Px": (np.asarray(corners, float) * [w, h]).round(2).tolist(), "guard": guard,
-                           "cornersPeakPx": (np.asarray(seen["cornersPeak"]) * [w, h]).round(2).tolist(), "peakMass": seen["peakMass"]} if seen else {})},
-           "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
-    if pass2 and readers.aligner is not None:
-        out.update(second_pass(photo, readers, corners_px, case, keys))
-        if readers.keys is not None:
-            out["description"] = patched(full, keys, readers.label)
-    out.setdefault("description", full)
-    if free and outline and readers.key_input:
-        out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px, seen,
-                                trusted=guard is None or guard["holds"] or corners_from != "step 1")
-    return out
+    return {"full": full, "built": built, "case": case, "cam": cam, "found": found, "tops": tops, "keys": keys,
+            "pass2": second_pass(photo, readers, corners_px, case, keys) if pass2 else None}
+
+
+def grown_case(laid, corners_px):
+    """The bezels (mm, per side) that lay the layout's keys where the aligner's marks are, when the marks fill clearly
+    less of the corners' case than the layout's keys do (GROW_BELOW, on either axis): a laptop's top case with its palm
+    rest, or a home computer round its keys (synth/laptop_decks.py), whose corners the reader puts on the whole case
+    since t10 while the layout library's case is the keyboard's alone, so pass 2 straightened a squashed board and its
+    fit failed (2026-11-15: the 2006 MacBook's keys found 0.99 -> 0.44, end to end 0.81 -> 0.35). The marks' extent on
+    the case (their third from each end, past a stray mark or two) against the keys' (their pivots): the case grows on
+    that axis until both extents are the same share, each side by where the marks sit. None when it need not grow, or
+when the marks would grow either axis more than GROW_MOST times (2026-11-15: the Apple II+ grown on one axis only, at
+a limit of 4, fell 0.27 -> 0.06; at 6 both axes grew, its case 313 mm deep behind the keys as the computer is: 0.93).
+    Returns {"bezelMm", "span": the marks' extent over the keys' per axis}."""
+    marks = np.asarray(laid["pass2"].get("marksPx") or [], float)
+    built, case = laid["built"], laid["case"]
+    pivots = np.array([k["pivotMm"][:2] for k in built.parts["keys"]], float)
+    if len(marks) < max(GROW_MARKS, 0.4 * len(pivots)) or len(pivots) < 8:
+        return None
+    W, D = case[:2]
+    _, rect, _, hu = board_frame(corners_px, (W, D))
+    m = straighten.apply(hu, marks)
+    fx = (m[:, 0] - rect[0][0]) / (rect[1][0] - rect[0][0])          # shares of the case, from the left and the back
+    fy = (m[:, 1] - rect[0][1]) / (rect[2][1] - rect[0][1])
+    on = (fx > -0.05) & (fx < 1.05) & (fy > -0.05) & (fy < 1.05)
+    if on.sum() < GROW_MARKS:
+        return None
+    full = laid["full"]
+    bezel = {side: 8.0 for side in ("left", "top", "right", "bottom")}   # from-description.js DEFAULTS.bezelMm
+    given = (full.get("case") or {}).get("bezelMm")
+    if isinstance(given, dict):
+        bezel.update({k: float(v) for k, v in given.items() if k in bezel})
+    elif isinstance(given, (int, float)):
+        bezel = {k: float(given) for k in bezel}
+    out, span = dict(bezel), []
+    for marks_f, keys_f, size, low, high in ((np.sort(fx[on]), pivots[:, 0] / W, W, "left", "right"),
+                                             (np.sort(fy[on]), 1 - pivots[:, 1] / D, D, "top", "bottom")):
+        m0, m1 = marks_f[2], marks_f[-3]
+        k0, k1 = keys_f.min(), keys_f.max()
+        s = (m1 - m0) / max(k1 - k0, 1e-6)
+        span.append(round(float(s), 3))
+        if s <= 1 / GROW_MOST:                               # past what a case grows: the marks are not the keys
+            return None
+        if s >= GROW_BELOW:
+            continue
+        new = (k1 - k0) * size / (m1 - m0)                   # the case that gives the keys the marks' share of it
+        grow_low = m0 * new - k0 * size
+        grow_high = new - size - grow_low
+        if grow_low < 0:
+            grow_low, grow_high = 0.0, new - size
+        if grow_high < 0:
+            grow_low, grow_high = new - size, 0.0
+        out[low] += grow_low
+        out[high] += grow_high
+    if out == bezel:
+        return None
+    return {"bezelMm": {k: round(v, 1) for k, v in out.items()}, "span": span}
 
 
 def key_entries(full, caps, tops, cam):

@@ -19,6 +19,35 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-15, 07:30 (t10 is the teacher, with the grown case: 0.866 -> 0.870; t11 trains from it with synth512i).**
+- **t10 against t7 on gold** (`runs/t10/gold-scores.json`): language 0.756 -> 0.773, standard 0.906 -> 0.925, size
+  0.912 -> 0.925, profile 0.711 -> 0.799, build 0.712 -> 0.748, exposure 0.873 -> 0.890, outline 0.938 -> 0.941, corner
+  error 0.032 -> 0.030; ref 0.880 -> 0.874 and split 0.990 -> 0.984 (2 photos) a little down. Laptops (14): standard
+  0.43 -> 0.79, profile 0.44 -> 0.89, build 0.33 -> 1.00, language 0.55 -> 0.45 (one photo of 11). Key head on the
+  public references level (recall 0.836 -> 0.829, perfect 0.215 = 0.215). Calming JIS (synth512h has no synth512g)
+  fixed t9's language loss.
+- **But end to end on the old chain t10 lost: 0.866 -> 0.855**, all of it on laptops and home computers: the 2006
+  MacBook 0.81 -> 0.35, the Apple II+ 0.56 -> 0.27. synth512h taught the corners the whole top case and the whole
+  computer, as the gold masks draw them (quad IoU up: MacBook 0.82 -> 0.86, Apple II+ 0.78 -> 0.85), while the layout
+  library's case is the keyboard's alone: pass 2 straightened a squashed board (a 292 x 130 mm case on a top case
+  about 357 x 245) and its fit failed (keys found 0.99 -> 0.44).
+- **The grown case** (`chain.grown_case`, eval/end-to-end/README.md): when the aligner's marks fill under 0.88 of the
+  keys' extent on an axis, the bezels grow until the keys take the marks' share of the case, and the board is built,
+  straightened and fitted again; kept if keys and marks agree 0.05 better (judged by the share alone, a dense field of
+  marks on the Apple II+ passed and fell 0.27 -> 0.06; growing at most 6 times per axis lets its case reach 313 mm
+  behind the keys, as the computer's does: 0.93). On t10 it is kept on 6 boards: 2006 MacBook 0.35 -> 0.86, iBook G4
+  0.50 -> 0.82, MacBook Air 11" 0.53 -> 0.69, Apple II+ 0.27 -> 0.93.
+- **End to end, both on the new chain** (5070, auto): **t7 0.8662, t10 0.8699** (public 0.831 -> 0.835, private
+  0.910 -> 0.913; 15 boards better by over 0.02, 10 worse: apple-ii-1977-chm -0.20, ergodox-wood -0.15,
+  razer-blackwidow-chroma-box -0.14, cherry-g80-german -0.10, magic-keyboard-ipad-pro -0.06). **t10 replaces t7 as
+  the teacher.** `results/t7+a1+k5+free.json` is t7 on the new chain (0.8658 before).
+- **synth512i** (5070, 20,000 boards from seed 1,500,000, JIS_CALM): 59,995 photos, 7 % JIS, no decks (laptop_decks
+  RANGES ends at 1,500,000); a sheet checked; streamed to the Studio `data/synth512i/synth512i-0..3` and the Pro SSD.
+- **t11** (Studio, MEM=medium, started 06:02): `FROM=t10`, EXTRA as t10 plus `synth512i/synth512i-0..3`, 12,000
+  steps, ends about 13:00. Judge it against t10 on gold, then end to end with the grown case.
+- Still open: the computers whose case does not grow (apple-ii-1977-chm, apple-iie-bilby: the marks disagree after
+  growing), and reading changes on some standalone boards (razer, cherry G80: a profile read low-profile moves the fit).
+
 **2026-11-14, 22:30 (t9 loses to t7: synth512g's JIS lean overshot; t10 from t7 with synth512h).**
 - **t9 ran out of GPU memory four times** at MEM=large (MPS 77 GB of the 86 GB cap, steps 4,750, 8,450, 10,650; the
   watcher stops after the fourth). Resumed from step 10,500 at **MEM=medium** (`--accum 2`, cap 0.24): **2.00 s a

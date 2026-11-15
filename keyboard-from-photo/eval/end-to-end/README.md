@@ -15,6 +15,14 @@ check one step at a time; this checks the whole chain, as the page runs it, agai
    in its provenance (and a legend it reads the same as the layout's is marked seen too); everything else
    stays the layout's, marked assumed. k3 never blanks a legend: on real caps it calls printed keys blank
    at 0.99 too often (on the K2, "1", "3", "5", "A", "S", "L" all read blank).
+   **The grown case** (`grown_case`, since 2026-11-15): when the aligner's marks fill clearly less of the
+   corners' case than the layout's keys do (under 0.88 of their extent on an axis), the case's bezels grow
+   until the keys take the marks' share of it, the board is built, straightened and fitted again, and the grown
+   case is kept if keys and marks agree at least 0.05 better. Since t10 the reader puts a laptop's corners on its
+   whole top case (palm rest and all) and a home computer's on the whole computer, as the gold masks draw them,
+   while the layout library's case is the keyboard's alone; without it pass 2 straightened a squashed board.
+   On t10: the 2006 MacBook 0.35 -> 0.86, the iBook G4 0.50 -> 0.82, the MacBook Air 11" 0.53 -> 0.69, the
+   Apple II+ 0.27 -> 0.93; t7's corners sit round the keys and never grow it on the public boards.
 2. **Drawn back on the photo**: a camera is recovered from the four corners (a pinhole through the photo's
    centre; its focal from the corners' homography, held between 0.5 and 4 times the photo's long side, as a
    photo from straight above cannot tell it), so each built cap top lands where the chain puts it, at its

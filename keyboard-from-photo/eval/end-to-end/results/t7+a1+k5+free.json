@@ -1,107 +1,107 @@
 {
  "label": "t7+a1+k5+free",
- "made": "2026-11-14 17:05",
- "seconds": 599,
+ "made": "2026-11-15 06:33",
+ "seconds": 630,
  "summary": {
   "all": {
    "boards": 117,
    "failed": 0,
-   "modelIoU": 0.8221,
+   "modelIoU": 0.824,
    "quadIoU": 0.8889,
    "camera": {
     "boards": 117,
-    "e2e": 0.6883,
-    "recall": 0.7279,
-    "precision": 0.7258,
-    "f1": 0.7259,
-    "sizeRight": 0.906,
-    "sizeRightOfRef": 0.6825,
-    "legendRight": 0.522,
-    "inventedShare": 0.4252,
+    "e2e": 0.6895,
+    "recall": 0.7282,
+    "precision": 0.7262,
+    "f1": 0.7262,
+    "sizeRight": 0.9057,
+    "sizeRightOfRef": 0.6826,
+    "legendRight": 0.5244,
+    "inventedShare": 0.4213,
     "capColourErr": 0.1002,
-    "modelIoU": 0.8221,
-    "madeUpKeys": 2580,
+    "modelIoU": 0.824,
+    "madeUpKeys": 2576,
     "refKeys": 9698,
     "chainKeys": 9666,
-    "legendsInvented": 2610,
-    "legendsPrinted": 8756,
+    "legendsInvented": 2572,
+    "legendsPrinted": 8754,
     "legends": {
-     "main characters": 0.5232,
-     "main words": 0.4873,
-     "shift characters": 0.5942,
+     "main characters": 0.526,
+     "main words": 0.493,
+     "shift characters": 0.596,
      "shift words": 0.0476
     },
     "boardsWithMadeUpKeys": 92
    },
    "fit": {
     "boards": 117,
-    "e2e": 0.825,
-    "recall": 0.8859,
-    "precision": 0.8877,
-    "f1": 0.8854,
-    "sizeRight": 0.9134,
-    "sizeRightOfRef": 0.8437,
-    "legendRight": 0.7577,
-    "inventedShare": 0.2091,
+    "e2e": 0.8266,
+    "recall": 0.8868,
+    "precision": 0.8887,
+    "f1": 0.8864,
+    "sizeRight": 0.9143,
+    "sizeRightOfRef": 0.8453,
+    "legendRight": 0.7597,
+    "inventedShare": 0.2071,
     "capColourErr": 0.0995,
-    "modelIoU": 0.8221,
-    "layoutLegendRight": 0.7067,
-    "layoutLegendsInvented": 2243,
-    "madeUpKeys": 958,
+    "modelIoU": 0.824,
+    "layoutLegendRight": 0.7122,
+    "layoutLegendsInvented": 2172,
+    "madeUpKeys": 946,
     "refKeys": 9698,
     "chainKeys": 9632,
-    "legendsInvented": 1679,
-    "legendsPrinted": 10655,
+    "legendsInvented": 1658,
+    "legendsPrinted": 10664,
     "legends": {
-     "main characters": 0.7679,
-     "main words": 0.7129,
-     "shift characters": 0.8412,
+     "main characters": 0.7712,
+     "main words": 0.7138,
+     "shift characters": 0.8435,
      "shift words": 0.0476
     },
     "boardsWithMadeUpKeys": 71
    },
    "aligned": {
     "boards": 117,
-    "e2e": 0.8322,
-    "recall": 0.9034,
-    "precision": 0.9054,
-    "f1": 0.903,
-    "sizeRight": 0.9383,
-    "sizeRightOfRef": 0.8575,
-    "legendRight": 0.7515,
-    "inventedShare": 0.2279,
+    "e2e": 0.8337,
+    "recall": 0.9043,
+    "precision": 0.9064,
+    "f1": 0.9039,
+    "sizeRight": 0.9391,
+    "sizeRightOfRef": 0.8591,
+    "legendRight": 0.7534,
+    "inventedShare": 0.2259,
     "capColourErr": 0.1005,
-    "modelIoU": 0.8221,
-    "madeUpKeys": 824,
+    "modelIoU": 0.824,
+    "madeUpKeys": 812,
     "refKeys": 9698,
     "chainKeys": 9666,
-    "legendsInvented": 1933,
-    "legendsPrinted": 10854,
+    "legendsInvented": 1912,
+    "legendsPrinted": 10863,
     "legends": {
-     "main characters": 0.7597,
-     "main words": 0.7173,
-     "shift characters": 0.8335,
+     "main characters": 0.7629,
+     "main words": 0.7182,
+     "shift characters": 0.8358,
      "shift words": 0.0476
     },
     "boardsWithMadeUpKeys": 70
    },
    "free": {
     "boards": 117,
-    "e2e": 0.8436,
-    "recall": 0.9147,
+    "e2e": 0.8441,
+    "recall": 0.9148,
     "precision": 0.9799,
     "f1": 0.9323,
-    "sizeRight": 0.8694,
+    "sizeRight": 0.8691,
     "sizeRightOfRef": 0.8171,
     "legendRight": 0.7812,
-    "inventedShare": 0.1686,
+    "inventedShare": 0.1685,
     "capColourErr": 0.1,
-    "modelIoU": 0.8414,
+    "modelIoU": 0.8431,
     "madeUpKeys": 174,
     "refKeys": 9698,
-    "chainKeys": 9137,
-    "legendsInvented": 1486,
-    "legendsPrinted": 10740,
+    "chainKeys": 9139,
+    "legendsInvented": 1484,
+    "legendsPrinted": 10738,
     "legends": {
      "main characters": 0.7845,
      "main words": 0.764,
@@ -112,21 +112,21 @@
    },
    "auto": {
     "boards": 117,
-    "e2e": 0.8658,
-    "recall": 0.9476,
+    "e2e": 0.8662,
+    "recall": 0.9477,
     "precision": 0.9622,
-    "f1": 0.9518,
-    "sizeRight": 0.9107,
-    "sizeRightOfRef": 0.872,
+    "f1": 0.9519,
+    "sizeRight": 0.9105,
+    "sizeRightOfRef": 0.8719,
     "legendRight": 0.8046,
-    "inventedShare": 0.1682,
+    "inventedShare": 0.1681,
     "capColourErr": 0.1003,
-    "modelIoU": 0.8333,
+    "modelIoU": 0.835,
     "madeUpKeys": 349,
     "refKeys": 9698,
-    "chainKeys": 9569,
-    "legendsInvented": 1607,
-    "legendsPrinted": 11079,
+    "chainKeys": 9571,
+    "legendsInvented": 1605,
+    "legendsPrinted": 11077,
     "legends": {
      "main characters": 0.8105,
      "main words": 0.7461,
@@ -135,108 +135,108 @@
     },
     "boardsWithMadeUpKeys": 56
    },
-   "agreement": 0.88,
+   "agreement": 0.881,
    "readCapColourErr": 0.118
   },
   "public": {
    "boards": 65,
    "failed": 0,
-   "modelIoU": 0.7907,
+   "modelIoU": 0.7941,
    "quadIoU": 0.8678,
    "camera": {
     "boards": 65,
-    "e2e": 0.6217,
-    "recall": 0.6596,
-    "precision": 0.6625,
-    "f1": 0.6601,
-    "sizeRight": 0.8604,
-    "sizeRightOfRef": 0.5952,
-    "legendRight": 0.444,
-    "inventedShare": 0.4913,
+    "e2e": 0.6238,
+    "recall": 0.6602,
+    "precision": 0.6631,
+    "f1": 0.6607,
+    "sizeRight": 0.86,
+    "sizeRightOfRef": 0.5955,
+    "legendRight": 0.4484,
+    "inventedShare": 0.4842,
     "capColourErr": 0.0891,
-    "modelIoU": 0.7907,
-    "madeUpKeys": 1732,
+    "modelIoU": 0.7941,
+    "madeUpKeys": 1728,
     "refKeys": 5423,
     "chainKeys": 5359,
-    "legendsInvented": 1532,
-    "legendsPrinted": 4505,
+    "legendsInvented": 1494,
+    "legendsPrinted": 4503,
     "legends": {
-     "main characters": 0.4561,
-     "main words": 0.4204,
-     "shift characters": 0.5112,
+     "main characters": 0.4611,
+     "main words": 0.4313,
+     "shift characters": 0.5145,
      "shift words": 0.0526
     },
     "boardsWithMadeUpKeys": 56
    },
    "fit": {
     "boards": 65,
-    "e2e": 0.7768,
-    "recall": 0.8433,
-    "precision": 0.8539,
-    "f1": 0.8472,
-    "sizeRight": 0.8558,
-    "sizeRightOfRef": 0.7768,
-    "legendRight": 0.7069,
-    "inventedShare": 0.239,
+    "e2e": 0.7796,
+    "recall": 0.845,
+    "precision": 0.8557,
+    "f1": 0.8489,
+    "sizeRight": 0.8574,
+    "sizeRightOfRef": 0.7795,
+    "legendRight": 0.7105,
+    "inventedShare": 0.2353,
     "capColourErr": 0.0889,
-    "modelIoU": 0.7907,
-    "layoutLegendRight": 0.6556,
-    "layoutLegendsInvented": 1311,
-    "madeUpKeys": 702,
+    "modelIoU": 0.7941,
+    "layoutLegendRight": 0.6656,
+    "layoutLegendsInvented": 1240,
+    "madeUpKeys": 690,
     "refKeys": 5423,
     "chainKeys": 5325,
-    "legendsInvented": 998,
-    "legendsPrinted": 5692,
+    "legendsInvented": 977,
+    "legendsPrinted": 5701,
     "legends": {
-     "main characters": 0.7252,
-     "main words": 0.6449,
-     "shift characters": 0.7871,
+     "main characters": 0.7309,
+     "main words": 0.6466,
+     "shift characters": 0.7912,
      "shift words": 0.0526
     },
     "boardsWithMadeUpKeys": 44
    },
    "aligned": {
     "boards": 65,
-    "e2e": 0.7882,
-    "recall": 0.8725,
-    "precision": 0.8837,
-    "f1": 0.8766,
-    "sizeRight": 0.8982,
-    "sizeRightOfRef": 0.7988,
-    "legendRight": 0.6955,
-    "inventedShare": 0.2719,
+    "e2e": 0.791,
+    "recall": 0.8743,
+    "precision": 0.8854,
+    "f1": 0.8783,
+    "sizeRight": 0.8999,
+    "sizeRightOfRef": 0.8015,
+    "legendRight": 0.6991,
+    "inventedShare": 0.2682,
     "capColourErr": 0.0906,
-    "modelIoU": 0.7907,
-    "madeUpKeys": 580,
+    "modelIoU": 0.7941,
+    "madeUpKeys": 568,
     "refKeys": 5423,
     "chainKeys": 5359,
-    "legendsInvented": 1242,
-    "legendsPrinted": 5880,
+    "legendsInvented": 1221,
+    "legendsPrinted": 5889,
     "legends": {
-     "main characters": 0.7107,
-     "main words": 0.6533,
-     "shift characters": 0.773,
+     "main characters": 0.7164,
+     "main words": 0.6549,
+     "shift characters": 0.7771,
      "shift words": 0.0526
     },
     "boardsWithMadeUpKeys": 44
    },
    "free": {
     "boards": 65,
-    "e2e": 0.7892,
-    "recall": 0.8602,
+    "e2e": 0.7899,
+    "recall": 0.8605,
     "precision": 0.9753,
-    "f1": 0.8915,
-    "sizeRight": 0.8093,
-    "sizeRightOfRef": 0.7281,
+    "f1": 0.8916,
+    "sizeRight": 0.8089,
+    "sizeRightOfRef": 0.728,
     "legendRight": 0.7255,
-    "inventedShare": 0.1897,
+    "inventedShare": 0.1895,
     "capColourErr": 0.0898,
-    "modelIoU": 0.8104,
+    "modelIoU": 0.8134,
     "madeUpKeys": 110,
     "refKeys": 5423,
-    "chainKeys": 4865,
-    "legendsInvented": 883,
-    "legendsPrinted": 5692,
+    "chainKeys": 4867,
+    "legendsInvented": 881,
+    "legendsPrinted": 5690,
     "legends": {
      "main characters": 0.7413,
      "main words": 0.696,
@@ -247,21 +247,21 @@
    },
    "auto": {
     "boards": 65,
-    "e2e": 0.8306,
-    "recall": 0.9227,
+    "e2e": 0.8314,
+    "recall": 0.923,
     "precision": 0.9551,
-    "f1": 0.9338,
-    "sizeRight": 0.8712,
-    "sizeRightOfRef": 0.8179,
+    "f1": 0.934,
+    "sizeRight": 0.8708,
+    "sizeRightOfRef": 0.8178,
     "legendRight": 0.7712,
-    "inventedShare": 0.183,
+    "inventedShare": 0.1828,
     "capColourErr": 0.0905,
-    "modelIoU": 0.8004,
+    "modelIoU": 0.8034,
     "madeUpKeys": 221,
     "refKeys": 5423,
-    "chainKeys": 5257,
-    "legendsInvented": 967,
-    "legendsPrinted": 6047,
+    "chainKeys": 5259,
+    "legendsInvented": 965,
+    "legendsPrinted": 6045,
     "legends": {
      "main characters": 0.7872,
      "main words": 0.6926,
@@ -270,7 +270,7 @@
     },
     "boardsWithMadeUpKeys": 31
    },
-   "agreement": 0.8575,
+   "agreement": 0.8594,
    "readCapColourErr": 0.1256
   },
   "private": {
@@ -697,7 +697,6 @@
     "agreement": 0.9091,
     "marks": 82
    },
-   "keysRead": 83,
    "free": {
     "found": 83,
     "matched": 78,
@@ -1330,6 +1329,27 @@
     "agreement": 0.3506,
     "marks": 64
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 94.3,
+     "top": 57.3,
+     "right": 91.1,
+     "bottom": 8.0
+    },
+    "span": [
+     0.785,
+     0.721
+    ],
+    "share": [
+     0.1982,
+     0.2072
+    ],
+    "agreement": [
+     0.3506,
+     0.3171
+    ],
+    "kept": false
+   },
    "keysRead": 111,
    "free": {
     "found": 61,
@@ -1818,6 +1838,27 @@
     "agreement": 0.927,
     "marks": 104
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 39.6,
+     "right": 8.0,
+     "bottom": 8.0
+    },
+    "span": [
+     0.927,
+     0.811
+    ],
+    "share": [
+     0.9109,
+     0.8317
+    ],
+    "agreement": [
+     0.927,
+     0.8047
+    ],
+    "kept": false
+   },
    "keysRead": 101,
    "free": {
     "found": 98,
@@ -1899,30 +1940,30 @@
     "standard": "iso"
    },
    "focalFound": true,
-   "modelIoU": 0.7129,
+   "modelIoU": 0.933,
    "quadIoU": 0.9675,
    "placings": {
     "camera": {
      "refKeys": 106,
      "chainKeys": 105,
-     "matched": 64,
-     "recall": 0.6038,
-     "precision": 0.6095,
-     "f1": 0.6066,
-     "madeUp": 41,
-     "sizeRight": 0.9531,
-     "sizeRightOfRef": 0.5755,
+     "matched": 68,
+     "recall": 0.6415,
+     "precision": 0.6476,
+     "f1": 0.6445,
+     "madeUp": 37,
+     "sizeRight": 0.9265,
+     "sizeRightOfRef": 0.5943,
      "sizeErrU": [
-      0.0117,
-      0.0156
+      0.0184,
+      0.0147
      ],
      "legends": {
       "main words": [
-       0,
+       13,
        20
       ],
       "main characters": [
-       15,
+       34,
        85
       ],
       "shift words": [
@@ -1930,15 +1971,134 @@
        8
       ],
       "shift characters": [
-       6,
+       10,
        19
       ]
      },
-     "legendRight": 0.1591,
-     "legendsInvented": 59,
-     "legendsPrinted": 81,
-     "inventedShare": 0.7284,
-     "capColourErr": 0.0788,
+     "legendRight": 0.4318,
+     "legendsInvented": 21,
+     "legendsPrinted": 79,
+     "inventedShare": 0.2658,
+     "capColourErr": 0.0818,
+     "missedLabels": [
+      "Esc",
+      "F15",
+      "Power",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "Backspace",
+      "Tab",
+      "W",
+      "E",
+      "R",
+      "Caps Lock",
+      "D",
+      "C",
+      "Cmd",
+      "Space",
+      "Help",
+      "Home",
+      "Page Up",
+      "Del",
+      "End",
+      "Page Down",
+      "Right",
+      "Clear",
+      "Pad =",
+      "Pad /",
+      "Pad *",
+      "Pad 8",
+      "Pad 9",
+      "Pad -",
+      "Pad 5",
+      "Pad 6",
+      "Pad 3",
+      "Pad Enter",
+      "Pad ."
+     ],
+     "madeUpLegends": [
+      "Esc",
+      "^",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "⟵",
+      "Tab ↹",
+      "Q",
+      "E",
+      "R",
+      "Caps Lock",
+      "A",
+      "⇧ Shift",
+      "Ctrl",
+      "(blank)",
+      "Alt Gr",
+      "Pause",
+      "Ins",
+      "Home",
+      "PgUp",
+      "Del",
+      "End",
+      "↓",
+      "→",
+      "Num",
+      "=",
+      "/",
+      "*",
+      "8",
+      "9",
+      "+",
+      "5",
+      "3",
+      "Enter",
+      ","
+     ],
+     "e2e": 0.6509,
+     "modelIoU": 0.933
+    },
+    "fit": {
+     "refKeys": 106,
+     "chainKeys": 105,
+     "matched": 87,
+     "recall": 0.8208,
+     "precision": 0.8286,
+     "f1": 0.8246,
+     "madeUp": 18,
+     "sizeRight": 0.931,
+     "sizeRightOfRef": 0.7642,
+     "sizeErrU": [
+      0.0144,
+      0.023
+     ],
+     "legends": {
+      "main words": [
+       2,
+       20
+      ],
+      "main characters": [
+       62,
+       85
+      ],
+      "shift words": [
+       0,
+       8
+      ],
+      "shift characters": [
+       18,
+       19
+      ]
+     },
+     "legendRight": 0.6212,
+     "legendsInvented": 20,
+     "legendsPrinted": 103,
+     "inventedShare": 0.1942,
+     "capColourErr": 0.082,
      "missedLabels": [
       "Esc",
       "F1",
@@ -1957,31 +2117,8 @@
       "F14",
       "F15",
       "Power",
-      "3",
-      "4",
-      "Tab",
-      "E",
-      "Caps Lock",
-      "S",
-      "D",
-      "X",
-      "C",
-      "Cmd",
-      "Space",
       "Right Cmd",
-      "Right Option",
-      "Right Control",
-      "Page Up",
-      "Page Down",
-      "Right",
-      "Pad /",
-      "Pad 9",
-      "Pad 6",
-      "Pad 2",
-      "Pad 3",
-      "Pad Enter",
-      "Pad 0",
-      "Pad ."
+      "Pad -"
      ],
      "madeUpLegends": [
       "Esc",
@@ -1997,170 +2134,42 @@
       "F10",
       "F11",
       "F12",
-      "^",
-      "5",
-      "Tab ↹",
-      "W",
-      "Caps Lock",
-      "S",
-      "D",
-      "<",
-      "V",
-      "Ctrl",
-      "(blank)",
       "Alt Gr",
       "⊞",
-      "▤",
-      "Ctrl",
       "PrtSc",
-      "Num",
-      "Pause",
-      "PgUp",
-      "PgDn",
-      "0",
-      "-",
-      "+",
-      "2",
-      "3",
-      "Enter",
-      "0",
-      ","
+      "ScrLk",
+      "Pause"
      ],
-     "e2e": 0.5135,
-     "modelIoU": 0.7129
-    },
-    "fit": {
-     "refKeys": 106,
-     "chainKeys": 105,
-     "matched": 75,
-     "recall": 0.7075,
-     "precision": 0.7143,
-     "f1": 0.7109,
-     "madeUp": 30,
-     "sizeRight": 0.8267,
-     "sizeRightOfRef": 0.5849,
-     "sizeErrU": [
-      0.0833,
-      0.0267
-     ],
-     "legends": {
-      "main words": [
-       0,
-       20
-      ],
-      "main characters": [
-       40,
-       85
-      ],
-      "shift words": [
-       0,
-       8
-      ],
-      "shift characters": [
-       13,
-       19
-      ]
-     },
-     "legendRight": 0.4015,
-     "legendsInvented": 41,
-     "legendsPrinted": 94,
-     "inventedShare": 0.4362,
-     "capColourErr": 0.0801,
-     "missedLabels": [
-      "Esc",
-      "F1",
-      "F2",
-      "F3",
-      "F4",
-      "F5",
-      "F6",
-      "F7",
-      "F8",
-      "F9",
-      "F10",
-      "F11",
-      "F12",
-      "F13",
-      "Power",
-      "^",
-      "Tab",
-      "Caps Lock",
-      "Shift",
-      "Right Shift",
-      "Control",
-      "Cmd",
-      "Home",
-      "End",
-      "Up",
-      "Pad 7",
-      "Pad 4",
-      "Pad 5",
-      "Pad 1",
-      "Pad 2",
-      "Pad 0"
-     ],
-     "madeUpLegends": [
-      "Esc",
-      "F1",
-      "F2",
-      "F3",
-      "F4",
-      "F5",
-      "F6",
-      "F7",
-      "F8",
-      "F9",
-      "F10",
-      "F11",
-      "#",
-      "(blank)",
-      "⇧ Shift",
-      "⊞",
-      "Alt",
-      "Num",
-      "Pause",
-      "End",
-      "↑",
-      "0",
-      "*",
-      "-",
-      "9",
-      "+",
-      "6",
-      "3",
-      "Enter",
-      ","
-     ],
-     "e2e": 0.6025,
-     "modelIoU": 0.7129,
+     "e2e": 0.7857,
+     "modelIoU": 0.933,
      "layoutLegends": {
-      "legendRight": 0.0,
-      "legendsInvented": 91,
-      "legendsPrinted": 91,
-      "inventedShare": 1.0
+      "legendRight": 0.6212,
+      "legendsInvented": 20,
+      "legendsPrinted": 103,
+      "inventedShare": 0.1942
      }
     },
     "aligned": {
      "refKeys": 106,
      "chainKeys": 105,
-     "matched": 75,
-     "recall": 0.7075,
-     "precision": 0.7143,
-     "f1": 0.7109,
-     "madeUp": 30,
-     "sizeRight": 0.8267,
-     "sizeRightOfRef": 0.5849,
+     "matched": 87,
+     "recall": 0.8208,
+     "precision": 0.8286,
+     "f1": 0.8246,
+     "madeUp": 18,
+     "sizeRight": 0.931,
+     "sizeRightOfRef": 0.7642,
      "sizeErrU": [
-      0.0833,
-      0.0267
+      0.0144,
+      0.023
      ],
      "legends": {
       "main words": [
-       0,
+       2,
        20
       ],
       "main characters": [
-       40,
+       62,
        85
       ],
       "shift words": [
@@ -2168,15 +2177,15 @@
        8
       ],
       "shift characters": [
-       13,
+       18,
        19
       ]
      },
-     "legendRight": 0.4015,
-     "legendsInvented": 41,
-     "legendsPrinted": 94,
-     "inventedShare": 0.4362,
-     "capColourErr": 0.0801,
+     "legendRight": 0.6212,
+     "legendsInvented": 20,
+     "legendsPrinted": 103,
+     "inventedShare": 0.1942,
+     "capColourErr": 0.082,
      "missedLabels": [
       "Esc",
       "F1",
@@ -2192,23 +2201,11 @@
       "F11",
       "F12",
       "F13",
+      "F14",
+      "F15",
       "Power",
-      "^",
-      "Tab",
-      "Caps Lock",
-      "Shift",
-      "Right Shift",
-      "Control",
-      "Cmd",
-      "Home",
-      "End",
-      "Up",
-      "Pad 7",
-      "Pad 4",
-      "Pad 5",
-      "Pad 1",
-      "Pad 2",
-      "Pad 0"
+      "Right Cmd",
+      "Pad -"
      ],
      "madeUpLegends": [
       "Esc",
@@ -2223,41 +2220,29 @@
       "F9",
       "F10",
       "F11",
-      "#",
-      "(blank)",
-      "⇧ Shift",
+      "F12",
+      "Alt Gr",
       "⊞",
-      "Alt",
-      "Num",
-      "Pause",
-      "End",
-      "↑",
-      "0",
-      "*",
-      "-",
-      "9",
-      "+",
-      "6",
-      "3",
-      "Enter",
-      ","
+      "PrtSc",
+      "ScrLk",
+      "Pause"
      ],
-     "e2e": 0.6025,
-     "modelIoU": 0.7129
+     "e2e": 0.7857,
+     "modelIoU": 0.933
     },
     "free": {
      "refKeys": 106,
-     "chainKeys": 102,
-     "matched": 102,
-     "recall": 0.9623,
+     "chainKeys": 104,
+     "matched": 104,
+     "recall": 0.9811,
      "precision": 1.0,
-     "f1": 0.9808,
+     "f1": 0.9905,
      "madeUp": 0,
-     "sizeRight": 0.9314,
-     "sizeRightOfRef": 0.8962,
+     "sizeRight": 0.9038,
+     "sizeRightOfRef": 0.8868,
      "sizeErrU": [
-      0.0172,
-      0.0074
+      0.024,
+      0.0072
      ],
      "legends": {
       "main words": [
@@ -2278,33 +2263,31 @@
       ]
      },
      "legendRight": 0.6591,
-     "legendsInvented": 31,
-     "legendsPrinted": 119,
-     "inventedShare": 0.2605,
-     "capColourErr": 0.0803,
+     "legendsInvented": 29,
+     "legendsPrinted": 117,
+     "inventedShare": 0.2479,
+     "capColourErr": 0.0806,
      "missedLabels": [
       "Cmd",
-      "Space",
-      "Right Cmd",
-      "Pad Enter"
+      "Right Cmd"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8188,
-     "modelIoU": 0.7389
+     "e2e": 0.8674,
+     "modelIoU": 0.933
     },
     "auto": {
      "refKeys": 106,
-     "chainKeys": 102,
-     "matched": 102,
-     "recall": 0.9623,
+     "chainKeys": 104,
+     "matched": 104,
+     "recall": 0.9811,
      "precision": 1.0,
-     "f1": 0.9808,
+     "f1": 0.9905,
      "madeUp": 0,
-     "sizeRight": 0.9314,
-     "sizeRightOfRef": 0.8962,
+     "sizeRight": 0.9038,
+     "sizeRightOfRef": 0.8868,
      "sizeErrU": [
-      0.0172,
-      0.0074
+      0.024,
+      0.0072
      ],
      "legends": {
       "main words": [
@@ -2325,19 +2308,17 @@
       ]
      },
      "legendRight": 0.6591,
-     "legendsInvented": 31,
-     "legendsPrinted": 119,
-     "inventedShare": 0.2605,
-     "capColourErr": 0.0803,
+     "legendsInvented": 29,
+     "legendsPrinted": 117,
+     "inventedShare": 0.2479,
+     "capColourErr": 0.0806,
      "missedLabels": [
       "Cmd",
-      "Space",
-      "Right Cmd",
-      "Pad Enter"
+      "Right Cmd"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8188,
-     "modelIoU": 0.7389
+     "e2e": 0.8674,
+     "modelIoU": 0.933
     }
    },
    "corners": {
@@ -2358,34 +2339,55 @@
    },
    "secondPass": {
     "fit": true,
-    "share": 0.619,
-    "keysOnMarks": 0.6476,
-    "marksOnKeys": 0.6602,
-    "agreement": 0.6539,
-    "marks": 103
+    "share": 0.781,
+    "keysOnMarks": 0.7905,
+    "marksOnKeys": 0.7685,
+    "agreement": 0.7795,
+    "marks": 108
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 37.8,
+     "right": 8.0,
+     "bottom": 9.7
+    },
+    "span": [
+     0.949,
+     0.811
+    ],
+    "share": [
+     0.619,
+     0.781
+    ],
+    "agreement": [
+     0.6539,
+     0.7795
+    ],
+    "kept": true
    },
    "keysRead": 105,
    "free": {
     "found": 102,
     "matched": 83,
-    "kept": 0,
+    "kept": 2,
     "new": 19,
-    "keys": 102,
-    "layoutFrom": "refitCentre",
+    "keys": 104,
+    "layoutFrom": "fitCentre",
     "foundShare": 0.8137,
     "layoutShare": 0.7905,
     "pitchMm": [
-     17.87,
-     18.45
+     17.82,
+     17.09
     ],
     "shiftMm": [
-     0.0,
-     0.0
+     -0.0,
+     -0.0
     ],
     "library": false,
     "legends": {
-     "read": 77,
-     "kept": 13,
+     "read": 26,
+     "kept": 10,
      "dropped": 0
     },
     "frame": "step 1",
@@ -2394,10 +2396,10 @@
       "name": "step 1",
       "share": 1.0,
       "pitch": [
-       17.87,
-       18.45
+       17.82,
+       17.09
       ],
-      "spread": 0.1024,
+      "spread": 0.1015,
       "guard": {
        "convex": true,
        "outside": 0.012,
@@ -2410,10 +2412,10 @@
     "offCase": 0,
     "caseMm": [
      444.6,
-     135.1
+     166.6
     ]
    },
-   "readCapColourErr": 0.0344
+   "readCapColourErr": 0.0345
   },
   {
    "id": "apple-ii-1977-chm",
@@ -2874,6 +2876,27 @@
     "marksOnKeys": 0.7292,
     "agreement": 0.7396,
     "marks": 48
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 186.3,
+     "top": 93.8,
+     "right": 30.2,
+     "bottom": 33.5
+    },
+    "span": [
+     0.577,
+     0.5
+    ],
+    "share": [
+     0.6923,
+     0.5577
+    ],
+    "agreement": [
+     0.7396,
+     0.6154
+    ],
+    "kept": false
    },
    "keysRead": 52,
    "free": {
@@ -3367,6 +3390,27 @@
     "agreement": 0.9573,
     "marks": 36
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 77.3,
+     "top": 349.9,
+     "right": 86.2,
+     "bottom": 44.6
+    },
+    "span": [
+     0.649,
+     0.227
+    ],
+    "share": [
+     0.8846,
+     0.8269
+    ],
+    "agreement": [
+     0.9573,
+     0.9021
+    ],
+    "kept": false
+   },
    "keysRead": 52,
    "free": {
     "found": 6,
@@ -3766,6 +3810,27 @@
     "marksOnKeys": 0.9483,
     "agreement": 0.8972,
     "marks": 58
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 59.2,
+     "right": 52.3,
+     "bottom": 10.8
+    },
+    "span": [
+     0.868,
+     0.716
+    ],
+    "share": [
+     0.8308,
+     0.4615
+    ],
+    "agreement": [
+     0.8972,
+     0.572
+    ],
+    "kept": false
    },
    "keysRead": 65,
    "free": {
@@ -4371,6 +4436,27 @@
     "agreement": 0.6689,
     "marks": 34
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 64.7,
+     "top": 124.2,
+     "right": 111.2,
+     "bottom": 27.1
+    },
+    "span": [
+     0.703,
+     0.451
+    ],
+    "share": [
+     0.4394,
+     0.697
+    ],
+    "agreement": [
+     0.6689,
+     0.7023
+    ],
+    "kept": false
+   },
    "keysRead": 66,
    "free": {
     "found": 23,
@@ -4771,7 +4857,6 @@
     "agreement": 0.8627,
     "marks": 107
    },
-   "keysRead": 104,
    "free": {
     "found": 99,
     "matched": 91,
@@ -5277,7 +5362,6 @@
     "agreement": 0.7678,
     "marks": 106
    },
-   "keysRead": 105,
    "free": {
     "found": 91,
     "matched": 78,
@@ -5659,7 +5743,6 @@
     "agreement": 0.8715,
     "marks": 80
    },
-   "keysRead": 74,
    "free": {
     "found": 79,
     "matched": 66,
@@ -6107,6 +6190,27 @@
     "agreement": 0.8741,
     "marks": 82
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 35.6,
+     "right": 8.0,
+     "bottom": 8.0
+    },
+    "span": [
+     0.92,
+     0.801
+    ],
+    "share": [
+     0.9054,
+     0.9189
+    ],
+    "agreement": [
+     0.8741,
+     0.8854
+    ],
+    "kept": false
+   },
    "keysRead": 74,
    "free": {
     "found": 76,
@@ -6497,6 +6601,27 @@
     "marksOnKeys": 0.9322,
     "agreement": 0.9244,
     "marks": 59
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 38.8,
+     "top": 13.9,
+     "right": 38.8,
+     "bottom": 30.4
+    },
+    "span": [
+     0.83,
+     0.797
+    ],
+    "share": [
+     0.9167,
+     0.85
+    ],
+    "agreement": [
+     0.9244,
+     0.9076
+    ],
+    "kept": false
    },
    "keysRead": 60,
    "free": {
@@ -6925,6 +7050,27 @@
     "marksOnKeys": 0.8333,
     "agreement": 0.8082,
     "marks": 78
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 21.7,
+     "right": 8.0,
+     "bottom": 20.6
+    },
+    "span": [
+     0.957,
+     0.809
+    ],
+    "share": [
+     0.7831,
+     0.7831
+    ],
+    "agreement": [
+     0.8082,
+     0.8136
+    ],
+    "kept": false
    },
    "keysRead": 83,
    "free": {
@@ -7378,7 +7524,6 @@
     "agreement": 0.8673,
     "marks": 106
    },
-   "keysRead": 105,
    "free": {
     "found": 103,
     "matched": 96,
@@ -7765,7 +7910,6 @@
     "agreement": 0.9422,
     "marks": 74
    },
-   "keysRead": 79,
    "free": {
     "found": 42,
     "matched": 42,
@@ -8137,6 +8281,27 @@
     "agreement": 0.9485,
     "marks": 108
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 32.3,
+     "right": 8.0,
+     "bottom": 11.5
+    },
+    "span": [
+     0.967,
+     0.829
+    ],
+    "share": [
+     0.9429,
+     0.9429
+    ],
+    "agreement": [
+     0.9485,
+     0.9529
+    ],
+    "kept": false
+   },
    "keysRead": 105,
    "free": {
     "found": 103,
@@ -8456,7 +8621,6 @@
     "agreement": 0.994,
     "marks": 82
    },
-   "keysRead": 83,
    "free": {
     "found": 81,
     "matched": 81,
@@ -8898,6 +9062,27 @@
     "marksOnKeys": 0.8283,
     "agreement": 0.9081,
     "marks": 99
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 44.9,
+     "right": 8.0,
+     "bottom": 10.4
+    },
+    "span": [
+     1.015,
+     0.768
+    ],
+    "share": [
+     0.9398,
+     0.9036
+    ],
+    "agreement": [
+     0.9081,
+     0.8497
+    ],
+    "kept": false
    },
    "keysRead": 83,
    "free": {
@@ -9444,7 +9629,6 @@
     "agreement": 0.5641,
     "marks": 78
    },
-   "keysRead": 65,
    "free": {
     "found": 101,
     "matched": 60,
@@ -9934,6 +10118,27 @@
     "agreement": 0.981,
     "marks": 101
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 31.0,
+     "right": 8.0,
+     "bottom": 16.5
+    },
+    "span": [
+     0.972,
+     0.811
+    ],
+    "share": [
+     0.9429,
+     0.8476
+    ],
+    "agreement": [
+     0.981,
+     0.8436
+    ],
+    "kept": false
+   },
    "keysRead": 105,
    "free": {
     "found": 103,
@@ -10275,7 +10480,6 @@
     "agreement": 0.9952,
     "marks": 105
    },
-   "keysRead": 104,
    "free": {
     "found": 104,
     "matched": 103,
@@ -10580,7 +10784,6 @@
     "agreement": 0.9837,
     "marks": 92
    },
-   "keysRead": 87,
    "free": {
     "found": 87,
     "matched": 87,
@@ -11073,7 +11276,6 @@
     "agreement": 0.0,
     "marks": 0
    },
-   "keysRead": 0,
    "free": {
     "found": 30,
     "matched": 17,
@@ -11591,7 +11793,6 @@
     "agreement": 0.9449,
     "marks": 118
    },
-   "keysRead": 104,
    "free": {
     "found": 110,
     "matched": 100,
@@ -11906,7 +12107,6 @@
     "agreement": 0.9774,
     "marks": 89
    },
-   "keysRead": 87,
    "free": {
     "found": 88,
     "matched": 85,
@@ -12332,6 +12532,27 @@
     "agreement": 0.9583,
     "marks": 109
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 8.0,
+     "right": 8.0,
+     "bottom": 35.9
+    },
+    "span": [
+     0.994,
+     0.829
+    ],
+    "share": [
+     0.9808,
+     0.9904
+    ],
+    "agreement": [
+     0.9583,
+     0.9677
+    ],
+    "kept": false
+   },
    "keysRead": 104,
    "free": {
     "found": 101,
@@ -12679,7 +12900,6 @@
     "agreement": 0.9815,
     "marks": 108
    },
-   "keysRead": 104,
    "free": {
     "found": 105,
     "matched": 104,
@@ -12984,7 +13204,6 @@
     "agreement": 1.0,
     "marks": 87
    },
-   "keysRead": 87,
    "free": {
     "found": 87,
     "matched": 87,
@@ -13323,7 +13542,6 @@
     "agreement": 1.0,
     "marks": 61
    },
-   "keysRead": 61,
    "free": {
     "found": 61,
     "matched": 61,
@@ -13628,7 +13846,6 @@
     "agreement": 0.9837,
     "marks": 62
    },
-   "keysRead": 61,
    "free": {
     "found": 60,
     "matched": 60,
@@ -13941,7 +14158,6 @@
     "agreement": 0.9926,
     "marks": 67
    },
-   "keysRead": 68,
    "free": {
     "found": 67,
     "matched": 67,
@@ -14373,7 +14589,6 @@
     "agreement": 0.9815,
     "marks": 108
    },
-   "keysRead": 104,
    "free": {
     "found": 108,
     "matched": 104,
@@ -15177,7 +15392,6 @@
     "agreement": 0.5128,
     "marks": 39
    },
-   "keysRead": 104,
    "free": {
     "found": 106,
     "matched": 70,
@@ -15482,7 +15696,6 @@
     "agreement": 1.0,
     "marks": 61
    },
-   "keysRead": 61,
    "free": {
     "found": 61,
     "matched": 61,
@@ -15833,7 +16046,6 @@
     "agreement": 0.8592,
     "marks": 80
    },
-   "keysRead": 83,
    "free": {
     "found": 65,
     "matched": 65,
@@ -16375,6 +16587,27 @@
     "agreement": 0.6103,
     "marks": 70
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 47.8,
+     "right": 8.0,
+     "bottom": 74.5
+    },
+    "span": [
+     1.122,
+     0.613
+    ],
+    "share": [
+     0.5526,
+     0.3553
+    ],
+    "agreement": [
+     0.6103,
+     0.3989
+    ],
+    "kept": false
+   },
    "keysRead": 76,
    "free": {
     "found": 45,
@@ -16775,7 +17008,6 @@
     "agreement": 0.7774,
     "marks": 107
    },
-   "keysRead": 104,
    "free": {
     "found": 108,
     "matched": 101,
@@ -17136,7 +17368,6 @@
     "agreement": 0.9302,
     "marks": 83
    },
-   "keysRead": 87,
    "free": {
     "found": 80,
     "matched": 78,
@@ -17511,7 +17742,6 @@
     "agreement": 0.9328,
     "marks": 80
    },
-   "keysRead": 83,
    "free": {
     "found": 81,
     "matched": 76,
@@ -17862,7 +18092,6 @@
     "agreement": 0.9808,
     "marks": 100
    },
-   "keysRead": 104,
    "free": {
     "found": 99,
     "matched": 99,
@@ -18182,7 +18411,6 @@
     "agreement": 0.9334,
     "marks": 82
    },
-   "keysRead": 83,
    "free": {
     "found": 82,
     "matched": 79,
@@ -18487,7 +18715,6 @@
     "agreement": 0.9918,
     "marks": 61
    },
-   "keysRead": 60,
    "free": {
     "found": 60,
     "matched": 60,
@@ -18792,7 +19019,6 @@
     "agreement": 1.0,
     "marks": 104
    },
-   "keysRead": 104,
    "free": {
     "found": 104,
     "matched": 104,
@@ -19244,6 +19470,27 @@
     "marksOnKeys": 0.9612,
     "agreement": 0.9659,
     "marks": 103
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 41.3,
+     "right": 8.0,
+     "bottom": 18.4
+    },
+    "span": [
+     0.927,
+     0.755
+    ],
+    "share": [
+     0.9706,
+     0.8529
+    ],
+    "agreement": [
+     0.9659,
+     0.833
+    ],
+    "kept": false
    },
    "keysRead": 102,
    "free": {
@@ -19899,6 +20146,27 @@
     "marksOnKeys": 0.7414,
     "agreement": 0.7231,
     "marks": 58
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 64.5,
+     "top": 8.0,
+     "right": 12.0,
+     "bottom": 45.6
+    },
+    "span": [
+     0.833,
+     0.747
+    ],
+    "share": [
+     0.6557,
+     0.5246
+    ],
+    "agreement": [
+     0.7231,
+     0.6066
+    ],
+    "kept": false
    },
    "keysRead": 61,
    "free": {
@@ -20727,6 +20995,27 @@
     "agreement": 0.5135,
     "marks": 37
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 8.0,
+     "right": 203.2,
+     "bottom": 83.2
+    },
+    "span": [
+     0.6,
+     0.634
+    ],
+    "share": [
+     1.0,
+     0.1923
+    ],
+    "agreement": [
+     0.5135,
+     0.359
+    ],
+    "kept": false
+   },
    "keysRead": 78,
    "free": {
     "found": 38,
@@ -21214,7 +21503,6 @@
     "agreement": 0.8108,
     "marks": 101
    },
-   "keysRead": 79,
    "free": {
     "found": 95,
     "matched": 71,
@@ -21519,7 +21807,6 @@
     "agreement": 1.0,
     "marks": 69
    },
-   "keysRead": 67,
    "free": {
     "found": 67,
     "matched": 67,
@@ -21832,7 +22119,6 @@
     "agreement": 0.9819,
     "marks": 82
    },
-   "keysRead": 83,
    "free": {
     "found": 84,
     "matched": 83,
@@ -22336,7 +22622,6 @@
     "agreement": 0.6638,
     "marks": 80
    },
-   "keysRead": 100,
    "free": {
     "found": 79,
     "matched": 60,
@@ -22649,7 +22934,6 @@
     "agreement": 0.9941,
     "marks": 85
    },
-   "keysRead": 83,
    "free": {
     "found": 84,
     "matched": 83,
@@ -22993,7 +23277,6 @@
     "agreement": 0.994,
     "marks": 84
    },
-   "keysRead": 83,
    "free": {
     "found": 83,
     "matched": 82,
@@ -23358,7 +23641,6 @@
     "agreement": 0.978,
     "marks": 91
    },
-   "keysRead": 87,
    "free": {
     "found": 87,
     "matched": 87,
@@ -23735,7 +24017,6 @@
     "agreement": 0.9225,
     "marks": 85
    },
-   "keysRead": 83,
    "free": {
     "found": 82,
     "matched": 77,
@@ -24092,7 +24373,6 @@
     "agreement": 0.9277,
     "marks": 83
    },
-   "keysRead": 83,
    "free": {
     "found": 82,
     "matched": 77,
@@ -24411,7 +24691,6 @@
     "agreement": 0.9926,
     "marks": 67
    },
-   "keysRead": 68,
    "free": {
     "found": 67,
     "matched": 67,
@@ -24734,7 +25013,6 @@
     "agreement": 0.9829,
     "marks": 88
    },
-   "keysRead": 87,
    "free": {
     "found": 88,
     "matched": 86,
@@ -25053,7 +25331,6 @@
     "agreement": 0.9548,
     "marks": 100
    },
-   "keysRead": 99,
    "free": {
     "found": 100,
     "matched": 96,
@@ -25388,7 +25665,6 @@
     "agreement": 0.9383,
     "marks": 115
    },
-   "keysRead": 105,
    "free": {
     "found": 110,
     "matched": 104,
@@ -25729,7 +26005,6 @@
     "agreement": 0.897,
     "marks": 82
    },
-   "keysRead": 83,
    "free": {
     "found": 82,
     "matched": 77,
@@ -26476,6 +26751,27 @@
     "agreement": 0.5054,
     "marks": 92
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 8.0,
+     "right": 8.0,
+     "bottom": 52.0
+    },
+    "span": [
+     0.973,
+     0.81
+    ],
+    "share": [
+     1.0,
+     0.4535
+    ],
+    "agreement": [
+     0.5054,
+     0.4903
+    ],
+    "kept": false
+   },
    "keysRead": 86,
    "free": {
     "found": 58,
@@ -26793,7 +27089,6 @@
     "agreement": 0.9778,
     "marks": 67
    },
-   "keysRead": 68,
    "free": {
     "found": 66,
     "matched": 66,
@@ -27266,7 +27561,6 @@
     "agreement": 0.4919,
     "marks": 62
    },
-   "keysRead": 60,
    "free": {
     "found": 57,
     "matched": 33,
@@ -27837,6 +28131,27 @@
     "agreement": 0.6656,
     "marks": 55
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 8.0,
+     "right": 8.0,
+     "bottom": 39.1
+    },
+    "span": [
+     0.906,
+     0.782
+    ],
+    "share": [
+     0.5676,
+     0.9459
+    ],
+    "agreement": [
+     0.6656,
+     0.4932
+    ],
+    "kept": false
+   },
    "keysRead": 74,
    "free": {
     "found": 50,
@@ -28150,7 +28465,6 @@
     "agreement": 0.994,
     "marks": 84
    },
-   "keysRead": 83,
    "free": {
     "found": 84,
     "matched": 83,
@@ -28628,7 +28942,6 @@
     "agreement": 0.9469,
     "marks": 114
    },
-   "keysRead": 104,
    "free": {
     "found": 109,
     "matched": 103,
@@ -28937,7 +29250,6 @@
     "agreement": 0.9485,
     "marks": 97
    },
-   "keysRead": 87,
    "free": {
     "found": 90,
     "matched": 87,
@@ -29353,7 +29665,6 @@
     "agreement": 0.9268,
     "marks": 123
    },
-   "keysRead": 105,
    "free": {
     "found": 120,
     "matched": 105,
@@ -29694,7 +30005,6 @@
     "agreement": 0.9771,
     "marks": 86
    },
-   "keysRead": 88,
    "free": {
     "found": 85,
     "matched": 85,
@@ -30062,7 +30372,6 @@
     "agreement": 0.8386,
     "marks": 112
    },
-   "keysRead": 104,
    "free": {
     "found": 111,
     "matched": 101,
@@ -30395,7 +30704,6 @@
     "agreement": 0.9353,
     "marks": 110
    },
-   "keysRead": 104,
    "free": {
     "found": 110,
     "matched": 100,
@@ -30784,6 +31092,27 @@
     "marksOnKeys": 0.623,
     "agreement": 0.6508,
     "marks": 61
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 21.1,
+     "right": 8.0,
+     "bottom": 37.2
+    },
+    "span": [
+     1.018,
+     0.779
+    ],
+    "share": [
+     0.6786,
+     0.5536
+    ],
+    "agreement": [
+     0.6508,
+     0.6142
+    ],
+    "kept": false
    },
    "keysRead": 56,
    "free": {
@@ -31256,6 +31585,27 @@
     "marksOnKeys": 0.942,
     "agreement": 0.8887,
     "marks": 69
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 13.6,
+     "right": 8.0,
+     "bottom": 77.5
+    },
+    "span": [
+     1.044,
+     0.634
+    ],
+    "share": [
+     0.8354,
+     0.9367
+    ],
+    "agreement": [
+     0.8887,
+     0.9073
+    ],
+    "kept": false
    },
    "keysRead": 79,
    "free": {
@@ -31769,6 +32119,27 @@
     "agreement": 0.8596,
     "marks": 61
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 29.0,
+     "right": 8.0,
+     "bottom": 67.0
+    },
+    "span": [
+     0.944,
+     0.582
+    ],
+    "share": [
+     0.8667,
+     0.9333
+    ],
+    "agreement": [
+     0.8596,
+     0.8784
+    ],
+    "kept": false
+   },
    "keysRead": 60,
    "free": {
     "found": 54,
@@ -32188,7 +32559,6 @@
     "agreement": 0.7919,
     "marks": 90
    },
-   "keysRead": 78,
    "free": {
     "found": 74,
     "matched": 73,
@@ -32739,6 +33109,27 @@
     "agreement": 0.8462,
     "marks": 67
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 21.4,
+     "right": 8.0,
+     "bottom": 82.7
+    },
+    "span": [
+     0.899,
+     0.597
+    ],
+    "share": [
+     0.7821,
+     0.8077
+    ],
+    "agreement": [
+     0.8462,
+     0.8436
+    ],
+    "kept": false
+   },
    "keysRead": 78,
    "free": {
     "found": 9,
@@ -33180,6 +33571,27 @@
     "marksOnKeys": 0.9153,
     "agreement": 0.9153,
     "marks": 59
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 43.9,
+     "top": 8.0,
+     "right": 27.2,
+     "bottom": 30.7
+    },
+    "span": [
+     0.846,
+     0.831
+    ],
+    "share": [
+     0.9153,
+     0.9153
+    ],
+    "agreement": [
+     0.9153,
+     0.9076
+    ],
+    "kept": false
    },
    "keysRead": 59,
    "free": {
@@ -33691,6 +34103,27 @@
     "agreement": 0.7566,
     "marks": 96
    },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 39.0,
+     "right": 8.0,
+     "bottom": 69.7
+    },
+    "span": [
+     1.03,
+     0.584
+    ],
+    "share": [
+     0.7089,
+     0.6709
+    ],
+    "agreement": [
+     0.7566,
+     0.6557
+    ],
+    "kept": false
+   },
    "keysRead": 79,
    "free": {
     "found": 28,
@@ -33996,7 +34429,6 @@
     "agreement": 0.9945,
     "marks": 91
    },
-   "keysRead": 78,
    "free": {
     "found": 70,
     "matched": 70,
@@ -34311,7 +34743,6 @@
     "agreement": 1.0,
     "marks": 67
    },
-   "keysRead": 67,
    "free": {
     "found": 67,
     "matched": 67,
@@ -34639,7 +35070,6 @@
     "agreement": 0.9083,
     "marks": 80
    },
-   "keysRead": 83,
    "free": {
     "found": 79,
     "matched": 76,
@@ -35122,7 +35552,6 @@
     "agreement": 0.8572,
     "marks": 106
    },
-   "keysRead": 104,
    "free": {
     "found": 103,
     "matched": 93,
@@ -35482,7 +35911,6 @@
     "agreement": 0.8592,
     "marks": 80
    },
-   "keysRead": 83,
    "free": {
     "found": 80,
     "matched": 70,
@@ -35741,7 +36169,6 @@
     "agreement": 0.9091,
     "marks": 82
    },
-   "keysRead": 83,
    "free": {
     "found": 83,
     "matched": 77,
@@ -36054,7 +36481,6 @@
     "agreement": 0.9944,
     "marks": 90
    },
-   "keysRead": 83,
    "free": {
     "found": 84,
     "matched": 83,
@@ -36377,7 +36803,6 @@
     "agreement": 0.9519,
     "marks": 104
    },
-   "keysRead": 104,
    "free": {
     "found": 103,
     "matched": 102,
@@ -36703,7 +37128,6 @@
     "agreement": 0.9685,
     "marks": 47
    },
-   "keysRead": 48,
    "free": {
     "found": 46,
     "matched": 46,
@@ -37177,7 +37601,6 @@
     "agreement": 0.6181,
     "marks": 68
    },
-   "keysRead": 60,
    "free": {
     "found": 58,
     "matched": 47,
@@ -37482,7 +37905,6 @@
     "agreement": 1.0,
     "marks": 75
    },
-   "keysRead": 67,
    "free": {
     "found": 67,
     "matched": 67,
@@ -37815,7 +38237,6 @@
     "agreement": 0.9087,
     "marks": 81
    },
-   "keysRead": 83,
    "free": {
     "found": 80,
     "matched": 77,
@@ -38144,7 +38565,6 @@
     "agreement": 0.9548,
     "marks": 65
    },
-   "keysRead": 67,
    "free": {
     "found": 63,
     "matched": 63,
@@ -38539,7 +38959,6 @@
     "agreement": 0.8647,
     "marks": 79
    },
-   "keysRead": 83,
    "free": {
     "found": 61,
     "matched": 59,
@@ -38846,7 +39265,6 @@
     "agreement": 0.9885,
     "marks": 87
    },
-   "keysRead": 87,
    "free": {
     "found": 88,
     "matched": 87,
@@ -39154,7 +39572,6 @@
     "agreement": 0.9562,
     "marks": 81
    },
-   "keysRead": 79,
    "free": {
     "found": 70,
     "matched": 70,
@@ -39594,7 +40011,6 @@
     "agreement": 0.9395,
     "marks": 109
    },
-   "keysRead": 104,
    "free": {
     "found": 108,
     "matched": 101,
@@ -39906,7 +40322,6 @@
     "agreement": 0.9861,
     "marks": 108
    },
-   "keysRead": 105,
    "free": {
     "found": 107,
     "matched": 105,
@@ -40215,7 +40630,6 @@
     "agreement": 1.0,
     "marks": 87
    },
-   "keysRead": 87,
    "free": {
     "found": 87,
     "matched": 87,
@@ -40573,7 +40987,6 @@
     "agreement": 0.9855,
     "marks": 103
    },
-   "keysRead": 104,
    "free": {
     "found": 103,
     "matched": 102,
@@ -40946,7 +41359,6 @@
     "agreement": 0.9173,
     "marks": 61
    },
-   "keysRead": 60,
    "free": {
     "found": 59,
     "matched": 59,
@@ -41318,7 +41730,6 @@
     "agreement": 0.9711,
     "marks": 86
    },
-   "keysRead": 87,
    "free": {
     "found": 84,
     "matched": 83,
@@ -41743,7 +42154,6 @@
     "agreement": 0.9904,
     "marks": 104
    },
-   "keysRead": 104,
    "free": {
     "found": 104,
     "matched": 104,
@@ -42064,7 +42474,6 @@
     "agreement": 0.9861,
     "marks": 108
    },
-   "keysRead": 105,
    "free": {
     "found": 108,
     "matched": 105,
@@ -42369,7 +42778,6 @@
     "agreement": 1.0,
     "marks": 68
    },
-   "keysRead": 68,
    "free": {
     "found": 68,
     "matched": 68,
@@ -42674,7 +43082,6 @@
     "agreement": 0.9928,
     "marks": 69
    },
-   "keysRead": 68,
    "free": {
     "found": 68,
     "matched": 68,
@@ -42979,7 +43386,6 @@
     "agreement": 0.9926,
     "marks": 68
    },
-   "keysRead": 67,
    "free": {
     "found": 67,
     "matched": 67,
@@ -43324,7 +43730,6 @@
     "agreement": 0.9817,
     "marks": 109
    },
-   "keysRead": 105,
    "free": {
     "found": 109,
     "matched": 105,
@@ -43710,7 +44115,6 @@
     "agreement": 0.9121,
     "marks": 77
    },
-   "keysRead": 68,
    "free": {
     "found": 69,
     "matched": 64,
@@ -44215,7 +44619,6 @@
     "agreement": 1.0,
     "marks": 87
    },
-   "keysRead": 87,
    "free": {
     "found": 87,
     "matched": 87,
@@ -44536,7 +44939,6 @@
     "agreement": 0.9918,
     "marks": 62
    },
-   "keysRead": 61,
    "free": {
     "found": 59,
     "matched": 59,
@@ -44849,7 +45251,6 @@
     "agreement": 0.994,
     "marks": 84
    },
-   "keysRead": 83,
    "free": {
     "found": 84,
     "matched": 83,
@@ -45162,7 +45563,6 @@
     "agreement": 0.9829,
     "marks": 88
    },
-   "keysRead": 87,
    "free": {
     "found": 88,
     "matched": 87,
@@ -45467,7 +45867,6 @@
     "agreement": 1.0,
     "marks": 61
    },
-   "keysRead": 61,
    "free": {
     "found": 59,
     "matched": 59,
@@ -45902,7 +46301,6 @@
     "agreement": 0.936,
     "marks": 84
    },
-   "keysRead": 87,
    "free": {
     "found": 84,
     "matched": 82,
@@ -46326,7 +46724,6 @@
     "agreement": 0.9815,
     "marks": 108
    },
-   "keysRead": 104,
    "free": {
     "found": 108,
     "matched": 104,
@@ -46881,7 +47278,6 @@
     "agreement": 0.461,
     "marks": 67
    },
-   "keysRead": 72,
    "free": {
     "found": 63,
     "matched": 31,
@@ -47396,6 +47792,27 @@
     "marksOnKeys": 0.4667,
     "agreement": 0.3167,
     "marks": 15
+   },
+   "caseGrown": {
+    "bezelMm": {
+     "left": 8.0,
+     "top": 8.0,
+     "right": 148.2,
+     "bottom": 112.2
+    },
+    "span": [
+     0.653,
+     0.508
+    ],
+    "share": [
+     0.1667,
+     0.3056
+    ],
+    "agreement": [
+     0.3167,
+     0.3014
+    ],
+    "kept": false
    },
    "keysRead": 36,
    "free": {
