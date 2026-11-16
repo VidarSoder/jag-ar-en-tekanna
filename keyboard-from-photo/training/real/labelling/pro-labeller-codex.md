@@ -2,7 +2,7 @@
 
 The brief below was written for Claude Code. This run is OpenAI's model through Codex CLI (`codex exec`), on the
 owner's ChatGPT plan, the only labeller since 2026-11-15 (`run-codex-on-pro.sh`; the line above this brief names the
-model you run as). The bar and every rule below are unchanged, apart from these points:
+model you run as; Claude Code may label on the same desk at the same time, see step 5 of the brief). The bar and every rule below are unchanged, apart from these points:
 
 - In each record, `reviewer` is exactly `<the model id you run as> (Codex CLI, by eye)`, e.g.
   `gpt-6-astra (Codex CLI, by eye)`, so these reviews can be told apart and audited.

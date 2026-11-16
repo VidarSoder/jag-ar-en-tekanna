@@ -15,6 +15,12 @@ page or sent to any outside service):
                 summary.txt (every witness and the source's title, page and licence)
 - reviews.jsonl one line per review, never rewritten: a correction is a new line for the same id, which supersedes
                 the earlier one (README "Reviews by eye" has the record format)
+- claims.jsonl  which labeller `next` handed which photo, and when: two labellers (Claude Code and Codex, 2026-11-16)
+                can run at once and never get the same photo. A claim holds for CLAIM_HOURS or until a review of that
+                photo is added after it; a labeller's own open claims come back to it first (a batch cut short by a
+                usage limit carries on with the same photos). `--ids` claims too, and leaves out ids another labeller
+                holds. Who asks: KB_LABELLER (the runners set it), else Claude Code (CLAUDECODE) or Codex
+                (CODEX_THREAD_ID), else "by hand".
 
     PY=~/julhus-run/mlx-venv/bin/python           # the Pro (needs numpy, Pillow; no torch)
     T=keyboard-from-photo/training/real/labelling/photo-review.py
@@ -29,10 +35,13 @@ page or sent to any outside service):
 """
 
 import argparse
+import contextlib
 import csv
 import datetime
+import fcntl
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -88,6 +97,63 @@ TILE_W, TILE_H, OVERVIEW_W = 1100, 760, 1100
 HEX = re.compile(r"^#[0-9a-f]{6}$")
 LAYOUTS = PART / "description" / "layouts" / "catalog-layouts.json"
 VENDOR_GROUPS = ("shop-", "prisjakt", "catalog", "catfind")  # sources where vendor renders are common
+
+
+CLAIM_HOURS = 6   # a claim not reviewed by then goes back to the pool (a runner that died, a week's limit reached)
+
+
+def labeller():
+    """Who is asking for photos: KB_LABELLER when set (run-on-pro.sh, run-codex-on-pro.sh), else the agent's own mark."""
+    if os.environ.get("KB_LABELLER"):
+        return os.environ["KB_LABELLER"]
+    if os.environ.get("CLAUDECODE"):
+        return "claude-code"
+    if os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID"):
+        return "codex"
+    return "by hand"
+
+
+@contextlib.contextmanager
+def desk_lock(root):
+    """One writer at a time on the desk's claims and reviews (two labellers can run at once)."""
+    root.mkdir(parents=True, exist_ok=True)
+    with open(root / "claims.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def claim(desk, n, ids, who, now=None):
+    """The photos for `who`'s next batch, claimed in claims.jsonl under the desk's lock: the ids asked for less those
+    another labeller holds, or (no ids) its own open claims first, then the next unreviewed photos nobody holds.
+    Returns (chosen, skipped: {id: holder})."""
+    now = now or datetime.datetime.now().astimezone()
+    with desk_lock(desk.root):
+        done = desk.reviews()
+        live = {}
+        for c in jsonl(desk.root / "claims.jsonl"):
+            at = datetime.datetime.fromisoformat(c["at"])
+            if now - at > datetime.timedelta(hours=CLAIM_HOURS):
+                continue
+            r = done.get(c["id"])
+            if r and datetime.datetime.fromisoformat(r["at"]) >= at:   # reviewed since: the claim is spent
+                live.pop(c["id"], None)
+                continue
+            live[c["id"]] = c
+        held = {i: c["by"] for i, c in live.items() if c["by"] != who}
+        if ids:
+            chosen = [i for i in dict.fromkeys(ids) if i not in held]
+        else:
+            order = [i for i in desk.order() if i not in done]
+            mine = [i for i in order if live.get(i, {}).get("by") == who]
+            chosen = (mine + [i for i in order if i not in live])[:n]
+        at = now.isoformat(timespec="seconds")
+        with (desk.root / "claims.jsonl").open("a") as f:
+            for i in chosen:
+                f.write(json.dumps({"id": i, "by": who, "at": at}) + "\n")
+    return chosen, {i: held[i] for i in (ids or []) if i in held}
 
 
 def jsonl(path):
@@ -680,12 +746,13 @@ def add(desk, path):
     if errors:
         print("not added:\n  " + "\n  ".join(errors))
         sys.exit(1)
-    earlier = desk.reviews().get(rec["id"])
-    rec = {"id": rec["id"], "format": FORMAT, "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-           "reviewer": rec.get("reviewer", REVIEWER), "supersedes": earlier["at"] if earlier else None,
-           **{k: v for k, v in rec.items() if k not in ("id", "format", "at", "reviewer", "supersedes")}}
-    with (desk.root / "reviews.jsonl").open("a") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    with desk_lock(desk.root):
+        earlier = desk.reviews().get(rec["id"])
+        rec = {"id": rec["id"], "format": FORMAT, "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+               "reviewer": rec.get("reviewer", REVIEWER), "supersedes": earlier["at"] if earlier else None,
+               **{k: v for k, v in rec.items() if k not in ("id", "format", "at", "reviewer", "supersedes")}}
+        with (desk.root / "reviews.jsonl").open("a") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(f"added {rec['id']}" + (f" (supersedes {earlier['at']})" if earlier else ""))
 
 
@@ -740,8 +807,9 @@ def main():
         return
     desk = Desk(root)
     if a.cmd == "next":
-        done = desk.reviews()
-        ids = a.ids or [i for i in desk.order() if i not in done][:a.n]
+        ids, skipped = claim(desk, a.n, a.ids, labeller())
+        for i, by in skipped.items():
+            print(f"left out {i}: {by} has it (claims.jsonl)", file=sys.stderr)
         fetch_originals(desk, ids, a.remote)
         for i in ids:
             print(make_sheet(desk, i) / "summary.txt")

@@ -27,6 +27,9 @@ CURSOR_MODEL=${CURSOR_MODEL:-claude-opus-5-5-high}
 CURSOR_BRIEF=keyboard-from-photo/training/real/labelling/pro-labeller-cursor.md
 RECORD=keyboard-from-photo/training/real/labelling/record-cursor-usage.py
 PIDS=/tmp/kb-pro-labeller.pid
+# photo-review.py next claims each batch's photos under this name (claims.jsonl), so this runs beside the Codex runner
+# (run-codex-on-pro.sh, KB_LABELLER=codex) without the two getting the same photo (2026-11-16)
+export KB_LABELLER=claude-code
 mkdir -p $D
 log() { echo "$(date '+%m-%d %H:%M') $*" >> $D/runner.log; }
 if [ -f $PIDS ] && kill -0 "$(cat $PIDS)" 2>/dev/null; then
@@ -43,7 +46,7 @@ while [ ! -f $D/PAUSE ] && [ ! -f $D/DONE ]; do
   log "batch starts ($ENGINE)"
   out=$(mktemp)
   if [ "$ENGINE" = cursor ]; then
-    mkdir -p $D/cursor-streams
+    KB_LABELLER=cursor; mkdir -p $D/cursor-streams
     stream=$D/cursor-streams/$(date +%m%d-%H%M%S).jsonl
     caffeinate -i "$CURSOR" -p "$(cat $CURSOR_BRIEF $BRIEF)" --model "$CURSOR_MODEL" --output-format stream-json --force --trust \
       --workspace "$PWD" < /dev/null > "$stream" 2> "$out"
@@ -56,6 +59,7 @@ while [ ! -f $D/PAUSE ] && [ ! -f $D/DONE ]; do
     fi
     log "batch ended (cursor)"; rm -f "$out"; fails=0; continue
   fi
+  KB_LABELLER=claude-code
   caffeinate -i "$CLAUDE" -p "$(cat $BRIEF)" --permission-mode bypassPermissions --max-turns 600 < /dev/null > "$out" 2>&1
   rc=$?
   cat "$out" >> $D/runner.log
