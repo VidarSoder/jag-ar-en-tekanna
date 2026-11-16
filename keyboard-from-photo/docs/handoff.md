@@ -19,6 +19,26 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-16, 21:30 (t14 started; k6 worse than k5; free keys' reads; Keychron's media row).**
+- **The number to beat is now 0.8959** (t11+a1+k5, today's builder: the Swedish fixes lifted legendRight 0.815 ->
+  0.828; `results/t11+a1+k5+free+rows.json`). keyRows now on every board, free-placed ones too (`+rows2`, same score).
+- keyRows, offline: the write-in thresholds are at their best (SURE 0.9: legendRight 0.8374, 0.8: 0.8376; writing sure
+  blanks in costs legends). The wrong keys are the reader's: on keys whose cap differs from the layout it reads
+  something else or nothing. Free-placed boards: 22 % of legends wrong, library-placed 14 %.
+- **Keychron K/Q media F row** (make-products.py MEDIA_ROWS; 18 products): ☼ ☀ ⧉ ▦ ◡ ◠ ⏪ ⏯ ⏩ 🔇 🔉 🔊 main, the F number as
+  extra, as the caps print (public keychron-k2-top) and gold labels. About 80 wrong main legends in t11's rows were F
+  rows with icons. Still to do, once confirmed on a public photo: NuPhy Air75 V2, Lofree Flow84, Logitech MX
+  Mechanical, Keychron V1 Max each print their own row. Scored end to end as `t11+...+media` (Pro, running).
+- **k6 does not ship**: on the same 15,098 held-out keys main 0.655 vs k5's 0.748, not complete 0.54 vs 0.76, marks
+  0.33 vs 0.47 (t13's backbone; k5's sets and mix). Not run end to end. k5 stays.
+- **t14** (Studio, started 21:13, ~3.3 s a step, 12,000 steps: ends about 08:15): FROM=t13, INPUT=768, synth768b
+  (Swedish lean, seeds 1,600,000-1,619,999; sv-SE 27 % of boards vs 11 %, ISO 46 % vs 30 %; split in four 15,000-photo
+  parts, hard links in the Studio's `data/synth768b/`), synth768a and synth768b 0.04 / 0.06 a part (768 px 0.4 in all,
+  as t13), REAL_SHARE 0.3 (t13 0.2: t13's profile stayed down on gold, 0.753 vs t11's 0.799). Judge on gold (profile,
+  ref, language) against t11 and t13, then end to end incl. nordic and study groups.
+- keys-studio.sh refuses to fetch a finished run while another trainer is on the Studio (its state check sees
+  "other" before "done"); k6 was fetched by hand to `training/runs/k6` and the Pro SSD.
+
 **2026-11-16, 16:30 (t13 scored: does not ship; a ledger merge fix).**
 - t13 end to end (`results/t13+a1+k5+free.json`, mask-shaped case): all 0.8888 vs t11+mask 0.8929 (public 0.8535 vs
   0.8605, legendRight 0.802 vs 0.815; modelIoU slightly up 0.9075). Study top 40 0.925 (t11 0.911), nordic 0.921.
