@@ -25,7 +25,7 @@ page or sent to any outside service):
     PY=~/julhus-run/mlx-venv/bin/python           # the Pro (needs numpy, Pillow; no torch)
     T=keyboard-from-photo/training/real/labelling/photo-review.py
     $PY $T pull                          # the witnesses and the training set from the SSD (rsync)
-    $PY $T next 10 [--ids a b ...]       # sheets for the next unreviewed photos (a fixed order, spread over the sources)
+    $PY $T next 10 [--ids a b ...]       # sheets for the next unreviewed photos (spread over the sources, by how many they keep)
     $PY $T show <id>                     # the summary again
     $PY $T zoom <id> x0 y0 x1 y1         # a crop of the original (shares of the photo), for a closer look
     $PY $T sample <id> x0 y0 x1 y1       # the median colour in a box (and how even it is)
@@ -161,6 +161,11 @@ def jsonl(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
 
 
+# A kept photo of these sources is worth more than one of the common boards: the odd shapes (split, ortho, Alice,
+# numpads) are where the product is weakest end to end (2026-11-15: the eight split boards 0.763 against 0.877 for all)
+VALUE = {"odd": 2.0}
+
+
 def group_of(photo_id):
     """The source a photo came from, from its id's prefix (fetch-real.py's file_id): shop-* and qmk-readme-* as one each."""
     prefix = re.sub(r"-[0-9a-f]{12}$", "", photo_id)
@@ -287,14 +292,21 @@ class Desk:
         return latest
 
     def order(self):
-        """Every training photo in a fixed order spread over the sources: each source group's photos in the order of
-        their ids' SHA-1, the groups interleaved in proportion to the square root of their size (a big source
-        comes up more often, a small one is not left to the end), so any batch is a mix and the order never changes
-        as reviews come in."""
+        """Every training photo in an order spread over the sources: each source group's photos in the order of their
+        ids' SHA-1, the groups interleaved in proportion to the square root of their size times the share of their
+        reviewed photos kept so far (a big source comes up more often, a small one is not left to the end, and a
+        source whose photos are nearly all dropped comes up rarely), so any batch is a mix. Since 2026-11-16: the
+        labellers' allowance went to sources kept 1 % (prisjakt) as often as to ones kept 89 % (deskthority-wiki);
+        the share is (kept + 1) / (reviewed + 2), so a source not yet reviewed counts as half kept, times VALUE."""
         groups = defaultdict(list)
         for i in sorted(self.scenes, key=lambda i: hashlib.sha1(i.encode()).hexdigest()):
             groups[group_of(i)].append(i)
-        keyed = [((k + 0.5) / len(ids) ** 0.5, g, i) for g, ids in groups.items() for k, i in enumerate(ids)]
+        kept, seen = Counter(), Counter()
+        for i, r in self.reviews().items():
+            seen[group_of(i)] += 1
+            kept[group_of(i)] += r["usable"]["verdict"] == "keep"
+        rate = {g: VALUE.get(g, 1.0) * (kept[g] + 1) / (seen[g] + 2) for g in groups}
+        keyed = [((k + 0.5) / (len(ids) ** 0.5 * rate[g]), g, i) for g, ids in groups.items() for k, i in enumerate(ids)]
         return [i for _, _, i in sorted(keyed)]
 
 
