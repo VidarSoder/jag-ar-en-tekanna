@@ -361,7 +361,7 @@ def table(rows):
     out = {}
     for iso, text in rows.items():
         parts = text.split(" ")
-        out[iso] = {k: v for k, v in zip(("main", "shift", "altgr"), parts) if v and v != "-"}
+        out[iso] = {k: v for k, v in zip(("main", "shift", "altgr"), parts) if v}   # "-" is the minus key's own (was dropped until 2026-11-16)
     return out
 
 

@@ -13,6 +13,12 @@ model name.
 catalog/
 ├── README.md     this page
 ├── boards.json   the models: `about` (conventions) and `models` (one entry per model, with its sources)
+├── swedish-retail.json   the keyboards on sale at Swedish shops (Prisjakt's listings: Inet, Webhallen, Komplett,
+│                 Elgiganten, NetOnNet, Proshop, MediaMarkt, Kjell & Company, Dustin ...): size, Nordic legends or not,
+│                 switches, the look and layout the library holds for each, or the standard ISO layout that stands in
+│                 (make-swedish-retail.py, from training/sources/keyboard-catalog-*.csv; tests/test_swedish_retail.py
+│                 builds every layout the Nordic ones need in Swedish, Norwegian and Danish)
+├── make-swedish-retail.py   writes swedish-retail.json
 └── looks.json    how each study model looks from the factory, as keyboard/1 pieces for the synthetic
                   boards: layout ref, cap profile and legends, build, case, stock colourways (hex), and
                   what the builder cannot draw yet; `about` sums up refs matched and layouts missing

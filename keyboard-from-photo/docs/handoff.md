@@ -19,6 +19,43 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-16, 14:30 (Swedish boards first; every board Swedish shops sell builds; two builder bugs fixed; k6 running).**
+- The owner (2026-11-16): "we need ofcourse a little bit more emphasis on swedish keyboards, which should be obvious, and
+  all keyboard currently sold at all normal swedish retailers should work out of hte box, with things changed wit hthem
+  ofcourse". Where it stood: 6 of the 117 end-to-end boards print Nordic legends (4 sv-SE, 2 nb-NO; 81 are US ANSI);
+  they score well (e2e 0.923, legends 0.838, against 0.842 for the other ISO boards) but are office and Apple boards,
+  not the gaming and mechanical boards the shops sell most; about 11 % of the synthetic boards were Swedish.
+- **catalog/swedish-retail.json** (make-swedish-retail.py, from the 2026-11-01 Prisjakt snapshot in training/sources):
+  2,536 keyboard listings, 832 sold with Nordic legends (Keychron 104, Logitech 67, HP 63, Cherry 47, Deltaco 44 ...;
+  mechanical 473). Each Nordic one is built as its product's ISO layout when the library has it (31), else the
+  standard ISO layout of its size (464); 337 list no size (the free key array reads those from the photo).
+- **tests/test_swedish_retail.py**: every layout the Nordic listings need, and every shop product's ISO layout in the vocab,
+  builds in sv-SE, nb-NO and da-DK with the letters in place (Å right of P, Ö/Ä right of L, < left of Z).
+- **Builder bug 1 (fixed)**: a shop product's ISO layout (catalog:*-iso: Keychron, Logitech, Corsair, Wooting, Glorious,
+  Ducky, Varmilo, SteelSeries, Akko, Asus; 30 of them) ignored the description's language and drew the firmware's or the
+  maker photo's US/British legends. So a Nordic G915 read off a photo was built in English, and synthetic boards on
+  those layouts labelled sv-SE (named looks' ISO versions) showed British caps: wrong language labels in every set so
+  far. from-description.js `languaged()` now puts the named language on them, each key's ISO position found from
+  what it prints (and the two ISO-only keys by place). Descriptions that name no language build as before.
+- **Builder bug 2 (fixed)**: make-layouts.py dropped "-" as if it meant "blank", so the minus key had no legend in any
+  language (E11 on US/UK, B10 on Nordic and German boards) on every board built from a layout, synthetic ones included:
+  the key reader has learnt minus caps as blank. legends.json and the page's copy remade; the standard keyboard rebuilt.
+- **Synthetic boards lean Swedish from seed 1,600,000** (describe.py NORDIC_*): 35 % of the unnamed, non-Apple, non-JIS,
+  non-laptop boards are Swedish shop boards (half on a shop product's ISO layout, half on a standard ISO size as the
+  Nordic listings run), other ISO boards lean Swedish, named looks take their ISO version 60 %: **sv-SE 10.5 % -> 28.8 %,
+  ISO 28 % -> 47 %** (photo variety; keys variety sv-SE 5.3 % -> 24.5 %). Seeds below 1,600,000 draw as before (840
+  draws compared). The next render sets (synth768b, keys-sp3) start there and carry both builder fixes.
+- score.py's summary has a **nordic** group beside all/public/private; judge every run on it too.
+- Known, older: 8 references no longer rebuild byte for byte from reference.json (apple-m0110a-keebtalk,
+  glorious-gmmk-pro-honey-caps, leopold-fc660c-top, magic-keyboard-ipad-pro, qwertykeys-qk75-milktooth,
+  razer-blackwidow-chroma-box, razer-huntsman-elite-german, razer-huntsman-te-white): the same with the builder before
+  today's change; a builder change since their models were made.
+- **Next for Swedish boards**: renders from seed 1,600,000 (both fixes in), then t14 and a key reader on them; more
+  Swedish gold (openly licensed photos of Nordic boards, or the owner's own boards); sizes for the 337 listings without one.
+- t13 (768 px from t12 with all of synth768a): on gold level with the separate heads (ref 0.874, profile 0.753, language
+  0.791, maskIoU 0.942); end to end running on the Pro. **k6 running on the Studio** since 13:45 (57,057 photos, t13's
+  backbone, 30,000 steps). keys-studio.sh: the Studio's pgrep has no -E (fixed; the guard against a second trainer works).
+
 **2026-11-16, 12:00 (the owner hands over the product; judged end to end; the case shaped by the mask; k6 next).**
 - The owner (2026-11-16): "you have the task of creating the product, you know what i want, you can use the studio,
   the mb pro and nvidia card when it's up, i trust you with this, do the best decisions". Work is now chosen by what

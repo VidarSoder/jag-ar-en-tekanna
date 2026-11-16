@@ -53,7 +53,7 @@ launch() {
   $SSH $H "mkdir -p ~/$T/logs && echo '$CMD >> /Users/vidar/$T/logs/$NAME.log 2>&1; echo \$? > /Users/vidar/$T/logs/$NAME.done' > ~/$T/logs/$NAME.cmd"
   ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd ~/$R && rm -f ~/$T/logs/$NAME.done && nohup caffeinate -i sh ~/$T/logs/$NAME.cmd < /dev/null > /dev/null 2>&1 &"
 }
-state=$($SSH $H "pgrep -f '$PYRUN' > /dev/null && echo running || { pgrep -fE '$ANY' > /dev/null && echo other || { test -f ~/$T/logs/$NAME.done && echo done || echo idle; }; }")
+state=$($SSH $H "pgrep -f '$PYRUN' > /dev/null && echo running || { pgrep -f '$ANY' > /dev/null && echo other || { test -f ~/$T/logs/$NAME.done && echo done || echo idle; }; }")
 [ "$state" = other ] && { log "ALERT: another trainer is running on the Studio; not starting $NAME"; exit 2; }
 if [ "$state" = idle ]; then launch; log "started $NAME on the Studio: $ARGS, cap $CAP"; fi
 
@@ -79,7 +79,7 @@ while true; do
     if [ "$status" != 0 ]; then
       $SSH $H "grep -v '^\s*$' ~/$T/logs/$NAME.log | tail -3" | tee -a $HB
       [ $resumed -lt 3 ] || { log "ALERT: $NAME ended with $status a fourth time; stopped for a look"; exit 4; }
-      $SSH $H "pgrep -fE '$ANY' > /dev/null" && { log "ALERT: a trainer is still running after $NAME ended"; exit 2; }
+      $SSH $H "pgrep -f '$ANY' > /dev/null" && { log "ALERT: a trainer is still running after $NAME ended"; exit 2; }
       resumed=$((resumed + 1)); launch; log "$NAME ended with $status; resumed from its checkpoint ($resumed of 3)"; still=0; continue
     fi
     mkdir -p $LOCAL
