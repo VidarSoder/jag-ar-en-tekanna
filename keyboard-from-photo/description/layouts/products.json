@@ -61481,7 +61481,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -61491,7 +61494,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -61501,7 +61507,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -61511,7 +61520,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -61521,7 +61533,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -61531,7 +61546,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -61541,7 +61559,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -61551,7 +61572,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -61561,7 +61585,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -61571,7 +61598,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -61581,7 +61611,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -61591,7 +61624,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -62360,7 +62396,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_tkl_ansi, 87 keys, from Keychron/qmk_firmware at 666862cb8123."
+   "notes": "QMK layout LAYOUT_tkl_ansi, 87 keys, from Keychron/qmk_firmware at 666862cb8123. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-k1-pro-iso": {
    "name": "Keychron K1 Pro (TKL, ISO, low profile)",
@@ -62383,7 +62419,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -62393,7 +62432,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -62403,7 +62445,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -62413,7 +62458,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -62423,7 +62471,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -62433,7 +62484,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -62443,7 +62497,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -62453,7 +62510,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -62463,7 +62523,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -62473,7 +62536,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -62483,7 +62549,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -62493,7 +62562,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -63277,7 +63349,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_tkl_iso, 88 keys, from Keychron/qmk_firmware at 666862cb8123."
+   "notes": "QMK layout LAYOUT_tkl_iso, 88 keys, from Keychron/qmk_firmware at 666862cb8123. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-k2-max": {
    "name": "Keychron K2 Max (ANSI, 84 keys)",
@@ -63300,7 +63372,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -63310,7 +63385,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -63320,7 +63398,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -63330,7 +63411,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -63340,7 +63424,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -63350,7 +63437,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -63360,7 +63450,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -63370,7 +63463,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -63380,7 +63476,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -63390,7 +63489,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -63400,7 +63502,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -63410,7 +63515,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -64152,7 +64260,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_ansi_84, 84 keys, from Keychron/qmk_firmware at 57e682caa0a8."
+   "notes": "QMK layout LAYOUT_ansi_84, 84 keys, from Keychron/qmk_firmware at 57e682caa0a8. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-k2-max-iso": {
    "name": "Keychron K2 Max (ISO, 85 keys)",
@@ -64175,7 +64283,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -64185,7 +64296,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -64195,7 +64309,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -64205,7 +64322,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -64215,7 +64335,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -64225,7 +64348,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -64235,7 +64361,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -64245,7 +64374,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -64255,7 +64387,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -64265,7 +64400,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -64275,7 +64413,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -64285,7 +64426,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -65042,7 +65186,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_85, 85 keys, from Keychron/qmk_firmware at 57e682caa0a8."
+   "notes": "QMK layout LAYOUT_iso_85, 85 keys, from Keychron/qmk_firmware at 57e682caa0a8. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-k3-max": {
    "name": "Keychron K3 Max (ANSI, 84 keys, low profile)",
@@ -65065,7 +65209,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -65075,7 +65222,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -65085,7 +65235,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -65095,7 +65248,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -65105,7 +65261,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -65115,7 +65274,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -65125,7 +65287,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -65135,7 +65300,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -65145,7 +65313,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -65155,7 +65326,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -65165,7 +65339,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -65175,7 +65352,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -65917,7 +66097,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_ansi_84, 84 keys, from Keychron/qmk_firmware at 57e682caa0a8."
+   "notes": "QMK layout LAYOUT_ansi_84, 84 keys, from Keychron/qmk_firmware at 57e682caa0a8. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-k3-max-iso": {
    "name": "Keychron K3 Max (ISO, 85 keys, low profile)",
@@ -65940,7 +66120,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -65950,7 +66133,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -65960,7 +66146,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -65970,7 +66159,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -65980,7 +66172,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -65990,7 +66185,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -66000,7 +66198,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -66010,7 +66211,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -66020,7 +66224,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -66030,7 +66237,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -66040,7 +66250,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -66050,7 +66263,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -66807,7 +67023,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_85, 85 keys, from Keychron/qmk_firmware at 57e682caa0a8."
+   "notes": "QMK layout LAYOUT_iso_85, 85 keys, from Keychron/qmk_firmware at 57e682caa0a8. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q1-he": {
    "name": "Keychron Q1 HE (ANSI, knob)",
@@ -66830,7 +67046,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -66840,7 +67059,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -66850,7 +67072,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -66860,7 +67085,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -66870,7 +67098,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -66880,7 +67111,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -66890,7 +67124,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -66900,7 +67137,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -66910,7 +67150,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -66920,7 +67163,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -66930,7 +67176,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -66940,7 +67189,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -67663,7 +67915,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_ansi_82, 82 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_ansi_82, 82 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q1-he-iso": {
    "name": "Keychron Q1 HE (ISO, knob)",
@@ -67686,7 +67938,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -67696,7 +67951,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -67706,7 +67964,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -67716,7 +67977,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -67726,7 +67990,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -67736,7 +68003,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -67746,7 +68016,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -67756,7 +68029,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -67766,7 +68042,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -67776,7 +68055,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -67786,7 +68068,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -67796,7 +68081,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -68534,7 +68822,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_83, 83 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_iso_83, 83 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q1-max": {
    "name": "Keychron Q1 Max (ANSI, knob)",
@@ -68557,7 +68845,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -68567,7 +68858,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -68577,7 +68871,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -68587,7 +68884,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -68597,7 +68897,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -68607,7 +68910,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -68617,7 +68923,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -68627,7 +68936,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -68637,7 +68949,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -68647,7 +68962,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -68657,7 +68975,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -68667,7 +68988,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -69390,7 +69714,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_ansi_82, 82 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_ansi_82, 82 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q1-max-iso": {
    "name": "Keychron Q1 Max (ISO, knob)",
@@ -69413,7 +69737,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -69423,7 +69750,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -69433,7 +69763,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -69443,7 +69776,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -69453,7 +69789,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -69463,7 +69802,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -69473,7 +69815,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -69483,7 +69828,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -69493,7 +69841,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -69503,7 +69854,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -69513,7 +69867,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -69523,7 +69880,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -70261,7 +70621,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_83, 83 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_iso_83, 83 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q1-pro": {
    "name": "Keychron Q1 Pro (ANSI, knob)",
@@ -70284,7 +70644,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -70294,7 +70657,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -70304,7 +70670,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -70314,7 +70683,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -70324,7 +70696,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -70334,7 +70709,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -70344,7 +70722,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -70354,7 +70735,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -70364,7 +70748,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -70374,7 +70761,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -70384,7 +70774,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -70394,7 +70787,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -71117,7 +71513,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_ansi_82, 82 keys, from Keychron/qmk_firmware at 666862cb8123. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_ansi_82, 82 keys, from Keychron/qmk_firmware at 666862cb8123. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q1-pro-iso": {
    "name": "Keychron Q1 Pro (ISO, knob)",
@@ -71140,7 +71536,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -71150,7 +71549,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -71160,7 +71562,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -71170,7 +71575,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -71180,7 +71588,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -71190,7 +71601,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -71200,7 +71614,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -71210,7 +71627,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -71220,7 +71640,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -71230,7 +71653,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -71240,7 +71666,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -71250,7 +71679,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -71984,7 +72416,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_83, 83 keys, from Keychron/qmk_firmware at 666862cb8123. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_iso_83, 83 keys, from Keychron/qmk_firmware at 666862cb8123. The knob in a key's place (x 15.25 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q2-max": {
    "name": "Keychron Q2 Max (65 %, ANSI, knob)",
@@ -73432,7 +73864,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -73442,7 +73877,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -73452,7 +73890,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -73462,7 +73903,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -73472,7 +73916,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -73482,7 +73929,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -73492,7 +73942,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -73502,7 +73955,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -73512,7 +73968,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -73522,7 +73981,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -73532,7 +73994,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -73542,7 +74007,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -74319,7 +74787,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_tkl_ansi, 88 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_tkl_ansi, 88 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q3-max-iso": {
    "name": "Keychron Q3 Max (TKL, ISO, knob)",
@@ -74342,7 +74810,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -74352,7 +74823,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -74362,7 +74836,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -74372,7 +74849,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -74382,7 +74862,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -74392,7 +74875,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -74402,7 +74888,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -74412,7 +74901,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -74422,7 +74914,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -74432,7 +74927,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -74442,7 +74940,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -74452,7 +74953,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -75244,7 +75748,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_88, 89 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_iso_88, 89 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q5-max": {
    "name": "Keychron Q5 Max (96 %, ANSI, knob)",
@@ -75267,7 +75771,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -75277,7 +75784,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -75287,7 +75797,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -75297,7 +75810,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -75307,7 +75823,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -75317,7 +75836,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -75327,7 +75849,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -75337,7 +75862,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -75347,7 +75875,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -75357,7 +75888,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -75367,7 +75901,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -75377,7 +75914,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -76291,7 +76831,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_ansi_101, 102 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 19.5 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_ansi_101, 102 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 19.5 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q5-max-iso": {
    "name": "Keychron Q5 Max (96 %, ISO, knob)",
@@ -76314,7 +76854,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -76324,7 +76867,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -76334,7 +76880,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -76344,7 +76893,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -76354,7 +76906,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -76364,7 +76919,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -76374,7 +76932,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -76384,7 +76945,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -76394,7 +76958,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -76404,7 +76971,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -76414,7 +76984,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -76424,7 +76997,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -77353,7 +77929,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_102, 103 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 19.5 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_iso_102, 103 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 19.5 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q6-max": {
    "name": "Keychron Q6 Max (full size, ANSI, knob)",
@@ -77376,7 +77952,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -77386,7 +77965,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -77396,7 +77978,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -77406,7 +77991,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -77416,7 +78004,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -77426,7 +78017,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -77436,7 +78030,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -77446,7 +78043,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -77456,7 +78056,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -77466,7 +78069,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -77476,7 +78082,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -77486,7 +78095,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -78461,7 +79073,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_109_ansi, 109 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_109_ansi, 109 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-q6-max-iso": {
    "name": "Keychron Q6 Max (full size, ISO, knob)",
@@ -78484,7 +79096,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F1"
+      "main": "☼",
+      "extra": [
+       "F1"
+      ]
      }
     },
     {
@@ -78494,7 +79109,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F2"
+      "main": "☀",
+      "extra": [
+       "F2"
+      ]
      }
     },
     {
@@ -78504,7 +79122,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F3"
+      "main": "⧉",
+      "extra": [
+       "F3"
+      ]
      }
     },
     {
@@ -78514,7 +79135,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F4"
+      "main": "▦",
+      "extra": [
+       "F4"
+      ]
      }
     },
     {
@@ -78524,7 +79148,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F5"
+      "main": "◡",
+      "extra": [
+       "F5"
+      ]
      }
     },
     {
@@ -78534,7 +79161,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F6"
+      "main": "◠",
+      "extra": [
+       "F6"
+      ]
      }
     },
     {
@@ -78544,7 +79174,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F7"
+      "main": "⏪",
+      "extra": [
+       "F7"
+      ]
      }
     },
     {
@@ -78554,7 +79187,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F8"
+      "main": "⏯",
+      "extra": [
+       "F8"
+      ]
      }
     },
     {
@@ -78564,7 +79200,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F9"
+      "main": "⏩",
+      "extra": [
+       "F9"
+      ]
      }
     },
     {
@@ -78574,7 +79213,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F10"
+      "main": "🔇",
+      "extra": [
+       "F10"
+      ]
      }
     },
     {
@@ -78584,7 +79226,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F11"
+      "main": "🔉",
+      "extra": [
+       "F11"
+      ]
      }
     },
     {
@@ -78594,7 +79239,10 @@
      "h": 1,
      "role": "function",
      "legend": {
-      "main": "F12"
+      "main": "🔊",
+      "extra": [
+       "F12"
+      ]
      }
     },
     {
@@ -79584,7 +80232,7 @@
     }
    ],
    "confidence": "high for places and sizes (the firmware's own physical layout, which can draw a dropped arrow cluster or a gap a little differently from the case); legends are the default keymap's, which the stock caps follow for letters, numbers and symbols but not always for modifiers",
-   "notes": "QMK layout LAYOUT_iso_110, 110 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix."
+   "notes": "QMK layout LAYOUT_iso_110, 110 keys, from Keychron/qmk_firmware at 57e682caa0a8. The knob in a key's place (x 14 y 0) is kind encoder; its press is a key in the matrix. The F row's legends are the media icons its stock caps print, the F numbers small (make-products.py MEDIA_ROWS)."
   },
   "catalog:keychron-v1-max": {
    "name": "Keychron V1 Max (ANSI, knob)",

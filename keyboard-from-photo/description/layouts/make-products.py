@@ -479,6 +479,28 @@ def from_kle(ref, stem, name):
             "notes": f"{len(keys)} keys."}
 
 
+# Stock caps that print a media F row (2026-11-16): each F key's icon is its main legend and its number is printed small
+# (extra), as gold labels them; the keymap only knows F1-F12. Keychron's K and Q boards print one row (the public
+# keychron-k2-top and k3 references and every Keychron Q Max board in gold agree); its V1 Max prints another and is
+# left as the keymap has it until a public photo shows it.
+MEDIA_ROWS = {"keychron": ("☼", "☀", "⧉", "▦", "◡", "◠", "⏪", "⏯", "⏩", "🔇", "🔉", "🔊")}
+MEDIA_PRODUCTS = {"keychron": lambda ref: ref.startswith("catalog:keychron-") and not ref.startswith("catalog:keychron-v1")}
+
+
+def media_row(product, icons):
+    """Put the media icons on a product's F1-F12 keys, their numbers small. Returns how many keys changed."""
+    changed = 0
+    for key in product["keys"]:
+        m = re.fullmatch(r"F(\d+)", (key.get("legend") or {}).get("main") or "")
+        if m and 1 <= int(m.group(1)) <= 12 and icons[int(m.group(1)) - 1]:
+            key["legend"] = {"main": icons[int(m.group(1)) - 1], "extra": [m.group(0)]}
+            changed += 1
+    if changed:
+        product["notes"] += (" The F row's legends are the media icons its stock caps print, the F numbers small "
+                             "(make-products.py MEDIA_ROWS).")
+    return changed
+
+
 def main():
     products = {}
     for ref, (stem, folder, name) in QMK.items():
@@ -490,6 +512,10 @@ def main():
             products[ref] = from_research(ref, stem)
     for ref, (stem, name) in KLE.items():
         products[ref] = from_kle(ref, stem, name)
+    for maker, icons in MEDIA_ROWS.items():
+        for ref in sorted(products):
+            if MEDIA_PRODUCTS[maker](ref):
+                media_row(products[ref], icons)
     about = ("Product layouts (make-products.py): the key arrays of boards outside the standard layouts, keyed by the "
              "layout.ref descriptions name them by. Sources per entry; QMK data is GPL-2.0, keyboard-layout-editor samples MIT.")
     old = list(json.loads((HERE / "products.json").read_text())["layouts"]) if (HERE / "products.json").exists() else []

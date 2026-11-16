@@ -30,7 +30,8 @@ description/
 │   │                        each the array most catalogue boards on it share (from catalog-layouts.json)
 │   ├── legends.json         the legends each language prints at each position (US, UK, Swedish/Finnish,
 │                            Norwegian, Danish, German) and the names on the other keys
-│   ├── make-products.py     writes products.json from sources/
+│   ├── make-products.py     writes products.json from sources/; MEDIA_ROWS puts the media icons Keychron's K and Q
+│   │                        caps print on F1-F12 (the F number small, as extra)
 │   ├── products.json        product layouts: the keys of boards outside the standard layouts (split,
 │   │                        column-stagger, contoured, vintage, gaming, steno, and every SweClockers-study
 │   │                        board whose keys differ from a standard layout; 130 layouts), keyed by the
