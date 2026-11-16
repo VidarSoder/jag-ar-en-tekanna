@@ -244,6 +244,48 @@ def cmd_merge_driver(args, ledger):
     return 0
 
 
+def cmd_merge_check(args, ledger):
+    """pre-commit / pre-merge-commit: make the ledger HEAD's ledger plus appended lines (C4).
+
+    git calls the merge driver only when both sides changed the ledger since their merge base.
+    When only the other side did, git takes its file as it is, in its own order, and the merge
+    breaks C4. This rebuilds such a ledger the way the driver would: HEAD's chain, then every
+    request only the other side recorded, re-chained.
+    """
+    rel = os.path.relpath(os.path.abspath(ledger.path), os.path.abspath(args.repo))
+    head = subprocess.run(["git", "-C", args.repo, "show", f"HEAD:{rel}"], capture_output=True)
+    if head.returncode != 0 or not os.path.exists(ledger.path):
+        return 0  # first commit, or the ledger is not tracked at this path in HEAD
+    with ledger.locked():
+        with open(ledger.path, "rb") as f:
+            work = f.read()
+        if work.startswith(head.stdout):
+            return 0
+        tmp = ledger.path + ".merge-check"
+        with open(tmp, "wb") as f:
+            f.write(head.stdout)
+        try:
+            cmd_merge_driver(argparse.Namespace(ours=tmp, theirs=ledger.path), None)
+            missing = set(latest_by_key(Ledger(ledger.path).entries())) - set(latest_by_key(Ledger(tmp).entries()))
+            if missing:
+                raise LedgerError(f"merge check would drop {len(missing)} request(s); leaving the ledger as it is")
+            os.replace(tmp, ledger.path)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+    subprocess.run(["git", "-C", args.repo, "add", rel], check=True)
+    if args.stop:
+        # git (2.39) commits the tree it built before pre-merge-commit ran, so the merge stops here
+        # and `git commit` finishes it with the rebuilt ledger staged.
+        print("tokenledger: the merge took the other side's ledger as it was; it is rebuilt onto HEAD's chain "
+              "and staged. Finish the merge with: git commit --no-edit", file=sys.stderr)
+        return 1
+    if not args.quiet:
+        print("tokenledger: ledger rebuilt onto HEAD's chain (the merge had taken the other side's order)",
+              file=sys.stderr)
+    return 0
+
+
 GIT_CONFIG = {
     "core.hooksPath": ".githooks",
     "merge.tokenledger.name": "token ledger union with re-chaining",
@@ -373,6 +415,11 @@ def main(argv=None):
     s = sub.add_parser("merge-driver", help=argparse.SUPPRESS)
     s.add_argument("base"); s.add_argument("ours"); s.add_argument("theirs")
     s.set_defaults(fn=cmd_merge_driver)
+
+    s = sub.add_parser("merge-check", help="rebuild a ledger a merge took in the other side's order (C4)")
+    s.add_argument("--quiet", action="store_true")
+    s.add_argument("--stop", action="store_true", help="exit 1 after a rebuild (pre-merge-commit)")
+    s.set_defaults(fn=cmd_merge_check)
 
     s = sub.add_parser("install", help="enable the git hooks and ledger merge driver for this clone")
     s.add_argument("--quiet", action="store_true")

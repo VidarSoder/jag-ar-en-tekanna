@@ -21,6 +21,15 @@ from .. import layout
 from ..ledger import TOKEN_FIELDS, LedgerError, latest_by_key, parse, verify
 from ..providers import renormalize
 
+# Merges let through C4's append-only check by name, each with what happened. Each one must still
+# hold the ledger of its second parent byte for byte and keep every request on every parent;
+# `tokenledger merge-check` in the commit hooks keeps new ones from happening.
+C4_EXCEPTIONS = {
+    "8029fa4e58ca78747bc85bc9cbea56e86bc653fd":
+        "2026-11-16 merge of the Air into the Pro: the Pro had not changed the ledger since the merge base, "
+        "so git took the Air's ledger without calling the merge driver; every request is kept, in the Air's order",
+}
+
 TRAILER_PREFIXES = ("Token-Ledger-", "Token-Usage:")
 CLAUDE_HOOKS = ['"Stop"', '"SubagentStop"', '"SessionEnd"', '"SessionStart"', '"PreToolUse"',
                 'tokenledger\\" hook', 'tokenledger\\" guard', 'tokenledger\\" doctor']
@@ -153,10 +162,11 @@ def verify_history(repo, rev="HEAD"):
             problems.append(f"{short}: {e} (C3)")
             continue
         problems += [f"{short}: {p} (C3)" for p in verify(entries, renormalize)]
-        if parents and ledgers[parents[0]] is not None and not data.startswith(ledgers[parents[0]]):
+        excepted = commit in C4_EXCEPTIONS and len(parents) == 2 and data == ledgers[parents[1]]
+        if parents and ledgers[parents[0]] is not None and not data.startswith(ledgers[parents[0]]) and not excepted:
             problems.append(f"{short}: ledger is not an append-only extension of its parent's (C4)")
         keys = set(latest_by_key(entries))
-        for p in parents[1:]:
+        for p in (parents if excepted else parents[1:]):
             if ledgers[p] is not None:
                 missing = set(latest_by_key(parse(ledgers[p]))) - keys
                 if missing:

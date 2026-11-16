@@ -106,6 +106,32 @@ class HistoryTests(unittest.TestCase):
         self.git_unhooked("commit", "-qm", "shrink")
         self.assertTrue(any("(C4)" in p for p in self.problems()), self.problems())
 
+    def test_merge_of_a_side_that_alone_changed_the_ledger_stays_append_only(self):
+        # main records m1; feature records f1, then merges main (its order: f1, m1).
+        self.git("checkout", "-qb", "feature")
+        self.git("checkout", "-q", "main")
+        self.record("m1", 3)
+        self.add_file("m.txt")
+        self.git("commit", "-qm", "m1")
+        self.git("checkout", "-q", "feature")
+        self.record("f1", 4)
+        self.add_file("f.txt")
+        self.git("commit", "-qm", "f1")
+        self.git("merge", "-q", "--no-edit", "main")
+        # main moves on without touching the ledger, so git takes feature's ledger as it is.
+        self.git("checkout", "-q", "main")
+        self.add_file("n.txt")
+        self.git("commit", "-qm", "n")
+        main_ledger = self.git("show", "HEAD:token-accounting/records/token-ledger.jsonl").stdout
+        with self.assertRaises(subprocess.CalledProcessError) as err:
+            self.git("merge", "-q", "--no-edit", "feature")
+        self.assertIn("git commit --no-edit", err.exception.stderr)
+        self.git("commit", "-q", "--no-edit")
+        merged = self.git("show", "HEAD:token-accounting/records/token-ledger.jsonl").stdout
+        self.assertTrue(merged.startswith(main_ledger))
+        self.assertIn('"key":"f1"', merged)
+        self.assertEqual(self.problems(), [])
+
     def test_commits_before_policy_are_not_held_to_it(self):
         repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, repo)

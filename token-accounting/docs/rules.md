@@ -54,6 +54,17 @@ actually had.
   trailers no longer match their ledger.
 - GitHub's merge, squash and rebase buttons also create commits without the
   hooks. Merge pull requests locally, then push.
+- git calls the ledger merge driver only when both sides changed the ledger since
+  their merge base. When only the other side did, git takes its ledger as it is,
+  in its own order, which breaks C4. `tokenledger merge-check` (in `pre-commit`
+  and `pre-merge-commit`) rebuilds such a ledger onto HEAD's chain. git 2.39
+  commits a merge's tree from before `pre-merge-commit` ran, so that hook stops the
+  merge after a rebuild, and `git commit --no-edit` finishes it.
+- One merge from before the check existed is let through C4's append-only test by
+  name (`C4_EXCEPTIONS` in `enforcement/commit_rules.py`): `8029fa4e58`, the
+  2026-11-16 merge of the Air into the Pro. Its ledger is exactly its second
+  parent's, and it keeps every request recorded on both parents; it is held to
+  both of those. No other commit may be added there.
 
 ### Branch protection
 

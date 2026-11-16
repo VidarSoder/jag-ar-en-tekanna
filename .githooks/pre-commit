@@ -3,6 +3,8 @@
 set -e
 .githooks/check-structure
 # token-accounting: every commit carries the ledger up to date and verified.
+# A merge that took the other side's ledger as it was is rebuilt onto HEAD's chain first (C4).
+python3 token-accounting/bin/tokenledger merge-check
 python3 token-accounting/bin/tokenledger sync --quiet
 python3 token-accounting/bin/tokenledger verify --quiet
 git add token-accounting/records/token-ledger.jsonl
