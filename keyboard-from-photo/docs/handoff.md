@@ -43,6 +43,10 @@ the history.
   parts, hard links in the Studio's `data/synth768b/`), synth768a and synth768b 0.04 / 0.06 a part (768 px 0.4 in all,
   as t13), REAL_SHARE 0.3 (t13 0.2: t13's profile stayed down on gold, 0.753 vs t11's 0.799). Judge on gold (profile,
   ref, language) against t11 and t13, then end to end incl. nordic and study groups.
+- **Studio cleaned** (the owner asked, 2026-11-16 22:30): runs t2, t2-real, t3-t10, t12, k6 deleted from its checkout
+  and `data/synth512g` from its data (each with a byte-equal model.pt on the Pro SSD's `runs-keyboard/` /
+  `training-data/`): 465 GB free (was 390). synth768b copied to the SSD's `training-data/synth768b` first. Kept: t11,
+  t13, t14, t1-large-dinov3, t2-real-last (no SSD copy), every set t14 or keys-studio.sh draws, the owner's photos.
 - keys-studio.sh refuses to fetch a finished run while another trainer is on the Studio (its state check sees
   "other" before "done"); k6 was fetched by hand to `training/runs/k6` and the Pro SSD.
 
