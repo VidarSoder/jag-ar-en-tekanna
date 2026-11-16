@@ -47,6 +47,12 @@ the history.
   and `data/synth512g` from its data (each with a byte-equal model.pt on the Pro SSD's `runs-keyboard/` /
   `training-data/`): 465 GB free (was 390). synth768b copied to the SSD's `training-data/synth768b` first. Kept: t11,
   t13, t14, t1-large-dinov3, t2-real-last (no SSD copy), every set t14 or keys-studio.sh draws, the owner's photos.
+- **The Studio restarted at 00:12 (2026-11-17)**, an orderly shutdown: t14 was cut at step ~3,200 and resumed from its
+  step-3,000 checkpoint. The first resume failed: deleting whole run folders in the Studio's checkout had removed their
+  tracked files (metrics.json, end-to-end JSONs), so the push to its work tree was refused ("unstaged changes");
+  `git checkout -- keyboard-from-photo/training/runs/` there put them back. **When cleaning the Studio, delete only
+  the untracked model files (model.pt, model-last.pt, checkpoint.pt), never tracked ones.** t14 now runs at the owner's
+  wish with less memory: MEM=small (accum 4, 3 workers) and CAP=0.24 (was medium, cap 0.36); it learns the same.
 - keys-studio.sh refuses to fetch a finished run while another trainer is on the Studio (its state check sees
   "other" before "done"); k6 was fetched by hand to `training/runs/k6` and the Pro SSD.
 
