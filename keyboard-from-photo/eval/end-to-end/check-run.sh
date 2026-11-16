@@ -65,6 +65,7 @@ fi
 until $SSH $HOST "test -f ~/$BASE/check-$label.done" 2> /dev/null; do sleep 60; done
 [ "$($SSH $HOST "cat ~/$BASE/check-$label.done")" = 0 ] || { $SSH $HOST "tail -5 ~/$BASE/check-$label.log"; exit 1; }
 scp -q $HOST:$BASE/results-public-$label.json $tmp/public.json || exit 1
-$PY $PART/eval/end-to-end/score.py --merge $tmp/public.json $(ls $tmp/private.json 2>/dev/null) || exit 1
+$PY $PART/eval/end-to-end/score.py --merge $tmp/public.json $(ls $tmp/private.json 2>/dev/null) \
+  --out $PART/eval/end-to-end/results/$label.json || exit 1   # named with TAG (the merge alone names it without)
 cp $PART/eval/end-to-end/results/$label.json $PART/training/runs/$run/end-to-end${FREEARG:+-free}${TAG:+-$TAG}.json
 rm -rf $tmp

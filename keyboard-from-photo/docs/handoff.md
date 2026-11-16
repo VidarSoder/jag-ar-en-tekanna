@@ -31,8 +31,11 @@ the history.
 - **The case shaped by step 1's mask** (`eval/end-to-end/mask_case.py`, tests/test_mask_case.py): the built
   outline was 0.84 against gold while step 1's own mask is 0.94; the mask laid on the case top's plane becomes
   `case.outlineMm`, corrected once for the walls' overshoot, kept only where it agrees with the mask 0.02 better (no
-  gold). 12 boards with the worst outlines (t11, the Pro): none worse, 10 better, 0.693 -> 0.722. All 117 running on
-  the Pro (`TAG=mask`, about 14:10), against t11's 0.8764. `MASK_CASE=0` turns it off.
+  gold). **All 117 boards (t11+a1+k5, results/t11+a1+k5+free+mask.json): e2e 0.8764 -> 0.8929, the outline
+  0.825 -> 0.887**, keys, sizes and legends unchanged; shaped on 92 boards, 78 better by more than 0.005, 4 worse
+  (raspberry-pi-keyboard-norwegian -0.016, asus-rog-azoth-75-grey -0.015, strix-scope -0.009, macbook-pro-thai
+  -0.006). It is the chain's default from now on: **0.8929 is the number to beat**. `MASK_CASE=0` turns it off.
+  (check-run.sh's merge wrote the TAG run over t11's own result; restored from git, the merge now names it.)
 - **looks** in score.py beside e2e: profile right, case colour error, cap colour error, outline; `readMaskIoU` (step
   1's mask against gold).
 - **Labelling order** (photo-review.py `order`): sources weighted by the share of their photos kept (prisjakt 1 %,
