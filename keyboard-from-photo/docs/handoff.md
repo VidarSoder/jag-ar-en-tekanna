@@ -19,6 +19,32 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-16, 12:00 (the owner hands over the product; judged end to end; the case shaped by the mask; k6 next).**
+- The owner (2026-11-16): "you have the task of creating the product, you know what i want, you can use the studio,
+  the mb pro and nvidia card when it's up, i trust you with this, do the best decisions". Work is now chosen by what
+  the end-to-end score loses: of t11's 0.124, **legends 0.047, the outline 0.040, sizes 0.026, keys 0.011**. Step-1
+  heads (profile, build) barely enter it: t11 beat t10 on gold and was level end to end (0.8764 / 0.8772), while
+  chain changes moved it most (split boards +0.007, the grown case +0.004) and the key reader k3 -> k4 +0.008.
+- **Every run is checked end to end**: `reader-studio.sh` (and the new `keys-studio.sh`) end with
+  `check-run.sh` on every board, on the 5070 when it answers, else `E2E_HOST=pro-all` (the Pro's CPU, the private
+  gold synced there); `check-run.sh`'s companions are the live chain's (t11, a1, k5), `TAG` keeps a second result.
+- **The case shaped by step 1's mask** (`eval/end-to-end/mask_case.py`, tests/test_mask_case.py): the built
+  outline was 0.84 against gold while step 1's own mask is 0.94; the mask laid on the case top's plane becomes
+  `case.outlineMm`, corrected once for the walls' overshoot, kept only where it agrees with the mask 0.02 better (no
+  gold). 12 boards with the worst outlines (t11, the Pro): none worse, 10 better, 0.693 -> 0.722. All 117 running on
+  the Pro (`TAG=mask`, about 14:10), against t11's 0.8764. `MASK_CASE=0` turns it off.
+- **looks** in score.py beside e2e: profile right, case colour error, cap colour error, outline; `readMaskIoU` (step
+  1's mask against gold).
+- **Labelling order** (photo-review.py `order`): sources weighted by the share of their photos kept (prisjakt 1 %,
+  the owner's collection 88 %, deskthority-wiki 89 %); the next 300 expected to keep 257 instead of 169; odd shapes
+  count twice. Merged on the Pro at 11:40; Codex's 11:30 batch already drew from it.
+- **k6 next on the Studio** (after t13): the key reader on k5's sets and mix, the backbone the teacher's
+  ConvNeXt-Large from t13 (`keys-studio.sh k6`; keynet `TAPPED`, train-keys `--backbone-from`, `--body-lr 0.1`, bf16
+  on MPS). keys-sp1/sp2 and real-keys-settled copied to the Studio (real-keys-settled: the Pro SSD's
+  pseudo-t1+r6+a1+k3/keys less the 6 ids in real-review/audit/gold-leaks.txt, moved to left-out-gold/; gold-leak.py
+  on its photos finds 0, as its photos are cut otherwise than gold's, so the id list is what keeps them out).
+- t12's end-to-end check (old chain) was stopped at 31 boards: compare t12 and t13 on the new chain.
+
 **2026-11-16, 02:10 (t12 mixed on gold; t13 from it with all of synth768a; sol labels well).**
 - **t12** (768 px, from t11; `runs/t12/`) against t11 on gold: laptops standard 0.43 -> 0.79 and language 0.36 ->
   0.55, standard 0.922 -> 0.935, size 0.925 -> 0.929, build 0.761 -> 0.770; **profile 0.799 -> 0.728** (21 photos

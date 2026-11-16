@@ -16,6 +16,7 @@ a photo nobody labelled, with the aligner's marks alone (agreement()).
 
 import importlib.util
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -37,6 +38,9 @@ from keycrops import cut, straighten  # noqa: E402
 from keynet import VOCAB as KEY_VOCAB, KeyNet  # noqa: E402
 from model import load_run  # noqa: E402
 from viewing.render import rasterize  # noqa: E402
+import mask_case  # noqa: E402
+
+MASK_CASE = os.environ.get("MASK_CASE", "1") != "0"         # the case shaped by step 1's mask (mask_case.py); 0: the library's
 
 
 def _module(name, path):
@@ -445,6 +449,22 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
         out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px, seen,
                                 trusted=guard is None or guard["holds"] or corners_from != "step 1",
                                 halved=bool(halved.get("kept") and halved["halves"] >= HALF_TRUST))
+    if outline and seen is not None:                         # step 1's own case mask over the photo, and the case shaped by it
+        out["caseMask"] = mask = mask_case.photo_mask(seen, photo.size, out["silhouette"].shape)
+        build = lambda d: builder.build(d, keep=SEEN_PARTS, parts=True, mesh=True)   # noqa: E731
+        fr = out.get("free") or {}
+        for where, (desc, b, c, ca) in (("layout", (out["description"], built, cam, case)),
+                                        ("free", tuple(fr.get(k) for k in ("description", "built", "camera", "case")))):
+            if not MASK_CASE or b is None:
+                continue
+            got = mask_case.shape(desc, b, c, ca, mask, build, silhouette, Camera)
+            if got is None:
+                continue
+            target = out if where == "layout" else fr
+            target["caseShaped"] = got["how"]
+            if got["how"]["kept"]:
+                target.update(description=got["description"], silhouette=got["silhouette"], cameraShaped=got["camera"])
+        fr.pop("built", None)
     return out
 
 
@@ -617,7 +637,7 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
     cam2 = Camera(cam.f, cam.rotvec, cam.t - cam.R @ np.array([sx, sy, 0.0]), cam.k1, photo.size)
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
     return {"description": full, "how": how, "keys": key_entries(full, caps, cap_tops(built), cam2), "case": case2,
-            "camera": cam2, "silhouette": silhouette(built, cam2)}
+            "camera": cam2, "silhouette": silhouette(built, cam2), "built": built}
 
 
 def refit(centres, placed, corners_px, case, split=False):

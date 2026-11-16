@@ -65,6 +65,16 @@ workers over twelve sets ran out of memory at step 29,000: `--workers 4` (it res
 
     ... train-keys.py k5 --init k4 --keys <as k4> <keys-sp2-0..3> <real-keys-settled> --share <real-keys-settled>=0.1 --lr 0.0005 --steps 30000 --workers 4
 
+k6 (2026-11-16, the Mac Studio, `keys-studio.sh k6`) is k5's sets and mix under another backbone: the big teacher's
+ConvNeXt-Large DINOv3 from t13 (`--backbone convnext_large_dinov3 --backbone-from t13`; nothing downloaded), the
+backbone learning at a tenth of the heads' rate (`--body-lr 0.1`), bfloat16 on the Studio's GPU. The legends are where
+the product loses most end to end (t11: 0.047 of the 0.124 it loses, the outline 0.040, sizes 0.026, keys 0.011), and
+16 % of that is a language step 1 read wrong; the rest is the key reader on real caps (0.76 of main characters on the
+references' hand-fit crops against 0.97 on renders), the gap a pretrained backbone is for. One change, so what it
+does is its own.
+
+    keyboard-from-photo/training/keys/keys-studio.sh k6    # through time-tracking/bin/timelog run
+
 `real-keys-settled` is `pseudo-t1+r6+a1+k3/keys` (586 photos, 40,834 keys) less the 6 photos gold-leak.py found to
 be gold pictures (2026-11-13; its `gold-leaks.txt`).
 
@@ -137,8 +147,9 @@ matches a true one when its centre lies within half the true cap top's short sid
 | `keycrops.py` | a photo's keys cut out through the straightening (true or misplaced corners), with a key's legend |
 | `aligner.py` | the cap-top centre finder (network, heat map, peaks) and the layout's fit to its marks |
 | `train-aligner.py` | its training, scored end to end on held-out boards (fitted key centres against the cap tops) |
-| `keynet.py` | the network: a timm backbone (RepViT-M0.9 by default), one head per question |
+| `keynet.py` | the network: a timm backbone (RepViT-M0.9 by default, or the big teacher's ConvNeXt-Large DINOv3 taken from a reader run: `TAPPED`, `load_backbone`), one head per question |
 | `train-keys.py` | training, scored on held-out boards; runs go to `training/runs/<name>/` |
+| `keys-studio.sh` | a key reader run on the Mac Studio beside Darkbloom (pushed, launched under a GPU memory cap, watched, resumed, fetched to here and the Pro's SSD, then checked end to end on every board) |
 | `train-on-gpu.sh` | either trainer on the RTX 5070; when the run ends well it is checked end to end on the reference boards (`eval/end-to-end/check-run.sh`, `E2E=0` skips it) |
 | `score-keys.py` | pass 2 end to end on a set's held-out photos, by how keys are found (true corners, misplaced ones, the fit on ideal marks, an aligner run) |
 | `finder.py` | the key finder: the network, its training targets (heat and corners), decoding, matching and scores |

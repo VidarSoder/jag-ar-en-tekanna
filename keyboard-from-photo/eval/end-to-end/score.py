@@ -120,6 +120,29 @@ def e2e(m, outline):
     return round(float(np.mean(parts)), 4)
 
 
+PROFILES = ("oem", "cherry", "sa", "dsa", "xda", "kat", "mt3", "low-profile", "chiclet")   # step 1's (gold's) names
+SAME_PROFILE = {"cherry": "oem"}                           # training/reader/vocab.py: a photo cannot tell them apart
+
+
+def looks(got, kb, outline):
+    """How the built keyboard looks against the reference, beside e2e (which counts keys, sizes, legends and the
+    outline): the profile step 1 read (right or not; only where the reference's profile is one of step 1's names),
+    the case colour step 1 read and the built caps' colour (mean RGB error, 0-1), and the outline. The headline
+    `looks` is the mean of profile right, 1 - case colour error, 1 - cap colour error and the outline, over what the
+    board has. Since 2026-11-16 (the owner handed over the product: what it looks like counts as well)."""
+    same = lambda p: SAME_PROFILE.get(p, p)                  # noqa: E731
+    ref_profile = (kb.get("keycaps") or {}).get("profile")
+    read = got["reading"]["picked"].get("profile")
+    out = {"profileRight": (same(read) == same(ref_profile)) if ref_profile in PROFILES else None}
+    case_ref, case_read = (kb.get("case") or {}).get("colour"), (got["reading"].get("colours") or {}).get("case")
+    out["caseColourErr"] = round(float(np.abs(matching.rgb(case_read) - matching.rgb(case_ref)).mean()), 4) \
+        if isinstance(case_ref, str) and isinstance(case_read, str) else None
+    parts = [float(out["profileRight"]) if out["profileRight"] is not None else None,
+             1 - out["caseColourErr"] if out["caseColourErr"] is not None else None, None, outline]
+    out["parts"] = parts
+    return out
+
+
 def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None, free=False):
     id_ = folder.name
     entry, private = gold_entry(id_)
@@ -153,7 +176,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
     w, h = photo.size
     quad = Image.new("L", photo.size, 0)
     ImageDraw.Draw(quad).polygon([tuple(p) for p in got["reading"]["cornersPx"]], fill=255)
-    outline = {"modelIoU": mask_iou(got["silhouette"], gold_mask, hidden),
+    outline = {**({"readMaskIoU": mask_iou(got["caseMask"], gold_mask, hidden)} if got.get("caseMask") is not None else {}),
+               "modelIoU": mask_iou(got["silhouette"], gold_mask, hidden),
                "quadIoU": mask_iou(np.asarray(quad.resize(got["silhouette"].shape[::-1])) > 127, gold_mask, hidden)}
     row = {"id": id_, "private": private, "reading": got["reading"]["picked"], "sure": got["reading"]["sure"],
            "reference": {k: json.loads((folder / "reference.json").read_text())["keyboard"].get("layout", {}).get(k) for k in ("ref", "standard")},
@@ -161,10 +185,15 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
            **({"corners": {k: got["reading"][k] for k in ("cornersFrom", "guard", "peakMass") if k in got["reading"]}} if "guard" in got["reading"] else {})}
     if "secondPass" in got:
         row["secondPass"] = got["secondPass"]
+    if "caseShaped" in got:                                # mask_case: the case shaped by step 1's mask
+        row["caseShaped"] = got["caseShaped"]
+    if "caseShaped" in (got.get("free") or {}):
+        row["freeCaseShaped"] = got["free"]["caseShaped"]
     if "caseGrown" in got:                                 # chain.grown_case: the case grown to the marks
         row["caseGrown"] = got["caseGrown"]
         reads = [k for k in keys if k.get("read")]
         row["keysRead"] = len(reads)
+    row["looksRead"] = looks(got, json.loads((folder / "reference.json").read_text())["keyboard"], outline["modelIoU"])
     placed = {how: (keys, cs, outline["modelIoU"]) for how, cs in centres.items()}
     if free:
         fr = got.get("free") or {"failed": "no key head"}
@@ -183,6 +212,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
         m, made_up = matching.compare(ref, chain_keys, pairs)
         m["e2e"] = e2e(m, iou)
         m["modelIoU"] = iou
+        lk = row["looksRead"]["parts"][:2] + [1 - m["capColourErr"] if m.get("capColourErr") is not None else None, iou]
+        m["looks"] = round(float(np.mean([v for v in lk if v is not None])), 4)
         if readers.keys is not None and how == "fit":           # the layout's own legends, before pass 2 patched them
             plain, _ = matching.compare(ref, [{**c, "main": k["layoutMain"], "shift": k["layoutShift"]} for c, k in zip(chain_keys, keys)], pairs)
             m["layoutLegends"] = {f: plain[f] for f in ("legendRight", "legendsInvented", "legendsPrinted", "inventedShare")}
@@ -248,6 +279,17 @@ def totals(rows):
         return {}
     out = {"boards": len(rows), "failed": sum(bool(r.get("failed")) for r in rows), "modelIoU": round(float(np.mean([r["modelIoU"] for r in rows])), 4),
            "quadIoU": round(float(np.mean([r["quadIoU"] for r in rows])), 4)}
+    lr = [r["looksRead"] for r in rows if "looksRead" in r]
+    pr = [x["profileRight"] for x in lr if x["profileRight"] is not None]
+    ce = [x["caseColourErr"] for x in lr if x["caseColourErr"] is not None]
+    if lr:
+        out["profileRight"] = {"boards": len(pr), "share": round(float(np.mean(pr)), 4) if pr else None}
+        out["caseColourErr"] = round(float(np.mean(ce)), 4) if ce else None
+    reads = [r["readMaskIoU"] for r in rows if r.get("readMaskIoU") is not None]
+    if reads:                                              # step 1's own case mask against gold: what an outline could reach
+        out["readMaskIoU"] = round(float(np.mean(reads)), 4)
+    shaped = [r for r in rows if (r.get("caseShaped") or {}).get("kept") or (r.get("freeCaseShaped") or {}).get("kept")]
+    out["caseShaped"] = len(shaped)
     for how in ("camera", "fit", "aligned", "free", "auto"):
         ms = [r["placings"][how] for r in rows if how in r["placings"]]
         if not ms:
@@ -260,7 +302,7 @@ def totals(rows):
                 legends[k][0] += r
                 legends[k][1] += n
         layout = [m["layoutLegends"] for m in ms if "layoutLegends" in m]
-        out[how] = {"boards": len(ms), **{k: mean(k) for k in ("e2e", "recall", "precision", "f1", "sizeRight", "sizeRightOfRef", "legendRight", "inventedShare", "capColourErr", "modelIoU")},
+        out[how] = {"boards": len(ms), **{k: mean(k) for k in ("e2e", "looks", "recall", "precision", "f1", "sizeRight", "sizeRightOfRef", "legendRight", "inventedShare", "capColourErr", "modelIoU")},
                     **({"layoutLegendRight": round(float(np.mean([v["legendRight"] for v in layout if v["legendRight"] is not None])), 4),
                         "layoutLegendsInvented": sum(v["legendsInvented"] for v in layout)} if layout else {}),
                     "madeUpKeys": sum(m["madeUp"] for m in ms), "refKeys": sum(m["refKeys"] for m in ms), "chainKeys": sum(m["chainKeys"] for m in ms),

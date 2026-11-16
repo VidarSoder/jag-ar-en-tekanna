@@ -3,10 +3,12 @@
 # board, the 52 private ones too, on the RTX 5070 (seekopp-gpu, the networks on CUDA, in ~/seetangent-gpu/e2e; since
 # 2026-11-13: the Pro's memory stays the labeller's, and the owner trusts the box with the private gold: "we can send
 # thigns to his box"), or with E2E_HOST=pro the public ones on the MacBook Pro (~/seetangent/e2e, on the CPU) and the
-# private ones here with PRIVATE=1 (the Air runs out of memory); merged into results/<label>.json and copied to
+# private ones here with PRIVATE=1 (the Air runs out of memory), or with E2E_HOST=pro-all every board on the Pro's CPU
+# (about an hour for all 117, the private gold synced there as to the 5070; the owner, 2026-11-15: the Pro or the Studio
+# for anything model-sized, never the Air), while the 5070 is away; merged into results/<label>.json and copied to
 # training/runs/<run>/end-to-end.json. Private photos and sheets are never committed (only the numbers are).
-# The run takes its place in the live chain: a reader run is read with a1 and k3, an aligner run with r3 and k3, a
-# key reader run with r3 and a1 (READER, ALIGNER, KEYS override the companions). FREE=1 also scores the free key
+# The run takes its place in the live chain: a reader run is read with a1 and k5, an aligner run with t11 and k5, a
+# key reader run with t11 and a1 (READER, ALIGNER, KEYS override the companions). FREE=1 also scores the free key
 # array from the reader's key head (placings free and auto; label +free). The train-on-gpu.sh scripts call it
 # when a run ends (E2E=0 skips it).
 #
@@ -16,14 +18,16 @@ case ${E2E_HOST:-gpu} in      # where the public boards are scored: its ssh name
        RENV='PATH=$HOME/seetangent-gpu/tools/node-v22.10.0-linux-x64/bin:$PATH OMP_NUM_THREADS=4' ;;
   pro) HOST=vidarsoderquist@vidars-macbook-pro; BASE=seetangent/e2e; RPY='~/seemugg/venv/bin/python'; SET=public
        RENV='PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH PYTHONPATH=$HOME/seetangent/pylib OMP_NUM_THREADS=4' ;;
-  *) echo "E2E_HOST is gpu or pro"; exit 2 ;;
+  pro-all) HOST=vidarsoderquist@vidars-macbook-pro; BASE=seetangent/e2e; RPY='~/seemugg/venv/bin/python'; SET=all
+       RENV='PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH PYTHONPATH=$HOME/seetangent/pylib OMP_NUM_THREADS=6' ;;
+  *) echo "E2E_HOST is gpu, pro or pro-all"; exit 2 ;;
 esac
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 cd "$(dirname "$0")/../../.."
 MAIN=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)        # the main checkout, which holds the venv in a worktree too
 PY=${PY:-$MAIN/mug-from-photo/training/.venv/bin/python}
 kind=$1; run=$2
-READER=${READER:-r3}; ALIGNER=${ALIGNER:-a1}; KEYS=${KEYS:-k3}
+READER=${READER:-t11}; ALIGNER=${ALIGNER:-a1}; KEYS=${KEYS:-k5}   # the live chain's companions (2026-11-16)
 case $kind in
   reader) READER=$run ;; aligner) ALIGNER=$run ;; keys) KEYS=$run ;;
   *) echo "usage: check-run.sh reader|aligner|keys <run>"; exit 2 ;;
@@ -31,6 +35,7 @@ esac
 label=$READER+$ALIGNER+$KEYS
 FREEARG=""
 if [ "${FREE:-0}" = 1 ]; then FREEARG="--free"; label=$label+free; fi   # also the free key array (docs/free-shapes.md)
+label=$label${TAG:++$TAG}   # TAG: a second result for the same runs (another chain), beside the first
 PART=keyboard-from-photo
 REMOTE=$BASE/$PART
 # the code (no data) and the three runs' weights to the scoring machine
@@ -61,5 +66,5 @@ until $SSH $HOST "test -f ~/$BASE/check-$label.done" 2> /dev/null; do sleep 60; 
 [ "$($SSH $HOST "cat ~/$BASE/check-$label.done")" = 0 ] || { $SSH $HOST "tail -5 ~/$BASE/check-$label.log"; exit 1; }
 scp -q $HOST:$BASE/results-public-$label.json $tmp/public.json || exit 1
 $PY $PART/eval/end-to-end/score.py --merge $tmp/public.json $(ls $tmp/private.json 2>/dev/null) || exit 1
-cp $PART/eval/end-to-end/results/$label.json $PART/training/runs/$run/end-to-end${FREEARG:+-free}.json
+cp $PART/eval/end-to-end/results/$label.json $PART/training/runs/$run/end-to-end${FREEARG:+-free}${TAG:+-$TAG}.json
 rm -rf $tmp

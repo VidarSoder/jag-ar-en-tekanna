@@ -40,6 +40,11 @@ check one step at a time; this checks the whole chain, as the page runs it, agai
      The Lisa lost (0.62 -> 0.57: sizes 0.24 -> 0.56, but fewer keys matched).
    Not yet: the Voyager (its halves lie too close to tell apart), the Moonlander (0.70), a Kinesis whose fit by
    halves (0.67) loses to its free keys (0.58) in auto.
+   **The case shaped by step 1's mask** (`mask_case.py`, since 2026-11-16): the outline was where the product lost
+   most after the legends (t11: modelIoU 0.84, step 1's own mask 0.94 on gold), as the library's case is a rounded
+   rectangle round the keys. The mask, laid on the case top's plane, becomes the case's polygon, and is kept where the
+   built outline agrees with the mask better. On 12 boards with the worst outlines (t11, the Pro): none worse, 10
+   better, 0.693 -> 0.722 (cherry-g80-german 0.79 -> 0.85, outline 0.74 -> 0.99; ducky-shine-3 0.78 -> 0.85).
 2. **Drawn back on the photo**: a camera is recovered from the four corners (a pinhole through the photo's
    centre; its focal from the corners' homography, held between 0.5 and 4 times the photo's long side, as a
    photo from straight above cannot tell it), so each built cap top lands where the chain puts it, at its
@@ -65,6 +70,9 @@ the layout's fit where it explains the found keys, else free), `matching.compare
 | capColourErr | the built cap colour against the reference's (mean of RGB, 0-1); readCapColourErr: k3's own reading |
 | modelIoU, quadIoU | the built model rendered through the recovered camera, and the corners' quad, against the gold mask (ignore boxes left out) |
 | e2e | the headline: the mean of keys (F1), sizes right and legends right (both per real key) and modelIoU, each 0-1 |
+| looks | how the built board looks (since 2026-11-16), beside e2e: the mean of the profile step 1 read being right (where the reference's profile is one of step 1's names; cherry is oem), 1 - the case colour's error (step 1's reading), 1 - capColourErr and modelIoU; the summary also has profileRight and caseColourErr |
+| readMaskIoU | step 1's own case mask against the gold mask: what a built outline drawn from it could reach |
+| caseShaped | boards whose case `mask_case.py` shaped (`caseShaped` and `freeCaseShaped` per board: the outlines' IoU with step 1's mask, library case first) |
 | agreement | without the reference: the share of fitted keys with an aligner mark within 0.3 of a key, and of marks with a key, averaged (what the pseudo-labels use) |
 
 A board whose reading the builder cannot take (describe() makes something that is not keyboard/1) counts as
@@ -102,11 +110,12 @@ and nothing of theirs is committed. Run it through `time-tracking/bin/timelog ru
 |---|---|
 | `chain.py` | the chain on one photo: reading, description, build, the camera from the corners, cap tops and outline on the photo, pass 2 (marks, fit, key reader, the patched description), and `agreement` |
 | `free_keys.py` | the free key array: the key head's cap tops laid on the board (through the frame `frames.py` picks), sized from the pitch measured on the keys, matched to the layout's keys for their rows and legends (each found cap top read by the key reader itself, `legend_for`: its reading over the layout's at 0.9, or at 0.5 where the layout does not explain the board), written as keyboard/1 (`keysMode: complete`) |
+| `mask_case.py` | the case shaped by step 1's own case mask (since 2026-11-16): the mask laid on the case top's plane through the camera, the keys' footprints added, built as `case.outlineMm`, corrected once for the walls' and caps' overshoot, kept where its outline agrees with the mask at least 0.02 better than the library's case (no gold); one-body boards only, for the layout's fit and the free key array alike (`MASK_CASE=0` turns it off) |
 | `frames.py` | the frame the free key array is laid in: step 1's corners when they hold (a quad its case mask allows, most keys laid sanely, a plausible pitch), else the best of step 1's, the peak-decoded corners, the mask's quad and a frame from the keys, chosen by the keys laid sanely, the mask and the pitch's evenness across the board; step 1's corners swapped for a candidate that passes the mask check, and no layout fit kept through corners that fail it; clusters of found keys outside step 1's quad (another keyboard beside it) are left out |
 | `matching.py` | keys matched one to one in key units; the numbers above |
 | `score.py` | the check on every reference board: `results/<label>.json` and `sheets/<label>/<id>.jpg` |
 | `check-photos.py` | the chain on any photos nobody labelled (a folder of them): per photo the agreement of the aligner's marks with the layout's keys, a verdict (agrees, review, failed) and a sheet (keys a mark confirmed green, keys none did magenta, marks no key took orange) |
-| `check-run.sh` | a finished run checked end to end: every board on the 5070 (`E2E_HOST=pro`: public ones on the Pro, private ones on the Air), merged, copied to `training/runs/<run>/end-to-end.json`; the `train-on-gpu.sh` scripts call it when a run ends (`E2E=0` skips it) |
+| `check-run.sh` | a finished run checked end to end: every board on the 5070 (`E2E_HOST=pro`: public ones on the Pro, private ones on the Air; `E2E_HOST=pro-all`: every board on the Pro's CPU), merged, copied to `training/runs/<run>/end-to-end.json` (`TAG` keeps a second result beside it); the `train-on-gpu.sh` scripts and `reader-studio.sh` (since 2026-11-16) call it when a run ends (`E2E=0` skips it) |
 | `results/` | one summary per run (label: reader+aligner+key reader): totals over all, public and private boards, and every board's numbers |
 | `sheets/` | not in git: per board, the photo with the real keys (green found, orange missed), the made-up keys (magenta), wrong legends (the chain's, red), the corners and the built model's outline (cyan) |
 
