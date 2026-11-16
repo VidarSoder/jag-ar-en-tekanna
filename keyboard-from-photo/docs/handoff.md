@@ -46,10 +46,16 @@ the history.
   ISO 28 % -> 47 %** (photo variety; keys variety sv-SE 5.3 % -> 24.5 %). Seeds below 1,600,000 draw as before (840
   draws compared). The next render sets (synth768b, keys-sp3) start there and carry both builder fixes.
 - score.py's summary has a **nordic** group beside all/public/private; judge every run on it too.
-- Known, older: 8 references no longer rebuild byte for byte from reference.json (apple-m0110a-keebtalk,
+- **8 reference models rebuilt** (they no longer rebuilt byte for byte from reference.json: apple-m0110a-keebtalk,
   glorious-gmmk-pro-honey-caps, leopold-fc660c-top, magic-keyboard-ipad-pro, qwertykeys-qk75-milktooth,
-  razer-blackwidow-chroma-box, razer-huntsman-elite-german, razer-huntsman-te-white): the same with the builder before
-  today's change; a builder change since their models were made.
+  razer-blackwidow-chroma-box, razer-huntsman-elite-german, razer-huntsman-te-white). Only the legend atlas differed:
+  glyphs their descriptions ask for that the old atlas left blank (Hangul on the FC660C, kana on the honey caps,
+  milktooth, the M0110A and the iPad keyboard, the Razer F9's macro sign Ⓜ), drawn since Noto Sans JP joined the builder
+  (d835e61, 2026-11-10). So the new models are the right ones. Five remade with make-reference.py (reference.json
+  unchanged); for the other three a refit would have moved the description (magic-keyboard-ipad-pro's case 10 mm
+  shallower; the M0110A's and honey caps' cameras in the last digits), so only model.glb was rebuilt from the committed
+  reference.json, and check.json's glbBytes updated (their compare and turntable pictures still show the old atlas).
+  test_descriptions_build passes again.
 - **Next for Swedish boards**: renders from seed 1,600,000 (both fixes in), then t14 and a key reader on them; more
   Swedish gold (openly licensed photos of Nordic boards, or the owner's own boards); sizes for the 337 listings without one.
 - t13 (768 px from t12 with all of synth768a): on gold level with the separate heads (ref 0.874, profile 0.753, language
