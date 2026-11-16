@@ -19,6 +19,23 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-16, 02:10 (t12 mixed on gold; t13 from it with all of synth768a; sol labels well).**
+- **t12** (768 px, from t11; `runs/t12/`) against t11 on gold: laptops standard 0.43 -> 0.79 and language 0.36 ->
+  0.55, standard 0.922 -> 0.935, size 0.925 -> 0.929, build 0.761 -> 0.770; **profile 0.799 -> 0.728** (21 photos
+  lost, 4 won: 11 `oem` and 4 `chiclet` read as `low-profile`, 3 `oem` as `mt3`) and **ref 0.880 -> 0.853** (8 lost,
+  3 won: ansi/iso, wkl and hhkb/tsangan mix-ups). On its own val profile and ref held (0.786 / 0.970 -> 0.782 /
+  0.983), and synth768a's profile mix is the same as synth512i's, so the gold drop reads as the heads not yet at
+  home at 768 px, not the data. Key finding level (public recall 0.834 vs 0.842).
+- **t13** (Studio, started 02:04, ends about 13:30): as t12 but `FROM=t12`, EXTRA with all four
+  `synth768a/synth768a-0..3` and `SHARES` 0.1 each (0.4 of the draws). Judge on gold against t11 and t12, profile and
+  ref first. If profile stays down: more real profile labels (real-reviewed-8 at 768) or a higher REAL_SHARE, not
+  back to 512 (the laptops' gain is from 768).
+- synth768a-1..3 (copied) are on the Pro SSD too (`training-data/synth768a`, 120,000 photos, 13 GB).
+- **gpt-6.1-sol** audit (audit-reviews.py, 51 records by 01:40): keep rate 0.45 (Claude 0.52), 6.9 confirmed fields
+  per kept (Claude 5.9: it confirms `oem` by eye as the brief has asked since 2026-11-13, Claude's older records
+  mostly left profile uncertain), masks 22 fixed and 1 unfixable; 2 flags, both large deliberate edits (a wrist rest
+  taken out; a split half's knob, controller and plate put back). No change to the brief needed.
+
 **2026-11-15, 14:00 (split boards in the chain: 0.870 -> 0.877; t11 better on gold; 768 px renders for t12).**
 - **The 5070 went offline about 09:20** (tailnet: last seen then): synth512j stopped part way (cron keeper on that box
   carries on when it is back), and the end-to-end checks ran on the Pro's CPU instead (about 47 s a board, 59 min for
