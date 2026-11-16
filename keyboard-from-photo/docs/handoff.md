@@ -35,6 +35,14 @@ the history.
   per kept (Claude 5.9: it confirms `oem` by eye as the brief has asked since 2026-11-13, Claude's older records
   mostly left profile uncertain), masks 22 fixed and 1 unfixable; 2 flags, both large deliberate edits (a wrist rest
   taken out; a split half's knob, controller and plate put back). No change to the brief needed.
+- **Two labellers on one desk** (the owner, 2026-11-16: "make sure when the claude sub is up there again that they
+  dont check the same things"): `photo-review.py next` claims its photos in `real-review/claims.jsonl` under a lock
+  (6 hours, or until a review is added; own open claims first; `--ids` leaves out ids the other holds), and the
+  runners name themselves (`KB_LABELLER`; Codex shells are told apart by `CODEX_THREAD_ID` too). Merged into the
+  Pro's checkout at 10:50. The Claude runner (`run-on-pro.sh`) must be started from a Terminal on the Pro itself
+  (the keychain), when the Claude account's week is back. The Codex runner going now (pid 49715) is the old script:
+  it still sits out Claude batches (safe, just slower); a restart by the owner (SANDBOX=off) gets the new one.
+  sol's week: 63 % used at 10:15, resets 22 Nov 14:48.
 
 **2026-11-15, 14:00 (split boards in the chain: 0.870 -> 0.877; t11 better on gold; 768 px renders for t12).**
 - **The 5070 went offline about 09:20** (tailnet: last seen then): synth512j stopped part way (cron keeper on that box
