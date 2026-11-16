@@ -87,6 +87,8 @@ keyboard-from-photo/
 │   ├── test_personalise.py   the personalise step: nothing before its first seed, valid boards, honest key labels
 │   ├── test_free_keys.py   the free key array's geometry (eval/end-to-end/free_keys.py): cap tops on the board and back,
 │   │                      sizes snapped, rows, the pitch measured on turned or staggered keys, a frame made from the keys
+│   ├── test_mask_case.py   the case shaped by step 1's mask (eval/end-to-end/mask_case.py): the mask on the plane, the
+│   │                      layout frame from the keys, the outline, the overshoot taken off, kept only when better
 │   ├── test_reader_shares.py   train-reader.py --share: a shared set gets its fraction, the rest split by size
 │   ├── test_reader_ddp.py   train-reader.py on several GPUs: the distributed weighted sampler deals one draw out
 │   │                      between the ranks and keeps the weights' shares; every head gets a gradient every step

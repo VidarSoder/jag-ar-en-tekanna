@@ -136,7 +136,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--keys", required=True, nargs="+", help="the pass-2 sets: each photos/, boards/, scenes.jsonl")
-    ap.add_argument("--backbone", default="repvit_m0_9", help="repvit_m0_9 or repvit_m1_1")
+    ap.add_argument("--backbone", default="repvit_m0_9", help="repvit_m0_9, repvit_m1_1 or convnext_large_dinov3 (with --backbone-from)")
+    ap.add_argument("--body-lr", type=float, default=1.0, help="the backbone's learning rate as a share of --lr (0.1: a pretrained backbone "
+                                                                    "moves ten times slower than the new heads)")
+    ap.add_argument("--backbone-from", help="a reader run (e.g. t13) whose backbone starts this one's (keynet.TAPPED backbones; nothing "
+                                            "is downloaded)")
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--batch", type=int, default=8, help="photos a step")
     ap.add_argument("--per-photo", type=int, default=32, help="keys drawn from each photo")
@@ -144,7 +148,7 @@ def main():
     ap.add_argument("--every", type=int, default=1000, help="score every this many steps")
     ap.add_argument("--held", type=int, default=200, help="held-out photos scored")
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA)")
+    ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA, or the Studio's MPS)")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0, help="the run's seed: the same seed and arguments give the same run")
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt, if there is one")
@@ -183,12 +187,17 @@ def main():
     loader = DataLoader(Photos(train, True, a.per_photo), batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers,
                         drop_last=True, persistent_workers=a.workers > 0, collate_fn=joined)
     held_loader = DataLoader(Photos(held, False, None), batch_size=2, num_workers=a.workers, collate_fn=joined)
-    net = KeyNet(a.backbone)
+    net = KeyNet(a.backbone, pretrained=not a.backbone_from)
+    if a.backbone_from:
+        n = net.load_backbone(torch.load(RUNS / a.backbone_from / "model.pt", map_location="cpu"))
+        print(f"backbone from {a.backbone_from} ({n} tensors)", flush=True)
     if a.init:
         net.load(torch.load(RUNS / a.init / "model.pt", map_location="cpu"), new="fresh")
         print(f"started from {a.init}", flush=True)
     net = net.to(device)
-    opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
+    body = [p for n, p in net.named_parameters() if n.startswith("body.")]
+    rest = [p for n, p in net.named_parameters() if not n.startswith("body.")]
+    opt = torch.optim.AdamW([{"params": body, "lr": a.lr * a.body_lr}, {"params": rest, "lr": a.lr}], weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -209,7 +218,7 @@ def main():
     while step < a.steps:
         for x, legends, classes, marks, colours, weights in loader:
             x, legends, classes, marks, colours, weights = (t.to(device) for t in (x, legends, classes, marks, colours, weights))
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and device == "cuda"):
+            with torch.autocast(device if device in ("cuda", "mps") else "cpu", dtype=torch.bfloat16, enabled=a.amp and device in ("cuda", "mps")):
                 out = net(x)
             out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
             parts = losses(out, legends, classes, marks, colours, weights)

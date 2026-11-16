@@ -16,8 +16,9 @@
 #   4. every 10 minutes: a heartbeat (the step line, the GPU, Darkbloom up or not) here and on the SSD, and the run
 #      copied to the SSD's runs-keyboard/ by the Pro; a run that ends with an error is resumed from its last
 #      checkpoint (3 times at most); a log that stands still for 30 minutes stops the watch for a look;
-#   5. when done: fetch the run to training/runs/ here, score gold, the key head on the references, and compare the
-#      heads with t1 and f1.
+#   5. when done: fetch the run to training/runs/ here, score gold, the key head on the references, compare the
+#      heads with t1 and f1, and check it end to end on every board (eval/end-to-end/check-run.sh, FREE=1: on the
+#      5070, or the Pro's CPU while it is away; E2E=0 skips it).
 # Restartable: a run already going is watched, not started again; a finished one is fetched and scored.
 #
 #   nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: one model t2 (Studio)" -- \
@@ -232,6 +233,14 @@ while true; do
       $SSH $H "cd ~/$R && $SPY keyboard-from-photo/training/keys/score-finder.py $RUNS/$NAME --references --gold keyboard-from-photo/eval/gold" 2>&1 | tail -3 | tee -a $HB
     rsync -a $H:$R/$RUNS/$NAME/gold-scores.json $H:$R/$RUNS/$NAME/finder-scores.json $LOCAL/
     $PY keyboard-from-photo/training/reader/compare-heads.py --one $NAME --step1 $FROM --keys f1 2>&1 | tee -a $HB
+    # end to end, the product's own score (the owner, 2026-11-16, handing over the product: judge a run by what the
+    # built keyboard gets right): every board with the live chain's companions, on the 5070 when it answers, else on
+    # the Pro's CPU (about an hour); E2E=0 skips it
+    if [ "${E2E:-1}" != 0 ]; then
+      e2e_host=pro-all; ssh -o BatchMode=yes -o ConnectTimeout=8 seekopp-gpu true 2> /dev/null && e2e_host=gpu
+      E2E_HOST=$e2e_host FREE=1 time-tracking/bin/timelog run --activity "keyboard-from-photo: end to end $NAME ($e2e_host)" -- \
+        keyboard-from-photo/eval/end-to-end/check-run.sh reader $NAME 2>&1 | tail -3 | tee -a $HB
+    fi
     exit 0
   fi
   [ $still -ge 3 ] && { log "ALERT: $NAME's log has not moved for 30 minutes"; exit 6; }
