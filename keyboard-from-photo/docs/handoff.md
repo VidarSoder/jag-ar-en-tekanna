@@ -28,7 +28,14 @@ the history.
 - **Keychron K/Q media F row** (make-products.py MEDIA_ROWS; 18 products): ☼ ☀ ⧉ ▦ ◡ ◠ ⏪ ⏯ ⏩ 🔇 🔉 🔊 main, the F number as
   extra, as the caps print (public keychron-k2-top) and gold labels. About 80 wrong main legends in t11's rows were F
   rows with icons. Still to do, once confirmed on a public photo: NuPhy Air75 V2, Lofree Flow84, Logitech MX
-  Mechanical, Keychron V1 Max each print their own row. Scored end to end as `t11+...+media` (Pro, running).
+  Mechanical, Keychron V1 Max each print their own row. Scored end to end (`t11+a1+k5+free+media.json`): **exactly
+  0.8959 again**, because the chain never names a Keychron product: on all 10 Keychron boards it reads a standard ref
+  (qmk:75_ansi for the K2, K3 and Q1 Max, qmk:96_ansi for the Q5 Max, ...), so the product's legends never come in. The
+  row helps descriptions that name the product (the retail catalogue's product listings, a user's pick). **Next lever
+  for these boards:** let the chain take the product layout when the board reads as that product (the reader has no
+  model/brand reading today; the ref head picks the standard layout of the same shape), or a row-level rule: when the
+  key reader reads media icons on several F keys, write the maker's row in. Today k5 reads "F1" (the small number) on
+  these caps, so the reader's renders need the media row too (spelling_styles has it since seed 1,600,000's sets).
 - **k6 does not ship**: on the same 15,098 held-out keys main 0.655 vs k5's 0.748, not complete 0.54 vs 0.76, marks
   0.33 vs 0.47 (t13's backbone; k5's sets and mix). Not run end to end. k5 stays.
 - **t14** (Studio, started 21:13, ~3.3 s a step, 12,000 steps: ends about 08:15): FROM=t13, INPUT=768, synth768b
