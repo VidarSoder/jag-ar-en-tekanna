@@ -19,6 +19,18 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-16, 16:30 (t13 scored: does not ship; a ledger merge fix).**
+- t13 end to end (`results/t13+a1+k5+free.json`, mask-shaped case): all 0.8888 vs t11+mask 0.8929 (public 0.8535 vs
+  0.8605, legendRight 0.802 vs 0.815; modelIoU slightly up 0.9075). Study top 40 0.925 (t11 0.911), nordic 0.921.
+  Worse overall and on public, so **t11 stays live** (ship rule). t13's better study score comes from the reference and
+  outline heads; its legends are weaker. It was scored with the Pro's older score.py, so it has no keyRows.
+- t11 is rescored with keyRows (`TAG=rows`, Pro) for tuning how moved caps, blanks and custom print are written in.
+- Ledger: the Pro's 11:40 merge 8029fa4e58 broke C4 (git took the Air's ledger as it was, since the Pro had added no
+  lines since the merge base, so the merge driver never ran; nothing lost or edited, only the order). It is now a named
+  exception in token-accounting (`C4_EXCEPTIONS`), and `tokenledger merge-check` in pre-commit / the new pre-merge-commit
+  stops such a merge and rebuilds the ledger; `git commit --no-edit` then finishes it. It fired on the very next Pro
+  merge (0a99f0a9), as meant: **in the merge dance, if `git merge` stops with that message, run `git commit --no-edit`.**
+
 **2026-11-16, 15:30 (moved and personalised caps, the SweClockers top boards: measured; the plan).**
 - The owner (2026-11-16): "also if people change place on keys it sohuld ofcourse be pickedup, and as ai said personlized
   keys shoudl also work, and specifi htings, important, and the stackoverflow top ones should be flawless really"
