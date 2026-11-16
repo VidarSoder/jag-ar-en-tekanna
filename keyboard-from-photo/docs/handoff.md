@@ -19,6 +19,259 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-16, 02:10 (t12 mixed on gold; t13 from it with all of synth768a; sol labels well).**
+- **t12** (768 px, from t11; `runs/t12/`) against t11 on gold: laptops standard 0.43 -> 0.79 and language 0.36 ->
+  0.55, standard 0.922 -> 0.935, size 0.925 -> 0.929, build 0.761 -> 0.770; **profile 0.799 -> 0.728** (21 photos
+  lost, 4 won: 11 `oem` and 4 `chiclet` read as `low-profile`, 3 `oem` as `mt3`) and **ref 0.880 -> 0.853** (8 lost,
+  3 won: ansi/iso, wkl and hhkb/tsangan mix-ups). On its own val profile and ref held (0.786 / 0.970 -> 0.782 /
+  0.983), and synth768a's profile mix is the same as synth512i's, so the gold drop reads as the heads not yet at
+  home at 768 px, not the data. Key finding level (public recall 0.834 vs 0.842).
+- **t13** (Studio, started 02:04, ends about 13:30): as t12 but `FROM=t12`, EXTRA with all four
+  `synth768a/synth768a-0..3` and `SHARES` 0.1 each (0.4 of the draws). Judge on gold against t11 and t12, profile and
+  ref first. If profile stays down: more real profile labels (real-reviewed-8 at 768) or a higher REAL_SHARE, not
+  back to 512 (the laptops' gain is from 768).
+- synth768a-1..3 (copied) are on the Pro SSD too (`training-data/synth768a`, 120,000 photos, 13 GB).
+- **gpt-6.1-sol** audit (audit-reviews.py, 51 records by 01:40): keep rate 0.45 (Claude 0.52), 6.9 confirmed fields
+  per kept (Claude 5.9: it confirms `oem` by eye as the brief has asked since 2026-11-13, Claude's older records
+  mostly left profile uncertain), masks 22 fixed and 1 unfixable; 2 flags, both large deliberate edits (a wrist rest
+  taken out; a split half's knob, controller and plate put back). No change to the brief needed.
+
+**2026-11-15, 14:00 (split boards in the chain: 0.870 -> 0.877; t11 better on gold; 768 px renders for t12).**
+- **The 5070 went offline about 09:20** (tailnet: last seen then): synth512j stopped part way (cron keeper on that box
+  carries on when it is back), and the end-to-end checks ran on the Pro's CPU instead (about 47 s a board, 59 min for
+  all 117 with the private gold copied to `~/seetangent/e2e/.../eval/gold/private`). The owner (2026-11-15): the
+  pipeline must handle boards that are not one flat rectangle with a standard layout.
+- **Split boards** (`eval/end-to-end/README.md`, "Split boards"): the fit by halves (`chain.fit_halves`), bodies from
+  the found keys (`free_keys.apart_groups`, `body_outline`) and free key sizes against the photo's own 1 u tops
+  (`free_keys.one_u_top`). t10 end to end **0.8699 -> 0.8772** (public 0.835 -> 0.843, private 0.913 -> 0.920; 10
+  boards better by over 0.01, 3 worse: the Lisa -0.055, two private -0.017 and -0.011); results/t10+a1+k5+free.json
+  is this chain now. The eight split boards 0.699 -> 0.763; Ergodox 0.45 -> 0.77, Corne 0.59 -> 0.68, Apple II
+  0.43 -> 0.53. Open: the Voyager (halves too close for the 1 u gap), the Moonlander, auto choosing the Kinesis's
+  free keys (0.58) over its fit by halves (0.67), the Lisa's lost matches.
+- **t11** (from t10, synth512i): gold against t10: language 0.774 -> 0.795, build 0.748 -> 0.761, ref 0.874 ->
+  0.880, colour error 0.097 -> 0.091, standard 0.925 -> 0.922, the rest equal; key finding equal (public recall 0.829
+  vs 0.828). Laptops (14 photos) worse on standard 0.79 -> 0.43 and language 0.45 -> 0.36. (compare-heads.json's
+  "keys private 0.0" is the Studio scoring no private photos, not a loss.) End to end next, on the Pro, on this
+  chain, against t10's 0.8772.
+- **768 px** (the owner: "why wouldn't we do bigger renders? seems like a nobrainer"): step 1 reads 512 px, a key is
+  about 20 px wide there; language, profile and build are the weakest heads. Done today:
+  - `training/synth/make-many-studio.sh` (new): renders on the Studio, about 8 photos a second at 768 px (node: the
+    Pro's binary copied to `keyboard-training/tools/`); **synth768a** (seeds 1,560,000-1,599,999, 40,000 boards,
+    120,000 photos) renders there now, done near 20:00 (about 3 photos a second beside t12; the renders barely
+    use the GPU, so the owner (2026-11-15) wants the Studio's GPU, not its CPU, kept busy: Darkbloom uses the CPU).
+  - `make-synth.mjs`: Chrome in its own process group, killed whole; on the Studio its GPU helper kept writing to the
+    profile after the main process died, the removal threw and every chunk was drawn again.
+  - `make-reviewed-set.py --side 768` (new): **real-reviewed-7-768** (the same 2,189 photos, from the desk's
+    originals; masks checked on an overlay) on the Pro SSD and the Studio.
+  - `reader-studio.sh`: `INPUT` (the scene side) and `SHARES` ("<set>=<share>").
+  - **t12** (Studio, started 14:24, the GPU at 100 %, Darkbloom up): `INPUT=768 FROM=t11 REAL=real-reviewed-7-768
+    REAL_SHARE=0.2 EXTRA="<t11's sets> synth768a/synth768a-0" SHARES="synth768a/synth768a-0=0.1"`, KEY_REAL, KEY_SHARE,
+    LR, STEPS and EVERY as t11, MEM=medium CAP=0.36 (python 69 GB). 3.4 s a step (t11 2.0), ends about 01:45.
+    **synth768a-0**: the first 10,500 photos (seeds 1,560,000-1,563,499), hard links in `data/synth768a/`; more would
+    repeat too often in one run (12,000 steps of 32 scene photos). FROM=t11 before its end-to-end check ended (t11
+    ahead of t10 on gold, and on the first 43 boards end to end 0.851 -> 0.854). Judge it on gold against t11.
+  - **t11 end to end** (all 117, this chain, the Pro): auto **0.8764** against t10's 0.8772 (public 0.842 / 0.843,
+    private 0.919 / 0.920; fit 0.839 -> 0.843): level, so t11 (better on gold) is the line to build on.
+    `results/t11+a1+k5+free.json`, `runs/t11/end-to-end-free.json`. Moved: razer-blackwidow-chroma 0.71 -> 0.79,
+    powerbook-180c 0.77 -> 0.67, apple-ii-1977 0.53 -> 0.95.
+  - **t13** (after t12): from t12 with the rest of synth768a as `synth768a-1..` at SHARES 0.4.
+- **The Pro's Claude labeller** stopped on the account's weekly limit on 14 Nov 06:21 at 4,394 of 7,789 reviewed
+  (2,271 kept, 2,189 in real-reviewed-7); since 15 Nov 19:20 it is stopped for good (the owner: "just use the codex
+  one"). Don't restart run-on-pro.sh unasked.
+- **Codex is the only labeller** (the owner, 2026-11-15: the Pro's ChatGPT Plus plan, not Cursor):
+  `pro-labeller-codex.md`, `record-codex-usage.py` (every response's usage from Codex's session file; ledger normalizer
+  `codex`), `run-codex-on-pro.sh` (model from `real-review/codex-settings`, exams in `real-review/codex-exams/` first).
+  SAM 3 has no Metal in Codex's sandbox, so it runs with SANDBOX=off, which **only the owner starts** (the runner
+  since 19:55 is pid 49715). gpt-6-astra's first batch: 8 good reviews for 78 % of the 5-hour window and 12 % of the
+  week.
+- **The labeller exam** (`codex-exam.py`, six photos Claude reviewed: three hard masks, nine fields, a cut-out, a
+  duplicate; `codex-exam.py table`): gpt-6.1-sol high 6/6, keep 5/6 (dropped the ErgoDox as cut off), masks IoU 0.995
+  (0.95 px), 1 wrong field, 7 extra (SA profiles Claude left uncertain), 4 % of the week; gpt-6-luna high kept the
+  cut-out, accepted two auto masks 12-15 px off, 4 wrong, 1 %; gpt-6.1-terra high stopped after 4 min without a record.
+  **gpt-6.1-sol high labels since 21:00**; the Codex brief got the exam's lessons. Next: audit sol's first real
+  batches (audit-reviews.py's reviewer table, a look at its fixed masks), and an exam again if the brief changes.
+
+**2026-11-15, 07:30 (t10 is the teacher, with the grown case: 0.866 -> 0.870; t11 trains from it with synth512i).**
+- **t10 against t7 on gold** (`runs/t10/gold-scores.json`): language 0.756 -> 0.773, standard 0.906 -> 0.925, size
+  0.912 -> 0.925, profile 0.711 -> 0.799, build 0.712 -> 0.748, exposure 0.873 -> 0.890, outline 0.938 -> 0.941, corner
+  error 0.032 -> 0.030; ref 0.880 -> 0.874 and split 0.990 -> 0.984 (2 photos) a little down. Laptops (14): standard
+  0.43 -> 0.79, profile 0.44 -> 0.89, build 0.33 -> 1.00, language 0.55 -> 0.45 (one photo of 11). Key head on the
+  public references level (recall 0.836 -> 0.829, perfect 0.215 = 0.215). Calming JIS (synth512h has no synth512g)
+  fixed t9's language loss.
+- **But end to end on the old chain t10 lost: 0.866 -> 0.855**, all of it on laptops and home computers: the 2006
+  MacBook 0.81 -> 0.35, the Apple II+ 0.56 -> 0.27. synth512h taught the corners the whole top case and the whole
+  computer, as the gold masks draw them (quad IoU up: MacBook 0.82 -> 0.86, Apple II+ 0.78 -> 0.85), while the layout
+  library's case is the keyboard's alone: pass 2 straightened a squashed board (a 292 x 130 mm case on a top case
+  about 357 x 245) and its fit failed (keys found 0.99 -> 0.44).
+- **The grown case** (`chain.grown_case`, eval/end-to-end/README.md): when the aligner's marks fill under 0.88 of the
+  keys' extent on an axis, the bezels grow until the keys take the marks' share of the case, and the board is built,
+  straightened and fitted again; kept if keys and marks agree 0.05 better (judged by the share alone, a dense field of
+  marks on the Apple II+ passed and fell 0.27 -> 0.06; growing at most 6 times per axis lets its case reach 313 mm
+  behind the keys, as the computer's does: 0.93). On t10 it is kept on 6 boards: 2006 MacBook 0.35 -> 0.86, iBook G4
+  0.50 -> 0.82, MacBook Air 11" 0.53 -> 0.69, Apple II+ 0.27 -> 0.93.
+- **End to end, both on the new chain** (5070, auto): **t7 0.8662, t10 0.8699** (public 0.831 -> 0.835, private
+  0.910 -> 0.913; 15 boards better by over 0.02, 10 worse: apple-ii-1977-chm -0.20, ergodox-wood -0.15,
+  razer-blackwidow-chroma-box -0.14, cherry-g80-german -0.10, magic-keyboard-ipad-pro -0.06). **t10 replaces t7 as
+  the teacher.** `results/t7+a1+k5+free.json` is t7 on the new chain (0.8658 before).
+- **synth512i** (5070, 20,000 boards from seed 1,500,000, JIS_CALM): 59,995 photos, 7 % JIS, no decks (laptop_decks
+  RANGES ends at 1,500,000); a sheet checked; streamed to the Studio `data/synth512i/synth512i-0..3` and the Pro SSD.
+- **t11** (Studio, MEM=medium, started 06:02): `FROM=t10`, EXTRA as t10 plus `synth512i/synth512i-0..3`, 12,000
+  steps, ends about 13:00. Judge it against t10 on gold, then end to end with the grown case.
+- Still open: the computers whose case does not grow (apple-ii-1977-chm, apple-iie-bilby: the marks disagree after
+  growing), and reading changes on some standalone boards (razer, cherry G80: a profile read low-profile moves the fit).
+
+**2026-11-14, 22:30 (t9 loses to t7: synth512g's JIS lean overshot; t10 from t7 with synth512h).**
+- **t9 ran out of GPU memory four times** at MEM=large (MPS 77 GB of the 86 GB cap, steps 4,750, 8,450, 10,650; the
+  watcher stops after the fourth). Resumed from step 10,500 at **MEM=medium** (`--accum 2`, cap 0.24): **2.00 s a
+  step, as fast as large**, no more ends, the trainer's process about 81-87 GB as before. Runs go at medium from now.
+- **t9 against t7 on gold** (`runs/t9/gold-scores.json`): profile 0.711 -> 0.778, build 0.712 -> 0.774, size 0.912
+  -> 0.925, colour error 0.098 -> 0.092; **language 0.756 -> 0.727**, ref 0.880 -> 0.869. Laptops (14 photos):
+  outline 0.649 -> 0.669, profile and build far up, language 0.55 -> 0.27. Key head on the public references level
+  (made up 311 -> 302; private not scored on the Studio, the end-to-end check covers it).
+- **End to end** (`t9+a1+k5+free`, 5070, auto): **0.866 -> 0.858** (public 0.831 -> 0.813, private 0.910 -> 0.915;
+  14 boards worse by over 0.02, 10 better). The losses are readings, not corners: t9 reads ja-JP on 10 of the 117
+  boards (t7: 1), and on gold on **71 of 322 photos where 20 are Japanese (39 false; t7 6 false, 15 missed)**. Its
+  worst boards (ducky-shine-3 -0.41, magic-keyboard-ipad-pro -0.32, ibook-g4 -0.30, apple-iic-plus -0.17) take
+  another layout or a JIS one. **t7 stays the teacher.**
+- **Cause: synth512g's language lean** (describe.py, from seed 1,200,000: 30 % of unnamed non-Apple boards JIS,
+  about a quarter of synth512g's boards). **Fix**: `describe.jis_share`, from seed 1,500,000 JIS_CALM 0.12 (about 9 % of
+  all boards; earlier seeds draw as before). synth512h (1,400,000+) has the lean too, but its decks take 31 % of the
+  boards: 1,781 of 19,800 are JIS (9 %, gold has 20 of 245 with a language), so it stays.
+- **synth512h checked** (a sheet of part 2's laptops and computers: corners on the deck's and case's edge, palm rests
+  and trackpads, the computers' deep cases): 4,578 laptops, 1,577 computers, 13,645 standalone of 19,800 boards.
+  Streamed 5070 -> Air -> Studio `data/synth512h/synth512h-0..3` and the Pro SSD `training-data/synth512h`.
+- **t10** (Studio, MEM=medium): `FROM=t7 REAL=real-reviewed-7 EXTRA="synth512f synth512h/synth512h-0 .. -3"`, the
+  rest as t9 (no synth512g). Judge it on gold head by head against t7 (language above all, and laptops on their own),
+  then end to end (`FREE=1 KEYS=k5 check-run.sh reader t10`).
+
+**2026-11-14, 18:00 (where the points go; the free placing reads its own keys: 0.858 -> 0.866; laptop decks render).**
+- **Where e2e's points go** (t7+a1+k5, 117 boards, auto): legends 5.5 of the 14.2 missing points, the built model's
+  outline 4.4, sizes 2.2, keys 1.2. The median board is 0.909; the bottom 24 average 0.63 and hold 5.8 points. By
+  kind: standalone 105 boards 0.883, laptops 7 0.631 (outline 0.57, quad 0.75), home computers 4 0.627, splits 8
+  0.696 (quad 0.50). The owner asked for bigger wins; these are the levers, biggest first.
+- **The free placing reads its own keys** (`free_keys.legend_for`): every found key's legend comes from the key reader on
+  the found cap top itself (before: a matched key kept the layout's legend unless pass 2, on the layout's fitted
+  box, read otherwise at 0.9), and where the layout does not explain the board (`library()` false) a reading 0.5
+  sure is written in (`LOOSE`). On the 117 boards (t7+a1+k5+free): auto 0.858 -> **0.866** (public 0.820 -> 0.831,
+  private 0.906 -> 0.910), legends right 0.772 -> 0.805, invented legends 1,820 -> 1,607; 16 boards better, 2
+  worse (a private one -0.025, razer-blackwidow-chroma-box -0.019). Tried and left: also dropping a layout legend the
+  reader does not confirm (`FREE_DROP=1`: invented 1,133 but 7 boards up to 0.09 worse), gate 0.3, and pass 2's
+  own gate 0.7 (+0.0007, a board 0.03 worse) or 0.5 (13 boards worse). The variants' files are not kept; the
+  result is `results/t7+a1+k5+free.json` (and `runs/k5/end-to-end-free.json`) again. The page's chain (JS) does not
+  have the free placing yet.
+- **Laptop decks and home computers in the renders** (`training/synth/laptop_decks.py`, from seed 1,400,000): the
+  references draw a laptop as its whole top case (palm rest 117 mm on the MacBook Pro 15") and a home computer as the
+  whole computer; the renders drew MacBooks with 6-20 mm round the keys and no computer case, so the teacher's corners
+  on them land between. In seeds 1,400,000-1,499,999, 35 % of unnamed boards are laptops (55 % MacBooks, the rest a
+  75 % or full-size layout in a black, grey, silver or white deck), palm rest 70-130 mm with a trackpad (a decal with
+  no text, printed as its background) and some with speaker grilles, and 12 % home computers (Apple II/IIe/III deep
+  behind the keys, the IIc and BBC Micro round them, the C64's bread bin). A 200-board test on the Pro
+  (`~/seetangent/deck-test`) looked right on a sheet (corners on the deck's edge). **synth512h** renders on the 5070:
+  20,000 boards, 60,000 photos at 512 px from 1,400,000 (`render-p1/keep-512h.sh` from cron every 10 minutes, log
+  `synth512h.log`; about 4 hours). When done: a sheet, merge, stream to the Studio, and it joins the next t-run's
+  EXTRA with laptops and computers judged on their own on gold and the references.
+- **The labeller is stopped**: the Pro's Claude account hit its weekly limit at 06:21 (resets 2026-11-16 19:00); the
+  runner retries every 30 minutes. No real-reviewed-8 before then.
+- **t9** (Studio) at step ~6,200 of 12,000 at 17:00, about 2.1 s a step: done near 20:30. Judge it on gold head by head
+  against t7, then end to end (`FREE=1 KEYS=k5 check-run.sh reader t9`).
+- **Next levers**: t10 = the better of t7/t9 with synth512h (laptops, computers); the free placing in the page's
+  chain; body slots for splits (free-shapes stage B: their quads are 0.50); the key reader on real crops (legends are
+  still the biggest share).
+
+**2026-11-14, 12:30 (t9 trains on the Studio; k5, the key reader with numpad second functions).**
+- **t9** (Studio, started 11:22, 12,000 steps at about 1.94 s, about 6.5 h; watcher log in the session scratchpad
+  `kb-reader-studio-t9.log`): `FROM=t7 REAL=real-reviewed-7 EXTRA="synth512f synth512g/synth512g-0 .. -3"
+  KEY_REAL=finder-boxes-clean-2.jsonl REAL_SHARE=0.2 KEY_SHARE=0.25 STEPS=12000 EVERY=3000 LR=0.0001 NO_SEND=1
+  reader-studio.sh t9` (FLAGS default: bf16 LayerNorm, two stages frozen). As t8, with the new data: **real-reviewed-7**
+  (Pro SSD `training-data/`, Studio data/; `make-reviewed-set.py --leave-out audit/gold-leaks.txt` at batch 276, 4,394
+  of 7,789 reviewed: 2,189 photos, real-reviewed-6 had 1,749; gold-leak.py 0 of 2,189 against all 374 gold photos)
+  and **synth512g** (90,000 photos with the language lean, its four parts as extras: 14 % of draws). The Studio's
+  checkout was at 26a25bf (12 Nov): the push failed on untracked t7/t8 metrics files, byte-identical to the committed
+  ones, which were removed so the push could land. The Studio had been idle since t8 ended (13 Nov): the owner asked.
+  Judge t9 against t7 on gold head by head, then end to end (`FREE=1 check-run.sh reader t9 KEYS=k5`).
+- **k5** (`training/runs/k5`): k4 carried on with **keys-sp2** (12,000 photos, seeds 1,306,000-1,311,999; the numpad
+  prints its second functions on 391 of the first part's 1,500 boards; on the Pro SSD `training-data/keys-sp2`),
+  styled sets about 0.36 of draws, 30,000 steps (out of memory at step 29,000 with 8 workers: resumed with 4). vocab
+  412 -> 413 (⇥ TAB). On the 117 references, both on vocab 413: main characters **0.763 -> 0.787** (public 0.732 ->
+  0.760, private 0.802 -> 0.822), words 0.660 -> 0.669 (public 0.569 -> 0.565, private 0.754 -> 0.778), shift 0.914 ->
+  0.924. The reviewer's line (0.80 / 0.70) still not met. End to end, t7+a1+k5+free, auto: **0.857 -> 0.858**, legends
+  right 0.766 -> 0.772, legends invented 1,860 -> 1,820; no board moved by more than 0.02. k5 is the key reader now.
+- **Next for the key reader:** the legends outside the vocab (405 main: Apple's logo, ⏏, ●, F13-F16, ↖ ↘ ⇞ ⇟), and
+  the free placing's one-key row offset (apple-extended-ii, filco-105), which costs more legends than the reader does.
+
+**2026-11-14, 00:30 (k4: the key reader on the new spellings; end to end with t7).**
+- **k4** (`training/runs/k4`, 6c9e1f3): from k3 (`train-keys.py --init`) on keys C, D, F, keys-sp1 and
+  `real-keys-settled` at 0.1, 30,000 steps on the 5070 (84 min). vocab.json 198 -> 412 legends (keys-sp1, D, F).
+  `real-keys-settled` is `pseudo-t1+r6+a1+k3/keys` (5070 `training/data/real-keys-settled`) less 6 gold pictures
+  gold-leak.py found in it (wikimedia copies of the IBM 71G4622, Realforce 91UBK, HHKB Hybrid Type-S and Pro2 white,
+  IBM 1394204, Elecom TK-FBM119); no run had trained on it, since its boards list confirmed keys only and the
+  trainer indexed them by place (now by `index`).
+- **On the 117 references** (hand-fit crops, vocab 412, `score-references.py`, private boards as a group): main
+  characters **0.560 -> 0.763**, words **0.466 -> 0.660**, shift 0.868 -> 0.914 (public 0.732 / 0.569, private
+  0.802 / 0.754). The reviewer's line (0.80 / 0.70) is not met. What it still gets wrong: numpad digits read as their
+  second function (9 -> PgUp, 1 -> End: no render printed them), the media row's icons read as the F number,
+  library spellings kept where the cap prints another (shift -> ⇧ Shift, Tab -> Tab ↹, control / option -> Ctrl),
+  blank caps read `<custom>`, I read as nothing, 0 / O. 405 printed legends are still outside the vocab (Apple's
+  logo, ⏏, ●, Code, ⇩, F14-F16, ↖ ↘ ⇞ ⇟).
+- **End to end, t7+a1+k4+free** (all 117, 5070, auto): **0.849 -> 0.857** (public 0.811 -> 0.819, private 0.896 ->
+  0.904), legends right 0.735 -> 0.766, legends invented 2,065 -> 1,860; 14 boards better by over 0.02, 2 worse:
+  apple-extended-keyboard-ii and filco-majestouch-105-top (-0.057 each; legends 0.51 -> 0.28, 0.54 -> 0.31). On both
+  the free placing sits a key off along whole rows (the chain's key at the reference's W reads Q, and k3 has some
+  of these pairs too), and k4 writes in, sure, the cap that is really under it; through the hand fit k4 reads both
+  far better (27 -> 57 of 79 characters, 50 -> 57 of 71). A geometry fault of the free pass, not the reader's.
+- **Next: keys-sp2** (queued on the 5070 after the e2e check: 6,000 boards from seed 1,306,000, where the numpad
+  prints its second functions on 56 % of numpads; keys-sp1's boards redraw identically, 40 of 40 checked), then
+  k5 from k4 with the styled sets drawn more (sp1 + sp2 about 0.4, the old sets keep teaching the library's
+  spelling). keys-sp1 and synth512g are on the Pro SSD (`training-data/keys-sp1`, `training-data/synth512g`:
+  89,994 photos, 6 never drawn in part 2).
+
+**2026-11-13, 21:00 (the key reader's boards spell their keys as real boards do; keys-sp1 renders on the 5070).**
+- **`training/synth/spelling_styles.py`** (from seed 1,300,000, 75 % of pass 2's boards, its own stream): one spelling
+  style a board, each choice weighted as gold's 117 references print it: word case (Ctrl / CTRL / ctrl), Apple's words
+  (control, option, return, delete), Shift / Enter / Tab / Caps as a word, a sign alone (⇧ ↵ ⇥ ⇪ ↩ ⏎ ↹) or both
+  (⇧ Shift, ↵ Enter), Backspace as ⟵ / word / ← word, nav spellings (Del / Delete, Page Up on two lines, Print Screen,
+  Scroll Lock, Num Lock), arrows as ← ◀ ‹ ⬅ ◁, the minus key's en dash, and a media F-row (☼ ☀ ⧉ ▦ ◡ ◠ ⏪ ⏯ ⏩ 🔇 🔉 🔊,
+  the F number small; 60 % of styled boards with F1-F12). Every sign is in the legend fonts (fontTools on their
+  character maps; ⌃ and ⎋ are not, and are not used). Keys another patch only marked, pressed or coloured take the
+  style; those whose legend or cap was replaced do not. Checked: the builder's atlas draws every new legend (media
+  row, control, option, ↵), and 400 described boards hold 30 new spellings at 20 or more each (make-vocab.py's bar);
+  exact vocab coverage of their legends 0.914 (the old sets' about 1.0).
+- **keys-sp1 renders** on the 5070 (`~/seetangent-gpu/render-p1`, make-many-linux.sh, 6,000 boards from seed
+  1,300,000, 12,000 key photos at 2048 px, 4 parts, at 6092835; `keys-sp1.done`). synth512g finished there before
+  (30,000 boards, 90,000 reader photos, seeds 1,200,000-1,229,999): not brought home yet.
+- **Next for k4:** bring keys-sp1 home, `keys/make-vocab.py <keys-sp1 parts>` (appends; the JIS legends and Apple's
+  ⌘ ⌥, which the vocab also lacks, come in with them), then train k4 from k3 with the old sets plus keys-sp1 and the
+  settled real keys, and score it on the references (main characters >= 0.80, words >= 0.70: the reviewer's line).
+
+**2026-11-13, 20:30 (the chain checks step 1's corners against its own mask; the key reader's vocab gap measured).**
+- **Corner guards** (`eval/end-to-end/frames.py`, used by `chain.py`): step 1's pixel head now also gives the
+  peak-decoded corners and the case mask (`frames.read`). Step 1's quad is checked against the mask (convex, at most
+  0.12 of it outside, area 0.30-1.15 of the mask, the reviewer's numbers). When the quad is twisted, or off the mask
+  and under 0.6 IoU with it, the chain swaps it for the peak-decoded corners or the mask's own quad (diameter plus the
+  farthest point each side), the first that passes and fits the mask better (only macbook-white-2006 on t8: quadIoU
+  0.06 -> 0.87). When the corners fail and nothing replaces them, the layout's fit through them is not kept
+  (`how.library` false, `libraryWhy`). The free key array is laid through step 1's frame when that holds, else the
+  best of step 1's, the peak's, the mask's and the keys' own frame (keys laid sanely, the mask, the pitch's evenness
+  across the board). Clusters of found keys outside step 1's quad (another keyboard) go, only through a quad that passes.
+- **End to end, all 117 boards on the 5070, auto:** t8 0.833 -> 0.845 (public 0.779 -> 0.798, private 0.900 ->
+  0.903; under 0.6: 15 -> 13; Ducky boards 0.811 -> 0.871; atreus +0.61, macbook-white +0.38, ducky-shine-3 +0.30).
+  t7 0.842 -> 0.849 (public 0.803 -> 0.811; under 0.6: 13 -> 9). Worst losses: ergodox-wood -0.03 (both),
+  macbook-pro-thai -0.03 (t8), sofle -0.03 (t7). t7 stays ahead of t8 by 0.004.
+- **Against the reviewer's finish line:** overall >= 0.86 not met (0.845); boards under 0.6 <= 8 not met (13);
+  the MacBooks' mean >= 0.75 not met (0.617: macbook-white's key head finds 9-12 of 78 keys on t7 and t8, its fit is
+  0.41 now); Ducky >= 0.85 met; no board losing over 0.02 nearly (three at 0.025-0.034).
+- **Tried and dropped: rescaling a frame to 19.05 mm a key.** The reviewer's diagnosis was that an implausible pitch
+  causes the bad boards. It is a symptom: the free board is drawn back through the same camera, so a wrong case size
+  costs nothing, and rescaling moves the camera (t8 0.833 -> 0.826; corsair-k100 0.90 -> 0.43, its sizes 0.97 -> 0.05;
+  apple-wireless-swedish 0.86 -> 0.27). The 29 implausible-pitch boards are the hard ones (laptops, vintage, splits).
+- **k4 prep, measured:** the key vocab spells 83.7 % of the references' 11,325 printed legends exactly; 7.3 % are the
+  same legend spelled otherwise (CTRL, esc, option, return), 9.0 % glyphs it lacks (⇧ – ↵ ☼ 🔉 🔊 ▲◀▶▼ ⏪⏯⏩ ⇪ ⇥ ⏏).
+  The renders print each layout's own spelling and the settled real keys are layout and k3 agreeing, so appending to
+  vocab.json alone teaches nothing. Next: a per-board spelling style in the renders (as `legend_layouts.py` draws its
+  schemes: word case, symbol-only modifiers, Apple's words, media and arrow glyphs), a key render set with it, then
+  the vocab and k4.
+- The Pro labeller names each confirmed colour's class (3,817 of 7,789 reviewed, 1,964 kept at 18:00).
+
 **2026-11-13, 17:30 (t8 scored; end to end on the RTX 5070, all 117 boards; the labeller at 55 photos an hour).**
 - **The 5070 scores end to end** (`check-run.sh`, `E2E_HOST=pro` for the old way): every board, the 52 private
   too (the owner trusts the box with them), the networks on CUDA in fp32 (`score.py --device`), about 7 s a board:

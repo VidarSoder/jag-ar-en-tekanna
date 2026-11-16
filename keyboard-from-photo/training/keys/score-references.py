@@ -4,6 +4,9 @@ where its hand fit puts its cap top, so this scores the reading alone, not where
 
     python keyboard-from-photo/training/keys/score-references.py --reader k1 [--sheet <out.jpg>]
 
+The private boards' photos are in eval/gold/private (the owner's Macs and the 5070 only): they are scored where it is
+there and reported only together (the by-group line), never one by one. Score where the private gold is.
+
 Scored on main and shift legends, in two groups: characters (one printed character: letters, digits,
 punctuation; what tells a language) and words (Esc, Caps Lock: compared without case or spacing, since
 boards spell them many ways). Keys whose legend is not in the reader's vocabulary are counted apart, and
@@ -65,16 +68,24 @@ def main():
     a = ap.parse_args()
     reader_args = json.loads((RUNS / a.reader / "metrics.json").read_text())["args"]
     reader = KeyNet(reader_args.get("backbone", "repvit_m0_9"), pretrained=False)
-    reader.load_state_dict(torch.load(RUNS / a.reader / "model.pt", map_location="cpu"))
+    reader.load(torch.load(RUNS / a.reader / "model.pt", map_location="cpu"))
     reader.eval()
     legends = VOCAB["legend"]
     words = {word(v): v for v in legends if len(v) > 1}
     tally = {f"{which} {group}": [0, 0] for which in ("main", "shift") for group in ("characters", "words")}
-    outside, boards, tiles = {"main": 0, "shift": 0}, {}, []
+    outside, boards, tiles, skipped = {"main": 0, "shift": 0}, {}, [], []
+    groups = {g: {f"main {k}": [0, 0] for k in ("characters", "words")} for g in ("public", "private")}
     for folder in sorted((REFS / "boards").iterdir()):
         layout = json.loads((folder / "layout.json").read_text())
         fit = json.loads((folder / "keys.json").read_text())
-        photo = Image.open(GOLD / "photos" / f"{folder.name}.jpg").convert("RGB")
+        file = GOLD / "photos" / f"{folder.name}.jpg"
+        private = not file.exists()                             # a private board's photo is in eval/gold/private (the owner's Macs, the 5070)
+        if private:
+            file = GOLD / "private" / "photos" / f"{folder.name}.jpg"
+            if not file.exists():
+                skipped.append(folder.name)
+                continue
+        photo = Image.open(file).convert("RGB")
         keys = [k for k in fit["keys"] if k["label"] not in layout.get("worn", {})]
         crops = []
         for body, part in (fit["bodies"].items() if "bodies" in fit else [(None, fit)]):   # a split board: each half its own fit
@@ -100,14 +111,19 @@ def main():
                 tally[f"{which} {group}"][0] += ok
                 tally[f"{which} {group}"][1] += 1
                 if which == "main":
+                    groups["private" if private else "public"][f"main {group}"][0] += ok
+                    groups["private" if private else "public"][f"main {group}"][1] += 1
                     right[group][0] += ok
                     right[group][1] += 1
-                    if a.sheet:
+                    if a.sheet and not private:                 # the sheet shows public boards only
                         tiles.append((crop, read, ok))
         boards[folder.name] = {group: f"{r}/{n}" for group, (r, n) in right.items()}
-        print(folder.name, json.dumps(boards[folder.name]), flush=True)
+        if not private:                                          # a private board is reported only with the others
+            print(folder.name, json.dumps(boards[folder.name]), flush=True)
     print(json.dumps({k: round(r / max(1, n), 4) for k, (r, n) in tally.items()}), "keys:", json.dumps({k: n for k, (_, n) in tally.items()}),
           "outside the vocabulary:", json.dumps(outside))
+    print("by group:", json.dumps({g: {k: f"{round(r / max(1, n), 4)} of {n}" for k, (r, n) in v.items()} for g, v in groups.items()}),
+          f"boards {len(boards)}" + (f", photo missing: {len(skipped)}" if skipped else ""))
     if a.sheet:
         cols, size = 24, 96
         sheet = Image.new("RGB", (cols * size, -(-len(tiles) // cols) * (size + 14)), (255, 255, 255))

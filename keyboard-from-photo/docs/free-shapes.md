@@ -61,7 +61,8 @@ The keys the teacher finds become the board, in the chain (`eval/end-to-end/chai
 
 **Built (2026-11-13)**: `eval/end-to-end/free_keys.py`, scored with `score.py --free` (placings `free` and `auto`). On
 the 65 public references auto gives e2e 0.765 -> 0.803 and made-up keys 733 -> 264 (the handoff has the boards);
-the layout is kept where it explains the photo or the key head plainly missed keys. Left: one description from both
+the layout is kept where it explains the photo or the key head plainly missed keys. On 2026-11-14 every found key's legend
+came from the key reader on its own cap top (`legend_for`): all 117 boards, auto 0.858 -> 0.866. Left: one description from both
 (the layout's keys the head missed kept, the found keys the layout lacks added), the page's chain in JavaScript.
 
 Scored end to end on the references against today's chain (new label `+free`). The ratchet: no standard board may get
@@ -69,6 +70,11 @@ worse; the odd and custom ones should gain the most. This needs only code in the
 the Pro.
 
 ### B. Several bodies (one model change)
+
+**Built in the chain first (2026-11-15, no training)**: the free description's found keys in groups standing apart
+become `bodies[]` (each a shell round its keys' hull), and a split layout is fitted half by half on the aligner's
+marks (`eval/end-to-end/README.md`, "Split boards"): the eight split boards 0.699 -> 0.763. Body slots in the teacher
+are still the way to halves that lie close together (the Voyager) and to bodies without keys (palm rests).
 
 - Fix the split description first (the chain bug above), so a reading of "split" builds.
 - Step 1 grows **body slots**: up to 4 learned queries, each with presence, its own mask and four corners (a small

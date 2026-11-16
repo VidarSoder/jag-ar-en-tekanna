@@ -33,7 +33,10 @@ glow, night, window light, the flash, shiny caps, at times two lights; `scene2.a
 real desk (scene.js `finder: 4`: no pasted background photos, no capsule hands or balls; a mug, phone or notebook);
 from 716000 knobs, dials, rollers, scroll wheels and buttons on the case (`case_controls.py`), their tops labelled.
 From 1000000 15 % JIS boards; from 1001000 half the unnamed, non-Apple boards on one of QMK's community layouts the
-vocab gained on 2026-11-10 (describe.py `COMMUNITY`, description/layouts/make-layouts.py).
+vocab gained on 2026-11-10 (describe.py `COMMUNITY`, description/layouts/make-layouts.py). From 1300000 75 % of the
+key reader's boards spell their keys as one of the families real boards print (`spelling_styles.py`: CTRL / ctrl,
+⇧ ↵ ⇥ ⇪ alone or with the word, Apple's words, nav keys' spellings, arrows as triangles or carets, a media F-row). From
+1306000 the numpad prints its second functions (Home, PgUp, End, ... small below the digit) on 56 % of numpads.
 Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
 
     time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \
@@ -123,7 +126,7 @@ pushes the code, lets the Pro send what is missing, starts the run under caffein
 and at the end fetches and scores it. As much training as the rented plan: 70,000 steps of 32 + 16 photos.
 `MEM=large|medium|small|tiny` picks how much of the Studio a run takes against how fast it goes, the learning the same
 (each update sees 32 + 16 photos; `train-reader.py --accum N` draws them in N parts and adds the gradients): large is
-t8's fastest setting (about 117 GB, 2.04 s a step), medium halves the activations, small quarters them, tiny also
+t8's fastest setting (about 117 GB, 2.04 s a step), medium (the default since t9 ran out of memory at large) halves the activations at the same 2.0 s a step, small quarters them, tiny also
 recomputes them (1.45x slower). The sizes and their estimated caps are in the script's header.
 When the Air will be off, `reader/studio-copy-on-pro.sh NAME` on the Pro keeps the copy on the SSD current in its place.
 On the Studio `reader/studio-memory-guard.sh` runs beside the run (the runner starts it), so the run keeps going
@@ -228,6 +231,10 @@ training/
 │   │                  things lying on the keys and glossy caps under a hard light
 │   ├── printed_icons.py  from seed 606000: icons where real boards print them (Windows and Menu keys, a laptop's
 │   │                  F-row, multimedia keys) and retro pictures on a few caps, from the fonts' icons (icons.json)
+│   ├── spelling_styles.py  from seed 1300000: how a key reader's board spells its keys (word case, ⇧ ↵ ⇥ ⇪ alone or
+│   │                  with the word, Apple's words, nav keys, arrows, a media F-row), weighted as gold's references
+│   ├── laptop_decks.py  from seed 1400000: laptop decks (palm rest, trackpad, grilles; MacBooks and others) and home
+│   │                  computers (Apple II, IIc, III, C64, BBC Micro) as whole cases, leaned on in 1,400,000-1,499,999
 │   ├── case_controls.py  from seed 716000: knobs, dials, rollers, scroll wheels and buttons on 55 % of boards' cases
 │   │                  (top-right, a strip above the right end, top-left, a left column); describe.py control_labels
 │   │                  writes their tops to the board file's `controls`, scene.js their visibility to the rows' `controls`
@@ -266,6 +273,9 @@ training/
 │   │                  (personalise.py's first 24 boards' own keys, with their labels)
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up (PURPOSE=keys: the second pass's)
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
+│   ├── make-many-studio.sh  make-many.sh on the Mac Studio (beside a t-run and Darkbloom, nice 10), in a fresh copy
+│   │                  under keyboard-training/render/ (its node: the Pro's binary in keyboard-training/tools/);
+│   │                  about 8 photos a second at 768 px
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)
 │   ├── make-many-linux.sh  pass-2 sets on a Linux box with no display GPU (the 5070's WSL: Chrome on SwiftShader),
 │   │                  several parts at once, each into data/<name>-<part>/

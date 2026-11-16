@@ -42,7 +42,9 @@ that day (COMMUNITY: tsangan, winkeyless, split Backspace, arrow and F13 variant
 36-key split, the Planck with a 2 u space, a 5x15 grid, numpads; make-layouts.py takes each from the catalogue's boards),
 evenly, from their own stream; a catalogue board on one of them is labelled with it. A named
 look whose real build the vocab knows (an HHKB or Realforce is topre, a Model M buckling-spring: vocab.REAL_BUILD)
-is labelled with it, though it is built with its stand-in mechanism.
+is labelled with it, though it is built with its stand-in mechanism. From seed 1300000 75 % of pass 2's boards spell
+their keys in one of the families real boards print (word case, ⇧ ↵ ⇥ ⇪ alone or with the word, Apple's words, the nav
+keys' spellings, arrows as triangles or carets, a media F-row: spelling_styles.py, its own stream).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -73,8 +75,10 @@ import catalog_layouts  # noqa: E402
 from case_controls import case_controls  # noqa: E402
 from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
+from spelling_styles import spelling_styles  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
 from language_stickers import language_stickers  # noqa: E402
+import laptop_decks  # noqa: E402
 from layout_mix import FIRST_SEED as SCENES_FROM, ODD_NAMED_SHARE, kinds, mixed_ref, odd, odd_kinds  # noqa: E402
 LIGHTS_FROM = 660000          # scene.js level 3: the lights people photograph boards in
 DESK_FROM = 681000            # scene.js level 4: a real desk (no pasted photos, capsule hands or balls)
@@ -85,6 +89,11 @@ from vocab import COLOURS, LOOKS, MECHANISM, REAL_BUILD, VOCAB, model_name, size
 OUT = HERE.parent / "data" / "synth"
 PRODUCTS = json.loads((PART / "description" / "layouts" / "products.json").read_text())["layouts"]
 BUILDER = None                                               # this process's builder (one Node process each)
+
+
+def jis_share(seed):
+    """The share of a seed's unnamed, non-Apple boards drawn as JIS."""
+    return JIS_CALM if seed >= JIS_CALM_FROM else JIS_LEAN if seed >= LEAN_FROM else JIS_SHARE
 
 
 def builder():
@@ -200,6 +209,11 @@ JIS_FROM, JIS_SHARE = 1000000, 0.15
 # language leans to en-GB (ISO_LEAN: en-GB 3 of 11, was 2 of 10; Swedish, the app's first audience, keeps 4). Same draws
 # as before, other weights: no earlier seed moves.
 LEAN_FROM, JIS_LEAN = 1200000, 0.30
+# The lean overshot (2026-11-14): t9, trained with synth512g (seeds 1,200,000-1,229,999, about a quarter of its boards
+# JIS), read ja-JP on 71 of gold's 322 photos where 20 are Japanese (39 false; t7: 6 false, 15 missed) and lost end to
+# end (0.866 -> 0.858). From JIS_CALM_FROM, JIS_CALM of the unnamed, non-Apple boards are JIS (about 9 % of all boards,
+# as synth512h has and gold's 20 of 245 with a language); same draw, another weight.
+JIS_CALM_FROM, JIS_CALM = 1500000, 0.12
 ISO_LEAN = [3, 4, 1, 1, 2]                                    # en-GB, sv-SE, nb-NO, da-DK, de-DE
 # QMK's community layouts the vocab gained the same day (make-layouts.py COMMUNITY: tsangan, winkeyless, split Backspace,
 # arrow and F13 variants of the standard sizes, TKLs without an F-row, 96 %, Alice, a 36-key split, the Planck with a
@@ -280,8 +294,11 @@ def describe(seed, variety="photo", before=False):
     if not look and not apple and seed >= COMMUNITY_FROM and crand.random() < COMMUNITY_SHARE:
         ref = crand.choice(COMMUNITY)
     jrand = random.Random(f"jis-{seed}")
-    if not look and not apple and seed >= JIS_FROM and jrand.random() < (JIS_LEAN if seed >= LEAN_FROM else JIS_SHARE):
+    if not look and not apple and seed >= JIS_FROM and jrand.random() < jis_share(seed):
         ref = jrand.choice(JIS)
+    deck = laptop_decks.drawn(seed, look)                    # a laptop's deck or a home computer (its own stream, from its seed)
+    if deck:
+        ref, apple = deck["ref"], deck["apple"]
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
@@ -333,6 +350,11 @@ def describe(seed, variety="photo", before=False):
         colours, shape = apple_look(arand, ref)
         c.update(colours)
         case.update({"colour": c["case"], **shape})
+    if deck:                                                  # its case as the deck's or the computer's
+        keys_as = laptop_decks.dress(seed, deck, case, c)
+        if keys_as:
+            profile, build_kind = keys_as
+            low, mechanism = True, MECHANISM.get(build_kind)
     kb = {"schema": "keyboard/1", "id": f"synth-{seed}",
           "form": {"size": catalog_layouts.form(ref)["size"] if catalog else size_of(ref) if not product else "other",
                    "arrangement": catalog_layouts.form(ref)["arrangement"] if catalog else
@@ -348,12 +370,14 @@ def describe(seed, variety="photo", before=False):
         kb["split"] = {"gapMm": None}
     full, _ = builder().expand(kb)
     keys = full["keys"]
+    if deck:                                                  # its trackpad and grilles, and what it is part of
+        laptop_decks.place(seed, deck, kb, full, PRODUCTS[ref]["pitchMm"] if product else 19.05)
     accents = []
     if look:                                                  # a named board's accents are its stock ones
         names = stock.get("accentKeys") if stock.get("accentCap") else []
     else:                                                     # Esc, Enter, the space bar or the arrows in an accent colour
         names = rand.choice([["esc"], ["esc", "enter"], ["enter"], ["space"], ["up", "down", "left", "right"]]) if rand.random() < 0.5 else []
-    if names and not apple:                                   # Apple boards come in one colour
+    if names and not apple and not deck:                      # Apple boards and laptops come in one colour
         for k in keys:
             main = ((k.get("legend") or {}).get("main") or "").lower()
             if (k.get("id") in names) or main in names:
@@ -391,6 +415,10 @@ def describe(seed, variety="photo", before=False):
         # and, from its first seed, language stickers over the letter keys (language_stickers.py: its own stream)
         personal += language_stickers(seed, keys, {e.get("iso") or e.get("id") for e in used + personal})
         # and, from its first seed, knobs, dials, rollers and buttons on the case (case_controls.py: its own stream)
+        # and, from its first seed, how the board spells its keys (spelling_styles.py: its own stream)
+        # (a key another patch only marked, pressed or coloured still takes it; one whose legend or cap was replaced not)
+        personal += spelling_styles(seed, keys, {e.get("iso") or e.get("id") for e in used + personal
+                                                 if any(f in e for f in ("legend", "stickers", "custom", "capSwap", "artisan", "state"))})
         controls = case_controls(seed, keys, skip=product or apple or ref in SPLIT or (full.get("features") or {}).get("controls"))
         if controls:
             kb["features"] = {**(kb.get("features") or {}), "controls": controls}

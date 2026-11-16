@@ -13,9 +13,10 @@
 # - the model for the real batches is read from real-review/codex-settings (lines MODEL=... and EFFORT=...) when it is
 #   there, else MODEL and EFFORT from the environment (default gpt-6-astra, high), so the model can change without a
 #   restart.
-# Two labellers never review at once (photo-review.py next hands both the same photos): a batch starts only while no
-# Claude batch runs, and none after UNTIL ("YYYY-MM-DD HH:MM", optional). The plan's own limit is waited out (30 min at
-# a time). Codex keeps its login in ~/.codex/auth.json, so this can be started over ssh, by the owner:
+# It runs beside the Claude runner (run-on-pro.sh) when the owner starts that too (2026-11-16: "make sure ... they
+# don't check the same things"): photo-review.py next claims each batch's photos (claims.jsonl, KB_LABELLER=codex
+# here), so the two never get the same photo. No batch starts after UNTIL ("YYYY-MM-DD HH:MM", optional). The plan's
+# own limit is waited out (30 min at a time). Codex keeps its login in ~/.codex/auth.json, so this can be started over ssh, by the owner:
 #   cd ~/Desktop/develop/jag-ar-en-tekanna && SANDBOX=off nohup caffeinate -i \
 #     keyboard-from-photo/training/real/labelling/run-codex-on-pro.sh > /dev/null 2>&1 < /dev/null &
 # It stops on PAUSE or DONE like run-on-pro.sh, and after 6 failures in a row that are not the plan's limit.
@@ -27,6 +28,7 @@ PY=${PY:-$HOME/julhus-run/mlx-venv/bin/python}
 EXAM=${EXAM:-$HOME/Desktop/develop/kb-codex-exam}
 MODEL0=${MODEL:-gpt-6-astra}; EFFORT0=${EFFORT:-high}; UNTIL=${UNTIL:-}
 PIDS=/tmp/kb-codex-labeller.pid
+export KB_LABELLER=codex   # photo-review.py next: this runner's claims
 log() { echo "$(date '+%m-%d %H:%M') $*" >> $D/codex-runner.log; }
 if [ -f $PIDS ] && kill -0 "$(cat $PIDS)" 2>/dev/null; then echo "a Codex runner is going already ($(cat $PIDS))"; exit 1; fi
 echo $$ > $PIDS
@@ -63,7 +65,6 @@ log "runner $$ starts (default $MODEL0, effort $EFFORT0${UNTIL:+, until $UNTIL})
 fails=0
 while [ ! -f $D/PAUSE ] && [ ! -f $D/DONE ]; do
   if [ -n "$UNTIL" ] && [[ "$(date '+%Y-%m-%d %H:%M')" > "$UNTIL" ]]; then log "past $UNTIL: ends"; break; fi
-  if pgrep -f "# The careful labeller|# This run is through Cursor" > /dev/null; then sleep 120; continue; fi   # a Claude or Cursor batch
   out=$(mktemp); prompt=$(mktemp)
   job=$(ls $D/codex-exams/*.job 2>/dev/null | head -1)
   if [ -n "$job" ]; then

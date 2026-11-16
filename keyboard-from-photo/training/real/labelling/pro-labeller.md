@@ -22,6 +22,10 @@ to be really good". The bar: **zero wrong confirmed labels, and a mask that is e
 4. Run `pull` first: it brings `real-photos/review-only/` onto the desk with `train/` (the photos the judges could not
    settle, the odd shapes among them since 2026-11-10). If `stats` then says every photo has a review, create
    `keyboard-from-photo/training/data/real-review/DONE` and end (the runner stops: no empty batches).
+5. Another labeller may work on the same desk at the same time (Claude Code and Codex, since 2026-11-16). `next`
+   claims the photos it hands you, and never hands you a photo that the other labeller holds. Review only the photos
+   `next` gave you in this run. If `next --ids` leaves an id out ("left out ...: ... has it"), the other labeller is
+   on it: skip it. Never take an id from the sheets folder or another labeller's progress line.
 
 The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and the SSD here:
 

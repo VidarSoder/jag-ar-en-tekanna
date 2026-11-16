@@ -59,7 +59,7 @@ def main():
                     break
     reader_args = json.loads((RUNS / a.reader / "metrics.json").read_text())["args"]
     reader = KeyNet(reader_args.get("backbone", "repvit_m0_9"), pretrained=False)
-    reader.load_state_dict(torch.load(RUNS / a.reader / "model.pt", map_location="cpu"))
+    reader.load(torch.load(RUNS / a.reader / "model.pt", map_location="cpu"))
     reader.to(device).eval()
     finders = {}
     for way in a.find:

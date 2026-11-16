@@ -51,7 +51,9 @@ FROM=${FROM:-t1-large-dinov3}                       # the run to start from; REA
 KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024"}   # keys-cycles-1024: the 5070's path-traced chunks merged (keys-c9a, ...)
 SCENES="synth512v2 synth512e meshes"                # under $DATA; real-photos/train goes as real-train
 # EXTRA: more scene sets already in the Studio's data/ (names, space-separated: EXTRA="synth512f"), each an --extra
-# that joins the synthetic draws by its size
+# that joins the synthetic draws by its size; SHARES="<set>=<share> ..." gives sets their own share of the draws instead
+# (SHARES="synth768a=0.4": the 768 px renders drawn 40 % of the time, whatever their size against the 512 px sets)
+# INPUT: the scene photos' side (default 512); the sets drawn at another size are resized to it (train-reader Scenes)
 DEV=Desktop/develop
 R=$DEV/jag-ar-en-tekanna                            # paths relative to the Studio's home
 T=$DEV/keyboard-training
@@ -62,15 +64,17 @@ D=keyboard-from-photo/training/data                 # relative to the repository
 #           capped at 0.36 of its recommended 240 GB (86 GB; the batches peaked at 84): the trainer 96 GB, about
 #           117 GB in all with the loaders (before the shared rows), 2.04 s a step. Over the owner's 107 GB budget
 #           beside Darkbloom's Sandbox jobs (2026-11-06) when all three run; the memory guard holds the run then.
-#   medium  the batches in 2 parts (--accum 2): about half the activations, the cap at 0.24 (58 GB)
+#           t9 (2026-11-14) ran out of MPS memory four times at large (77 GB of the 86 GB cap, on synth512g's draws).
+#   medium  the default: the batches in 2 parts (--accum 2), about half the activations, the cap at 0.24 (58 GB);
+#           measured on t9's last 1,500 steps: 2.00 s a step, as fast as large, never out of memory
 #   small   in 4 parts, 3 loaders each, the cap at 0.15 (36 GB)
 #   tiny    small, plus recomputing the activations in the backward pass (--checkpointing: 1.45x slower, measured
 #           2026-11-05), 2 loaders each, the cap at 0.12 (29 GB)
-# medium, small and tiny's caps are estimates until a run of each has shown its peak (the guard's log has it): a cap
+# small and tiny's caps are estimates until a run of each has shown its peak (the guard's log has it): a cap
 # too low ends the run with an MPS out-of-memory error at its first key batch, never pushes the Mac into swap.
 # ACCUM, WORKERS, CAP, RECOMPUTE (1: --checkpointing) and ROOM (GB available before the guard starts a held run)
 # override a size's own.
-MEM=${MEM:-large}
+MEM=${MEM:-medium}
 case $MEM in
   large)  M_ACCUM=1; M_WORKERS=4; M_CAP=0.36; M_RECOMPUTE=0; M_ROOM=115 ;;
   medium) M_ACCUM=2; M_WORKERS=4; M_CAP=0.24; M_RECOMPUTE=0; M_ROOM=85 ;;
@@ -118,10 +122,11 @@ case $CMD in
     exit 0 ;;
 esac
 
-ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
+ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input ${INPUT:-512} --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
   --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/${REAL:-real-train} --share $D/${REAL:-real-train}=${REAL_SHARE:-0.1} \
   ${MASKS:+--extra $D/$MASKS --share $D/$MASKS=${MASK_SHARE:-0.1}} \
   $(for e in ${EXTRA:-}; do printf -- '--extra %s ' $D/$e; done) \
+  $(for e in ${SHARES:-}; do printf -- '--share %s ' $D/$e; done) \
   --keys KEYS --key-input 1024 --key-share ${KEY_SHARE:-0.5} --key-held 30 --key-real $D/real-finder/${KEY_REAL:-finder-boxes.jsonl} \
   --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY --save-every $SAVE_EVERY"
 ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH_MPS_LOW_WATERMARK_RATIO=$(python3 -c "print(round(0.8 * $CAP, 2))")"
