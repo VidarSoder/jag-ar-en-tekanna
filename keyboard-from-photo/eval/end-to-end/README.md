@@ -72,6 +72,7 @@ the layout's fit where it explains the found keys, else free), `matching.compare
 | e2e | the headline: the mean of keys (F1), sizes right and legends right (both per real key) and modelIoU, each 0-1 |
 | looks | how the built board looks (since 2026-11-16), beside e2e: the mean of the profile step 1 read being right (where the reference's profile is one of step 1's names; cherry is oem), 1 - the case colour's error (step 1's reading), 1 - capColourErr and modelIoU; the summary also has profileRight and caseColourErr |
 | readMaskIoU | step 1's own case mask against the gold mask: what a built outline drawn from it could reach |
+| summary groups | all, public, private and **nordic** (boards whose reference prints Swedish, Finnish, Norwegian or Danish legends: Swedish boards first, 2026-11-16) |
 | caseShaped | boards whose case `mask_case.py` shaped (`caseShaped` and `freeCaseShaped` per board: the outlines' IoU with step 1's mask, library case first) |
 | agreement | without the reference: the share of fitted keys with an aligner mark within 0.3 of a key, and of marks with a key, averaged (what the pseudo-labels use) |
 

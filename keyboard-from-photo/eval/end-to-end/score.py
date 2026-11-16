@@ -180,7 +180,7 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
                "modelIoU": mask_iou(got["silhouette"], gold_mask, hidden),
                "quadIoU": mask_iou(np.asarray(quad.resize(got["silhouette"].shape[::-1])) > 127, gold_mask, hidden)}
     row = {"id": id_, "private": private, "reading": got["reading"]["picked"], "sure": got["reading"]["sure"],
-           "reference": {k: json.loads((folder / "reference.json").read_text())["keyboard"].get("layout", {}).get(k) for k in ("ref", "standard")},
+           "reference": reference_of(folder),
            "focalFound": got["focalFound"] is not None, **outline, "placings": {},
            **({"corners": {k: got["reading"][k] for k in ("cornersFrom", "guard", "peakMass") if k in got["reading"]}} if "guard" in got["reading"] else {})}
     if "secondPass" in got:
@@ -375,8 +375,28 @@ def main():
     write(Path(a.out) if a.out else HERE / "results" / f"{readers.label}.json", readers.label, rows, round(time.time() - started))
 
 
+# Nordic legends (2026-11-16: Swedish boards first, every board Swedish shops sell; catalog/swedish-retail.json): their own
+# group in the summary, beside all, public and private
+NORDIC = {"sv-SE", "fi-FI", "nb-NO", "da-DK", "nordic"}
+
+
+def reference_of(folder):
+    """The reference's layout ref, standard and legend language, as a row records them."""
+    kb = json.loads((folder / "reference.json").read_text())["keyboard"]
+    return {**{k: kb.get("layout", {}).get(k) for k in ("ref", "standard")},
+            "language": ((kb.get("keycaps") or {}).get("legends") or {}).get("language")}
+
+
+def nordic(row):
+    language = (row.get("reference") or {}).get("language")
+    if language is None and (REFS / "boards" / row["id"] / "reference.json").exists():   # rows written before rows had it
+        language = reference_of(REFS / "boards" / row["id"])["language"]
+    return language in NORDIC
+
+
 def write(out, label, rows, seconds):
-    summary = {"all": totals(rows), "public": totals([r for r in rows if not r["private"]]), "private": totals([r for r in rows if r["private"]])}
+    summary = {"all": totals(rows), "public": totals([r for r in rows if not r["private"]]), "private": totals([r for r in rows if r["private"]]),
+               "nordic": totals([r for r in rows if nordic(r)])}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"label": label, "made": time.strftime("%Y-%m-%d %H:%M"), "seconds": seconds,
                                "summary": summary, "boards": rows}, indent=1, ensure_ascii=False) + "\n")

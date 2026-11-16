@@ -44,7 +44,10 @@ evenly, from their own stream; a catalogue board on one of them is labelled with
 look whose real build the vocab knows (an HHKB or Realforce is topre, a Model M buckling-spring: vocab.REAL_BUILD)
 is labelled with it, though it is built with its stand-in mechanism. From seed 1300000 75 % of pass 2's boards spell
 their keys in one of the families real boards print (word case, ⇧ ↵ ⇥ ⇪ alone or with the word, Apple's words, the nav
-keys' spellings, arrows as triangles or carets, a media F-row: spelling_styles.py, its own stream).
+keys' spellings, arrows as triangles or carets, a media F-row: spelling_styles.py, its own stream). From seed 1600000
+35 % of the boards that are neither named, Apple's, JIS nor a laptop's are boards from Swedish shops (a shop product's
+ISO layout or a standard ISO size as the Nordic listings run, Swedish legends; NORDIC_*), the other ISO boards lean
+Swedish, and named looks take their ISO version more often: about 29 % of the boards Swedish (was 11 %), 47 % ISO (was 28 %).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -215,6 +218,21 @@ LEAN_FROM, JIS_LEAN = 1200000, 0.30
 # as synth512h has and gold's 20 of 245 with a language); same draw, another weight.
 JIS_CALM_FROM, JIS_CALM = 1500000, 0.12
 ISO_LEAN = [3, 4, 1, 1, 2]                                    # en-GB, sv-SE, nb-NO, da-DK, de-DE
+# Swedish shops' boards (2026-11-16, the owner: "a little bit more emphasis on swedish keyboards ... all keyboard currently
+# sold at all normal swedish retailers should work out of the box"; catalog/swedish-retail.json): until then about 11 % of
+# the boards were Swedish (synth768a-0: 1,119 of 10,500) and 30 % ISO. From NORDIC_FROM, NORDIC_SHARE of the boards that are
+# neither named, Apple's, JIS nor a laptop's deck are drawn, from their own stream, as a board on sale in Sweden: half on a
+# shop product's own ISO layout the vocab holds (NORDIC_PRODUCTS), half on a standard ISO size as the Nordic listings'
+# sizes run (NORDIC_SIZES: full size 40 %, TKL 37 %, 75 % 13 %, 65 % 6 %, 60 % 2 %, 96 % 1 %), in Swedish (Norwegian and
+# Danish now and then: NORDIC_LANGUAGES); every other ISO board's language leans Swedish (ISO_NORDIC, sv-SE 6 of 13, en-GB kept at 3; the
+# second pass's even draw gives sv-SE twice the others' weight). A named look takes its ISO version 60 % of the time (was
+# 40 %), the draw itself unchanged, so no seed before NORDIC_FROM moves.
+NORDIC_FROM, NORDIC_SHARE = 1600000, 0.35
+NORDIC_SIZES = {"qmk:fullsize_iso": 40, "qmk:tkl_iso": 37, "qmk:75_iso": 13, "qmk:65_iso": 6, "qmk:60_iso": 2, "qmk:96_iso": 1}
+NORDIC_PRODUCTS = [r for r in VOCAB["ref"] if r.startswith("catalog:") and r.endswith("-iso") and "apple" not in r]
+NORDIC_LANGUAGES = {"sv-SE": 8, "nb-NO": 1, "da-DK": 1}
+ISO_NORDIC = [3, 6, 1, 1, 2]                                  # en-GB, sv-SE, nb-NO, da-DK, de-DE
+ISO_NORDIC_EVEN = [1, 2, 1, 1, 1]
 # QMK's community layouts the vocab gained the same day (make-layouts.py COMMUNITY: tsangan, winkeyless, split Backspace,
 # arrow and F13 variants of the standard sizes, TKLs without an F-row, 96 %, Alice, a 36-key split, the Planck with a
 # 2 u space, a 5x15 grid, numpads): from COMMUNITY_FROM (after the JIS check's seeds 1000000-1000079) COMMUNITY_SHARE of
@@ -276,7 +294,8 @@ def describe(seed, variety="photo", before=False):
     named_share = min(NAMED_SHARE, ODD_NAMED_SHARE) if odd(seed) else NAMED_SHARE   # odd ranges: at most half named
     named, look = rand.choice(NAMED) if rand.random() < named_share else ("none", None)
     if look:                                                  # a named board: its layout, sometimes its ISO version
-        ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < 0.4 else look["layout"]["ref"]
+        iso_share = 0.6 if seed >= NORDIC_FROM else 0.4
+        ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < iso_share else look["layout"]["ref"]
     else:                                                     # a share on the owner's catalogue's layouts, when asked (catalog_layouts.py)
         ref = catalog_layouts.pick(seed, ref)
     arand = random.Random(f"apple-{seed}")                    # its own stream: no other draw of the seed moves
@@ -299,10 +318,18 @@ def describe(seed, variety="photo", before=False):
     deck = laptop_decks.drawn(seed, look)                    # a laptop's deck or a home computer (its own stream, from its seed)
     if deck:
         ref, apple = deck["ref"], deck["apple"]
+    nrand = random.Random(f"nordic-{seed}")                  # a board from a Swedish shop (its own stream)
+    shop = (not look and not apple and not deck and ref not in JIS and seed >= NORDIC_FROM and nrand.random() < NORDIC_SHARE)
+    if shop:
+        ref = nrand.choice(NORDIC_PRODUCTS) if nrand.random() < 0.5 else nrand.choices(list(NORDIC_SIZES), list(NORDIC_SIZES.values()))[0]
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
-        lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [1] * 5 if even else ISO_LEAN if seed >= LEAN_FROM else [2, 4, 1, 1, 2])[0]
+        nordic = seed >= NORDIC_FROM
+        lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"],
+                            (ISO_NORDIC_EVEN if nordic else [1] * 5) if even else ISO_NORDIC if nordic else ISO_LEAN if seed >= LEAN_FROM else [2, 4, 1, 1, 2])[0]
+        if shop:                                              # the draw above still made, so the seed's later draws stay put
+            lang = nrand.choices(list(NORDIC_LANGUAGES), list(NORDIC_LANGUAGES.values()))[0]
     elif std == "ansi":
         lang = "en-US"
     elif std == "jis":

@@ -60,7 +60,7 @@ export function expand(kb, { layouts, legends, products }) {
     if (product.controls?.length && !features.controls?.length) {   // its knobs and rollers off the key grid
       kb = { ...kb, features: { ...features, controls: product.controls.map(({ source, ...c }) => c) } };
     }
-    return [patched({ ...kb, layout }, base, keys), ref];
+    return [patched({ ...kb, layout }, languaged(kb, ref, base, legends), keys), ref];
   }
   if (ref == null || !has(layouts, ref)) {
     const form = kb.form || {};
@@ -82,6 +82,40 @@ export function expand(kb, { layouts, legends, products }) {
     base.push(key);
   }
   return [patched(kb, base, keys), origin];
+}
+
+// A shop product's ISO layout in the language the description names (2026-11-16): its keys carry the legends of the
+// firmware or the maker's photos (US or British), so a Nordic Keychron Q1 Max was drawn in English. Each alpha key's
+// ISO position is found from what it prints (the US table, the ISO keys \ and # at B00 and C12), and the language's
+// legend at that position goes on it, its position with it. Only when a language other than en-US is named: a
+// description that names none builds as before.
+function languaged(kb, ref, base, legends) {
+  const named = kb.keycaps?.legends?.language;
+  if (!named || !String(ref).endsWith("-iso")) return base;
+  const lang = language(kb, legends);
+  if (lang === "en-US") return base;
+  const table = legends.byLanguage[lang], at = { "-": "E11" }, taken = new Set(), placed = [];
+  for (const [pos, legend] of Object.entries(legends.byLanguage["en-US"])) {
+    if (legend.main && legend.main !== "\\" && !has(at, legend.main) && !/^F\d+$/.test(legend.main)) at[legend.main] = pos;
+  }
+  const put = (key, pos) => { taken.add(pos); placed.push([key, pos]); };
+  for (const key of base) {
+    const pos = key.role === "alpha" && !key.iso ? at[key.legend?.main] : undefined;
+    if (pos && !taken.has(pos)) put(key, pos);
+  }
+  // the two keys only ISO has, by place (firmware prints them as \ or #, on either): left of Z, right of the home row's end
+  const of = (pos) => placed.find(([, p]) => p === pos)?.[0];
+  const z = of("B01"), end = of("C11");
+  for (const key of base) {
+    if (key.role !== "alpha" || key.iso || placed.some(([k]) => k === key)) continue;
+    if (z && !taken.has("B00") && Math.abs(key.y - z.y) < 0.3 && key.x < z.x) put(key, "B00");
+    else if (end && !taken.has("C12") && Math.abs(key.y - end.y) < 0.3 && key.x > end.x) put(key, "C12");
+  }
+  for (const [key, pos] of placed) {
+    key.iso = pos;
+    if (table[pos]) key.legend = { ...table[pos] };
+  }
+  return base;
 }
 
 function same(a, b) {

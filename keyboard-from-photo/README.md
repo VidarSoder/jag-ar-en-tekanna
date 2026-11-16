@@ -89,6 +89,8 @@ keyboard-from-photo/
 │   │                      sizes snapped, rows, the pitch measured on turned or staggered keys, a frame made from the keys
 │   ├── test_mask_case.py   the case shaped by step 1's mask (eval/end-to-end/mask_case.py): the mask on the plane, the
 │   │                      layout frame from the keys, the outline, the overshoot taken off, kept only when better
+│   ├── test_swedish_retail.py   every keyboard Swedish shops sell builds out of the box (catalog/swedish-retail.json): each
+│   │                      layout the Nordic listings need, in Swedish, Norwegian and Danish, the letters in their places
 │   ├── test_reader_shares.py   train-reader.py --share: a shared set gets its fraction, the rest split by size
 │   ├── test_reader_ddp.py   train-reader.py on several GPUs: the distributed weighted sampler deals one draw out
 │   │                      between the ranks and keeps the weights' shares; every head gets a gradient every step
@@ -111,7 +113,8 @@ keyboard-from-photo/
 ├── training/              what training needs: openly licensed 3D models of keycaps, cases and keyboards
 │                          (sources/models3d.json, every licence; the files in data/, git-ignored) (own README)
 ├── catalog/               sourced specs of the named and SweClockers-study models (boards.json), every number with its
-│                          source, and their factory looks for synthetic boards (looks.json) (own README)
+│                          source, their factory looks for synthetic boards (looks.json), and the keyboards Swedish shops
+│                          sell (swedish-retail.json) (own README)
 └── eval/
     ├── gold/              the gold set: openly licensed keyboard photos with checked answers (own README:
     │                      photos/, teacher/, masks/, gold.json, make-masks.py, review-sheet.py, make-gallery.py)
