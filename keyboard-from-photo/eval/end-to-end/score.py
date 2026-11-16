@@ -218,6 +218,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
             plain, _ = matching.compare(ref, [{**c, "main": k["layoutMain"], "shift": k["layoutShift"]} for c, k in zip(chain_keys, keys)], pairs)
             m["layoutLegends"] = {f: plain[f] for f in ("legendRight", "legendsInvented", "legendsPrinted", "inventedShare")}
         row["placings"][how] = m
+        if how == "auto":                                    # per reference key, for tuning what the chain writes in (keyRows)
+            row["keyRows"] = key_rows(ref, ks, pairs)
         if how == ("free" if "free" in placed else "fit" if "fit" in centres else "camera"):
             drawn = (how, pairs, made_up, ks)
     if "secondPass" in got and readers.keys is not None:   # the key reader's colours, as read (not built)
@@ -227,6 +229,24 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
     if sheet_dir:
         draw_sheet(sheet_dir / ("private" if private else "") / f"{id_}.jpg", None if private else photo, photo.size, ref, keys, got, drawn, row)
     return row
+
+
+KEY_ROW = ["label", "refMain", "refShift", "main", "shift", "layoutMain", "layoutShift", "readMain", "pMain", "readShift", "pShift"]
+
+
+def key_rows(ref, keys, pairs):
+    """Per reference key (KEY_ROW, 2026-11-16): what its cap shows, what the chain drew on the key matched to it (None:
+    missed), the layout's legend there and the key reader's reading and how sure it was. With these, the rules for
+    writing in moved caps, blanks and a person's own print (chain.patched, free_keys.legend_for) are tuned offline."""
+    got = {r: c for r, c in pairs}
+    out = []
+    for r, k in enumerate(ref):
+        c = keys[got[r]] if r in got else None
+        read = (c or {}).get("read") or {}
+        out.append([k["label"], k["main"], k["shift"], *((c["main"], c["shift"]) if c else (None, None)),
+                    (c or {}).get("layoutMain"), (c or {}).get("layoutShift"),
+                    *(read.get("main") or [None, None]), *(read.get("shift") or [None, None])])
+    return out
 
 
 def draw_sheet(path, photo, size, ref, keys, got, drawn, row, width=1400):
@@ -394,9 +414,12 @@ def nordic(row):
     return language in NORDIC
 
 
+STUDY = {b for m in json.loads((HERE / "study-boards.json").read_text())["models"] for b in m["boards"]}   # the SweClockers top 40
+
+
 def write(out, label, rows, seconds):
     summary = {"all": totals(rows), "public": totals([r for r in rows if not r["private"]]), "private": totals([r for r in rows if r["private"]]),
-               "nordic": totals([r for r in rows if nordic(r)])}
+               "nordic": totals([r for r in rows if nordic(r)]), "study": totals([r for r in rows if r["id"] in STUDY])}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"label": label, "made": time.strftime("%Y-%m-%d %H:%M"), "seconds": seconds,
                                "summary": summary, "boards": rows}, indent=1, ensure_ascii=False) + "\n")

@@ -19,6 +19,31 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-16, 15:30 (moved and personalised caps, the SweClockers top boards: measured; the plan).**
+- The owner (2026-11-16): "also if people change place on keys it sohuld ofcourse be pickedup, and as ai said personlized
+  keys shoudl also work, and specifi htings, important, and the stackoverflow top ones should be flawless really"
+  (read as the SweClockers study's top boards; the owner was told so).
+- **What the chain does with caps that differ from the set** (chain.patched, free_keys.legend_for): a moved cap is
+  written in only where the key reader is 0.9 sure (it reads 0.76 of main legends right on real crops, so most moved
+  caps fall back to the layout's); a blank cap and a person's own print (`<custom>`) are never written in: they get the
+  layout's legend. The builder already draws all of these (capSwap moved/other-set/blank/artisan, artisan shapes,
+  the photo's print on special caps, photo-print.js), so the gap is the chain passing on what the reader sees.
+  The score does not count it either: matching.compare skips reference keys with no main legend (a blank drawn right
+  earns nothing), and no reference marks a cap as moved or special.
+- **Measuring it**: score.py now writes `keyRows` per board (the auto placing; per reference key: what the cap shows,
+  what the chain drew, the layout's legend, the reader's reading and how sure): the rules for moved caps, blanks and
+  custom prints get tuned offline from one run (83 of 117 boards carry readings; free-placed boards keep none yet).
+  Next: one end-to-end run with keyRows (after t13's), then the rules: a sure blank -> capSwap blank, a sure
+  `<custom>` -> a special cap printed from the photo, a moved cap -> written in at a lower bar when the reading is
+  another key's legend of the same layout; a score for blanks and custom caps beside legendRight.
+- **The study's top 40** (study-boards.json: 49 reference boards; score.py group `study`): e2e 0.911 (overall 0.893),
+  keys 0.958, sizes 0.912, legends 0.864, outline 0.912. Weakest: ergodox-wood 0.40 (split: keys found 0.43),
+  kinesis-advantage-kb500 0.58 (sizes 0.13: the wells), varmilo-va87m-green 0.75 (keys 0.74, legends 0.65),
+  atreus-and-anne-pro-2 0.77 (outline 0.47), two private boards (#21, #23) 0.79 (sizes 0.62-0.66),
+  razer-blackwidow-chroma-box 0.82 (sizes 0.66, legends 0.65), ducky-shine-3 0.85 (sizes 0.61), cherry-g80-german 0.85
+  (legends 0.75), logitech-mx-keys-top 0.86 (sizes 0.72), steelseries-apex-pro-wrist-rest 0.87 (outline 0.57: the
+  rest). The levers in order: key sizes on standard boards, legends (k6), split and well boards, wrist rests.
+
 **2026-11-16, 14:30 (Swedish boards first; every board Swedish shops sell builds; two builder bugs fixed; k6 running).**
 - The owner (2026-11-16): "we need ofcourse a little bit more emphasis on swedish keyboards, which should be obvious, and
   all keyboard currently sold at all normal swedish retailers should work out of hte box, with things changed wit hthem

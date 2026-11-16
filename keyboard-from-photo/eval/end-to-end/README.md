@@ -72,7 +72,8 @@ the layout's fit where it explains the found keys, else free), `matching.compare
 | e2e | the headline: the mean of keys (F1), sizes right and legends right (both per real key) and modelIoU, each 0-1 |
 | looks | how the built board looks (since 2026-11-16), beside e2e: the mean of the profile step 1 read being right (where the reference's profile is one of step 1's names; cherry is oem), 1 - the case colour's error (step 1's reading), 1 - capColourErr and modelIoU; the summary also has profileRight and caseColourErr |
 | readMaskIoU | step 1's own case mask against the gold mask: what a built outline drawn from it could reach |
-| summary groups | all, public, private and **nordic** (boards whose reference prints Swedish, Finnish, Norwegian or Danish legends: Swedish boards first, 2026-11-16) |
+| summary groups | all, public, private, **nordic** (boards whose reference prints Swedish, Finnish, Norwegian or Danish legends: Swedish boards first, 2026-11-16) and **study** (the SweClockers study's 40 most-discussed models, `study-boards.json`: the owner wants them flawless) |
+| keyRows | per reference key on the auto placing (`score.KEY_ROW`): what the cap shows, what the chain drew, the layout's legend, the key reader's reading and how sure it was: for tuning what the chain writes in (moved caps, blanks, a person's own print) offline. Boards placed freely have no reading kept yet |
 | caseShaped | boards whose case `mask_case.py` shaped (`caseShaped` and `freeCaseShaped` per board: the outlines' IoU with step 1's mask, library case first) |
 | agreement | without the reference: the share of fitted keys with an aligner mark within 0.3 of a key, and of marks with a key, averaged (what the pseudo-labels use) |
 
@@ -115,6 +116,7 @@ and nothing of theirs is committed. Run it through `time-tracking/bin/timelog ru
 | `frames.py` | the frame the free key array is laid in: step 1's corners when they hold (a quad its case mask allows, most keys laid sanely, a plausible pitch), else the best of step 1's, the peak-decoded corners, the mask's quad and a frame from the keys, chosen by the keys laid sanely, the mask and the pitch's evenness across the board; step 1's corners swapped for a candidate that passes the mask check, and no layout fit kept through corners that fail it; clusters of found keys outside step 1's quad (another keyboard beside it) are left out |
 | `matching.py` | keys matched one to one in key units; the numbers above |
 | `score.py` | the check on every reference board: `results/<label>.json` and `sheets/<label>/<id>.jpg` |
+| `study-boards.json` | the SweClockers study's top 40 models and the reference boards that are one of them (score.py's `study` group) |
 | `check-photos.py` | the chain on any photos nobody labelled (a folder of them): per photo the agreement of the aligner's marks with the layout's keys, a verdict (agrees, review, failed) and a sheet (keys a mark confirmed green, keys none did magenta, marks no key took orange) |
 | `check-run.sh` | a finished run checked end to end: every board on the 5070 (`E2E_HOST=pro`: public ones on the Pro, private ones on the Air; `E2E_HOST=pro-all`: every board on the Pro's CPU), merged, copied to `training/runs/<run>/end-to-end.json` (`TAG` keeps a second result beside it); the `train-on-gpu.sh` scripts and `reader-studio.sh` (since 2026-11-16) call it when a run ends (`E2E=0` skips it) |
 | `results/` | one summary per run (label: reader+aligner+key reader): totals over all, public and private boards, and every board's numbers |
