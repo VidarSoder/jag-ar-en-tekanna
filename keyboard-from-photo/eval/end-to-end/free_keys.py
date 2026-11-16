@@ -314,10 +314,11 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     tally = {"read": 0, "kept": 0, "dropped": 0}
     kb = copy.deepcopy(full)
     lib = kb["keys"]
-    new = []
+    new, reads = [], []                                       # reads: per new key, the reader's words and the layout's legend
     for k in sorted(out_keys, key=lambda k: (round(k["cy"], 2), k["cx"])):
         if "from" in k:
             key = {f: v for f, v in lib[k["from"]].items() if f not in GEOMETRY}
+            before = key.get("legend") or {}
             if k.get("words"):
                 legend = legend_for(key.get("legend") or {}, k["words"], stands, tally)
                 if legend:
@@ -325,7 +326,7 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
                 else:
                     key.pop("legend", None)
         else:
-            key = {}
+            key, before = {}, {}
             f = found[k["found"]]
             role = f.get("role")
             if role and role[1] >= ROLE_SURE and role[0] in ROLES:
@@ -345,6 +346,7 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
         for f in ("half", "body", "cluster"):                  # no bodies or halves in stage A: one board
             key.pop(f, None)
         new.append(key)
+        reads.append({"read": k.get("words"), "layoutMain": before.get("main") or "", "layoutShift": before.get("shift") or ""})
     if not new:
         return None
     gx0 = min(k["x"] for k in new)
@@ -397,7 +399,8 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     how = {"found": len(found), "matched": len(pairs), "kept": len(kept), "new": len(unmatched), "keys": len(new),
            "layoutFrom": where, "foundShare": round(found_share, 4), "layoutShare": round(layout_share, 4),
            "pitchMm": [round(pitch[0], 2), round(pitch[1], 2)], "shiftMm": [round(float(shift[0]), 2), round(float(shift[1]), 2)],
-           "library": stands, "legends": tally, "bodies": [len(m) for m in apart] if apart else None}
+           "library": stands, "legends": tally, "bodies": [len(m) for m in apart] if apart else None,
+           "reads": reads}                                    # chain.free pops it onto the keys (score's keyRows)
     return kb, how
 
 

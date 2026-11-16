@@ -616,6 +616,7 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
     if made is None:
         return {"failed": "no keys on the board"}
     kb, how = made
+    reads = how.pop("reads", None)                           # kept off the result's how (one entry per key)
     how["frame"] = chosen["name"]
     how["frames"] = [{k: f[k] for k in ("name", "share", "pitch", "spread", "guard") if k in f} for f in tried]
     head_failed = how["foundShare"] and how["layoutShare"] / how["foundShare"] < free_keys.HEAD_SAW
@@ -636,7 +637,13 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
     sx, sy = how["shiftMm"]                                  # step 1's camera, the free board moved back by the case's growth
     cam2 = Camera(cam.f, cam.rotvec, cam.t - cam.R @ np.array([sx, sy, 0.0]), cam.k1, photo.size)
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
-    return {"description": full, "how": how, "keys": key_entries(full, caps, cap_tops(built), cam2), "case": case2,
+    entries = key_entries(full, caps, cap_tops(built), cam2)
+    if reads is not None and len(reads) == len(entries):     # the reader's words and the layout's legend per key (keyRows)
+        for e, r in zip(entries, reads):
+            e.update(layoutMain=r["layoutMain"], layoutShift=r["layoutShift"])
+            if r["read"]:
+                e["read"] = {w: list(r["read"][w]) for w in ("main", "shift") if r["read"].get(w)}
+    return {"description": full, "how": how, "keys": entries, "case": case2,
             "camera": cam2, "silhouette": silhouette(built, cam2), "built": built}
 
 
