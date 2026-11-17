@@ -4,9 +4,11 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from tokenledger.cli import REPO_ROOT
-from tokenledger.enforcement import agent_guard
+from tokenledger.enforcement import agent_guard, commit_rules
+from tokenledger.ledger import parse
 from tokenledger.enforcement.commit_rules import verify_history
 from tokenledger.sources import claude_code
 
@@ -163,6 +165,25 @@ class HistoryTests(unittest.TestCase):
         merged = self.git("show", "HEAD:token-accounting/records/token-ledger.jsonl").stdout
         self.assertIn('"key":"anthropic:msg_late"', merged)
         self.assertEqual(self.problems(), [])
+
+    def test_a_named_c5_exception_passes_only_trailers_its_child_carries(self):
+        # X's trailers count request b, which X's ledger lacks and its child Y carries (as f0d047cf and ac06dbc895).
+        self.record("b", 2)
+        ledger = os.path.join(self.repo, "token-accounting", "records", "token-ledger.jsonl")
+        with open(ledger, "rb") as f:
+            entries = parse(f.read())
+        self.add_file("x.txt")
+        msg = "x\n\n" + "\n".join(commit_rules.expected_trailers(entries)) + "\n"
+        self.git_unhooked("commit", "-q", "-m", msg)                 # stages only x.txt: the ledger without b
+        x = self.git("rev-parse", "HEAD").stdout.strip()
+        self.add_file("y.txt")
+        self.git("commit", "-qm", "y")                               # its hooks stage the ledger with b
+        c5 = lambda: [p for p in self.problems() if "(C5)" in p]
+        self.assertEqual(len(c5()), 1)
+        with mock.patch.dict(commit_rules.C5_EXCEPTIONS, {x: (entries[-1]["hash"], "test")}):
+            self.assertEqual(self.problems(), [])
+        with mock.patch.dict(commit_rules.C5_EXCEPTIONS, {x: (entries[-2]["hash"], "test")}):
+            self.assertEqual(len(c5()), 1)                           # a head the trailers do not name
 
     def test_commits_before_policy_are_not_held_to_it(self):
         repo = tempfile.mkdtemp()

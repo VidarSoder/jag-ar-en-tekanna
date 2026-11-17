@@ -65,6 +65,12 @@ actually had.
   Otherwise the merge commit would leave those lines out while its trailers count
   them (C5), as `f0d047cfa9` (2026-11-16) did: its trailers count 4 requests
   that its ledger lacks; its child `ac06dbc895` carries them.
+- That merge is let through C5's trailer test by name, with the owner's go on
+  2026-11-17 (`C5_EXCEPTIONS` in `enforcement/commit_rules.py`, which names the
+  ledger head its trailers count). It is held to this: its trailers are exactly
+  those of a child's ledger cut at that head, and that child's ledger starts
+  with its own byte for byte. So the trailers count only requests the next
+  commit carries. No other commit may be added there.
 - One merge from before the check existed is let through C4's append-only test by
   name (`C4_EXCEPTIONS` in `enforcement/commit_rules.py`): `8029fa4e58`, the
   2026-11-16 merge of the Air into the Pro. Its ledger is exactly its second

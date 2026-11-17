@@ -31,6 +31,19 @@ C4_EXCEPTIONS = {
         "so git took the Air's ledger without calling the merge driver; every request is kept, in the Air's order",
 }
 
+# Commits let through C5's trailer check by name (the owner's go, 2026-11-17), each with the ledger head its
+# trailers name and what happened. Each one's trailers must still be exactly those of a child's ledger cut at that
+# head, where the child's ledger starts with the commit's own byte for byte: the trailers count only requests the
+# next commit carries. pre-merge-commit (it stops a merge whose checks change the staged ledger) keeps new ones from
+# happening.
+C5_EXCEPTIONS = {
+    "f0d047cfa971677a62a0c5fc249b0d4f798cbb62": (
+        "73635de784debec01218a61be846cad7c27263bdbd2e80062a9bff5dcfe50992",
+        "2026-11-16 merge of the Air into the Pro, committed by git merge itself: pre-merge-commit's sync staged 4 new "
+        "requests after git had built the merge's tree, so its trailers count them while its ledger lacks them; its "
+        "child ac06dbc895 carries them"),
+}
+
 TRAILER_PREFIXES = ("Token-Ledger-", "Token-Usage:")
 CLAUDE_HOOKS = ['"Stop"', '"SubagentStop"', '"SessionEnd"', '"SessionStart"', '"PreToolUse"',
                 'tokenledger\\" hook', 'tokenledger\\" guard', 'tokenledger\\" doctor']
@@ -147,6 +160,11 @@ def verify_history(repo, rev="HEAD"):
     # A ledger is kept only until its last child is checked: the ledger is ~100 MB, and one copy per commit (860 on
     # 2026-11-17) no longer fits in memory (the check was killed, exit 137, on a 16 GB Mac).
     children = collections.Counter(p for row in graph for p in row.split()[1:])
+    kids = collections.defaultdict(list)                  # for C5_EXCEPTIONS only
+    for row in graph:
+        for p in row.split()[1:]:
+            if p in C5_EXCEPTIONS:
+                kids[p].append(row.split()[0])
     checked_parents = []
     for row in graph:
         for p in checked_parents:                 # the previous commit is done: free what no other child reads
@@ -187,6 +205,24 @@ def verify_history(repo, rev="HEAD"):
         checked += 1
         problems += [f"{short}: {p} (C2)" for p in setup_problems(repo, commit, lay)]
         message = git(repo, "show", "-s", "--format=%B", commit)
-        if token_trailers(repo, message) != expected_trailers(entries):
+        found = token_trailers(repo, message)
+        if found != expected_trailers(entries) and not c5_excepted(repo, commit, data, found, kids.get(commit, ())):
             problems.append(f"{short}: Token-* trailers missing or do not match the ledger in this commit (C5)")
     return problems, checked
+
+
+def c5_excepted(repo, commit, data, found, children):
+    """A C5_EXCEPTIONS commit whose trailers are exactly a child's ledger cut at the named head, where that child's
+    ledger starts with this commit's own."""
+    if commit not in C5_EXCEPTIONS:
+        return False
+    head = C5_EXCEPTIONS[commit][0]
+    for child in children:
+        later = find_ledger(repo, child)
+        if later is None or not later.startswith(data):
+            continue
+        ext = parse(later)
+        n = next((i + 1 for i, e in enumerate(ext) if e["hash"] == head), None)
+        if n and found == expected_trailers(ext[:n]):
+            return True
+    return False
