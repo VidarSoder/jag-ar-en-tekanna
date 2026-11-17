@@ -19,6 +19,22 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 12:45 (keys-sp3 done; k7 on the Studio; t15 lined up).**
+- **keys-sp3** done (6,000 boards, 12,000 photos at 2048 px; sv-SE on 23 % of boards, nb/da 13 %, a media F row on
+  487). Split by seed into the Studio's `data/keys-sp3-0` ... `-3` (1,500 boards each, hard links to
+  `render/keys-sp3`). Not on the Pro SSD yet (the Pro is offline): copy it to `training-data/keys-sp3` when it is back.
+  make-vocab.py on it adds nothing (vocab 413 already holds the media icons).
+- **k7** on the Studio since 12:21 (`keys-studio.sh k7`, SETS = k5's + keys-sp3-0..3 at 0.038 each, ARGS =
+  `--backbone repvit_m0_9 --init k5`, otherwise k5's; ~0.6 s a step, 30,000 steps: ends about 17:30). The Studio,
+  not the 5070 or the Pro, because both are offline and legends are where the product loses most; the teacher
+  follows at once. keys-studio.sh's e2e needs the Pro or the 5070: when it fails, run
+  `FREE=1 check-run.sh keys k7` by hand once one is back, and judge against 0.8959 (legendRight, nordic, study).
+  k5's model.pt was copied to the Studio's `runs/k5` for `--init`. t14's score files on the Studio (byte-equal to
+  the committed ones) were renamed `.studio` so the push could land, as t11's and t13's.
+- **t15 next on the Studio after k7** (unless t14's e2e beats 0.8959): FROM=t11 at INPUT 512, t14's mix (synth768a
+  4 x 0.04, synth768b 4 x 0.06, resized to 512) with `real-reviewed-7` at REAL_SHARE 0.3 and keys-sp3 added to the
+  key sets. It asks whether 768 px cost profile and e2e (t11 0.799 / 0.8959 vs t13 0.753 / 0.8888).
+
 **2026-11-17, 11:15 (t14 trained: on gold no better than t13; e2e waits for the Pro; keys-sp3 renders).**
 - **t14** done at 09:13 (`runs/t14`; MEM=small from step 3,000). Gold against t13 (compare-heads "separate"): profile
   0.741 vs 0.753 (t11 0.799), language **0.761 vs 0.791 (worse)**, ref 0.869 vs 0.874; build 0.783 vs 0.766,
