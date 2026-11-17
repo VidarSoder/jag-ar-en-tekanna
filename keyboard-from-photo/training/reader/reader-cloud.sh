@@ -21,6 +21,10 @@
 #     keyboard-from-photo/training/reader/reader-cloud.sh <instance id> [name t2] [hours 5.5] > /tmp/kb-reader-cloud.log 2>&1 &
 #
 # DRY=1 checks the sets on the Pro and prints the arguments, without touching any box.
+#
+# NOTE (2026-11-17): the SSD moved from the MacBook Pro to the Mac Studio, and the labelled real photos stayed on the Pro
+# at ~/seetangent/real-photos. This cloud script still reads and writes $PRO:$SSD and has not been repointed or run
+# since: before the next cloud run, point its SSD uses at the Studio and its real-photos uses at the Pro's home.
 set -u
 ID=${1:?instance id}; NAME=${2:-t2}; HOURS=${3:-5.5}
 V=~/.vastai-venv/bin/vastai

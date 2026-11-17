@@ -19,6 +19,39 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 19:30 (the SSD moved to the Mac Studio).**
+- The owner moved the SSD from the MacBook Pro to the Studio: `/Volumes/SSD/seetangent` is now the Studio's. The
+  Pro keeps local working copies under `~/seetangent` (real-photos, reference, real, review, judge, hf, fetch,
+  label-examples, catalog-labels.jsonl, retail-photo-search/photos), copied back from the SSD
+  (`~/seetangent/disk-cleanup/restore-labelling.sh`, which then relinks both Pro checkouts' `training/data/real` and
+  `reference` there). **The Pro's `~/seetangent/real-photos` is the labelled photos' working copy, the one source of
+  truth**: the labellers (photo-review.py, mask-auto.py) and the tools that add real photos (fetch-real,
+  merge-real-folder, import-owner-photos, all through `data/real`) run on the Pro. Each reader-studio.sh launch mirrors
+  it to the SSD's real-photos as a backup. The search tools that keep their folders on the SSD (fetch-odd-shapes,
+  find-dataset-photos, retail) and make-catalog-layouts run on the Studio, at low priority.
+- Repointed: `reader-studio.sh` copies the labelled real photos from the Pro and everything else from the SSD on the
+  Studio itself; its heartbeat and run copies are written on the Studio. Same for `keys-studio.sh`,
+  `studio-copy-on-pro.sh` and `send-cycles.sh` (stages on the Pro, then the Studio puts the set on its SSD). The cloud
+  scripts (reader-cloud*, finder-cloud) are only marked: repoint them before the next rented run.
+- **Gap found:** `keys-odd-1024` (keys-o1..o10, 60,000 odd-shape photos with key labels) was never in the Studio's
+  data, so no t-run up to t15 saw it; reader-studio's KEYSETS left it out. Fixed: it is in KEYSETS, and the Studio job
+  below copies each set into `data/.incoming`, checks its counts and checksums against the SSD and only then moves it
+  to `data/` (a launch lists `data/keys-*`), so **t16 is the first run with the odd shapes**.
+- Being backed up to the SSD by that job: synth512f and the Studio's small real sets (real-finder, real-all-1, real-judged-1,
+  real-keys-settled, real-train), and runs k4, k5, m4-synth, r6-m11, r6s2-m11, t2-real-last. t15 is still running from the
+  old driver, whose copy to the SSD went through the Pro and fails; a job on the Studio
+  (`/Volumes/SSD/seetangent/disk-cleanup/studio-ssd-move.sh`) copies t15 there every 10 minutes instead until it is done.
+- **The SSD is the data's home; the Studio's data/ holds only what a run works with** (the owner, 2026-11-17).
+  `reader/studio-data.sh park [keep patterns]` on the Studio parks every set no running process names, each removed
+  only after `rsync -c` finds its SSD copy whole; the launch brings back what a run names (KEYSETS now also has keys-sp1,
+  keys-sp2 and keys-sp3-1024, the 1024 px keys-sp3 sets that were only on the Studio). Queued after the backups
+  (`disk-cleanup/park-after-copies.sh`, keeping keys-o* for t16): about 17 GB of unused real sets park. t15's own
+  sets (about 160 GB) stay while it runs; park them once t16's recipe is fixed if they leave it.
+- Disk clean-up: the Pro went from 12 GB to about 120 GB free, the SSD from 102 to 144 GB (unused tools, caches, models
+  and apps removed; old archives APFS-compressed). Still running at low priority: the SSD's compression and its
+  identical files stored once as APFS clones (`studio-ssd-shrink.sh`, on the Studio), and the same on the Pro
+  (`~/seetangent/disk-cleanup/shrink3.sh`). Neither changes any file's bytes or path.
+
 **2026-11-17, 15:40 (the Studio runs again: k7, then t15).**
 - The owner let the Studio run again. **k7 resumed** at 15:34 from its step-8,000 checkpoint (keys-studio.sh, same
   SETS and ARGS as below; ~0.4 s a step: ends about 18:10, then its e2e on the Pro).

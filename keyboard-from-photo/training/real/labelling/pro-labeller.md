@@ -27,13 +27,13 @@ to be really good". The bar: **zero wrong confirmed labels, and a mask that is e
    `next` gave you in this run. If `next --ids` leaves an id out ("left out ...: ... has it"), the other labeller is
    on it: skip it. Never take an id from the sheets folder or another labeller's progress line.
 
-The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and the SSD here:
+The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and the photos here (~/seetangent; the SSD went to the Studio on 2026-11-17):
 
     PY=~/julhus-run/mlx-venv/bin/python; T=keyboard-from-photo/training/real/labelling/photo-review.py
-    $PY $T --remote /Volumes/SSD/seetangent pull      # once per run
-    $PY $T --remote /Volumes/SSD/seetangent next 12   # the batch's sheets
+    $PY $T --remote ~/seetangent pull      # once per run
+    $PY $T --remote ~/seetangent next 12   # the batch's sheets
     $PY $T show|zoom|sample|add|stats ...            # as its docstring says
-    $PY $T --remote /Volumes/SSD/seetangent mirror    # at the end of the batch
+    $PY $T --remote ~/seetangent mirror    # at the end of the batch
 
 ## Each photo
 Everything the review already does (look at the sheet and crops yourself, keep or drop with the reason, which board
@@ -135,7 +135,7 @@ in, every half and block). So:
   fixed in your first batches (`add` a superseding record for each).
 
 ## After the batch
-- `$PY $T --remote /Volumes/SSD/seetangent mirror`; append one line to progress.log (time, photos done in all, this
+- `$PY $T --remote ~/seetangent mirror`; append one line to progress.log (time, photos done in all, this
   batch: kept/dropped, masks good/fixed/unfixable, confirmed fields, disagreements with the machines). The time is the
   clock's, never a guess: run `date '+%Y-%m-%d %H:%M'` right then and start the line with its output (lines written
   from memory had times hours off and out of order).

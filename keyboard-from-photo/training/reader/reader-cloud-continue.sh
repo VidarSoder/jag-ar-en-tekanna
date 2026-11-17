@@ -16,6 +16,10 @@
 # trial: a box that fails its checks or does not train is deleted (exit 2); a good one is kept, marked trial-ok (exit 0).
 # full: watches every 10 minutes; under $3 credit it copies the checkpoint back and deletes the box (exit 7); a box
 # lost or a log stalled for 20 minutes exits (5, 6) with the last checkpoint on the SSD.
+#
+# NOTE (2026-11-17): the SSD moved from the MacBook Pro to the Mac Studio, and the labelled real photos stayed on the Pro
+# at ~/seetangent/real-photos. This cloud script still reads and writes $PRO:$SSD and has not been repointed or run
+# since: before the next cloud run, point its SSD uses at the Studio and its real-photos uses at the Pro's home.
 set -u
 ID=${1:?instance id}; MODE=${2:?trial or full}; NAME=t2
 V=~/.vastai-venv/bin/vastai

@@ -10,6 +10,10 @@
 #
 #   nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder f1 (rented)" -- \
 #     keyboard-from-photo/training/keys/finder-cloud.sh <instance id> [name f1] [hours 6] > /tmp/kb-finder-cloud.log 2>&1 &
+#
+# NOTE (2026-11-17): the SSD moved from the MacBook Pro to the Mac Studio, and the labelled real photos stayed on the Pro
+# at ~/seetangent/real-photos. This cloud script still reads and writes $PRO:$SSD and has not been repointed or run
+# since: before the next cloud run, point its SSD uses at the Studio and its real-photos uses at the Pro's home.
 set -u
 ID=$1; NAME=${2:-f1}; HOURS=${3:-6}
 V=~/.vastai-venv/bin/vastai

@@ -37,7 +37,9 @@ PART = HERE.parents[1]
 GOLD = PART / "eval" / "gold" / "gold.json"
 OUT = PART / "training" / "data" / "real"
 REFERENCE = PART / "training" / "data" / "reference" / "photos"          # the catalogue's pictures, if already saved
-SHOPS = Path("/Volumes/SSD/seetangent/retail-photo-search/photos")         # the shops' pictures, saved by retail.py
+SHOPS = next((p for p in (Path("/Volumes/SSD/seetangent/retail-photo-search/photos"),       # the shops' pictures, saved by
+                         Path.home() / "seetangent/retail-photo-search/photos") if p.is_dir()),  # retail.py: on the SSD, or
+             Path.home() / "seetangent/retail-photo-search/photos")                            # the Pro's copy (2026-11-17)
 AGENT = "keyboard-from-photo/0.1 (training data for an open-source photo-to-3D keyboard tool; https://github.com/VidarSoder/jag-ar-en-tekanna)"
 LONGEST = 1600
 PACE = {"upload.wikimedia.org": 2.0, "staticflickr.com": 3.0}                         # seconds between requests to a host (default 1)

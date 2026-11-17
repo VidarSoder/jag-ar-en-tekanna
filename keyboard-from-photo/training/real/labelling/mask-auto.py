@@ -52,7 +52,7 @@ mf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mf)
 
 DESK = mf.DESK
-REAL = Path(os.environ.get("KB_REAL_SSD", "/Volumes/SSD/seetangent/real-photos"))
+REAL = Path(os.environ.get("KB_REAL_SSD", Path.home() / "seetangent/real-photos"))   # on the Pro (the SSD went to the Studio on 2026-11-17)
 TAKE, MINUS = "keyboard", ("cable", "hand")
 EXACT_PX = 2.0          # an auto mask is exact when 99 % of its edge lies within this of the eye's (and back)
 RECIPE = 1              # bump when the way the auto mask is made changes; calibrate reads only this recipe's lines

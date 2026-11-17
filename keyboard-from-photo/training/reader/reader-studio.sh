@@ -8,13 +8,14 @@
 # Steps:
 #   1. push this checkout's main to the Studio's repository (its work tree follows: receive.denyCurrentBranch
 #      updateInstead);
-#   2. let the MacBook Pro send what is missing straight to the Studio: t1's weights, the real key boxes and their
-#      photos, the real training photos, the scene sets and every whole key set (rsync skips what is there);
+#   2. copy what is missing into the Studio's data: the real key boxes, their photos and the real training photos from
+#      the MacBook Pro (the labellers' ~/seetangent/real-photos), the start run's weights, the scene sets and every whole
+#      key set from the SSD, which is on the Studio since 2026-11-17 (rsync skips what is there);
 #   3. start the run under caffeinate (never beside another trainer), with the GPU memory capped (PYTORCH_MPS_HIGH_WATERMARK_RATIO=CAP of the
 #      recommended 240 GB) so an oversized batch fails with an error instead of pushing the Mac (and Darkbloom) into
 #      swap, as a batch of 64 + 32 without recomputing did on 2026-11-05;
 #   4. every 10 minutes: a heartbeat (the step line, the GPU, Darkbloom up or not) here and on the SSD, and the run
-#      copied to the SSD's runs-keyboard/ by the Pro; a run that ends with an error is resumed from its last
+#      copied to the SSD's runs-keyboard/ (on the Studio); a run that ends with an error is resumed from its last
 #      checkpoint (3 times at most); a log that stands still for 30 minutes stops the watch for a look;
 #   5. when done: fetch the run to training/runs/ here, score gold, the key head on the references, compare the
 #      heads with t1 and f1, and check it end to end on every board (eval/end-to-end/check-run.sh, FREE=1: on the
@@ -43,15 +44,16 @@ esac
 REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 H=vidar@vidars-mac-studio
 PRO=vidarsoderquist@vidars-macbook-pro
-SSD=/Volumes/SSD/seetangent
+SSD=/Volumes/SSD/seetangent                         # on the Studio since 2026-11-17 (the Pro before): training data, run copies
 DATA=$SSD/training-data
+LABELS=seetangent/real-photos                       # the labelled real photos: on the Pro, under its home, where the labellers run
 # MASKS=<folder> (MASK_SHARE, default 0.1): a second real set of mask-only photos (no labels) drawn on its own share, so
 # it does not thin out the labelled REAL set (t4, 2026-11-11: one set of 1,139 labelled + 1,772 mask-only photos at
 # 0.2 cut labelled real draws from 20 % to 8 % and lost language, build and profile on gold)
 FROM=${FROM:-t1-large-dinov3}                       # the run to start from; REAL, REAL_SHARE and KEY_SHARE below override the real set and the mix, KEY_REAL the real key boxes' file (finder-boxes-clean.jsonl: clean-real-boxes.py)
-KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024"}   # keys-cycles-1024: the 5070's path-traced chunks merged (keys-c9a, ...)
+KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024 keys-shapes-1024 keys-odd-1024 keys-sp1 keys-sp2 keys-sp3-1024"}   # keys-odd-1024 (keys-o1..o10, the odd shapes) was missing here until 2026-11-17, so no run before t16 had it   # keys-cycles-1024: the 5070's path-traced chunks merged (keys-c9a, ...)
 SCENES="synth512v2 synth512e meshes"                # under $DATA; real-photos/train goes as real-train
-# EXTRA: more scene sets already in the Studio's data/ (names, space-separated: EXTRA="synth512f"), each an --extra
+# EXTRA: more scene sets in the Studio's data/ (brought from the SSD's training-data/ when parked there, studio-data.sh) (names, space-separated: EXTRA="synth512f"), each an --extra
 # that joins the synthetic draws by its size; SHARES="<set>=<share> ..." gives sets their own share of the draws instead
 # (SHARES="synth768a=0.4": the 768 px renders drawn 40 % of the time, whatever their size against the 512 px sets)
 # INPUT: the scene photos' side (default 512); the sets drawn at another size are resized to it (train-reader Scenes)
@@ -98,7 +100,7 @@ LR=${LR:-$(python3 -c "print(round(3e-4 * ($BATCH / 16) ** 0.5, 6))")}   # --lr-
 CAP=${CAP:-$M_CAP}                                  # of the GPU's recommended 240 GB (MEM above)
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=60"
 HB=/tmp/kb-reader-heartbeat-studio.log
-log() { echo "$(date '+%m-%d %H:%M') $*" | tee -a $HB; $SSH $PRO "echo '$(date '+%m-%d %H:%M') $*' >> $SSD/reader-heartbeat-studio.log" 2>/dev/null; }
+log() { echo "$(date '+%m-%d %H:%M') $*" | tee -a $HB; $SSH $H "echo '$(date '+%m-%d %H:%M') $*' >> $SSD/reader-heartbeat-studio.log" 2>/dev/null; }
 
 RUN=$R/keyboard-from-photo/training/runs/$NAME
 TRAINER="train-reade[r].py --name $NAME "           # any process of the run (caffeinate, sh, python)
@@ -137,17 +139,25 @@ if [ -n "${DRY:-}" ]; then echo "$ENV train-reader.py --name $NAME --resume $ARG
 [ -n "${NO_PUSH:-}" ] || git -C $REPO push -q $H:$R main || { log "ALERT: push to the Studio failed (its work tree changed?)"; exit 3; }
 $SSH $H "mkdir -p ~/$T/logs ~/$R/keyboard-from-photo/training/runs/$FROM; test -L ~/$R/$D || ln -s ../../../keyboard-training/data ~/$R/$D"
 
-# 2. the data, from the Pro (NO_SEND=1 skips it: nothing new to send, a resume within minutes) (only key sets whose 1024 px copy is whole: key labels written, no shrink running)
-[ -n "${NO_SEND:-}" ] || $SSH $PRO "set -e; S=$H; send() { for t in 1 2 3; do rsync -a --partial \"\$1\" \"\$S:\$2\" && return 0; sleep 60; done; return 1; }
-  send $SSD/runs-keyboard/$FROM/model.pt $R/keyboard-from-photo/training/runs/$FROM/
-  send $SSD/real-photos/finder-boxes.jsonl $T/data/real-finder/
-  cd $SSD/real-photos && python3 -c \"import json; print('\\n'.join(json.loads(l)['photo'] for l in open('finder-boxes.jsonl')))\" > /tmp/studio-real.txt
+# 2. the data (NO_SEND=1 skips it: nothing new to send, a resume within minutes): the labelled real photos from the Pro,
+#    then the start run, the scene sets and the key sets from the SSD beside the Studio (only key sets whose 1024 px copy
+#    is whole: key labels written, no shrink running)
+[ -n "${NO_SEND:-}" ] || $SSH $PRO "set -e; S=$H; L=\$HOME/$LABELS; send() { for t in 1 2 3; do rsync -a --partial \"\$1\" \"\$S:\$2\" && return 0; sleep 60; done; return 1; }
+  send \$L/finder-boxes.jsonl $T/data/real-finder/
+  cd \$L && python3 -c \"import json; print('\\n'.join(json.loads(l)['photo'] for l in open('finder-boxes.jsonl')))\" > /tmp/studio-real.txt
   rsync -a --files-from=/tmp/studio-real.txt . \$S:$T/data/real-finder/
-  send $SSD/real-photos/train/ $T/data/real-train
-  for s in $SCENES; do send $DATA/\$s $T/data/; done
+  send \$L/train/ $T/data/real-train
+  rsync -a \$L/ \$S:$SSD/real-photos/ || echo 'the real photos could not be backed up to the SSD'" \
+  || { log "ALERT: the Pro could not send the real photos"; exit 3; }
+# (the Pro's ~/seetangent/real-photos is the labelled photos' working copy since 2026-11-17; the line above keeps the
+# SSD's real-photos a backup of it, at every launch)
+[ -n "${NO_SEND:-}" ] || $SSH $H "set -e; test -d $DATA || { echo 'the SSD is not mounted on the Studio'; exit 1; }
+  rsync -a $SSD/runs-keyboard/$FROM/model.pt ~/$R/keyboard-from-photo/training/runs/$FROM/
+  for s in $SCENES; do rsync -a $DATA/\$s ~/$T/data/; done
+  for s in ${EXTRA:-} ${MASKS:-} ${REAL:-}; do [ -d $DATA/\$s ] && rsync -a $DATA/\$s ~/$T/data/; done; true
   cd $DATA; for f in $KEYSETS; do for s in \$f/keys-*; do [ -f \$s/scenes.jsonl ] || continue
-    if [ -f \$s/key-labels.jsonl ] && ! pgrep -f \"(shrink-set|key-labels).py.*\$s\" > /dev/null; then send $DATA/\$s $T/data/; fi; done; done" \
-  || { log "ALERT: the Pro could not send the data"; exit 3; }
+    if [ -f \$s/key-labels.jsonl ] && ! pgrep -f \"(shrink-set|key-labels).py.*\$s\" > /dev/null; then rsync -a $DATA/\$s ~/$T/data/; fi; done; done" \
+  || { log "ALERT: the Studio could not copy the data from its SSD"; exit 3; }
 KEYS=$($SSH $H "cd ~/$R && ls -d $D/keys-* | tr '\n' ' '")
 ARGS=${ARGS/--keys KEYS/--keys $KEYS}
 log "data on the Studio: $(echo $KEYS | wc -w | tr -d ' ') key sets, $($SSH $H "du -shL ~/$T/data | cut -f1")"
@@ -191,7 +201,7 @@ while true; do
     for t in 1 2 3 4 5 6; do sleep 150; $SSH $H true 2>/dev/null && break; done
     $SSH $H true 2>/dev/null || { log "ALERT: the Studio is unreachable; the last copy is in $SAFE"; exit 5; }
   fi
-  $SSH $PRO "mkdir -p $SAFE && rsync -a --partial-dir=.rsync-partial --timeout=300 --exclude '*.tmp' --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/" 2>/dev/null
+  $SSH $H "mkdir -p $SAFE && rsync -a --partial-dir=.rsync-partial --exclude '*.tmp' --exclude model-last.pt ~/$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/" 2>/dev/null
   now=$($SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4; ioreg -r -d 1 -c IOAccelerator | grep -o '\"Device Utilization %\"=[0-9]*' | head -1 | sed 's/.*=/GPU /;s/\$/ %/'; \
     pgrep -q -f 'darkbloom start|darkbloom-sandbox agent' && echo 'darkbloom up' || echo 'darkbloom DOWN'; \
     vm_stat | awk '/Pages free/ {f=\$3} /occupied by compressor/ {c=\$5} /Swapouts/ {s=\$2} END {printf \"free %.1f GB, compressed %.1f GB, swapouts %d\", f*16384/2^30, c*16384/2^30, s}'; \
@@ -219,7 +229,7 @@ while true; do
     fi
     mkdir -p $LOCAL
     rsync -a --exclude '*.tmp' --exclude checkpoint.pt --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $LOCAL/ && \
-      $SSH $PRO "rsync -a --exclude '*.tmp' $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/"
+      $SSH $H "mkdir -p $SAFE && rsync -a --exclude '*.tmp' ~/$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/"
     log "$NAME done; fetched to $LOCAL and $SAFE"
     PY=$REPO/mug-from-photo/training/.venv/bin/python
     cd $REPO

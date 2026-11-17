@@ -121,7 +121,8 @@ The RTX 5070 (12 GB) runs t2 with checkpointing at batch 16 + key batch 4 at abo
 
 `reader/reader-studio.sh [t2]` runs it there (the Studio's layout: `~/Desktop/develop/jag-ar-en-tekanna`, this
 repository pushed from the Air, and `~/Desktop/develop/keyboard-training`: uv, Python, the venv, data/ and logs/):
-pushes the code, lets the Pro send what is missing, starts the run under caffeinate, watches it every 10 minutes
+pushes the code, copies what is missing (the labelled real photos from the Pro, the rest from the SSD, which is on the
+Studio since 2026-11-17), starts the run under caffeinate, watches it every 10 minutes
 (a heartbeat and a copy on the SSD), resumes a run that ended with an error from its checkpoint (3 times at most),
 and at the end fetches and scores it. As much training as the rented plan: 70,000 steps of 32 + 16 photos.
 `MEM=large|medium|small|tiny` picks how much of the Studio a run takes against how fast it goes, the learning the same
@@ -129,6 +130,10 @@ and at the end fetches and scores it. As much training as the rented plan: 70,00
 t8's fastest setting (about 117 GB, 2.04 s a step), medium (the default since t9 ran out of memory at large) halves the activations at the same 2.0 s a step, small quarters them, tiny also
 recomputes them (1.45x slower). The sizes and their estimated caps are in the script's header.
 When the Air will be off, `reader/studio-copy-on-pro.sh NAME` on the Pro keeps the copy on the SSD current in its place.
+The SSD is the data's home; the Studio's data/ holds only what a run is working with. When a set leaves the recipe,
+`reader/studio-data.sh park [keep patterns]` on the Studio removes the local copies no running process names, each
+only after its SSD copy is checked file by file; the next launch brings back every set it names (KEYSETS, SCENES, EXTRA,
+MASKS, REAL).
 On the Studio `reader/studio-memory-guard.sh` runs beside the run (the runner starts it), so the run keeps going
 while the Air sleeps: Darkbloom's sandbox VMs squeezed t2 into compressed memory on the night of 2026-11-05 (3.06 to
 3.7 s/step until a restart). Under 10 GB available with over 40 GB compressed for 5 minutes, it stops the run at a
@@ -303,7 +308,7 @@ training/
 │   │                  keyboard boxes, written by Codex: the list sources/keyboard-photos-datasets-2026-11-02.csv
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
 │   ├── fetch-odd-shapes.py  photos of the popular boards that are not a rectangle (sources/odd-shape-boards-*.csv:
-│   │                  split, bowls, Alice, curved) from Shopify shops, Commons and Openverse, on the Pro's SSD
+│   │                  split, bowls, Alice, curved) from Shopify shops, Commons and Openverse, on the SSD
 │   │                  (odd-shape-photo-search/); judged in their own folder (KB_REAL=real-photos-odd for judge-kind.py
 │   │                  and check-real.py), so real/train is not rewritten
 │   ├── import-owner-photos.py  the owner's own photo collection (7,031 photos with community tags, no pages or
@@ -373,6 +378,8 @@ training/
 │   ├── studio-memory-guard.sh  on the Studio beside the run: stops it when memory is squeezed, starts it
 │   │                  again when there is room, restarts it when slow, resumes it after an error
 │   ├── studio-copy-on-pro.sh  on the Pro while the Air is off: copies the Studio run to the SSD every 10 min
+│   ├── studio-data.sh  on the Studio: parks the data sets no running process uses on the SSD (each checked by
+│   │                  checksum first; `list` says what it would do); a launch brings a run's sets back from the SSD
 │   │                  and once more at its end (no starting or stopping; the Air watcher scores it later)
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
@@ -385,9 +392,10 @@ training/
 │                      no layout from the library (own README)
 ├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/, end-to-end.json
 │                      (the whole chain's score with this run in it, eval/end-to-end). The Air's untracked weights
-│                      of older runs (all but t3) moved on 2026-11-10 to the SSD (on the MacBook Pro) at
+│                      of older runs (all but t3) moved on 2026-11-10 to the SSD (then on the Pro) at
 │                      /Volumes/SSD/jag-ar-en-tekanna-runs-archive/ under the same paths, checked by sha-256;
-│                      the Studio runs are also in /Volumes/SSD/seetangent/runs-keyboard/
+│                      the Studio runs are also in /Volumes/SSD/seetangent/runs-keyboard/. The SSD is on the Mac
+│                      Studio since 2026-11-17 (the MacBook Pro before)
 ├── sources/
 │   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
 │   │                  author, source, brand, kind, confidence; every licence used (ND too: the owner's call)
@@ -417,10 +425,10 @@ training/
 │   └── sketchfab-keyboards.json  that list looked up: each model's uid, page, author, licence, Objaverse 1.0 path,
 │                      file, size, sha256, faces, the Commons photo's licence, status (fetched, not in Objaverse,
 │                      skipped and why) and what the model is like (whole board? keys separate? legends? scale,
-│                      up axis). The GLBs are NOT in data/: they live on the MacBook Pro's SSD, in
+│                      up axis). The GLBs are NOT in data/: they live on the SSD (on the Studio), in
 │                      /Volumes/SSD/seetangent/models3d/sketchfab/ (fetched from Objaverse 1.0 on Hugging Face)
 └── data/              git-ignored: the downloaded files themselves, never committed. Their home is the SSD,
-                       /Volumes/SSD/seetangent (its README.md maps it): every set has a copy there, so nothing is
+                       /Volumes/SSD/seetangent (its README.md maps it; on the Mac Studio since 2026-11-17): every set has a copy there, so nothing is
                        downloaded or rendered twice; this folder links there or holds working copies
     ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
     ├── keys/          the same for the second pass (a link to the SSD): boards/ with per-key labels, glb/, photos/,
@@ -429,9 +437,10 @@ training/
     │                  with legend_layouts.py); set G (keys-g, seeds 600000+) carries the key finder's cap themes
     │                  and odd shapes (synth/finder_variety.py)
     ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
-    ├── real/          a link to /Volumes/SSD/seetangent/real-photos: photos/, teacher/, masks/, fetched.jsonl,
+    ├── real/          a link to the labelled real photos (on the Pro: ~/seetangent/real-photos, their working copy
+    │                  since 2026-11-17; a copy is on the SSD): photos/, teacher/, masks/, fetched.jsonl,
     │                  checks.jsonl, train/ (the good ones, letterboxed, with scenes.jsonl for --extra)
-    ├── reference/     a link to /Volumes/SSD/seetangent/reference: the catalogue's pictures (photos/<id>.jpg,
+    ├── reference/     a link to ~/seetangent/reference on the Pro: the catalogue's pictures (photos/<id>.jpg,
     │                  fetched.jsonl), reference only
     ├── scenery/       backgrounds/, tables/, rooms/ (see sources/)
     └── models3d/

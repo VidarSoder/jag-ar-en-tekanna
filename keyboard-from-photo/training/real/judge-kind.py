@@ -16,7 +16,7 @@ Writes training/data/real/kind.jsonl: id, keyboard (0-1), the most likely kind, 
 (so a decision can be weighed again without judging again).
 A rerun carries on where it stopped.
 
-    HF_HOME=/Volumes/SSD/seetangent/hf PYTHONPATH=<a folder with sentencepiece> \
+    HF_HOME=~/seetangent/hf PYTHONPATH=<a folder with sentencepiece> \
       mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/real/judge-kind.py
 """
 

@@ -77,7 +77,7 @@ class pseudo:
         return min(bin(h ^ g).count("1") for g in hashes) <= 6
 
 DESK = PART / "training" / "data" / "real-review"
-REMOTE = "vidarsoderquist@vidars-macbook-pro:/Volumes/SSD/seetangent"
+REMOTE = "vidarsoderquist@vidars-macbook-pro:seetangent"    # the labelled photos, on the Pro under its home (the SSD went to the Studio on 2026-11-17)
 WITNESS_FILES = {"real-photos/fetched.jsonl", "real-photos/kind.jsonl", "real-photos/checks.jsonl", "real-photos/step1-t1+r6.jsonl",
                  "real-photos/human-labels.jsonl", "real-photos/finder-boxes.jsonl",
                  "real-photos/pseudo-t1+r6+a1+k3/labels-settled.jsonl", "catalog-labels.jsonl"}
@@ -795,7 +795,7 @@ def stats(desk):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--desk", default=str(DESK))
-    ap.add_argument("--remote", default=REMOTE, help="where the SSD is (user@host:/Volumes/SSD/seetangent)")
+    ap.add_argument("--remote", default=REMOTE, help="where the labelled photos are (user@host:seetangent, or a local folder)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("pull")
     n = sub.add_parser("next")
@@ -852,7 +852,7 @@ def main():
     elif a.cmd == "mirror":
         if ":" in a.remote:                                 # the SSD on another Mac
             subprocess.run(["ssh", "-o", "BatchMode=yes", a.remote.split(":")[0], f"mkdir -p '{a.remote.split(':', 1)[1]}/real-photos/claude-review'"], check=True)
-        else:                                               # run where the SSD is (the MacBook Pro): --remote /Volumes/SSD/seetangent
+        else:                                               # run where the photos are (the MacBook Pro): --remote ~/seetangent
             Path(a.remote, "real-photos", "claude-review").mkdir(parents=True, exist_ok=True)
         rsync([str(root / "reviews.jsonl")], f"{a.remote}/real-photos/claude-review/")
         print("mirrored to", f"{a.remote}/real-photos/claude-review/reviews.jsonl")

@@ -1,7 +1,7 @@
 #!/bin/bash
-# Keeps a copy of a Studio training run on the MacBook Pro's SSD while the Air (which runs reader-studio.sh, the
-# watcher) is off: every 10 minutes it copies the run's folder from the Studio to /Volumes/SSD/seetangent/runs-keyboard/
-# <name>/ (as the watcher does) and writes a line to the same heartbeat log. It never starts, stops or resumes training:
+# Keeps a copy of a Studio training run on the SSD while the Air (which runs reader-studio.sh, the watcher) is off:
+# every 10 minutes it has the Studio copy the run's folder to /Volumes/SSD/seetangent/runs-keyboard/<name>/ (the SSD is
+# on the Studio since 2026-11-17; as the watcher does) and writes a line to the same heartbeat log there. It never starts, stops or resumes training:
 # the memory guard on the Studio does that. When the run is done (or stopped by hand) it copies once more, with the last
 # checkpoint, and ends; the gold scores are then the Air watcher's to run (reader-studio.sh <name> with NO_SEND=1).
 #
@@ -16,11 +16,12 @@ SAFE=$SSD/runs-keyboard/$NAME
 HB=$SSD/reader-heartbeat-studio.log
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=60"
 PIDS=/tmp/kb-studio-copy-$NAME.pid
-log() { echo "$(date '+%m-%d %H:%M') [pro] $*" >> $HB; }
+# the line goes on stdin (any quote in it is safe); kept here too, so a Studio that does not answer still leaves a trace
+log() { local l="$(date '+%m-%d %H:%M') [pro] $*"; echo "$l" >> /tmp/kb-studio-copy-$NAME.log
+  echo "$l" | ssh -o BatchMode=yes -o ConnectTimeout=20 $H "cat >> $HB" 2>/dev/null || true; }
 if [ -f $PIDS ] && kill -0 "$(cat $PIDS)" 2>/dev/null; then echo "already running ($(cat $PIDS))"; exit 0; fi
 echo $$ > $PIDS
-copy() { mkdir -p $SAFE && rsync -a --partial-dir=.rsync-partial --timeout=300 --exclude '*.tmp' "$@" \
-  $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/; }
+copy() { $SSH $H "mkdir -p $SAFE && rsync -a --partial-dir=.rsync-partial --exclude '*.tmp' $* ~/$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/"; }
 log "$NAME: copying to $SAFE every 10 min while the Air is away"
 while true; do
   if ! $SSH $H true 2>/dev/null; then log "$NAME: the Studio does not answer; trying again in 10 min"; sleep 600; continue; fi
@@ -30,7 +31,7 @@ while true; do
       bad=""
       for f in model.pt model-last.pt; do                # the weights checked byte for byte, not only by size and time
         a=$($SSH $H "shasum -a 256 $R/keyboard-from-photo/training/runs/$NAME/$f 2>/dev/null" | cut -d' ' -f1)
-        b=$(shasum -a 256 $SAFE/$f 2>/dev/null | cut -d' ' -f1)
+        b=$($SSH $H "shasum -a 256 $SAFE/$f 2>/dev/null" | cut -d' ' -f1)
         [ -n "$a" ] && [ "$a" = "$b" ] || bad="$bad $f"
       done
       if [ -z "$bad" ]; then
@@ -38,7 +39,7 @@ while true; do
         break
       fi
       log "$NAME: ended, but the copy of$bad differs from the Studio's: copying again"
-      rm -f $(for f in $bad; do echo $SAFE/$f; done)
+      $SSH $H "rm -f $(for f in $bad; do echo $SAFE/$f; done)"
     fi
   else
     copy --exclude model-last.pt

@@ -11,7 +11,7 @@
 #   4. every 10 minutes: a heartbeat (the step line, the GPU, Darkbloom up or not); a run that ends with an error is
 #      resumed from its checkpoint (train-keys.py --resume; 3 times at most); a log standing still for 30 minutes
 #      stops the watch for a look;
-#   5. when done: fetch the run to training/runs/ here and to the Pro's SSD (runs-keyboard/), then check it end to
+#   5. when done: fetch the run to training/runs/ here and to the SSD (runs-keyboard/, on the Studio since 2026-11-17), then check it end to
 #      end on every board (eval/end-to-end/check-run.sh keys NAME, FREE=1: on the 5070, or the Pro's CPU while it is
 #      away; E2E=0 skips it).
 #
@@ -84,7 +84,7 @@ while true; do
     fi
     mkdir -p $LOCAL
     rsync -a --exclude '*.tmp' --exclude checkpoint.pt --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $LOCAL/ && \
-      $SSH $PRO "mkdir -p $SAFE && rsync -a --exclude '*.tmp' --exclude checkpoint.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/"
+      $SSH $H "mkdir -p $SAFE && rsync -a --exclude '*.tmp' --exclude checkpoint.pt ~/$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/"
     log "$NAME done; fetched to $LOCAL and $SAFE: $(python3 -c "import json; print(json.dumps(json.load(open('$LOCAL/metrics.json')).get('best'))[:300])")"
     cd $REPO
     if [ "${E2E:-1}" != 0 ]; then

@@ -149,7 +149,7 @@ matches a true one when its centre lies within half the true cap top's short sid
 | `train-aligner.py` | its training, scored end to end on held-out boards (fitted key centres against the cap tops) |
 | `keynet.py` | the network: a timm backbone (RepViT-M0.9 by default, or the big teacher's ConvNeXt-Large DINOv3 taken from a reader run: `TAPPED`, `load_backbone`), one head per question |
 | `train-keys.py` | training, scored on held-out boards; runs go to `training/runs/<name>/` |
-| `keys-studio.sh` | a key reader run on the Mac Studio beside Darkbloom (pushed, launched under a GPU memory cap, watched, resumed, fetched to here and the Pro's SSD, then checked end to end on every board) |
+| `keys-studio.sh` | a key reader run on the Mac Studio beside Darkbloom (pushed, launched under a GPU memory cap, watched, resumed, fetched to here and the SSD (on the Studio), then checked end to end on every board) |
 | `train-on-gpu.sh` | either trainer on the RTX 5070; when the run ends well it is checked end to end on the reference boards (`eval/end-to-end/check-run.sh`, `E2E=0` skips it) |
 | `score-keys.py` | pass 2 end to end on a set's held-out photos, by how keys are found (true corners, misplaced ones, the fit on ideal marks, an aligner run) |
 | `finder.py` | the key finder: the network, its training targets (heat and corners), decoding, matching and scores |
