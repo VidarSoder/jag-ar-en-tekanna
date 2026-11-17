@@ -28,6 +28,13 @@ the history.
   keys-sp2-1 keys-sp2-2 keys-sp2-3 keys-sp3-0 keys-sp3-1 keys-sp3-2 keys-sp3-3 real-keys-settled" ARGS="--backbone
   repvit_m0_9 --init k5 --steps 30000 --batch 8 --per-photo 32 --lr 0.0005 --every 1000 --held 200 --workers 4 --amp
   --seed 0" keys-studio.sh k7` (under timelog). t15 waits too.
+- **The Studio's space** (the owner asked what could go, only what is truly not needed): RAM 209 of 256 GB free, no
+  swap; disk 460 of 926 GB free. Removed: `checkpoint.pt` of t11, t13 and t14 (6.6 GB; each finished at step 12,000,
+  exit 0; t-runs start from a parent's model.pt with --from-run, never from a finished run's checkpoint). Kept on
+  purpose: `model-last.pt` (soup.py reads it; the SSD copies leave it out), the render folders (synth768a/b's
+  boards/ are only there, the data parts hold photos and masks), every data set (all drawn by k7 or t15, or the owner's
+  photos). Not ours and left alone: DarkbloomSandbox (233 GB) and three chat models in `~/.cache/huggingface` (41 GB:
+  Gemma 4 26B, Qwen3.8 27B, gpt-oss-20b, from 2 Nov).
 
 **2026-11-17, 12:45 (keys-sp3 done; k7 on the Studio; t15 lined up).**
 - **keys-sp3** done (6,000 boards, 12,000 photos at 2048 px; sv-SE on 23 % of boards, nb/da 13 %, a media F row on
