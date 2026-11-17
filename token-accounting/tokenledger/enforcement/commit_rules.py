@@ -15,6 +15,7 @@ commit must:
 `verify_history` checks all of these over the whole git history.
 """
 
+import collections
 import subprocess
 
 from .. import layout
@@ -143,8 +144,17 @@ def verify_history(repo, rev="HEAD"):
     """Check C1-C5 for every commit reachable from rev. Returns (problems, commits checked under policy)."""
     graph = git(repo, "rev-list", "--reverse", "--topo-order", "--parents", rev).decode().splitlines()
     ledgers, enforced, problems, checked = {}, {}, [], 0
+    # A ledger is kept only until its last child is checked: the ledger is ~100 MB, and one copy per commit (860 on
+    # 2026-11-17) no longer fits in memory (the check was killed, exit 137, on a 16 GB Mac).
+    children = collections.Counter(p for row in graph for p in row.split()[1:])
+    checked_parents = []
     for row in graph:
+        for p in checked_parents:                 # the previous commit is done: free what no other child reads
+            children[p] -= 1
+            if not children[p]:
+                del ledgers[p]
         commit, *parents = row.split()
+        checked_parents = parents
         short = commit[:10]
         data = ledgers[commit] = find_ledger(repo, commit)
         lay = find_layout(repo, commit)

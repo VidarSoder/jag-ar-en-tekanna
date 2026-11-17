@@ -19,6 +19,21 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 16:15 (t14 end to end: better on average, does not ship).**
+- **t14+a1+k5+free, auto: 0.8980 vs t11's 0.8959** (`results/t14+a1+k5+free.json`): public 0.8633 -> 0.8706, study
+  0.9148 -> **0.9280**, private 0.9367 -> 0.9322, **nordic 0.9259 -> 0.9124 (-1.35 points)**. By the ship rule (no set
+  more than a point worse) **t14 does not ship; t11 stays.** The nordic drop is one board of six:
+  raspberry-pi-keyboard-norwegian 0.872 -> 0.771, its outline wrong (modelIoU 0.868 -> 0.530, the corner guard fails,
+  so the free placing takes 70 keys of 79); its language is right now (nb-NO, t11 read da-DK). The four Swedish
+  boards: -0.018, -0.001, +0.014, +0.018.
+- t14's outlines: much better on odd boards (corne-split-oled-wood 0.00 -> 0.48, ibook-g3 0.31 -> 0.80,
+  atreus-and-anne-pro-2 0.41 -> 0.92, a private one 0.11 -> 0.65), worse on Apple/laptop-style ones (macbook-pro-thai
+  0.94 -> 0.64, apple-ii-1977-chm 0.98 -> 0.75, macbook-12-gold 0.98 -> 0.84, the Pi above, a private one); corner
+  guard fails 10 -> 14 of 117. A lever: where t14's corner guard fails, take t11's (or the mask's) outline.
+- t15 (FROM=t11 at 512 with the Swedish lean) stands as the next t-run.
+- **verify-history fixed**: it kept every commit's ledger (now ~100 MB) in memory and was killed (exit 137) on the
+  16 GB Pro; it now frees each one once its last child is checked (commit_rules.py; same checks).
+
 **2026-11-17, 14:45: the Studio stays paused.** k7 was resumed at 14:35 on "keep this rolling" and stopped again at
 14:44 on the owner's "no wait, dont" (watcher, then trainer; it had reached step 8,100, so its checkpoint is still
 step 8,000's and `logs/k7.done.paused` is in place). Resume only when the owner says so, as below. The Pro is back: keys-sp3 is on its SSD
