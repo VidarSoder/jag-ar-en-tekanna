@@ -19,6 +19,24 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 20:15 (k7 ties k5 and joins the chain; t16 queued; where the legends go wrong).**
+- **k7 end to end (t11+a1+k7+free, auto): 0.8960 vs k5's 0.8959**: public +0.04, private -0.02, **nordic +0.27**,
+  study -0.03 points; legends 0.8276 -> 0.8280. It passes the ship rule by a hair and wins on the Nordic boards, so
+  **k7 is the chain's key reader** (check-run.sh's default KEYS). keys-sp3's renders no longer move legends: the next
+  legend gains are not in another k-run.
+- **Why legends are wrong** (keyRows of t11+a1+k7, main legends, 1,738 wrong of 9,100): the layout's legend wrong
+  and the reader unsure (855: ISO-style caps that show only ⇧ ↵ ⟵ where the layout prints "⇧ Shift", "Enter ↵";
+  Apple's "command"/"option" against ⌘ ⌥; the numpad's . against ,); the reader sure and wrong (252: the F row's media
+  icons ☀ ⧉ 🔊, read as F2); keys missed (301); the reader overwriting a right layout legend (150: O/0, I and /,
+  the numpad's second prints End and PgUp read as the main legend). They cluster on Apple and German boards. Next:
+  split these by placing and by the reader's vocabulary, replay rule changes offline on keyRows (the reader's right
+  overwrites, moved and personalised caps, must not drop), tune on half the boards and check on the other half.
+- **t16 queued** (session scratchpad `t16-after-t15.sh`): when t15 ends with 0 and its scoring on the Studio is over,
+  `reader-studio.sh t16` with t15's settings (`t15.env`); the one change is the odd-shape key sets keys-o1..o10, now in
+  the Studio's data. t15's end to end (its driver, about 02:30 on the Pro) now runs with k7.
+- **The site runs step 1 only** (r3 in `app/models/reader`; no aligner or key reader in `app/src/reading`): distilling
+  for the browser means pass 2 and the free placing too, not only the reader.
+
 **2026-11-17, 19:30 (the SSD moved to the Mac Studio).**
 - The owner moved the SSD from the MacBook Pro to the Studio: `/Volumes/SSD/seetangent` is now the Studio's. The
   Pro keeps local working copies under `~/seetangent` (real-photos, reference, real, review, judge, hf, fetch,

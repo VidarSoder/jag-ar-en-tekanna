@@ -154,7 +154,7 @@ $SSH $H "mkdir -p ~/$T/logs ~/$R/keyboard-from-photo/training/runs/$FROM; test -
 [ -n "${NO_SEND:-}" ] || $SSH $H "set -e; test -d $DATA || { echo 'the SSD is not mounted on the Studio'; exit 1; }
   rsync -a $SSD/runs-keyboard/$FROM/model.pt ~/$R/keyboard-from-photo/training/runs/$FROM/
   for s in $SCENES; do rsync -a $DATA/\$s ~/$T/data/; done
-  for s in ${EXTRA:-} ${MASKS:-} ${REAL:-}; do [ -d $DATA/\$s ] && rsync -a $DATA/\$s ~/$T/data/; done; true
+  cd $DATA; for s in ${EXTRA:-} ${MASKS:-} ${REAL:-}; do [ -d \$s ] && rsync -aR \$s ~/$T/data/; done; true   # -R: synth512h/synth512h-0 lands at data/synth512h/synth512h-0
   cd $DATA; for f in $KEYSETS; do for s in \$f/keys-*; do [ -f \$s/scenes.jsonl ] || continue
     if [ -f \$s/key-labels.jsonl ] && ! pgrep -f \"(shrink-set|key-labels).py.*\$s\" > /dev/null; then rsync -a $DATA/\$s ~/$T/data/; fi; done; done" \
   || { log "ALERT: the Studio could not copy the data from its SSD"; exit 3; }

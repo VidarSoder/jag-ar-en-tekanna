@@ -7,7 +7,7 @@
 # (about an hour for all 117, the private gold synced there as to the 5070; the owner, 2026-11-15: the Pro or the Studio
 # for anything model-sized, never the Air), while the 5070 is away; merged into results/<label>.json and copied to
 # training/runs/<run>/end-to-end.json. Private photos and sheets are never committed (only the numbers are).
-# The run takes its place in the live chain: a reader run is read with a1 and k5, an aligner run with t11 and k5, a
+# The run takes its place in the live chain: a reader run is read with a1 and k7, an aligner run with t11 and k7, a
 # key reader run with t11 and a1 (READER, ALIGNER, KEYS override the companions). FREE=1 also scores the free key
 # array from the reader's key head (placings free and auto; label +free). The train-on-gpu.sh scripts call it
 # when a run ends (E2E=0 skips it).
@@ -27,7 +27,7 @@ cd "$(dirname "$0")/../../.."
 MAIN=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)        # the main checkout, which holds the venv in a worktree too
 PY=${PY:-$MAIN/mug-from-photo/training/.venv/bin/python}
 kind=$1; run=$2
-READER=${READER:-t11}; ALIGNER=${ALIGNER:-a1}; KEYS=${KEYS:-k5}   # the live chain's companions (2026-11-16)
+READER=${READER:-t11}; ALIGNER=${ALIGNER:-a1}; KEYS=${KEYS:-k7}   # the live chain's companions (k7 since 2026-11-17: 0.8960 vs k5 0.8959, nordic +0.27)
 case $kind in
   reader) READER=$run ;; aligner) ALIGNER=$run ;; keys) KEYS=$run ;;
   *) echo "usage: check-run.sh reader|aligner|keys <run>"; exit 2 ;;

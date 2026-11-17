@@ -37,7 +37,9 @@ for n in *; do
     say "$n: no copy on the SSD; copying ($((size / 1048576)) GB)"
     nice -n 19 taskpolicy -b rsync -a "$n/" "$copy/" || { say "$n: ALERT copy failed; stays"; continue; }
   fi
-  diff=$(nice -n 19 taskpolicy -b rsync -anci "$n/" "$copy/" | grep -v '^\.d' | head -5)
+  out=$(nice -n 19 taskpolicy -b rsync -anci "$n/" "$copy/"); rc=$?     # an rsync that fails prints nothing too
+  if [ $rc -ne 0 ]; then say "$n: stays: the check against $copy failed (rsync exit $rc)"; kept=$((kept + 1)); continue; fi
+  diff=$(echo "$out" | grep -v '^\.d' | grep . | head -5)
   if [ -n "$diff" ]; then say "$n: stays: the SSD copy ($copy) differs or misses files, e.g. $(echo "$diff" | head -1)"; kept=$((kept + 1)); continue; fi
   rm -rf "$n" && say "$n: parked ($((size / 1048576)) GB; on the SSD at ${copy#$S/})" && parked=$((parked + 1))
 done
