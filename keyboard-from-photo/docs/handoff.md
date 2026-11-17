@@ -19,6 +19,16 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 13:20 (the Studio paused at the owner's wish).**
+- **k7 is paused at step 8,000** (the owner asked to pause the Studio for now): its watcher on the Air was stopped first
+  (it would have resumed it), then the trainer was ended just after its step-8,000 checkpoint (13:16; held main 0.726).
+  `logs/k7.done` was renamed `k7.done.paused`, so keys-studio.sh sees the run as idle and resumes it with --resume.
+  Nothing else runs on the Studio (Darkbloom up, untouched). **Resume only when the owner says so**, with the same
+  SETS and ARGS as below: `SETS="keys-c keys-d keys-f keys-sp1-0 keys-sp1-1 keys-sp1-2 keys-sp1-3 keys-sp2-0
+  keys-sp2-1 keys-sp2-2 keys-sp2-3 keys-sp3-0 keys-sp3-1 keys-sp3-2 keys-sp3-3 real-keys-settled" ARGS="--backbone
+  repvit_m0_9 --init k5 --steps 30000 --batch 8 --per-photo 32 --lr 0.0005 --every 1000 --held 200 --workers 4 --amp
+  --seed 0" keys-studio.sh k7` (under timelog). t15 waits too.
+
 **2026-11-17, 12:45 (keys-sp3 done; k7 on the Studio; t15 lined up).**
 - **keys-sp3** done (6,000 boards, 12,000 photos at 2048 px; sv-SE on 23 % of boards, nb/da 13 %, a media F row on
   487). Split by seed into the Studio's `data/keys-sp3-0` ... `-3` (1,500 boards each, hard links to
