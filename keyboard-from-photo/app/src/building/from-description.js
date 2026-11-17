@@ -73,11 +73,14 @@ export function expand(kb, { layouts, legends, products }) {
     origin = `${ref} (assumed from the form)`;
   }
   const lang = language(kb, legends);
-  const table = legends.byLanguage[lang], names = legends.names;
+  const table = legends.byLanguage[lang], names = { ...legends.names, ...(legends.namesByLanguage?.[lang] || {}) };   // a language's own names (DIN's Strg, Entf; the numpad's "." in English)
   const base = [];
   for (const key of copy(layouts[ref])) {
-    // the language's legend at its position; else the layout's own (Apple's modifiers), else the shared name
-    const legend = table[key.iso ?? ""] || key.legend || (has(names, key.id) ? { main: names[key.id] } : null);
+    // the language's legend at its position; else the layout's own (Apple's modifiers), else the shared name. A layout
+    // legend with small prints (extra: Apple's F-row icons over the F number, make-layouts.py APPLE_F_ICONS) is what
+    // that product's caps print in every language, so it comes first.
+    const own = key.legend && key.legend.extra ? key.legend : null;
+    const legend = own || table[key.iso ?? ""] || key.legend || (has(names, key.id) ? { main: names[key.id] } : null);
     if (legend && (legend.main || Object.keys(legend).length > 1)) key.legend = { ...legend };
     base.push(key);
   }

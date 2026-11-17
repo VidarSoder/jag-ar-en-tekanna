@@ -214,6 +214,21 @@ MAC_NAMES = {True: {"bksp": "⌫", "tab": "⇥", "caps": "⇪", "enter": "↩", 
              False: {"bksp": "delete", "tab": "tab", "caps": "caps lock", "enter": "return", "lshift": "shift", "rshift": "shift"}}
 
 
+# The icons Apple prints on its F keys, the F number small beside them (the cap's main legend is the icon, as gold
+# labels it; products.json's MEDIA_ROWS does the same for Keychron). F1, F2 and F7-F12 have printed the same since the
+# 2007 aluminium boards (brightness down and up, back, play/pause, forward, mute, volume down and up); F3-F6 changed
+# from one generation to the next (Expose, Dashboard, Launchpad, Spotlight, dictation, keyboard light), so they keep
+# their F number until a photo tells which.
+APPLE_F_ICONS = {1: "☼", 2: "☀", 7: "⏪", 8: "⏯", 9: "⏩", 10: "🔇", 11: "🔉", 12: "🔊"}
+
+
+def apple_f(n):
+    key = k(f"K{n:02d}", 0.5 + n, 0, role="function")
+    if n in APPLE_F_ICONS:
+        key["legend"] = {"main": APPLE_F_ICONS[n], "extra": [f"F{n}"]}
+    return key
+
+
 def apple(iso, laptop):
     """Apple's chiclet boards since 2021, the Magic Keyboard with Touch ID and the MacBook Air and Pro: a 14.5 u
     main block under a full-height function row (a 1.5 u esc, F1-F12, Touch ID), delete and tab 1.5 u, caps
@@ -222,7 +237,7 @@ def apple(iso, laptop):
     magic-keyboard-touch-id-swiss (pitch 126.5 px; every row 14.5 u). The MacBooks' arrows are all half height
     (an inverted T); the Magic Keyboard's left and right arrows are full height."""
     names = MAC_NAMES[iso]
-    keys = [mac("esc", 0, 0, 1.5, 1, "esc")] + [k(f"K{n:02d}", 0.5 + n, 0, role="function") for n in range(1, 13)]
+    keys = [mac("esc", 0, 0, 1.5, 1, "esc")] + [apple_f(n) for n in range(1, 13)]
     keys += [mac("touchid", 13.5, 0, 1, 1, "")]
     keys += [k("E00", 0, 1)] + [k(f"E{n:02d}", n, 1) for n in range(1, 13)] + [mac("bksp", 13, 1, 1.5, 1, names["bksp"])]
     keys += [mac("tab", 0, 2, 1.5, 1, names["tab"])] + [k(f"D{n:02d}", 1.5 + n - 1, 2) for n in range(1, 13)]
@@ -398,6 +413,16 @@ NAMES = {"esc": "Esc", "bksp": "⟵", "tab": "Tab ↹", "caps": "Caps Lock", "en
          "pgdn": "PgDn", "up": "↑", "left": "←", "down": "↓", "right": "→", "numlk": "Num", "kpslash": "/", "kpstar": "*", "kpminus": "-",
          "kpplus": "+", "kpenter": "Enter", "kpdot": ",", "kp0": "0", "kp1": "1", "kp2": "2", "kp3": "3", "kp4": "4", "kp5": "5",
          "kp6": "6", "kp7": "7", "kp8": "8", "kp9": "9", "lower": "Lower", "raise": "Raise", "space2": ""}
+# What a language's boards print on the named keys where it differs from NAMES (2026-11-17): German (DIN 2137) boards
+# print the signs alone on Shift, Enter, Tab and Caps Lock and German words on the rest (the public cherry-g80-german
+# reference shows the same); the numpad's decimal key prints "." on US, UK and Japanese boards and "," on the Nordic
+# and German ones (NAMES). Nordic boards vary by maker, so they keep NAMES.
+NAMES_BY_LANGUAGE = {
+    "de-DE": {"lshift": "⇧", "rshift": "⇧", "enter": "↵", "tab": "⇥", "caps": "⇪", "lctrl": "Strg", "rctrl": "Strg",
+              "prtsc": "Druck", "scrlk": "Rollen", "ins": "Einfg", "home": "Pos 1", "pgup": "Bild ↑", "del": "Entf",
+              "end": "Ende", "pgdn": "Bild ↓"},
+    "en-US": {"kpdot": "."}, "en-GB": {"kpdot": "."}, "ja-JP": {"kpdot": "."},
+}
 FUNCTION = {f"K{n:02d}": {"main": f"F{n}"} for n in range(1, 13)}
 LEGENDS = {
     "en-US": {**letters(), **US, **FUNCTION}, "en-GB": {**letters(), **GB, **FUNCTION},
@@ -414,7 +439,8 @@ def main():
                                                    "community": COMMUNITY, "layouts": LAYOUTS},
                                                   indent=1, ensure_ascii=False) + "\n")
     (HERE / "legends.json").write_text(json.dumps({"about": "Legends per language at ISO positions, and the names on the other keys (make-layouts.py).",
-                                                   "byLanguage": LEGENDS, "aliases": ALIASES, "names": NAMES}, indent=1, ensure_ascii=False) + "\n")
+                                                   "byLanguage": LEGENDS, "aliases": ALIASES, "names": NAMES,
+                                                   "namesByLanguage": NAMES_BY_LANGUAGE}, indent=1, ensure_ascii=False) + "\n")
     for name, keys in LAYOUTS.items():
         print(name, len(keys))
 

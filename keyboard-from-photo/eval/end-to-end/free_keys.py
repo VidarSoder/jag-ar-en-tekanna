@@ -39,6 +39,7 @@ from scipy.optimize import linear_sum_assignment
 
 from aligner import GAP_U, PITCH_MM  # noqa: E402
 from finder import ROLES, decode, image_order, letterbox, short_side  # noqa: E402
+import legend_rules  # noqa: E402
 
 THRESHOLD = 0.5                     # a key head peak this sure is a key (score-finder.py's default)
 SIZES_U = (1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 6, 6.25, 7)   # widths keys are made in
@@ -480,7 +481,8 @@ def legend_for(legend, words, stands, tally):
         valid = bool(value) and value not in ("?", "<custom>")
         if valid and value == have:
             continue
-        if valid and (p >= SURE or (not stands and p >= LOOSE)):
+        sure = legend_rules.take_main(value, p, have) if which == "main" else p >= SURE   # look-alikes, numpad, same key
+        if valid and (sure or (not stands and p >= LOOSE and (which != "main" or not legend_rules.keep_layout(value, have)))):
             out[which] = value
             tally["read"] += 1
             if which == "main":

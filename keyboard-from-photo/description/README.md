@@ -18,7 +18,9 @@ description/
 │                            default chain and builds; every number with basis and source, unknowns null
 ├── mechanisms.schema.json   the shape of mechanisms.json
 ├── layouts/                 the layout library a description can name instead of listing keys (layout.ref):
-│   ├── make-layouts.py      writes the two files below
+│   ├── make-layouts.py      writes the two files below; NAMES_BY_LANGUAGE holds a language's own key names (German
+│   │                        DIN: ⇧ ↵ alone, Strg, Entf, Pos 1; the numpad's "." in English), APPLE_F_ICONS the icons
+│   │                        Apple's F1, F2 and F7-F12 print over the F number
 │   ├── layouts.json         51 key arrays: the standard ones (QMK community layout names: fullsize, tkl, 75, 65, 60,
 │   │                        hhkb, ortho 4x12; ANSI and ISO; full size and TKL also without Windows keys, the classic
 │   │                        101/102-key boards) and Apple's (catalog:apple-magic-keyboard-ansi/-iso,

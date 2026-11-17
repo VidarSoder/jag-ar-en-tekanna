@@ -1585,5 +1585,33 @@
   "lower": "Lower",
   "raise": "Raise",
   "space2": ""
+ },
+ "namesByLanguage": {
+  "de-DE": {
+   "lshift": "⇧",
+   "rshift": "⇧",
+   "enter": "↵",
+   "tab": "⇥",
+   "caps": "⇪",
+   "lctrl": "Strg",
+   "rctrl": "Strg",
+   "prtsc": "Druck",
+   "scrlk": "Rollen",
+   "ins": "Einfg",
+   "home": "Pos 1",
+   "pgup": "Bild ↑",
+   "del": "Entf",
+   "end": "Ende",
+   "pgdn": "Bild ↓"
+  },
+  "en-US": {
+   "kpdot": "."
+  },
+  "en-GB": {
+   "kpdot": "."
+  },
+  "ja-JP": {
+   "kpdot": "."
+  }
  }
 }

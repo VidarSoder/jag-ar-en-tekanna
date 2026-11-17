@@ -54,6 +54,7 @@ read_photo = _module("read_photo", PART / "training" / "reader" / "read-photo.py
 
 SEEN_PARTS = ["case", "deck", "decal", "key:", "switch:", "stab:"]   # what a photo can show of a built board
 PAD = (LONG_SIDE, 768)                                         # the aligner's canvas (train-aligner.py)
+import legend_rules                                              # when a main legend read replaces the layout's (2026-11-17)
 SURE = 0.9                                                     # a key reader's legend this sure goes into the description
                                                                # (0.7 on 2026-11-14: e2e +0.0007, a board 0.03 worse; 0.5: 13 worse)
 MATCH = 0.3                                                    # a key and a mark agree within this share of the pitch
@@ -757,7 +758,8 @@ def patched(full, keys, label):
             value, p = got[which]
             if value and value == (legend.get(which) or ""):
                 confirmed = True
-            elif p >= SURE and value and value not in ("?", "<custom>"):
+            elif (legend_rules.take_main(value, p, legend.get(which) or "") if which == "main"
+                  else p >= SURE and value and value not in ("?", "<custom>")):
                 legend[which] = value
                 changed = True
         if changed:
