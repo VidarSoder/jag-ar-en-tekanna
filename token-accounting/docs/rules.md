@@ -57,9 +57,14 @@ actually had.
 - git calls the ledger merge driver only when both sides changed the ledger since
   their merge base. When only the other side did, git takes its ledger as it is,
   in its own order, which breaks C4. `tokenledger merge-check` (in `pre-commit`
-  and `pre-merge-commit`) rebuilds such a ledger onto HEAD's chain. git 2.39
-  commits a merge's tree from before `pre-merge-commit` ran, so that hook stops the
-  merge after a rebuild, and `git commit --no-edit` finishes it.
+  and `pre-merge-commit`) rebuilds such a ledger onto HEAD's chain.
+- git (2.37, 2.39) commits a merge's tree from before `pre-merge-commit` ran, while
+  `commit-msg` reads the index after it. So whenever that hook's checks change the
+  staged ledger (a merge-check rebuild, or new usage `sync` records), it stops the
+  merge, and `git commit --no-edit` finishes it with the ledger as staged.
+  Otherwise the merge commit would leave those lines out while its trailers count
+  them (C5), as `f0d047cfa9` (2026-11-16) did: its trailers count 4 requests
+  that its ledger lacks; its child `ac06dbc895` carries them.
 - One merge from before the check existed is let through C4's append-only test by
   name (`C4_EXCEPTIONS` in `enforcement/commit_rules.py`): `8029fa4e58`, the
   2026-11-16 merge of the Air into the Pro. Its ledger is exactly its second

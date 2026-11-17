@@ -1,3 +1,4 @@
+import json
 import os
 import shutil
 import subprocess
@@ -7,6 +8,7 @@ import unittest
 from tokenledger.cli import REPO_ROOT
 from tokenledger.enforcement import agent_guard
 from tokenledger.enforcement.commit_rules import verify_history
+from tokenledger.sources import claude_code
 
 SETUP = ["token-accounting/bin", "token-accounting/tokenledger", "token-accounting/policy.json",
          "token-accounting/README.md", ".githooks", ".claude/settings.json", ".gitattributes"]
@@ -130,6 +132,36 @@ class HistoryTests(unittest.TestCase):
         merged = self.git("show", "HEAD:token-accounting/records/token-ledger.jsonl").stdout
         self.assertTrue(merged.startswith(main_ledger))
         self.assertIn('"key":"f1"', merged)
+        self.assertEqual(self.problems(), [])
+
+    def test_merge_whose_hooks_record_new_usage_stops_so_the_commit_carries_it(self):
+        # git merge commits the tree it built before pre-merge-commit ran, but commit-msg reads the index after it:
+        # usage the hook's sync stages would miss the merge commit while its trailers count it (C5; f0d047cf).
+        self.git("checkout", "-qb", "feature")
+        self.record("f1", 4)
+        self.add_file("f.txt")
+        self.git("commit", "-qm", "f1")
+        self.git("checkout", "-q", "main")
+        self.record("m1", 3)
+        self.add_file("m.txt")
+        self.git("commit", "-qm", "m1")
+        home = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, home)
+        # the hooks run in the work tree as git resolves it (/private/var/..., not /var/...)
+        transcripts = os.path.join(home, ".claude", "projects", claude_code.encode_project_path(os.path.realpath(self.repo)))
+        os.makedirs(transcripts)
+        with open(os.path.join(transcripts, "s.jsonl"), "w") as f:
+            f.write(json.dumps({"type": "assistant", "timestamp": "2026-11-16T18:49:06Z", "sessionId": "s",
+                                "requestId": "req_late", "message": {"id": "msg_late", "model": "claude-opus-5-5",
+                                "usage": {"input_tokens": 1, "output_tokens": 2}}}) + "\n")
+        env = {**ENV, "HOME": home}
+        git = lambda *a: subprocess.run(["git", "-C", self.repo, *a], env=env, check=True, capture_output=True, text=True)
+        with self.assertRaises(subprocess.CalledProcessError) as err:
+            git("merge", "-q", "--no-edit", "feature")
+        self.assertIn("git commit --no-edit", err.exception.stderr)
+        git("commit", "-q", "--no-edit")
+        merged = self.git("show", "HEAD:token-accounting/records/token-ledger.jsonl").stdout
+        self.assertIn('"key":"anthropic:msg_late"', merged)
         self.assertEqual(self.problems(), [])
 
     def test_commits_before_policy_are_not_held_to_it(self):

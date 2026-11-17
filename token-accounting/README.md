@@ -45,7 +45,7 @@ Wiring outside this folder, kept at the locations the tools require:
 |---|---|
 | `.claude/settings.json` | Claude Code hooks: record usage after every turn and subagent, run the agent guard, check setup at session start |
 | `.githooks/pre-commit` | rebuild a merge's ledger that took the other side's order (`merge-check`), sync and verify the ledger, stage it |
-| `.githooks/pre-merge-commit` | the same for merges git commits by itself; stops such a merge after a rebuild, so `git commit --no-edit` finishes it |
+| `.githooks/pre-merge-commit` | the same for merges git commits by itself; stops such a merge whenever its checks change the staged ledger, so `git commit --no-edit` finishes it |
 | `.githooks/commit-msg` | add the `Token-*` trailers |
 | `.gitattributes` | merge driver for the ledger |
 | `.github/workflows/checks.yml` | CI: `verify`, `verify-history`, tests |

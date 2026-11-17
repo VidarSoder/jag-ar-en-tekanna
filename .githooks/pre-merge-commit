@@ -1,7 +1,18 @@
 #!/bin/sh
 # A merge git commits by itself runs this hook instead of pre-commit; hold it to the same checks.
-# If the merge took the other side's ledger as it was (C4), the ledger is rebuilt and staged and the
-# merge stops: `git commit --no-edit` then finishes it through pre-commit.
+# git merge commits the tree it built before this hook ran, while commit-msg reads the index after it
+# (git 2.37, 2.39). So whatever the checks stage here would miss the merge commit while its trailers
+# count it (C5; f0d047cf, 2026-11-16: pre-commit's sync staged 4 new requests). When the staged ledger
+# changes here, the merge stops instead: `git commit --no-edit` then finishes it through pre-commit,
+# with the ledger as staged. That covers a merge that took the other side's ledger as it was (C4;
+# merge-check rebuilds it) and new usage the sync records.
 set -e
+LEDGER=token-accounting/records/token-ledger.jsonl
+before=$(git rev-parse -q --verify ":$LEDGER" || true)
 python3 token-accounting/bin/tokenledger merge-check --stop
-exec .githooks/pre-commit "$@"
+.githooks/pre-commit "$@"
+if [ "$(git rev-parse -q --verify ":$LEDGER" || true)" != "$before" ]; then
+  echo "tokenledger: the checks staged new ledger lines, which git merge would leave out of the merge commit." >&2
+  echo "Finish the merge with: git commit --no-edit" >&2
+  exit 1
+fi
