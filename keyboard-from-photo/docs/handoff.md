@@ -19,6 +19,12 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 14:40: k7 resumed** at the owner's word ("keep this rolling") from its step-8,000 checkpoint, with its
+watcher (keys-studio.sh, same SETS and ARGS); ends about 17:15, then t15. The Pro is back: keys-sp3 is on its SSD
+(`training-data/keys-sp3`, complete), the Air's commits are on refs/air/main, t14's e2e runs there. Its verify-history
+was killed (137) beside the e2e and reruns when that ends. The Studio's disk: Darkbloom (sandbox 233 GB plus its
+models in `~/.cache/huggingface`, 58 GB, a new Gemma 4 26B revision downloading since 13:31) is most of it, not ours.
+
 **2026-11-17, 13:20 (the Studio paused at the owner's wish).**
 - **k7 is paused at step 8,000** (the owner asked to pause the Studio for now): its watcher on the Air was stopped first
   (it would have resumed it), then the trainer was ended just after its step-8,000 checkpoint (13:16; held main 0.726).
