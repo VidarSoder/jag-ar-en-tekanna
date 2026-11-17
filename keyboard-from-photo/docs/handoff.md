@@ -19,6 +19,18 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 22:15 (the legend rules ship: 0.8980; the Studio checks too).**
+- **Legend rules** (`eval/end-to-end/legend_rules.py`: the same key in the cap's own style goes in from p 0.2,
+  look-alikes O/0 I/1 B/8 keep the layout's legend unless p 0.995, the numpad's second prints never replace its digit),
+  end to end t11+a1+k7+free+legends: **0.8960 -> 0.8980**, every group up (public +0.20, private +0.19, nordic +0.23,
+  study +0.20), legends 0.8280 -> 0.8362; two boards down (one private -0.81, apple-wireless-keyboard-swedish -0.26).
+  Shipped (they are the chain's code since 720bf5c3).
+- The same commit's Apple F-row icons and German/English key names are scored apart (TAG=legends2) on the Studio:
+  ship or revert them on that result.
+- **`check-run.sh E2E_HOST=studio`**: every board on the Mac Studio's CPU at nice 10 (Spotlight no longer indexes its
+  SSD, so the CPU is free; t15 trains on the GPU and needs little CPU); node and scikit-image copied from the Pro to
+  `~/seetangent-studio`, its e2e tree seeded from the Pro's. Two checks can now run at once (the Pro and the Studio).
+
 **2026-11-17, 20:15 (k7 ties k5 and joins the chain; t16 queued; where the legends go wrong).**
 - **k7 end to end (t11+a1+k7+free, auto): 0.8960 vs k5's 0.8959**: public +0.04, private -0.02, **nordic +0.27**,
   study -0.03 points; legends 0.8276 -> 0.8280. It passes the ship rule by a hair and wins on the Nordic boards, so

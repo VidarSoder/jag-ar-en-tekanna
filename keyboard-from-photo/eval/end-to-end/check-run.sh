@@ -5,7 +5,11 @@
 # thigns to his box"), or with E2E_HOST=pro the public ones on the MacBook Pro (~/seetangent/e2e, on the CPU) and the
 # private ones here with PRIVATE=1 (the Air runs out of memory), or with E2E_HOST=pro-all every board on the Pro's CPU
 # (about an hour for all 117, the private gold synced there as to the 5070; the owner, 2026-11-15: the Pro or the Studio
-# for anything model-sized, never the Air), while the 5070 is away; merged into results/<label>.json and copied to
+# for anything model-sized, never the Air), while the 5070 is away, or with E2E_HOST=studio every board on the Mac
+# Studio's CPU (since 2026-11-17, when Spotlight stopped indexing its SSD and left the CPU free; the networks stay off
+# its GPU, which trains; nice 10, so Darkbloom comes first; node and scikit-image copied from the Pro to
+# ~/seetangent-studio; its e2e tree seeded from the Pro's, since this script sends the code, the runs and the private
+# gold but not the public gold, eval/references or the training sources a new host also needs); merged into results/<label>.json and copied to
 # training/runs/<run>/end-to-end.json. Private photos and sheets are never committed (only the numbers are).
 # The run takes its place in the live chain: a reader run is read with a1 and k7, an aligner run with t11 and k7, a
 # key reader run with t11 and a1 (READER, ALIGNER, KEYS override the companions). FREE=1 also scores the free key
@@ -20,7 +24,9 @@ case ${E2E_HOST:-gpu} in      # where the public boards are scored: its ssh name
        RENV='PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH PYTHONPATH=$HOME/seetangent/pylib OMP_NUM_THREADS=4' ;;
   pro-all) HOST=vidarsoderquist@vidars-macbook-pro; BASE=seetangent/e2e; RPY='~/seemugg/venv/bin/python'; SET=all
        RENV='PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH PYTHONPATH=$HOME/seetangent/pylib OMP_NUM_THREADS=6' ;;
-  *) echo "E2E_HOST is gpu, pro or pro-all"; exit 2 ;;
+  studio) HOST=vidar@vidars-mac-studio; BASE=seetangent-studio/e2e; RPY='~/Desktop/develop/keyboard-training/venv/bin/python'; SET=all
+       RENV='PATH=$HOME/seetangent-studio/tools/node/bin:$PATH PYTHONPATH=$HOME/seetangent-studio/pylib OMP_NUM_THREADS=8' ;;
+  *) echo "E2E_HOST is gpu, pro, pro-all or studio"; exit 2 ;;
 esac
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 cd "$(dirname "$0")/../../.."
