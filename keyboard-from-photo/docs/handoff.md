@@ -19,7 +19,17 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
-**2026-11-17, 16:15 (t14 end to end: better on average, does not ship).**
+**2026-11-17, 15:40 (the Studio runs again: k7, then t15).**
+- The owner let the Studio run again. **k7 resumed** at 15:34 from its step-8,000 checkpoint (keys-studio.sh, same
+  SETS and ARGS as below; ~0.4 s a step: ends about 18:10, then its e2e on the Pro).
+- **t15 queued** after it: a loop on the Air (session scratchpad `t15-after-k7.sh`, settings in `t15.env`) waits for
+  the Studio's `logs/k7.done` = 0 with no trainer running, then `NO_SEND=1 reader-studio.sh t15` with FROM=t11,
+  INPUT=512, MEM=small, CAP=0.24, LR=0.0001, REAL=real-reviewed-7 at 0.3, KEY_SHARE=0.25,
+  KEY_REAL=finder-boxes-clean-2.jsonl, STEPS=12000, EVERY=3000, EXTRA and SHARES as t14 (synth768a 4 x 0.04, synth768b
+  4 x 0.06, resized to 512); the key sets are every `data/keys-*` on the Studio, keys-sp3 included. Its dry run
+  differs from t14's command only in name, FROM, input, the real set's size and the key sets.
+
+**2026-11-17, 15:20 (t14 end to end: better on average, does not ship).**
 - **t14+a1+k5+free, auto: 0.8980 vs t11's 0.8959** (`results/t14+a1+k5+free.json`): public 0.8633 -> 0.8706, study
   0.9148 -> **0.9280**, private 0.9367 -> 0.9322, **nordic 0.9259 -> 0.9124 (-1.35 points)**. By the ship rule (no set
   more than a point worse) **t14 does not ship; t11 stays.** The nordic drop is one board of six:
