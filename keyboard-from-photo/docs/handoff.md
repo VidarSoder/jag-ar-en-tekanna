@@ -29,8 +29,12 @@ the history.
 - t14's outlines: much better on odd boards (corne-split-oled-wood 0.00 -> 0.48, ibook-g3 0.31 -> 0.80,
   atreus-and-anne-pro-2 0.41 -> 0.92, a private one 0.11 -> 0.65), worse on Apple/laptop-style ones (macbook-pro-thai
   0.94 -> 0.64, apple-ii-1977-chm 0.98 -> 0.75, macbook-12-gold 0.98 -> 0.84, the Pi above, a private one); corner
-  guard fails 10 -> 14 of 117. A lever: where t14's corner guard fails, take t11's (or the mask's) outline.
-- t15 (FROM=t11 at 512 with the Swedish lean) stands as the next t-run.
+  guard fails 10 -> 14 of 117. No fallback inside t14 rescues them: where its corners fail its mask is as wrong
+  (readMaskIoU on the Pi 0.864 -> 0.545, macbook-pro-thai 0.913 -> 0.631); only t11's outline would, two teachers in
+  the chain, against the one model.
+- **t15 still next** (when the owner lets the Studio run again), for a sharper reason: t13 at 768 without the lean
+  was 0.8888, so t14's gains likely come from the Swedish lean and REAL_SHARE 0.3; t15 (FROM=t11 at INPUT 512, the same
+  lean and real share, keys-sp3 in the key sets) asks whether they hold at 512 without the Apple-outline losses.
 - **verify-history fixed**: it kept every commit's ledger (now ~100 MB) in memory and was killed (exit 137) on the
   16 GB Pro; it now frees each one once its last child is checked (commit_rules.py; same checks).
 
