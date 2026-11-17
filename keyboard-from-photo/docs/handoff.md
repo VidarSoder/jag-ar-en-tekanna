@@ -25,8 +25,12 @@ the history.
   end to end t11+a1+k7+free+legends: **0.8960 -> 0.8980**, every group up (public +0.20, private +0.19, nordic +0.23,
   study +0.20), legends 0.8280 -> 0.8362; two boards down (one private -0.81, apple-wireless-keyboard-swedish -0.26).
   Shipped (they are the chain's code since 720bf5c3).
-- The same commit's Apple F-row icons and German/English key names are scored apart (TAG=legends2) on the Studio:
-  ship or revert them on that result.
+- The same commit's Apple F-row icons and German/English key names, scored apart on the Studio (TAG=legends2):
+  **0.8980 -> 0.8990**, every group up (public +0.16, private +0.02, nordic +0.18, study +0.05), legends 0.8362 ->
+  0.8403 (apple-wireless-keyboard-swedish +2.1, macbook-pro-thai +1.8, razer-huntsman-elite-german +1.6). Shipped.
+  One board down: raspberry-pi-keyboard-norwegian -1.04, because the library places an Apple layout on it (its F row
+  now gets Apple's icons, and the reader is unsure there); the fault is the layout choice, next to look at.
+- The Studio and the Pro agree: between the two runs only legends differ, apart from one board's modelIoU by 0.0002.
 - **`check-run.sh E2E_HOST=studio`**: every board on the Mac Studio's CPU at nice 10 (Spotlight no longer indexes its
   SSD, so the CPU is free; t15 trains on the GPU and needs little CPU); node and scikit-image copied from the Pro to
   `~/seetangent-studio`, its e2e tree seeded from the Pro's. Two checks can now run at once (the Pro and the Studio).
