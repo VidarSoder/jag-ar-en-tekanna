@@ -19,6 +19,19 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-17, 11:15 (t14 trained: on gold no better than t13; e2e waits for the Pro; keys-sp3 renders).**
+- **t14** done at 09:13 (`runs/t14`; MEM=small from step 3,000). Gold against t13 (compare-heads "separate"): profile
+  0.741 vs 0.753 (t11 0.799), language **0.761 vs 0.791 (worse)**, ref 0.869 vs 0.874; build 0.783 vs 0.766,
+  standard 0.932 vs 0.925. Its keys private row read 0 (the private step did not run: look before trusting it). The
+  768 px line (t12-t14) has not got profile back; the Swedish lean has not lifted language on gold either (gold has
+  6 Nordic boards; judge it on the nordic e2e group). Next t-run: don't stack more on t14 before its e2e; weigh FROM=t11
+  with the 768 sets at INPUT 512 against more real profile labels at 768.
+- **t14 end to end waits for the Pro**: the Pro went offline about 10:00 (Tailscale "offline, last seen", no answer on
+  .local either; the Studio is fine). A loop on the Air starts `check-run.sh reader t14` (pro-all, FREE=1) when it
+  answers (log in the session's scratchpad `e2e-t14.log`).
+- **keys-sp3** renders on the Studio: 6,000 boards from seed 1,620,000 at 2048 px, 2 views (PURPOSE=keys): the Swedish
+  lean, minus and language fixes, media F rows, for a key reader that reads ☼ rather than the small F1.
+
 **2026-11-16, 21:30 (t14 started; k6 worse than k5; free keys' reads; Keychron's media row).**
 - **The number to beat is now 0.8959** (t11+a1+k5, today's builder: the Swedish fixes lifted legendRight 0.815 ->
   0.828; `results/t11+a1+k5+free+rows.json`). keyRows now on every board, free-placed ones too (`+rows2`, same score).
