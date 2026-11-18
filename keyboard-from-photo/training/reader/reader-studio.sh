@@ -136,7 +136,18 @@ ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH
 if [ -n "${DRY:-}" ]; then echo "$ENV train-reader.py --name $NAME --resume $ARGS"; exit 0; fi
 
 # 1. the code (NO_PUSH=1 skips it: the Studio's trainer is already the one to run)
-[ -n "${NO_PUSH:-}" ] || git -C $REPO push -q $H:$R main || { log "ALERT: push to the Studio failed (its work tree changed?)"; exit 3; }
+# A file the push adds that already lies untracked in the Studio's work tree (a run's metrics.json, written there by
+# its training and committed here) stops updateInstead; one identical to this checkout's is cleared and the push
+# tried once more (2026-11-18: k7's metrics.json kept t16 from starting for nine hours). A different one stays.
+push_code() {
+  git -C $REPO push -q $H:$R main 2>/dev/null && return 0
+  local there; there=$($SSH $H "git -C ~/$R rev-parse HEAD") || return 1
+  git -C $REPO diff --name-only --diff-filter=A $there main | while read -r f; do echo "$(git -C $REPO rev-parse "main:$f") $f"; done \
+    | $SSH $H "cd ~/$R && while read -r b f; do [ -f \"\$f\" ] && ! git ls-files --error-unmatch \"\$f\" > /dev/null 2>&1 \
+        && [ \"\$(git hash-object \"\$f\")\" = \"\$b\" ] && rm \"\$f\" && echo \"cleared \$f (the same as the push's)\"; done; true" | tee -a $HB
+  git -C $REPO push -q $H:$R main
+}
+[ -n "${NO_PUSH:-}" ] || push_code || { log "ALERT: push to the Studio failed (its work tree changed?)"; exit 3; }
 $SSH $H "mkdir -p ~/$T/logs ~/$R/keyboard-from-photo/training/runs/$FROM; test -L ~/$R/$D || ln -s ../../../keyboard-training/data ~/$R/$D"
 
 # 2. the data (NO_SEND=1 skips it: nothing new to send, a resume within minutes): the labelled real photos from the Pro,
