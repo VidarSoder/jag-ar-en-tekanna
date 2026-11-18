@@ -22,8 +22,20 @@ the history.
 **2026-11-18, 17:10 (k8 trained; the teacher pick stays; t14 + k7).**
 - **k8** ran out of memory on the 5070 at step 1750 (its 23 GB: 100,000 parsed scene rows in the trainer and again in
   each loader worker); train-keys.py now keeps the rows packed in one byte buffer (identical rows, peak 2.8 GB) and
-  k8 resumed from step 1000 and finished (held mainAcc 0.720 -> 0.743, on a held set with the close-ups in it). Its
-  end-to-end check runs on the 5070. check-run.sh scores the free key array by default now (FREE=0 leaves it out).
+  k8 resumed from step 1000 and finished (held mainAcc 0.720 -> 0.743, on a held set with the close-ups in it). The
+  2.8 GB is the rows alone (tested on the box); the trainer's main process still grew, 8.4 -> 11.1 GB by step 6300
+  (a guard on the Air would have stopped and resumed it below 3 GB available; not needed). check-run.sh scores the
+  free key array by default now (FREE=0 leaves it out).
+- **k8 end to end** (t11+a1+k8+free): **0.8992** vs k7's 0.8990: public +0.01, private +0.04, **nordic -0.11**, study
+  +0.01; legendRight 0.8403 -> 0.8411, f1 the same; apple-keyboard-aluminium-numpad 0.804 -> 0.798 (below 0.80).
+  A tie with Swedish slightly worse: **k7 stays**. The close-ups (keys-x, G2) teach the synthetic held set, not the
+  real legends: more synthetic key training is saturated.
+- **Why legends are still wrong** (scratchpad legend-causes.py on the teachers' chain, main legends): most are the
+  layout's spelling kept where the cap prints another style and the reader is unsure (550 characters, 257 words:
+  ← for ⟵, ↵ for "Enter ↵", ⇧ for "⇧ Shift", ˅/˄ for ↓/↑, − and – for -, command/cmd/option for ⌘/⌥, Alt for
+  Alt Gr); then the reader sure and wrong (198: Apple's F-row icons read as F1-F12); keys missed (168 + 110); the
+  reader right but under its threshold (78 + 46). The lever is the reader telling glyph styles and icons apart on
+  real caps (and trusting itself over the layout there), not more boards.
 - **t14 + a1 + k7**: 0.9004 vs t11's 0.8990 (public +0.62, study +1.32, private -0.45, **nordic -1.50**): does not
   ship as the one model (a group more than 1 point worse). 
 - **The teacher pick**: about 30 simple rules tried on the three single runs (pass-2 share, agreement, keys on marks,
