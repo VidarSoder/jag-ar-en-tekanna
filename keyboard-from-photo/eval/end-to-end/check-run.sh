@@ -12,7 +12,7 @@
 # gold but not the public gold, eval/references or the training sources a new host also needs); merged into results/<label>.json and copied to
 # training/runs/<run>/end-to-end.json. Private photos and sheets are never committed (only the numbers are).
 # The run takes its place in the live chain: a reader run is read with a1 and k7, an aligner run with t11 and k7, a
-# key reader run with t11 and a1 (READER, ALIGNER, KEYS override the companions). FREE=1 also scores the free key
+# key reader run with t11 and a1 (READER, ALIGNER, KEYS override the companions). FREE=1 (the default) also scores the free key
 # array from the reader's key head (placings free and auto; label +free). The train-on-gpu.sh scripts call it
 # when a run ends (E2E=0 skips it).
 #
@@ -41,7 +41,8 @@ case $kind in
 esac
 label=$READER+$ALIGNER+$KEYS
 FREEARG=""
-if [ "${FREE:-0}" = 1 ]; then FREEARG="--free"; label=$label+free; fi   # also the free key array (docs/free-shapes.md)
+if [ "${FREE:-1}" = 1 ]; then FREEARG="--free"; label=$label+free; fi   # also the free key array (docs/free-shapes.md); on by
+# default since 2026-11-18: the live chain places keys "auto" (free or fitted), which needs it; FREE=0 leaves it out
 label=$label${TAG:++$TAG}   # TAG: a second result for the same runs (another chain), beside the first
 PART=keyboard-from-photo
 REMOTE=$BASE/$PART
