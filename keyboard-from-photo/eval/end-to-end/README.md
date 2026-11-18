@@ -80,6 +80,14 @@ the layout's fit where it explains the found keys, else free), `matching.compare
 A board whose reading the builder cannot take (describe() makes something that is not keyboard/1) counts as
 failed: every number 0, as the page would show its standard keyboard instead.
 
+**Several teachers** (`chain.Teachers`, `run_best`; since 2026-11-18): `--reader t11,t15,t14` reads each photo with
+each step-1 run, lays its keys with the same aligner and key reader, and keeps the reading whose pass 2 lays the most
+keys on the marks (secondPass share; the first run wins ties). The runs since t11 trade boards, each 10-20 points
+better or worse on some, so none ships alone, but the chain can tell which reading fits the photo. End to end
+(t11+a1+k7+free on the 5070 0.8990): **t11,t15,t14 0.9059** (public +1.08, private +0.19, nordic 0.00, study +0.99;
+t11 kept on 71 boards, t15 on 25, t14 on 21), as the replay on the three runs' results had said (+0.64). It costs
+three readings a photo: it is the teacher's chain (and what a student learns from), not the page's.
+
 ## Running it
 
 After training, `check-run.sh reader|aligner|keys <run>` does all of the below for that run (the companions r3,

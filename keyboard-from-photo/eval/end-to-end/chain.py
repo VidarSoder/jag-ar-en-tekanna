@@ -101,6 +101,49 @@ class Readers:
                                                     for m in (self.reader, self.aligner, self.keys))
 
 
+class Teachers:
+    """Several step-1 runs as one teacher (2026-11-18): each reads the photo and lays its keys, and the reading whose
+    pass 2 lays the most keys on the marks the aligner sees (secondPass share) is kept (run_best). The runs since t11
+    trade boards: t14 and t15 each win 10-20 points on some boards (splits, laptops, odd outlines) and lose as much on
+    others, so none ships alone. Replayed on their e2e results (t11+a1+k7, t15+a1+k7, t14+a1+k5) before this was
+    written: t11 alone 0.8990, the three by share +0.64 points (public +1.02, private +0.17, nordic 0.00, study +0.89;
+    the two halves of the boards by id hash +0.63 and +0.67); by agreement or keysOnMarks a little less, and a better
+    pick on every board (the gold's) +1.4. The aligner and key reader are shared; the first run wins ties."""
+
+    def __init__(self, names, aligner=None, keys=None, device="cpu"):
+        first = Readers(names[0], aligner, keys, device=device)
+        self.members = [first]
+        for n in names[1:]:
+            m = Readers(n, None, None, device=device)
+            m.aligner, m.keys, m.label = first.aligner, first.keys, n + first.label[len(names[0]):]
+            self.members.append(m)
+        self.name, self.device, self.key_input = first.name, device, first.key_input
+        self.aligner, self.keys, self.reader = first.aligner, first.keys, first.reader
+        self.label = ",".join(names) + first.label[len(names[0]):]
+
+
+def run_best(photo, readers, builder, pass2=True, **kw):
+    """run() with each of Teachers' runs, keeping the one whose pass 2 has the largest share (out["teacher"] says
+    which, and every run's share); one Readers: run() itself."""
+    if not hasattr(readers, "members"):
+        return run(photo, readers, builder, pass2, **kw)
+    best, shares = None, {}
+    for m in readers.members:
+        try:
+            got = run(photo, m, builder, pass2, **kw)
+        except Exception as err:  # noqa: BLE001 - one teacher failing leaves the others
+            shares[m.name] = f"failed: {type(err).__name__}: {err}"[:200]
+            continue
+        share = (got.get("secondPass") or {}).get("share", 0.0)
+        shares[m.name] = share
+        if best is None or share > best[0]:
+            best = (share, m.name, got)
+    if best is None:
+        raise RuntimeError(f"every teacher failed: {shares}")
+    best[2]["teacher"] = {"chosen": best[1], "shares": shares}
+    return best[2]
+
+
 def on_cpu(x):
     """A network's outputs (tensors in dicts, lists and tuples) moved to the CPU."""
     if torch.is_tensor(x):

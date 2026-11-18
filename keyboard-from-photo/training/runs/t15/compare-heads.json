@@ -1,0 +1,134 @@
+{
+ "one": "t15",
+ "step1": "t11",
+ "keys": "f1",
+ "margin": 0.02,
+ "heads": [
+  {
+   "where": "gold",
+   "head": "maskIoU",
+   "one": 0.9418,
+   "separate": 0.9428,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "cornerErr",
+   "one": 0.03,
+   "separate": 0.0293,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "colourErr",
+   "one": 0.0919,
+   "separate": 0.0907,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "ref",
+   "one": 0.8907,
+   "separate": 0.8798,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "language",
+   "one": 0.7906,
+   "separate": 0.7949,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "standard",
+   "one": 0.9253,
+   "separate": 0.9221,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "size",
+   "one": 0.9351,
+   "separate": 0.9253,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "profile",
+   "one": 0.7866,
+   "separate": 0.7992,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "build",
+   "one": 0.7832,
+   "separate": 0.7611,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "exposure",
+   "one": 0.8896,
+   "separate": 0.8896,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "split",
+   "one": 0.987,
+   "separate": 0.987,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "recall",
+   "one": 0.8318,
+   "separate": 0.8423,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "precision",
+   "one": 0.9384,
+   "separate": 0.9428,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "iou",
+   "one": 0.6797,
+   "separate": 0.6758,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "perfect",
+   "one": 0.2154,
+   "separate": 0.1692,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "centreErr",
+   "one": 0.1541,
+   "separate": 0.1494,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys private",
+   "head": "recall",
+   "one": 0.0,
+   "separate": 0.9904,
+   "clearlyWorse": true
+  },
+  {
+   "where": "keys private",
+   "head": "precision",
+   "one": 0.0,
+   "separate": 0.9817,
+   "clearlyWorse": true
+  }
+ ]
+}

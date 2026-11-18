@@ -17,8 +17,9 @@
 # when a run ends (E2E=0 skips it).
 #
 #   keyboard-from-photo/eval/end-to-end/check-run.sh reader|aligner|keys <run>
+#   keyboard-from-photo/eval/end-to-end/check-run.sh reader t11,t15,t14   (several step-1 runs as one teacher)
 case ${E2E_HOST:-gpu} in      # where the public boards are scored: its ssh name, folder (from its home), python, PATH
-  gpu) HOST=seekopp-gpu; BASE=seetangent-gpu/e2e; RPY='~/seemugg-gpu/venv/bin/python'; SET=all
+  gpu) HOST=seekopp-gpu; BASE=seetangent-gpu/e2e; RPY='~/seemugg-gpu/venv/bin/python'; SET=all; TIDY=1   # a friend's box: cleared after each check (below)
        RENV='PATH=$HOME/seetangent-gpu/tools/node-v22.10.0-linux-x64/bin:$PATH OMP_NUM_THREADS=4' ;;
   pro) HOST=vidarsoderquist@vidars-macbook-pro; BASE=seetangent/e2e; RPY='~/seemugg/venv/bin/python'; SET=public
        RENV='PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH PYTHONPATH=$HOME/seetangent/pylib OMP_NUM_THREADS=4' ;;
@@ -54,13 +55,13 @@ rsync -a --exclude __pycache__ $PART/catalog/ $HOST:$REMOTE/catalog/
 rsync -a --exclude __pycache__ $PART/training/reader/ $HOST:$REMOTE/training/reader/ --exclude readings
 rsync -a --exclude __pycache__ $PART/training/keys/ $HOST:$REMOTE/training/keys/
 [ $SET = public ] || rsync -aL $PART/eval/gold/private/ $HOST:$REMOTE/eval/gold/private/ || exit 1   # the private gold too
-for r in $READER $ALIGNER $KEYS; do
+for r in ${READER//,/ } $ALIGNER $KEYS; do   # READER may be several runs joined by commas (chain.Teachers)
   $SSH $HOST "mkdir -p $REMOTE/training/runs/$r"
   rsync -aL $PART/training/runs/$r/model.pt $PART/training/runs/$r/metrics.json $HOST:$REMOTE/training/runs/$r/ || exit 1
 done
 # the boards there, under nohup (it outlives a dropped connection)
 $SSH $HOST "cd ~/$BASE && rm -f check-$label.done && nohup sh -c 'export $RENV; \
-  nice -n 10 $RPY -u $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS $FREEARG --set $SET \
+  nice -n 10 $RPY -u $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS $FREEARG --set $SET ${TIDY:+--no-sheets} \
   --out results-public-$label.json > check-$label.log 2>&1; echo \$? > check-$label.done' > /dev/null 2>&1 &"
 # with E2E_HOST=pro, the private boards here, meanwhile, only with PRIVATE=1: the owner (2026-11-12) wants nothing
 # heavy on the Air
@@ -73,5 +74,17 @@ until $SSH $HOST "test -f ~/$BASE/check-$label.done" 2> /dev/null; do sleep 60; 
 scp -q $HOST:$BASE/results-public-$label.json $tmp/public.json || exit 1
 $PY $PART/eval/end-to-end/score.py --merge $tmp/public.json $(ls $tmp/private.json 2>/dev/null) \
   --out $PART/eval/end-to-end/results/$label.json || exit 1   # named with TAG (the merge alone names it without)
-cp $PART/eval/end-to-end/results/$label.json $PART/training/runs/$run/end-to-end${FREEARG:+-free}${TAG:+-$TAG}.json
+[ -d $PART/training/runs/$run ] && cp $PART/eval/end-to-end/results/$label.json $PART/training/runs/$run/end-to-end${FREEARG:+-free}${TAG:+-$TAG}.json   # not for a group of teachers
 rm -rf $tmp
+# TIDY (the 5070, a friend's box; the owner, 2026-11-18: nothing left lying there that is not needed): once the result
+# is here, the box keeps only the code and the weights of runs a check may use again. Its result and log go, the private
+# gold (sent again by the next check), and every run this check did not use, unless another check is scoring there.
+if [ -n "${TIDY:-}" ]; then
+  $SSH $HOST bash -s <<EOF
+cd ~/$BASE && rm -f "results-public-$label.json" "check-$label.log" "check-$label.done"
+rm -rf ~/$REMOTE/eval/gold/private ~/$REMOTE/eval/end-to-end/sheets
+if ! pgrep -f "end-to-end/score[.]py" > /dev/null; then
+  cd ~/$REMOTE/training/runs && for r in *; do case " ${READER//,/ } $ALIGNER $KEYS " in *" \$r "*) ;; *) rm -rf "\$r" ;; esac; done
+fi
+EOF
+fi

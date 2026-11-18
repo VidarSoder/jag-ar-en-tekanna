@@ -19,6 +19,28 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-18, 14:30 (three teachers: 0.9059; t15 alone does not ship; t16 trains; the 5070 cleaned; labellers kept).**
+- **t15** (FROM=t11 at 512, the Swedish lean and REAL_SHARE 0.3, keys-sp3): end to end 0.8976 vs t11's 0.8990 (both
+  on the 5070, which scores t11 exactly as the Pro's CPU), every group worse, nordic -0.57. t11 stays as one model.
+- **The teachers' chain ships for the teacher** (`eval/end-to-end/README.md`, "Several teachers"): t11, t15 and t14,
+  per photo the reading whose pass 2 lays most keys on the marks: **0.8990 -> 0.9059**, public +1.08, private +0.19,
+  nordic 0.00, study +0.99 (worst board razer-blackwidow-chroma-box -10.3). A better pick (the gold's) would be
+  0.913: the selector has room left. `check-run.sh reader t11,t15,t14`.
+- **t16** (t15's recipe + the odd-shape key sets) on the Studio since 11:21, ends about 18:30. Its start had failed
+  at 02:14: k7's metrics.json lay untracked in the Studio's work tree and the push stopped (nine hours idle);
+  reader-studio.sh now clears such a file when it is identical to the pushed one.
+- **The 5070** (back since about 22:20 on 17 Nov): scikit-image installed in its venv (the chain needs it now). Every
+  file of ours there was checked against the Studio (name and size; then sha256 for what was copied). Only there were
+  **keys-x1..x8 and keys-g2** (about 36,000 key photos from 2 Nov, never trained on; 2048 px and their 1024 px
+  copies), synth512j (complete), 168 Cycles chunks drawn after keys-cycles-1024 was made, and f0's models: copied to
+  the SSD (`training-data/keys-night`, `keys-night-1024`, `synth512j`, `keys-cycles-extra`, `runs-keyboard/f0-*`).
+  check-run.sh tidies the box after each check (TIDY: results, logs, private gold, sheets, unused runs).
+- **The Pro's labellers** run under keepers (`training/real/labelling/keep-labeller.sh`, login agents
+  `com.seetangent.labeller-{claude,codex}`, opened through Terminal because launchd's jobs may not read ~/Desktop):
+  they come back by themselves when the owner logs in after a restart (17 Nov 09:23: a watchdog reset, likely memory
+  pressure; keep heavy checks off the Pro). Both had been stopped since that restart: 5,516 of 7,789 photos
+  reviewed.
+
 **2026-11-17, 22:15 (the legend rules ship: 0.8980; the Studio checks too).**
 - **Legend rules** (`eval/end-to-end/legend_rules.py`: the same key in the cap's own style goes in from p 0.2,
   look-alikes O/0 I/1 B/8 keep the layout's legend unless p 0.995, the numpad's second prints never replace its digit),

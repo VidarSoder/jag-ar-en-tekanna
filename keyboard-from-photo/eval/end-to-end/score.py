@@ -157,7 +157,7 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
     hidden = hidden_of(entry, photo.size)
     ref = reference_keys(folder, builder)
     try:
-        got = chain.run(photo, readers, builder, pass2, reading=None if readings is None else readings[id_], free=free)
+        got = chain.run_best(photo, readers, builder, pass2, reading=None if readings is None else readings[id_], free=free)
     except Exception as err:                                  # noqa: BLE001 - the page would show its standard keyboard: nothing of this board
         m, _ = matching.compare(ref, [], [])
         m["e2e"] = 0.0
@@ -185,6 +185,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
            **({"corners": {k: got["reading"][k] for k in ("cornersFrom", "guard", "peakMass") if k in got["reading"]}} if "guard" in got["reading"] else {})}
     if "secondPass" in got:
         row["secondPass"] = got["secondPass"]
+    if "teacher" in got:                                   # chain.Teachers: which step-1 run's reading was kept
+        row["teacher"] = got["teacher"]
     if "caseShaped" in got:                                # mask_case: the case shaped by step 1's mask
         row["caseShaped"] = got["caseShaped"]
     if "caseShaped" in (got.get("free") or {}):
@@ -340,7 +342,8 @@ def totals(rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reader", default="r3", help="the step-1 run (training/runs/<name>)")
+    ap.add_argument("--reader", default="r3", help="the step-1 run (training/runs/<name>), or several joined by commas "
+                    "(chain.Teachers: the reading whose pass 2 lays the most keys on the marks is kept)")
     ap.add_argument("--aligner", help="pass 2's aligner run, e.g. a1")
     ap.add_argument("--keys", help="pass 2's key reader run, e.g. k3")
     ap.add_argument("--boards", nargs="*", help="only these reference ids")
@@ -373,7 +376,10 @@ def main():
         elif decode == "mask":
             readings = {k: {**v, "corners": fields.best_corners(v)} for k, v in readings.items()}
     device = a.device or ("cuda" if chain.torch.cuda.is_available() else "cpu")
-    readers = chain.Readers(a.reader, a.aligner, a.keys, device=device, load_reader=readings is None)
+    if "," in a.reader and readings is None:                # several step-1 runs as one teacher (chain.Teachers)
+        readers = chain.Teachers(a.reader.split(","), a.aligner, a.keys, device=device)
+    else:
+        readers = chain.Readers(a.reader, a.aligner, a.keys, device=device, load_reader=readings is None)
     if a.free:
         readers.label += "+free"
     sheet_dir = None if a.no_sheets else HERE / "sheets" / readers.label
