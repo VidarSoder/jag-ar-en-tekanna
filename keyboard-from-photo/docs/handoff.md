@@ -19,6 +19,22 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-18, 22:30 (t16 does not ship; t17 = t14 + real-reviewed-8-768 trains).**
+- **t16** (t15 + the odd-shape key sets): end to end 0.8982 vs t11's 0.8990 (public -0.03, private -0.14, nordic
+  -0.42, study +0.05): does not ship. On gold vs the separate heads: ref 0.880 -> 0.891, build +1.8, size +0.7;
+  standard -0.7, language -0.4. (Its private key-head score is missing: the Studio's ssh reset during gold scoring.)
+- **Teachers, from the single runs** (picking by pass-2 share is exact: it gives the three teachers' 0.9059 from their
+  single results; scratchpad selector.py): t11,t15,t14,t16 0.9054 (nordic -0.31); t11,t14,t16 0.9055; t11,t15,t16
+  0.9000; **t11,t14 alone 0.9048**. t14 (768 px) brings almost all of the gain; t15 and t16 (both from t11 at 512) add
+  little or nothing: a teacher helps when it errs differently. The three teachers stay.
+- **real-reviewed-8** (`make-reviewed-set.py`, 512 and `--side 768`): 2,768 photos (real-reviewed-7: 2,189), from 5,202
+  reviewed ids (2,314 dropped, 113 unfixable masks); gold-leak.py found 8 gold pictures (the 6 known, plus
+  ibm-model-f-at-keyboard and ibm-model-m-ps2-with-mouse copies), left out, then 0. Masks against the old ones:
+  median IoU 0.985; the far ones checked by eye are right (the old masks were on a screen or a mouse pad). On the
+  Studio's SSD (`training-data/real-reviewed-8`, `-768`).
+- **t17** (Studio, started 22:30, about 11 h at 768 px): t14's line (FROM=t14, INPUT=768) with real-reviewed-8-768 at
+  0.3, the rest as t15/t16 (scratchpad t17.env). Judge alone against t11 and as a teacher beside or instead of t14.
+
 **2026-11-18, 17:10 (k8 trained; the teacher pick stays; t14 + k7).**
 - **k8** ran out of memory on the 5070 at step 1750 (its 23 GB: 100,000 parsed scene rows in the trainer and again in
   each loader worker); train-keys.py now keeps the rows packed in one byte buffer (identical rows, peak 2.8 GB) and
