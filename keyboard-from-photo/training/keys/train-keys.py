@@ -54,6 +54,38 @@ def labels(key):
     return legends, classes, marks, colours, weights
 
 
+class Rows:
+    """Scene rows packed in one byte buffer with their ends, each parsed when it is drawn (2026-11-18): k8's 100,000
+    parsed rows (each with its key list) took about 10 GB in the trainer and again in every loader worker (the
+    reference counts copy the pages on write), more than the RTX 5070 box's 23 GB, and the kernel killed it."""
+
+    def __init__(self):
+        self.parts, self.ends, self.folders, self.folder_of, self.size = [], [], [], [], 0
+
+    def add(self, rows, folder):
+        self.folders.append(folder)
+        for r in rows:
+            line = json.dumps({k: v for k, v in r.items() if k != "folder"}, separators=(",", ":")).encode()
+            self.parts.append(line)
+            self.size += len(line)
+            self.ends.append(self.size)
+            self.folder_of.append(len(self.folders) - 1)
+
+    def pack(self):
+        self.buf = np.frombuffer(b"".join(self.parts), np.uint8)
+        self.ends, self.folder_of, self.parts = np.array(self.ends, np.int64), np.array(self.folder_of, np.int32), None
+        return self
+
+    def __len__(self):
+        return len(self.ends)
+
+    def __getitem__(self, i):
+        start = int(self.ends[i - 1]) if i else 0
+        row = json.loads(self.buf[start:int(self.ends[i])].tobytes())
+        row["folder"] = self.folders[int(self.folder_of[i])]
+        return row
+
+
 class Photos(Dataset):
     def __init__(self, rows, train, keys):
         self.rows, self.train, self.keys = rows, train, keys      # each row with its set's folder ("folder")
@@ -164,7 +196,7 @@ def main():
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     shares = {Path(f).resolve(): float(x) for f, x in (spec.rsplit("=", 1) for spec in a.share)}
     assert set(shares) <= {Path(f).resolve() for f in a.keys}, f"--share names a folder that is not a --keys set: {a.share}"
-    train, held_by_set, set_of = [], [], []
+    train, held_by_set, set_of = Rows(), [], []
     for n, folder in enumerate(map(Path, a.keys)):
         rows = [{**json.loads(line), "folder": folder} for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
         rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners")
@@ -173,9 +205,10 @@ def main():
             mine = rows
         else:
             mine = [r for r in rows if r["seed"] % HELD_OUT]
-            held_by_set.append([r for r in rows if not r["seed"] % HELD_OUT])
-        train += mine
+            held_by_set.append([r for r in rows if not r["seed"] % HELD_OUT][:a.held])   # zip below takes at most a.held of a set
+        train.add(mine, folder)
         set_of += [n] * len(mine)
+    train.pack()
     held = [r for group in zip(*held_by_set) for r in group][:a.held]   # the sets in turn (a set's own look is scored too)
     print(f"{len(train)} training photos, {len(held)} held out; device {device}", flush=True)
     sampler = None
