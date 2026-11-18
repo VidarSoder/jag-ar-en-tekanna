@@ -19,6 +19,18 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-18, 17:10 (k8 trained; the teacher pick stays; t14 + k7).**
+- **k8** ran out of memory on the 5070 at step 1750 (its 23 GB: 100,000 parsed scene rows in the trainer and again in
+  each loader worker); train-keys.py now keeps the rows packed in one byte buffer (identical rows, peak 2.8 GB) and
+  k8 resumed from step 1000 and finished (held mainAcc 0.720 -> 0.743, on a held set with the close-ups in it). Its
+  end-to-end check runs on the 5070. check-run.sh scores the free key array by default now (FREE=0 leaves it out).
+- **t14 + a1 + k7**: 0.9004 vs t11's 0.8990 (public +0.62, study +1.32, private -0.45, **nordic -1.50**): does not
+  ship as the one model (a group more than 1 point worse). 
+- **The teacher pick**: about 30 simple rules tried on the three single runs (pass-2 share, agreement, keys on marks,
+  marks on keys, with margins; step 1's sureness; votes on the reading): none beats pass 2's share (0.9059; the
+  oracle 0.9132). The gap is spread: 94 boards where the three read the same ref (oracle +0.006 there) and 23 where
+  they differ (+0.014). More from better teachers than from the pick.
+
 **2026-11-18, 15:20 (k8 trains on the 5070).**
 - **k8** = k7's recipe (`--init k7`, 30,000 steps, real-keys-settled 0.1) plus keys-x1..x8 (48 parts) and keys-g2
   (4 parts): 100,198 training photos, 0.25 s/step, ends about 17:20; train-on-gpu.sh brings it back and checks it
