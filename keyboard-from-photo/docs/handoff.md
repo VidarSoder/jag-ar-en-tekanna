@@ -19,6 +19,15 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-18, 15:20 (k8 trains on the 5070).**
+- **k8** = k7's recipe (`--init k7`, 30,000 steps, real-keys-settled 0.1) plus keys-x1..x8 (48 parts) and keys-g2
+  (4 parts): 100,198 training photos, 0.25 s/step, ends about 17:20; train-on-gpu.sh brings it back and checks it
+  end to end on the 5070. Its held-out scores include the new close-ups, so they do not compare with k7's; ship by the
+  end-to-end rule against t11+a1+k7+free (0.8990) and the teachers' chain (0.9059).
+- **The 5070 after the clean-up**: 107 of 1007 GB used. Kept: `~/seetangent-gpu/e2e` (runs t11, t14, t15, a1, k7),
+  `tools`, `pylib`, k8's key sets in `keyboard-from-photo/training/data` (copies of the SSD's), `~/seemugg-gpu`
+  (venv, the mug part's files) and the HF cache. Nothing else of ours is there; no cron jobs.
+
 **2026-11-18, 14:30 (three teachers: 0.9059; t15 alone does not ship; t16 trains; the 5070 cleaned; labellers kept).**
 - **t15** (FROM=t11 at 512, the Swedish lean and REAL_SHARE 0.3, keys-sp3): end to end 0.8976 vs t11's 0.8990 (both
   on the 5070, which scores t11 exactly as the Pro's CPU), every group worse, nordic -0.57. t11 stays as one model.
