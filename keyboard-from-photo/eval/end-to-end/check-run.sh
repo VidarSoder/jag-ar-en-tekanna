@@ -59,6 +59,15 @@ for r in ${READER//,/ } $ALIGNER $KEYS; do   # READER may be several runs joined
   $SSH $HOST "mkdir -p $REMOTE/training/runs/$r"
   rsync -aL $PART/training/runs/$r/model.pt $PART/training/runs/$r/metrics.json $HOST:$REMOTE/training/runs/$r/ || exit 1
 done
+# On the Pro (16 GB; a watchdog reset on 2026-11-17 with a check, verify-history and the labellers' SAM 3 at once) a check
+# waits until no other heavy job runs there and at least FREE_MIN % of its memory is free. The owner (2026-11-18):
+# heavy jobs may run there, but never overload it.
+if [ "${HOST#*@}" = vidars-macbook-pro ]; then
+  until $SSH $HOST "! pgrep -f 'end-to-end/score[.]py|tokenledger verify-history|train-(reader|keys|finder|aligner)[.]py' > /dev/null && \
+      [ \$(memory_pressure | awk '/free percentage/ {print \$NF+0}') -ge ${FREE_MIN:-40} ]" 2> /dev/null; do
+    echo "$(date '+%H:%M') the Pro is busy or short of memory: waiting"; sleep 300
+  done
+fi
 # the boards there, under nohup (it outlives a dropped connection)
 $SSH $HOST "cd ~/$BASE && rm -f check-$label.done && nohup sh -c 'export $RENV; \
   nice -n 10 $RPY -u $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS $FREEARG --set $SET ${TIDY:+--no-sheets} \

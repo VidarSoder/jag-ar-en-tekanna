@@ -38,7 +38,8 @@ the history.
 - **The Pro's labellers** run under keepers (`training/real/labelling/keep-labeller.sh`, login agents
   `com.seetangent.labeller-{claude,codex}`, opened through Terminal because launchd's jobs may not read ~/Desktop):
   they come back by themselves when the owner logs in after a restart (17 Nov 09:23: a watchdog reset, likely memory
-  pressure; keep heavy checks off the Pro). Both had been stopped since that restart: 5,516 of 7,789 photos
+  pressure). The owner: heavy jobs may run on the Pro, never overloaded: one at a time beside the labellers, with at
+  least 40 % memory free (`check-run.sh` waits for that there, FREE_MIN). Both had been stopped since that restart: 5,516 of 7,789 photos
   reviewed.
 
 **2026-11-17, 22:15 (the legend rules ship: 0.8980; the Studio checks too).**
