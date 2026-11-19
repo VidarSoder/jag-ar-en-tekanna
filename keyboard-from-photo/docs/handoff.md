@@ -19,6 +19,22 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-19, 10:50 (t17 alone does not ship; as a fourth teacher 0.9103 from the single runs; the live check runs).**
+- **t17** (t14 + real-reviewed-8-768 at 0.3, 12,000 steps at 768 px, 13 h on the Studio): end to end alone 0.8945 vs
+  t11's 0.8990 (public -0.51, private -0.38, nordic -1.29, study +0.74): does not ship alone. On gold it mends t14's weak
+  heads: language 0.761 -> 0.799 (t11 0.795), profile 0.741 -> 0.816 (t11 0.799), build 0.783 -> 0.792, size 0.935 ->
+  0.942, exposure 0.896 -> 0.906, ref 0.869 -> 0.874 (t11 0.880); standard 0.932 -> 0.909 (t11 0.922). Its private
+  key-head score is missing again (0 photos: the references' private set did not reach the scorer, as with t16; not
+  a result).
+- **Teachers, from the single runs** (selector.py, pass-2 share, the first teacher t11's legends2 run, which gives
+  the live 0.9059 exactly): **t11,t15,t17,t14 0.9103** (public +0.70, private +0.10, nordic 0, study +0.05; 23 boards
+  change, none that read >= 0.80 falls below; worst apple-ii-1977-chm -0.177, best apple-iie-bilby +0.384,
+  ibook-g3-clamshell-blue +0.233); t11,t15,t14,t17 0.9102; t11,t17,t14 0.9085; t11,t15,t17 0.9079; t11,t17 0.9035.
+  Unlike t15 and t16, t17 errs differently from t11 (it starts from t14 at 768 px and has the new real photos), so it
+  adds as a teacher though it loses alone. The picks: t11 68, t15 21, t17 20, t14 8.
+- **Live check** of the four teachers on the 5070 (`check-run.sh reader t11,t15,t17,t14`), started 10:50. It ships
+  if it gives what the single runs say.
+
 **2026-11-18, 22:30 (t16 does not ship; t17 = t14 + real-reviewed-8-768 trains).**
 - **t16** (t15 + the odd-shape key sets): end to end 0.8982 vs t11's 0.8990 (public -0.03, private -0.14, nordic
   -0.42, study +0.05): does not ship. On gold vs the separate heads: ref 0.880 -> 0.891, build +1.8, size +0.7;
