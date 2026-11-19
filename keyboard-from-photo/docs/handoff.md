@@ -19,7 +19,7 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
-**2026-11-19, 10:50 (t17 alone does not ship; as a fourth teacher 0.9103 from the single runs; the live check runs).**
+**2026-11-19, 10:50 (t17 alone does not ship; as a fourth teacher 0.9103 from the single runs; the four teachers ship: 0.9102).**
 - **t17** (t14 + real-reviewed-8-768 at 0.3, 12,000 steps at 768 px, 13 h on the Studio): end to end alone 0.8945 vs
   t11's 0.8990 (public -0.51, private -0.38, nordic -1.29, study +0.74): does not ship alone. On gold it mends t14's weak
   heads: language 0.761 -> 0.799 (t11 0.795), profile 0.741 -> 0.816 (t11 0.799), build 0.783 -> 0.792, size 0.935 ->
@@ -32,8 +32,19 @@ the history.
   ibook-g3-clamshell-blue +0.233); t11,t15,t14,t17 0.9102; t11,t17,t14 0.9085; t11,t15,t17 0.9079; t11,t17 0.9035.
   Unlike t15 and t16, t17 errs differently from t11 (it starts from t14 at 768 px and has the new real photos), so it
   adds as a teacher though it loses alone. The picks: t11 68, t15 21, t17 20, t14 8.
-- **Live check** of the four teachers on the 5070 (`check-run.sh reader t11,t15,t17,t14`), started 10:50. It ships
-  if it gives what the single runs say.
+- **The four teachers ship** (live on the 5070, `check-run.sh reader t11,t15,t17,t14`, 3 h with the copying):
+  **0.9059 -> 0.9102** (public +0.70, private +0.11, nordic 0.00, study +0.04; legends 0.8414 -> 0.8461); no board
+  that read >= 0.80 falls below; every board as the replay said but one (+0.006).
+- **Why t17 loses alone:** one board, apple-ii-plus-bilby 0.980 -> 0.358 (same ref; the outline fit fails, modelIoU
+  0.28, 28 of 52 keys), is 0.62 of its 1.69 points lost; the rest nets about even with t14 (23 boards worse, 26
+  better), mostly ref flips. The pick avoids that board (its pass-2 share is 0.50 against t11's 0.87).
+- **The standard head's drop** (0.932 -> 0.909) is 7 gold photos (3 ansi read as none, 2 jis as iso). The new photos
+  in real-reviewed-8 lean iso (23 % vs 12 %: the Swedish shop boards); no shared photo's label changed; checked by eye:
+  the new iso ones are Nordic boards, the new none ones orthos, ergos and vintage boards. The labels are right.
+- **Where the points are now** (the four-teacher pick): 10.5 board-points lost over 117 boards, 6.8 of them on boards
+  whose legends read below 0.80, 3.2 where recall is below 0.90. The oracle over all four teachers is 0.9193, under
+  the 0.92 bar: no more step-1 teachers get there. **The next work is the legends** (the key reader on real caps'
+  glyph styles and Apple's F-row icons; the reader's trust against the layout's spelling), not another t-run.
 
 **2026-11-18, 22:30 (t16 does not ship; t17 = t14 + real-reviewed-8-768 trains).**
 - **t16** (t15 + the odd-shape key sets): end to end 0.8982 vs t11's 0.8990 (public -0.03, private -0.14, nordic
