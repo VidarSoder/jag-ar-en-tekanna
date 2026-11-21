@@ -19,6 +19,24 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-20, 16:30 (legends: the real key labels teach the layout's spelling).**
+- **Where the four-teacher chain's main legends go wrong** (legend-causes.py, 9,100 printed legends, 0.832 right):
+  909 keys keep the layout's spelling while the reader reads something else or nothing: '←' printed, '⟵' given (24);
+  '⇧' / '⇧ Shift' (15); '↵' / 'Enter ↵' (14); carets and triangles for arrows; and Apple-style media F-rows, where
+  the reader reads the small 'F2' with p 1.0 and the cap's main legend is the icon (☀ ☼ ⧉ ▦ 🔊 🔉 ◡ ◠ ⏪ ⏯ ⏩: about
+  130 keys).
+- **A board-level spelling-style vote does not help** (scratchpad style-vote.py: the reader's confident reads choose
+  each spelling_styles.py dimension, then every key of that kind is respelt): +14 of 9,100 at best. The reader seldom
+  reads the printed variant at all, so there is nothing to vote with.
+- **Why it reads the layout's spelling on real caps:** real-keys-settled (the key reader's real photos, share 0.1 in
+  k7 and k8) comes from pseudo-labels.py, whose "confirmed" legends are the layout's spelling where k3 (which only
+  ever saw the layout's spelling) agreed. 184 of its 720 boards label F2 'F2', none an icon; '⇧ Shift' and '⟵' are
+  confirmed the same way. The real photos teach exactly the spellings real boards print otherwise.
+- **Next:** a copy of the set in which every key whose layout legend has a spelling-style kind (spelling_styles.KIND
+  other than plain words) or is F1-F12 is unsure for its legends (geometry, kind and cap kept), so real photos teach
+  letters, digits and punctuation and the synthetic styled sets teach the styles; then k9 = k7 + that copy, judged end
+  to end in the four-teacher chain.
+
 **2026-11-19, 10:50 (t17 alone does not ship; as a fourth teacher 0.9103 from the single runs; the four teachers ship: 0.9102).**
 - **t17** (t14 + real-reviewed-8-768 at 0.3, 12,000 steps at 768 px, 13 h on the Studio): end to end alone 0.8945 vs
   t11's 0.8990 (public -0.51, private -0.38, nordic -1.29, study +0.74): does not ship alone. On gold it mends t14's weak

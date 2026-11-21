@@ -78,6 +78,15 @@ does is its own.
 `real-keys-settled` is `pseudo-t1+r6+a1+k3/keys` (586 photos, 40,834 keys) less the 6 photos gold-leak.py found to
 be gold pictures (2026-11-13; its `gold-leaks.txt`).
 
+`real-keys-plain` (`plain-real-keys.py real-keys-settled real-keys-plain`, 2026-11-21) is that set with every styled
+key's legends made unsure: a word (modifiers, F-keys, nav keys) or a sign real boards spell in styles (arrows, ⟵, ⇧,
+↵, the dash). Its "confirmed" legends were the layout's spelling where k3 agreed, so they taught 'F2' on Apple-style
+media rows, '⟵' where caps print '←', '⇧ Shift' for '⇧'. 20,282 keys keep a main legend, 7,518 are left out; their
+place, kind and cap stay. k9 = k7 with it in real-keys-settled's place:
+
+    SETS="keys-c keys-d keys-f keys-sp1-0 ... keys-sp3-3 real-keys-plain" SHARES="real-keys-plain=0.1" \
+    ARGS="--backbone repvit_m0_9 --init k7 --steps 12000 ..." keyboard-from-photo/training/keys/keys-studio.sh k9
+
 `score-references.py` scores all 117 references where the private gold is (the owner's Macs, the 5070), private
 boards reported only as a group. Words are compared without case or spacing, characters exactly; a legend outside
 the vocab is counted apart, so a run is compared with another on the same vocab.
