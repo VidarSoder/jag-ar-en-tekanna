@@ -115,6 +115,29 @@ blank). Write a picture, an icon or an artisan as a short description in angle b
 """
 KINDS = ("layout", "custom-text", "icon", "artisan", "blank", "other-set", "other-language", "sticker")
 
+# --style (2026-11-21): the keys whose spelling varies between boards (modifiers, F-keys, nav keys, arrows), read for how
+# THIS board prints them. The end-to-end score compares a one-character legend exactly (matching.same_legend: ← is not
+# ⟵, ⇧ is not "⇧ Shift") and an Apple-style media F-row's main legend is its icon; the layout library spells all of
+# these one way, which is what the pseudo-labels taught (k9, 2026-11-21: leaving them out does not help either).
+STYLE_EXTRA = """
+These keys are read for HOW this board spells them, so copy each legend exactly, character for character
+(where these rules differ from the ones above, these win):
+- main is the LARGEST legend on the cap. On a media F-row (a large icon, the F-number small), main is the
+  icon and the F-number goes in extra. Write these icons with exactly these characters: brightness down ☼,
+  brightness up ☀, Mission Control / Exposé (overlapping windows) ⧉, Launchpad / Dashboard (a grid) ▦,
+  keyboard light down ◡, keyboard light up ◠, previous track ⏪, play/pause ⏯, next track ⏩, mute 🔇,
+  volume down 🔉, volume up 🔊 (a speaker with no waves 🔈). Any other picture: a short name in brackets.
+- Tell the arrow styles apart and write the one printed: ← ↑ → ↓ (plain arrows), ⟵ (a long thin arrow, as
+  on many Backspace keys), ◀ ▲ ▶ ▼ (filled triangles), ◁ △ ▷ ▽ (outlined triangles), ‹ ˄ › ˅ (thin carets),
+  < ^ > v (typed characters), ⬅ ⬆ ➡ ⬇ (heavy arrows), ∧ ∨, ⇧ (Shift's hollow arrow), ⇪ (Caps Lock's),
+  ↵ ⏎ ↩ ⌅ (the Enter signs), ⇥ ↹ (Tab's).
+- A sign printed alone is the sign alone ("⇧", not "⇧ Shift"); a word printed alone is the word alone
+  ("Shift", not "⇧ Shift"); a word and a sign together are written in the order printed ("⇧ Shift",
+  "Shift ⇧", "← Backspace").
+- A legend on two lines keeps its line break as \\n ("Page\\nUp", "Caps\\nLock"); keep the printed case
+  (SHIFT, Shift, shift).
+"""
+
 
 def font(size):
     for name in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/Library/Fonts/Arial Bold.ttf",
@@ -216,9 +239,14 @@ def as_expected(reading, expected):
     return True
 
 
-def rule(reads, expected, third=None):
+def same_spelling(a, b):
+    """--style: the same main and shift legends as the end-to-end score compares them (a single character exactly)."""
+    return all(matching.same_legend(str(a.get(f) or "").strip(), str(b.get(f) or "").strip()) for f in ("main", "shift"))
+
+
+def rule(reads, expected, third=None, style=False):
     """One key's label from the readers' readings: {"status", "value", "why"}; status is "confirmed",
-    "uncertain" or "waiting" (for the third read)."""
+    "uncertain" or "waiting" (for the third read). style: the readers must also spell main and shift alike."""
     a, b = (reads.get(r) for r in READERS)
     if a is None or b is None:
         return {"status": "waiting", "value": None, "why": "not read by both"}
@@ -226,12 +254,14 @@ def rule(reads, expected, third=None):
         return {"status": "uncertain", "value": None, "why": "a reader is unsure"}
     if not same_reading(a, b):
         return {"status": "uncertain", "value": None, "why": "the readers disagree"}
+    if style and not same_spelling(a, b):
+        return {"status": "uncertain", "value": None, "why": "the readers spell it differently"}
     value = {k: b.get(k) or ("" if k != "extra" else []) for k in ("main", "shift", "altgr", "extra")}
     if as_expected(b, expected):
         return {"status": "confirmed", "value": {**value, "kind": "layout"}, "why": "both readers, as the layout expects"}
     if third is None:
         return {"status": "waiting", "value": None, "why": "a changed key: waits for the board view"}
-    if third.get("sure") and same_reading(third, b):
+    if third.get("sure") and same_reading(third, b) and (not style or same_spelling(third, b)):
         seen = {k: third[k] for k in ("cap", "legendColour") if third.get(k)}
         kind = third.get("kind") if third.get("kind") in KINDS else "other"
         described = [v for v in printed(third) if v.startswith("<") and v.endswith(">")]   # the board view's words for a picture
@@ -240,13 +270,14 @@ def rule(reads, expected, third=None):
     return {"status": "uncertain", "value": None, "why": "a changed key the board view does not confirm"}
 
 
-def key_fields(value):
+def key_fields(value, keep=()):
     """A confirmed label as the key reader's fields (synth/describe.py key_labels): the legends, the cap and
     legend colours where the board view gave them, and what a changed cap is: custom (printed text or an
-    icon on its top), stickers, artisan, capSwap."""
-    pictures = [v for v in printed(value) if canon(v) == "[icon]"]
-    text = [v for v in printed(value) if canon(v) != "[icon]"]
-    out = {"legend": {f: value[f] for f in ("main", "shift", "altgr") if value.get(f) and canon(value[f]) != "[icon]"}}
+    icon on its top), stickers, artisan, capSwap. keep: pictures the key reader has as legends (--style: the
+    media F-row's icons, ☀ ⧉ 🔊 ...), kept as legends."""
+    pictures = [v for v in printed(value) if canon(v) == "[icon]" and v not in keep]
+    text = [v for v in printed(value) if canon(v) != "[icon]" or v in keep]
+    out = {"legend": {f: value[f] for f in ("main", "shift", "altgr") if value.get(f) and (canon(value[f]) != "[icon]" or value[f] in keep)}}
     out.update({k: value[k] for k in ("cap", "legendColour") if value.get(k)})
     kind = value.get("kind", "layout")
     names = value.get("described") or pictures
@@ -400,7 +431,7 @@ def items(a):
             want = json.loads(line)
             row = keys[want["board"]]
             k = next(k for k in row["keys"] if k["i"] == want["key"])
-            photo_path = real / "photos" / row["file"]
+            photo_path = real / "photos" / (row.get("file") or f"{want['board']}.jpg")   # judged.jsonl has no "file" since the move to ids
             photo = Image.open(photo_path).convert("RGB")
             quad = (np.asarray(k["top"], float) * photo.size).tolist()
             n += 1
@@ -471,9 +502,8 @@ def prompt(a):
     ns = [n for name in chosen for n in index[name]]
     out = folder / f"read-{a.reader}.part-{first:03d}.jsonl"
     text = READER_PROMPT.format(folder=folder / "sheets", sheets=", ".join(chosen), out=out, first=ns[0], last=ns[-1], count=len(ns))
-    if a.view == "board":
-        head, tail = text.split("\nWrite all lines")
-        text = head + BOARD_EXTRA + "\nWrite all lines" + tail
+    head, tail = text.split("\nWrite all lines")
+    text = head + (BOARD_EXTRA if a.view == "board" else "") + (STYLE_EXTRA if a.style else "") + "\nWrite all lines" + tail
     print(text)
 
 
@@ -492,17 +522,18 @@ def settle(a):
     rows = load_items(folder)
     reads = {r: readings(folder, r) for r in (*READERS, THIRD)}
     labels, waiting, tally = [], [], {}
+    known = set(json.loads((PART / "training" / "keys" / "vocab.json").read_text())["legend"])
+    keep = {v for v in known if v and canon(v) == "[icon]" and not v.startswith("<")} if a.style else set()
     for item in rows:
         n = item["n"]
-        got = rule({r: reads[r].get(n) for r in READERS}, item["expected"], reads[THIRD].get(n))
+        got = rule({r: reads[r].get(n) for r in READERS}, item["expected"], reads[THIRD].get(n), style=a.style)
         if got["status"] == "waiting" and got["why"].startswith("a changed key"):
             waiting.append(n)
         tally[got["status"]] = tally.get(got["status"], 0) + 1
         sources = {r: reads[r].get(n) for r in (*READERS, THIRD) if n in reads[r]}
-        fields_ = {"keyLabel": key_fields(got["value"])} if got["status"] == "confirmed" else {}
+        fields_ = {"keyLabel": key_fields(got["value"], keep)} if got["status"] == "confirmed" else {}
         labels.append({"n": n, "board": item["board"], "key": item["key"], **got, **fields_, "sources": {**sources, "layout": item["expected"]}})
     (folder / "labels.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in labels))
-    known = set(json.loads((PART / "training" / "keys" / "vocab.json").read_text())["legend"])
     new = vocabulary(labels, known)
     (folder / "new-legends.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in new))
     (folder / "third.txt").write_text("".join(f"{n}\n" for n in waiting))
@@ -515,7 +546,8 @@ def score(a):
     labels = [json.loads(line) for line in (folder / "labels.jsonl").open()]
     confirmed = [r for r in labels if r["status"] == "confirmed"]
     wrong = [{"n": r["n"], "board": r["board"], "key": r["key"], "label": r["value"], "truth": truth[r["n"]]}
-             for r in confirmed if not same_reading(r["value"], truth[r["n"]])]
+             for r in confirmed if not same_reading(r["value"], truth[r["n"]])
+             or (a.style and not same_spelling(r["value"], truth[r["n"]]))]
     for reader in (*READERS, THIRD):                         # each reader alone, sure or not, for the record
         reads = readings(folder, reader)
         if reads:
@@ -547,10 +579,13 @@ def main():
     p.add_argument("--reader", required=True)
     p.add_argument("--view", choices=("row", "board"), default="row")
     p.add_argument("--sheets", required=True, help="first-last sheet, 1-based")
+    p.add_argument("--style", action="store_true", help="read how the board spells the key (STYLE_EXTRA)")
     t = sub.add_parser("settle")
     t.add_argument("--items", required=True)
+    t.add_argument("--style", action="store_true", help="the readers must spell main and shift alike (same_spelling)")
     c = sub.add_parser("score")
     c.add_argument("--items", required=True)
+    c.add_argument("--style", action="store_true", help="a label is also wrong when it spells main or shift otherwise")
     a = ap.parse_args()
     {"items": items, "sheets": sheets, "prompt": prompt, "settle": settle, "score": score}[a.step](a)
 

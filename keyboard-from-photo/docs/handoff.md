@@ -19,6 +19,34 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-21, 19:30 (deadline 2026-11-28; picker study; style-read pilot: the real key labels are mostly right).**
+- **Deadline: 2026-11-28** (the owner). Work that lands in days first.
+- **A learned teacher picker** (scratchpad picker-study.py: pairwise logistic ranking over what a run knows without
+  gold: sure.*, pass 2, the corner guard, the case-shape fit, the free array's shares, the reader's confidence, the
+  teachers' agreement; never modelIoU / quadIoU / readMaskIoU, which are against gold), judged leave-one-board-out
+  and repeated 5-fold: 0.9103 -> 0.912-0.914 out of sample (oracle 0.9196); switching only where it is sure, 0.9125
+  -0.9132 with 5-26 boards changed, but one board that read >= 0.80 falls below (powerbook-180c). Close to the
+  117-board noise: does not ship now; try again with t18 as a fifth teacher.
+- **Host check:** k9 was the first result scored on the Studio's CPU (the 0.9102 baseline on the 5070, which scores
+  as the Pro's CPU); the shipped chain is being scored on the Studio's CPU too (`+studio` result) before k9's -0.46
+  is taken as real (apple-iie-bilby's pick flipped on a 0.002 share difference).
+- **`claude-reads.py --style`** (prompt, settle, score): the readers copy each legend exactly (arrow styles, ⇧ alone
+  vs ⇧ Shift, two lines, case) and an Apple-style media F-row's icon as main (the vocab's ☼ ☀ ⧉ ▦ ◡ ◠ ⏪ ⏯ ⏩ 🔇 🔉 🔊);
+  settle also needs the readers to spell main and shift alike by matching.same_legend, and keeps the vocab's icons
+  as legends. Gold check (100 public styled keys, 40 of them icons; never trained on): 46 confirmed, 0 misread (one
+  disagreement on which of Kinesis F12's two legends is main). Sonnet ~800, Opus ~860, the board view ~3,400 tokens
+  a key in practice (more than the 2026-11-02 counts).
+- **The real pilot** (302 styled keys, 17 real-keys-settled boards, mostly vintage, no media rows): 200 confirmed,
+  **198 the same as the pseudo-label**. The real key labels are not wrong where readers can vouch; one real error
+  pattern: numpad keys labelled with their nav legend (End, PgDn, PgUp, Home, Del) where the cap's large legend is
+  the digit: about 300 keys on 110 of the 720 boards (gold loses only ~4 keys to it).
+- **Where the media-icon legends go:** gold has 219 media-icon main legends, the chain gets 34. Right where the chain
+  reads an Apple catalogue layout (its layout carries the icons); 0 of 12 on every Keychron, Lofree, NuPhy and
+  Logitech board (read as qmk layouts that spell F1-F12). The reader reads the small F-number (F1-F12 on most), an
+  icon on 18 (14 right): it has not learnt that real caps' main legend there is the icon. The real key set has few
+  media rows (56 Apple catalogue boards, 64 chiclet). **Next:** find the media-row boards in the real pool, read
+  their F-rows with `--style`, and train k10 on them (with the numpad keys mended).
+
 **2026-11-21, 15:40 (k9 trained; real-reviewed-9; t18 = t14 + real-reviewed-9-768 trains).**
 - **k9** (k7 + real-keys-plain, `training/keys/plain-real-keys.py`: 7,518 styled real keys made unsure, 20,282 keep
   their main legend; 12,000 steps on the Studio, 80 min): held mainAcc 0.744.
