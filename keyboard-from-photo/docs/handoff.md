@@ -30,7 +30,7 @@ the history.
   legend, 307 numpad nav legends unsure; the media set has the 6 boards. **k10** = k7 + both (shares 0.1 / 0.01),
   queued (scratchpad k10-then-check.sh) to start when t18's training and gold scoring leave the Studio's GPU, then
   end to end on the Studio's CPU, compared with the shipped chain's `+studio` result (host check, running).
-- The style reads so far cost about 1.4 M subagent tokens (Sonnet and Opus, in the ledger).
+- The style reads' tokens (Sonnet and Opus subagents) are in the token ledger, tagged to this session.
 
 **2026-11-21, 19:30 (deadline 2026-11-28; picker study; style-read pilot: the real key labels are mostly right).**
 - **Deadline: 2026-11-28** (the owner). Work that lands in days first.
