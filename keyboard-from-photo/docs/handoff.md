@@ -21,8 +21,13 @@ the history.
 
 **2026-11-21, 15:40 (k9 trained; real-reviewed-9; t18 = t14 + real-reviewed-9-768 trains).**
 - **k9** (k7 + real-keys-plain, `training/keys/plain-real-keys.py`: 7,518 styled real keys made unsure, 20,282 keep
-  their main legend; 12,000 steps on the Studio, 80 min): held mainAcc 0.744. Its end-to-end check in the
-  four-teacher chain runs on the Studio's CPU; ship by the ship rule against 0.9102.
+  their main legend; 12,000 steps on the Studio, 80 min): held mainAcc 0.744.
+- **k9 does not ship:** end to end in the four-teacher chain 0.9102 -> 0.9056 (public -0.78, private -0.08, nordic
+  -0.17, study -0.10; legends 0.8461 -> 0.8363). One board is most of it (apple-iie-bilby 0.812 -> 0.422), but
+  without it every kind of main legend is still a little worse (vs k7, boards less bilby): letters -17 of 2,910, words
+  and F-keys -28 of 2,440, the styled signs themselves -17 of 665, digits -2, other characters +3. Leaving the styled
+  real keys out does not make the reader take the printed styles from the synthetic sets; it only takes real-photo
+  signal away. k7 stays. The real legends need real reviewed labels (what the cap prints), not fewer labels.
 - **real-reviewed-9** (`make-reviewed-set.py --leave-out` the 8 known gold copies, 512 and `--side 768`) from the
   desk's 7,251 reviewed ids, not waiting for the last 549 photos (the labellers wait for their plan limits; the owner:
   go with what is reviewed): **4,119 photos** (real-reviewed-8: 2,768; 2,923 dropped, 201 masks unfixable).
