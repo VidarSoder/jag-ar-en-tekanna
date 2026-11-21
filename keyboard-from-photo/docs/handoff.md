@@ -19,6 +19,21 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-21, 15:40 (k9 trained; real-reviewed-9; t18 = t14 + real-reviewed-9-768 trains).**
+- **k9** (k7 + real-keys-plain, `training/keys/plain-real-keys.py`: 7,518 styled real keys made unsure, 20,282 keep
+  their main legend; 12,000 steps on the Studio, 80 min): held mainAcc 0.744. Its end-to-end check in the
+  four-teacher chain runs on the Studio's CPU; ship by the ship rule against 0.9102.
+- **real-reviewed-9** (`make-reviewed-set.py --leave-out` the 8 known gold copies, 512 and `--side 768`) from the
+  desk's 7,251 reviewed ids, not waiting for the last 549 photos (the labellers wait for their plan limits; the owner:
+  go with what is reviewed): **4,119 photos** (real-reviewed-8: 2,768; 2,923 dropped, 201 masks unfixable).
+  gold-leak.py: 0 of 4,119 against all 374 gold photos. Masks against the old ones: median IoU 0.985; the lowest ten
+  checked by eye are right. The mix as before (ansi 49 %, none 32 %, iso 18 %, jis 1 %; sv-SE 111, ja-JP 266);
+  profile labels 607 -> 1,500, ref qmk:60_iso 0 -> 50. On the Studio's SSD (`training-data/real-reviewed-9`, `-768`).
+- **t18** (Studio, started 15:21, about 11.3 h at 3.39 s/step): t17's settings with only REAL changed to
+  real-reviewed-9-768 (FROM=t14, so t18 against t17 is the new real photos alone; scratchpad t18.env). Judge alone
+  against t11 and in the selector replay in place of t17 and as a fifth teacher. The legends (k9, reviewed real
+  legends) stay the main line to 0.92: the four teachers' oracle on step 1 is 0.9193.
+
 **2026-11-20, 16:30 (legends: the real key labels teach the layout's spelling).**
 - **Where the four-teacher chain's main legends go wrong** (legend-causes.py, 9,100 printed legends, 0.832 right):
   909 keys keep the layout's spelling while the reader reads something else or nothing: '←' printed, '⟵' given (24);
