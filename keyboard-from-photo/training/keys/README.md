@@ -87,6 +87,16 @@ place, kind and cap stay. k9 = k7 with it in real-keys-settled's place:
     SETS="keys-c keys-d keys-f keys-sp1-0 ... keys-sp3-3 real-keys-plain" SHARES="real-keys-plain=0.1" \
     ARGS="--backbone repvit_m0_9 --init k7 --steps 12000 ..." keyboard-from-photo/training/keys/keys-studio.sh k9
 
+`real-keys-styled` and `real-keys-media` (`styled-real-keys.py real-keys-settled <labels> real-keys-styled
+real-keys-media`, 2026-11-21): k9 lost (0.9056 vs 0.9102; leaving the styled keys out takes real signal away), and a
+pilot of Claude's style reads (`training/real/labelling/claude-reads.py --style`) found real-keys-settled's legends
+right where two readers vouch (198 of 200). What they mend: a media F-row's icon as main (54 icon legends read on 6
+boards, both readers putting the icon as main) and the numpad's keys labelled with their nav legend (307 keys on
+110 boards, made unsure). real-keys-media holds only the boards with a read media icon, for its own share. k10:
+
+    SETS="keys-c ... keys-sp3-3 real-keys-styled real-keys-media" SHARES="real-keys-styled=0.1 real-keys-media=0.01" \
+    ARGS="--backbone repvit_m0_9 --init k7 --steps 12000 ..." keyboard-from-photo/training/keys/keys-studio.sh k10
+
 `score-references.py` scores all 117 references where the private gold is (the owner's Macs, the 5070), private
 boards reported only as a group. Words are compared without case or spacing, characters exactly; a legend outside
 the vocab is counted apart, so a run is compared with another on the same vocab.

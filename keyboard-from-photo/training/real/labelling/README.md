@@ -147,6 +147,17 @@ S and W read as 5 and E; the second reader and the board view catch them. The sp
 Cost, from the subagents' own counts: Sonnet 367 tokens a key, Opus 335 (row view, 20 keys a sheet), Opus
 with the board 1,340 (6 a sheet); about 1,000-1,500 tokens a hard key in all.
 
+### `--style`: how the board spells a key (2026-11-21)
+
+The end-to-end score compares a one-character legend exactly (← is not ⟵, ⇧ is not "⇧ Shift") and takes an
+Apple-style media F-row's icon as the key's main legend. `prompt --style` adds STYLE_EXTRA (copy every legend
+character for character, the arrow styles told apart, the media icons as the key vocab's characters, as main);
+`settle --style` also needs both readers (and the board view) to spell main and shift alike by
+`matching.same_legend`, and keeps the vocab's icons as legends; `score --style` counts a label spelt otherwise as
+wrong. Gold check (100 public styled keys, 40 of them icons; never trained on): 46 confirmed, none misread (one
+disagreement on which of two legends is main). In practice about 800 tokens a key for each row-view reader and
+3,400 for the board view.
+
 
 ### The first real photos settled (`../pseudo-labels.py settled`, 2026-11-02)
 

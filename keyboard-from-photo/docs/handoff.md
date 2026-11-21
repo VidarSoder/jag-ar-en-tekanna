@@ -19,6 +19,19 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-21, 21:00 (media rows read on real photos; k10 queued after t18).**
+- **Finding the media rows:** F-row strips of the 520 real boards with key outlines (16 a sheet), one Sonnet pass:
+  55 media, 200 plain, 265 unclear (the strip missed the row). Their 660 F-keys read with `--style` (Opus only on
+  the 200 Sonnet was sure of), the board view for the changed ones: 132 confirmed, **54 media-icon legends on 6
+  boards** where both readers put the icon as main. A rule that made the icon main wherever a reader saw one was
+  tried and dropped: checked by eye it mislabelled boards whose large legend is the F-number and the icon a
+  secondary Fn print (blue, or on the cap's front); a split between the readers stays unlabelled.
+- **real-keys-styled / real-keys-media** (`training/keys/styled-real-keys.py`, Studio SSD): 332 keys take a read
+  legend, 307 numpad nav legends unsure; the media set has the 6 boards. **k10** = k7 + both (shares 0.1 / 0.01),
+  queued (scratchpad k10-then-check.sh) to start when t18's training and gold scoring leave the Studio's GPU, then
+  end to end on the Studio's CPU, compared with the shipped chain's `+studio` result (host check, running).
+- The style reads so far cost about 1.4 M subagent tokens (Sonnet and Opus, in the ledger).
+
 **2026-11-21, 19:30 (deadline 2026-11-28; picker study; style-read pilot: the real key labels are mostly right).**
 - **Deadline: 2026-11-28** (the owner). Work that lands in days first.
 - **A learned teacher picker** (scratchpad picker-study.py: pairwise logistic ranking over what a run knows without
