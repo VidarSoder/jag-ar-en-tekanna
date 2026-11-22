@@ -19,6 +19,17 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-22, 10:30 (t18 does not ship; k10 trained).**
+- **t18 alone end to end (Pro CPU): 0.8899**, the weakest single teacher (public 0.8515 vs t14's 0.8735; private
+  0.9379, nordic 0.9292, study 0.9262). Replayed with the live pick (highest second-pass share) on the saved
+  single-teacher results: in t17's place 0.9008, in t14's 0.9065, as a fifth teacher 0.9066, against 0.9083 for the
+  shipped four on the same files; each makes boards worse by more than a point. No live four-teacher check was run.
+  Adding real-reviewed-9 to t14 did not help the reading the chain uses.
+- **k10 trained** on the Studio (12,000 steps from k7; 68,443 training photos as expected; held mainAcc 0.750, k9
+  0.744). The local waiters stopped with the session (the scratchpad was emptied too: the replay scripts
+  placing-study, style-pool and language-from-letters are gone; their results are in this file). Its end-to-end
+  check on the Studio's CPU is next, against `+studio` (0.9069).
+
 **2026-11-22, 03:30 (the baseline on today's hosts is 0.9069; style pooling small; k10 retried).**
 - **Baseline:** the shipped chain scored again on the Studio's CPU (`+studio`) and the Pro's CPU (`+styleP`) gives
   **0.9069** on both (one board differs by 0.0001); the committed 0.9102 (2026-11-19, another host) differs only on
