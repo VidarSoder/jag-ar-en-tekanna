@@ -19,6 +19,42 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-22, 17:30 (t19 stopped at step 5000: favouring Nordic renders does not teach Nordic; the Nordic group's
+points are lost on function-row heights).**
+- **t19 stopped by hand at step 5000** (`reader-studio.sh stop t19`; checkpoint kept, steps/1000-5000.pt kept,
+  `runs/t19-s1000` and `t19-s4000` link to them with a copied metrics.json). Gold, without laptops, split by set
+  (scratchpad nordic-gold.py; judge on these from now on):
+
+  | run | Nordic keyboards (10) | Nordic wide (3) | all languages, keyboards set |
+  |---|---|---|---|
+  | t17 | 7 | 0 | 154 |
+  | t18 | 7 | 0 | 156 |
+  | t19 step 1000 | 7 | 0 | 149 |
+  | t19 step 4000 | 7 | 0 | 148 |
+
+  The Nordic count did not move; 6-8 boards of other languages were lost by step 1000 already (lr is flat 1e-4, so
+  nothing would come back). The real hold-out showed it too: language 76 → 70 of 104 (steps 1000 → 4000), pooled
+  0.8666 → 0.8553. t15's milder Swedish push did not help either: **two render pushes have failed; do not relaunch
+  `--favour-language` 0.6 for the teacher.** The stable misses are nb-NO and da-DK read sv-SE (logitech-k835-norwegian,
+  silver-multimedia-danish) and sv-SE read en-US/ja-JP (vintage boards). The letters are legible at 768 (looked at the
+  two public photos downscaled: Æ left of Ø clear on the Danish board; the Logitech prints both Ö/Ä and Ø/Æ on the
+  same caps, a Nordic combo labelled nb-NO). Real labels: real-reviewed-9b has sv-SE 111, **nb-NO 11, da-DK 23**,
+  fi-FI 0 of 2,277 language labels: label Norwegian and Danish photos first when the labellers resume.
+- **The e2e nordic group (0.9327, bar 0.95) loses on key sizes, not the language.** The boards read with the wrong
+  language score 0.965 and 0.967; apple-wireless-keyboard-swedish (size 0.810, e2e 0.907) and
+  raspberry-pi-keyboard-norwegian (size 0.747, e2e 0.859) hold it down. Both are built from Apple library layouts
+  (catalog:apple-magic-keyboard-iso, catalog:apple-macbook-iso) whose function row is full height (`apple()` in
+  description/layouts/make-layouts.py models the 2021+ boards); both references have a **half-height function row**
+  (h 0.5, as Apple's 2007-2021 Wireless and Magic Keyboards and the Raspberry Pi keyboard are built). Mean height
+  error 0.1013 × 79 keys = 8 u = 16 function-row keys at 0.5 u too tall. Both at 0.95 lift the group to about 0.954.
+  Next: the half-height generation in the library (or the row height taken from the found keys), checked end to end.
+- **Language from the letters** (`chain.language_from_letters`, `LETTER_LANGUAGE=1`): on +studio's keyRows over all
+  117 boards it changes 2, both right, breaks none; e2e flat because nb and da differ nowhere else it scores. It is
+  the only thing that has fixed a Nordic language; turn it on with the size fix if the language reaches the build.
+- **k10 is a wash** (t11,t15,t17,t14+a1+k10+free: all 0.9075 vs 0.9069, public 0.8801 vs 0.8792, nordic 0.9314 vs
+  0.9327, nordic legends 0.8711 vs 0.8765): k7 stays. The Studio's GPU is idle on purpose until the next run has a
+  hypothesis (advisor first).
+
 **2026-11-22, 16:00 (t19: the step chosen on real photos).**
 - **A fixed real hold-out:** `training/real/hold-out-real.py` splits real-reviewed-9-768 into real-reviewed-9b-768
   (3,913 photos, training) and real-holdout-1-768 (206 public photos no teacher before t18 saw; 37 with a ref, 712
