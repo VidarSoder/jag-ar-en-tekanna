@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--only-in", help="only the photos whose id is also in this scene folder (e.g. the set the run trained on)")
     ap.add_argument("--not-in", help="only the photos whose id is not in this scene folder (photos the run has not seen)")
+    ap.add_argument("--out", help="write each photo's label, read and sureness per head here (JSON lines) instead of the held-out summary")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     a = ap.parse_args()
     run, folder = Path(a.run), Path(a.scenes)
@@ -48,13 +49,34 @@ def main():
     if a.not_in:
         drop = ids(a.not_in)
         rows = [r for r in rows if r["id"] not in drop]
-    rows = random.Random(a.seed).sample(rows, min(a.rows, len(rows)))
+    if a.rows > 0:                                                # 0: every photo
+        rows = random.Random(a.seed).sample(rows, min(a.rows, len(rows)))
     data = train_reader.Scenes(rows, False, folder)
     data.size = train_reader.SIZE
     loader = DataLoader(data, batch_size=8, num_workers=0)       # workers cannot import train-reader.py by its file name
     net = load_run(run).to(a.device)
-    got = train_reader.score_held(net, loader, a.device)
-    print(json.dumps({"run": run.name, "scenes": folder.name, "rows": len(rows), **got}))
+    if not a.out:
+        got = train_reader.score_held(net, loader, a.device)
+        print(json.dumps({"run": run.name, "scenes": folder.name, "rows": len(rows), **got}))
+        return
+    heads = list(train_reader.VOCAB)
+    n, hits, counts = 0, {k: 0 for k in heads}, {k: 0 for k in heads}
+    with torch.no_grad(), open(a.out, "w") as f:                  # per photo: for each head [label, read, sureness]
+        for x, m, corners, inside, names, colours, weight in loader:
+            out = net(x.to(a.device))
+            for b in range(len(x)):
+                row = {"id": rows[n]["id"]}
+                for j, k in enumerate(heads):
+                    p = torch.softmax(out["names"][k][b].float(), -1)
+                    label, read = int(names[b, j]), int(p.argmax())
+                    row[k] = [label, read, round(float(p.max()), 4)]
+                    if label >= 0:
+                        counts[k] += 1
+                        hits[k] += label == read
+                f.write(json.dumps(row) + "\n")
+                n += 1
+    print(json.dumps({"run": run.name, "scenes": folder.name, "rows": n, **{f"{k}Acc": round(hits[k] / max(1, counts[k]), 4) for k in heads},
+                      "labelled": counts}))
 
 
 if __name__ == "__main__":
