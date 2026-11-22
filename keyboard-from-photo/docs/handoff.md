@@ -34,6 +34,14 @@ the history.
   sha256, now removed; its wait also matched `finder-score`, not `score-finder.py`). Retried (scratchpad
   k10-retry.sh): starts when t18's gold and key-head scores are done, end to end on the Studio's CPU when no other
   `end-to-end/score.py` runs there. Expected first log line: about k7's 68,437 training photos with the set swap.
+- **Nordic: 3 of the 6 Nordic gold boards get the wrong language** (swedish-office-grey and a private Swedish board
+  read en-GB, raspberry-pi-keyboard-norwegian da-DK, logitech-k835-norwegian sv-SE); step 1's teachers disagree on
+  them. The key reader's letters know better: `chain.language_from_letters` (Ø left of Æ nb, Æ left of Ø da, Å with Ä
+  or Ö sv, Ü with Ä or Ö or ß de; reads at 0.5 or more). Replayed on `+studio`'s keyRows it changes 2 boards, both
+  to the right language (the Raspberry Pi and the private board), breaks none (a lone Ü on two US boards named
+  German until the rule wanted two letters). It is recorded on every run (`lettersSay`) and acts only with
+  `LETTER_LANGUAGE=1`: once a full run shows where it fires, those boards are checked live with it on.
+  swedish-office-grey is not reached: its key fit is off by a key there (Ä read on the Å cap).
 - **t18** trained (12,000 steps); its runner scores gold, then t18 alone end to end on the Pro. Which place t18 takes
   (t17's, t14's, or a fifth teacher) is to be replayed from those results before any live four-teacher check (one
   takes ~6 hours on a CPU).

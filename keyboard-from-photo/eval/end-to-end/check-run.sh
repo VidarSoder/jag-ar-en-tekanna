@@ -29,6 +29,7 @@ case ${E2E_HOST:-gpu} in      # where the public boards are scored: its ssh name
        RENV='PATH=$HOME/seetangent-studio/tools/node/bin:$PATH PYTHONPATH=$HOME/seetangent-studio/pylib OMP_NUM_THREADS=8' ;;
   *) echo "E2E_HOST is gpu, pro, pro-all or studio"; exit 2 ;;
 esac
+[ -n "${LETTER_LANGUAGE:-}" ] && RENV="$RENV LETTER_LANGUAGE=$LETTER_LANGUAGE"   # chain.py's switches reach the host's score.py
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 cd "$(dirname "$0")/../../.."
 MAIN=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)        # the main checkout, which holds the venv in a worktree too

@@ -41,6 +41,11 @@ from viewing.render import rasterize  # noqa: E402
 import mask_case  # noqa: E402
 
 MASK_CASE = os.environ.get("MASK_CASE", "1") != "0"         # the case shaped by step 1's mask (mask_case.py); 0: the library's
+# The language from the key reader's letters (2026-11-22): step 1 read 3 of the 6 Nordic gold boards in another
+# language, while the key reader read their Å Ä Ö / Ø Æ. Off until checked live: LETTER_LANGUAGE=1 turns it on.
+LETTER_LANGUAGE = os.environ.get("LETTER_LANGUAGE") == "1"
+LETTER_SURE = 0.5                                            # a letter read this sure counts
+SAME_LANGUAGE = {"fi-FI": "sv-SE", "nordic": "sv-SE"}         # the layout library's aliases (legends.json) among the Nordic ones
 
 
 def _module(name, path):
@@ -415,6 +420,23 @@ def fit_halves(marks, placed, px_per_mm, split=False):
     return None if best is None else (best[1], best[2])
 
 
+def language_from_letters(keys):
+    """The language the key reader's letters name, or None: Ø left of Æ Norwegian, Æ left of Ø Danish; Å with Ä or Ö
+    Swedish; Ü with Ä or Ö (no Å), or ß, German. Two letters each, so one misread cap (a lone Ü) names nothing."""
+    seen = {}
+    for k in keys:
+        main, p = (k.get("read") or {}).get("main") or (None, 0)
+        if main and p >= LETTER_SURE and main.upper() in ("Å", "Ä", "Ö", "Ø", "Æ", "Ü", "SS"):
+            seen.setdefault(main.upper(), k["centreU"][0])
+    if "Ø" in seen and "Æ" in seen:
+        return "nb-NO" if seen["Ø"] < seen["Æ"] else "da-DK"
+    if "Å" not in seen and ("Ü" in seen and ("Ä" in seen or "Ö" in seen) or "SS" in seen):
+        return "de-DE"
+    if "Å" in seen and ("Ä" in seen or "Ö" in seen):
+        return "sv-SE"
+    return None
+
+
 def legend_words(net_out, i):
     """The key reader's main and shift legend for crop i and how sure it is of each."""
     out = {}
@@ -479,6 +501,14 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
     kb = read_photo.describe(builder, picked, colours, readers.name)
     do_pass2 = pass2 and readers.aligner is not None
     laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
+    lettered = said = None
+    if do_pass2 and readers.keys is not None:                # recorded always (lettersSay); acted on with LETTER_LANGUAGE=1
+        said, was = language_from_letters(laid["keys"]), picked.get("language")
+        if LETTER_LANGUAGE and said and SAME_LANGUAGE.get(said, said) != SAME_LANGUAGE.get(was, was):
+            lettered = {"from": was, "to": said}
+            picked = {**picked, "language": said}
+            kb = read_photo.describe(builder, picked, colours, readers.name)
+            laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
     grown = None
     if do_pass2:
         grown = grown_case(laid, corners_px)
@@ -498,6 +528,10 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
            "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
     if grown:
         out["caseGrown"] = grown
+    if said:
+        out["lettersSay"] = said
+    if lettered:
+        out["languageFromLetters"] = lettered
     if do_pass2:
         out.update(laid["pass2"])
         if readers.keys is not None:

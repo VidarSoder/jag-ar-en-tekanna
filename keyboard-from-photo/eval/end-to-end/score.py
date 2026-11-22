@@ -193,6 +193,10 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
         row["freeCaseShaped"] = got["free"]["caseShaped"]
     if "caseGrown" in got:                                 # chain.grown_case: the case grown to the marks
         row["caseGrown"] = got["caseGrown"]
+    if "lettersSay" in got:                                # the language the key reader's letters name (recorded, chain.py)
+        row["lettersSay"] = got["lettersSay"]
+    if "languageFromLetters" in got:                       # chain.language_from_letters: the language the key reader's letters name
+        row["languageFromLetters"] = got["languageFromLetters"]
         reads = [k for k in keys if k.get("read")]
         row["keysRead"] = len(reads)
     row["looksRead"] = looks(got, json.loads((folder / "reference.json").read_text())["keyboard"], outline["modelIoU"])
