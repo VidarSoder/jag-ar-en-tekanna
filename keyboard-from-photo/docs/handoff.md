@@ -19,6 +19,30 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-22, 23:30 (the half-row rule guarded; the whole check again with all three changes).**
+- **The 19:00 check** (117 boards, HALF_ROW_SHIFT 0.08, `LETTER_LANGUAGE=1`, TAG=halfrow+letters, the result kept
+  in results/ but not shipped) broke the ship rule. It halved three private 75 % and 65 % boards (qmk:75_ansi,
+  qmk:65_iso_blocker; shifts 0.093-0.094, full top rows, -0.6 to -5.2 points). Halving every teacher's run also
+  changed their shares, so the pick swapped teachers on five boards (apple-ii-1977-chm, full rows, +9.5 by luck).
+  ibook-g3-clamshell-blue lost 24 points: its t17 run reads a 60 % layout, whose top row is the number row, and
+  halving that row cost t17 the pick.
+- **Fixes** (pilots on the Studio, k7, scratchpad half-pilot2-5.json):
+  - HALF_ROW_SHIFT 0.115, between the full rows' 0.094 and the half rows' 0.131. The gap is thin and was set on
+    these same boards.
+  - The teachers are picked unhalved, as before. Only the chosen teacher is laid again halved (run_best,
+    half_row_due). Picking on each run's share before halving swapped teachers too (macbook-pro-thai -11).
+  - top_row judges only layouts at least HALF_ROW_DEPTH 5.5 u deep.
+  - A halved row is dropped where the free keys won unhalved and the halved layout would beat them (imac-g3-keyboard:
+    a true half row, but its halved qmk:96_iso would replace its free keys, -3.9).
+  - Pilot 5: apple-wireless-keyboard-swedish +3.74, ibook-g4-12-white +3.26, macbook-pro-thai +4.05,
+    raspberry-pi-keyboard-norwegian +3.58, imac-g3-keyboard -0.02. The number-row boards and the three private
+    boards are unchanged.
+- **The letter rule acted once in the 19:00 check:** raspberry-pi-keyboard-norwegian da-DK -> nb-NO, right.
+  LETTER_LANGUAGE is still off by default. Turn it on once the whole check passes.
+- **Running:** check-run.sh keys k7, TAG=halfrow2+letters+freesize, `LETTER_LANGUAGE=1`, Studio CPU. It has all
+  three changes (guarded half rows, letters, FREE_LAYOUT_SIZE 0.3), against `+studio` (0.9069). A board that ends up
+  more than 1 point worse is re-run with the switches off to find which change did it.
+
 **2026-11-22, 19:00 (half-height top rows in the chain; where the points go).**
 - **Half-height top rows** (chain.top_row / halved_top, `HALF_ROWS`, recorded per board as `halfRow`): 16 reference
   boards print a half-height row (older Apple boards, MacBooks, iBooks, the Raspberry Pi keyboard, office-black-100,
