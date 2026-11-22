@@ -58,7 +58,16 @@ HALF_ROWS = os.environ.get("HALF_ROWS", "1") != "0"
 HALF_ROW_KEYS = 6                                              # each row has at least this many keys to judge
 HALF_ROW_REACH = 0.5                                           # a key's mark within this share of the pitch counts
 HALF_ROW_FOUND = 0.6                                           # at least this share of the top row's keys found a mark
-HALF_ROW_SHIFT = float(os.environ.get("HALF_ROW_SHIFT", 0.08))  # u: the top row's median offset down past the next row's (pilot, 2026-11-22: half rows 0.13-0.35, full rows 0.02 and -0.11)
+HALF_ROW_DEPTH = 5.5                                           # u: a layout this deep has a function row on top (a 60 % or the
+                                                               # Apple II's, 5 u, tops with the number row: pilot 3 halved those,
+                                                               # ibook-g3-clamshell-blue -21 points)
+# The whole check (117 boards, 0.08) halved three private 75 % and 65 % boards built on qmk:75_ansi and
+# qmk:65_iso_blocker at shifts 0.093-0.094 (-0.6 to -5.2 points; their top rows are full), while the half rows
+# measured 0.131-0.352: the threshold sits between. And halving each teacher's run changed its share, so the pick
+# swapped teachers on 5 boards (luck either way: apple-ii-1977-chm, full rows, +9.5; imac-g3-keyboard -3.1); picking
+# on each run's share before halving (before its case is grown) swapped others (macbook-pro-thai -11). So the teachers
+# are picked unhalved, as before, and only the chosen one is laid again halved (run_best).
+HALF_ROW_SHIFT = float(os.environ.get("HALF_ROW_SHIFT", 0.115))  # u: the top row's median offset down past the next row's
 
 
 def _module(name, path):
@@ -148,7 +157,7 @@ def run_best(photo, readers, builder, pass2=True, **kw):
     best, shares = None, {}
     for m in readers.members:
         try:
-            got = run(photo, m, builder, pass2, **kw)
+            got = run(photo, m, builder, pass2, **{**kw, "halve": False})
         except Exception as err:  # noqa: BLE001 - one teacher failing leaves the others
             shares[m.name] = f"failed: {type(err).__name__}: {err}"[:200]
             continue
@@ -158,6 +167,9 @@ def run_best(photo, readers, builder, pass2=True, **kw):
             best = (share, m.name, got)
     if best is None:
         raise RuntimeError(f"every teacher failed: {shares}")
+    if half_row_due(best[2].get("halfRow")):                 # the chosen teacher's top row halved, the pick unchanged
+        m = next(m for m in readers.members if m.name == best[1])
+        best = (best[0], best[1], run(photo, m, builder, pass2, **kw))
     best[2]["teacher"] = {"chosen": best[1], "shares": shares}
     return best[2]
 
@@ -478,7 +490,7 @@ def hexof(c):
     return "#" + "".join(f"{round(float(v) * 255):02x}" for v in c)
 
 
-def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=False):
+def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=False, halve=True):
     """The chain on a photo (PIL RGB). Returns a dict: reading (names, sureness, colours, corners in photo
     px), description (keyboard/1, patched by pass 2 where it read a key with confidence), case (W, D,
     front and back heights, mm), camera (and the focal found from the corners, or None), keys (per key of
@@ -525,11 +537,12 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
     half = None
     if do_pass2 and (laid["pass2"] or {}).get("topRow"):     # a half-height top row (top_row, halved_top)
         half = dict(laid["pass2"]["topRow"], kept=False)
-        if HALF_ROWS and half["found"] >= HALF_ROW_FOUND and half["shift"] >= HALF_ROW_SHIFT:
+        if halve and half_row_due(half):
             kb_half = halved_top(laid["full"], half["y"])
             if kb_half is not None:
                 laid_half = lay(photo, readers, builder, kb_half, corners_px, outline, do_pass2)
-                half.update(agreement=[laid["pass2"]["secondPass"]["agreement"], laid_half["pass2"]["secondPass"]["agreement"]], kept=True)
+                before, after = laid["pass2"]["secondPass"], laid_half["pass2"]["secondPass"]
+                half.update(share=[before["share"], after["share"]], agreement=[before["agreement"], after["agreement"]], kept=True)
                 kb, laid = kb_half, laid_half
     grown = None
     if do_pass2:
@@ -861,11 +874,14 @@ def top_row(g, placed, marks, pitch):
     """Where the aligner's marks put the layout's top row, when it is full height (h 1) and a full-height row lies
     right against it (y + 1): per key, its nearest mark's offset from where the fit g puts it, along the board's
     down direction in u; the top row's median less the next row's ("shift", u), the share of the top row's keys
-    with a mark ("found") and the row's y. None for a layout without such a row (a gap under the function row)."""
+    with a mark ("found") and the row's y. None for a layout without such a row (a gap under the function row) or
+    without a function row (shallower than HALF_ROW_DEPTH)."""
     ys = sorted({round(k["u"][1], 3) for k in placed})
     if len(ys) < 3 or not len(marks):
         return None
     y0 = ys[0]
+    if max(k["u"][1] + k["u"][3] for k in placed) - y0 < HALF_ROW_DEPTH:
+        return None
     flat = [k for k in placed if not k.get("r")]
     top = [k for k in flat if round(k["u"][1], 3) == y0]
     below = [k for k in flat if abs(k["u"][1] - (y0 + 1)) < 1e-3 and k["u"][3] == 1]
@@ -887,6 +903,11 @@ def top_row(g, placed, marks, pitch):
     if not len(dt) or not len(db):
         return None
     return {"y": y0, "keys": len(top), "found": round(found, 3), "shift": round(float(np.median(dt) - np.median(db)), 3)}
+
+
+def half_row_due(half):
+    """Whether pass 2's measure of the top row (top_row, as run() records it in halfRow) says to halve it."""
+    return bool(HALF_ROWS and half and half["found"] >= HALF_ROW_FOUND and half["shift"] >= HALF_ROW_SHIFT)
 
 
 def halved_top(full, y0):

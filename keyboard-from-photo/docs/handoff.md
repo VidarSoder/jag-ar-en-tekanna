@@ -25,7 +25,8 @@ the history.
   Kinesis), almost all public. Pilot on 10 boards (Studio, k7; scratchpad half-compare.py): fired on the 5 half rows
   with marks, each better (apple-wireless-keyboard-swedish 0.9069 -> 0.9460, raspberry-pi-keyboard-norwegian 0.8646
   -> 0.8901, macbook-pro-thai 0.8941 -> 0.9346, ibook-g4-12-white 0.8822 -> 0.9148, macbook-white-2006 0.8742 ->
-  0.9003; sizes 0.75-0.83 -> 0.91-0.98; the outline a little lower on two, as the case is half a key shallower);
+  0.9003; sizes 0.75-0.81 -> 0.90-0.97 on four, macbook-white-2006's 0.82 unchanged (its function row is 0.8 u
+  tall, and its gain came with a change of teacher, t14 -> t15); the outline a little lower on two, as the case is half a key shallower);
   shifts 0.13-0.35 there, 0.016 (keychron-k2-top) and -0.105 (magic-keyboard-us) on full rows, unchanged.
   macbook-12-gold measured 0.18 but only 36 % of its top row had a mark (HALF_ROW_FOUND 0.6): not halved.
   office-black-100 and the iPad Magic Keyboard have no row right against the top one (layout gap): not judged.
