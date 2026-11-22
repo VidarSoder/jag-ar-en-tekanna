@@ -19,6 +19,25 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-22, 19:00 (half-height top rows in the chain; where the points go).**
+- **Half-height top rows** (chain.top_row / halved_top, `HALF_ROWS`, recorded per board as `halfRow`): 16 reference
+  boards print a half-height row (older Apple boards, MacBooks, iBooks, the Raspberry Pi keyboard, office-black-100,
+  Kinesis), almost all public. Pilot on 10 boards (Studio, k7; scratchpad half-compare.py): fired on the 5 half rows
+  with marks, each better (apple-wireless-keyboard-swedish 0.9069 -> 0.9460, raspberry-pi-keyboard-norwegian 0.8646
+  -> 0.8901, macbook-pro-thai 0.8941 -> 0.9346, ibook-g4-12-white 0.8822 -> 0.9148, macbook-white-2006 0.8742 ->
+  0.9003; sizes 0.75-0.83 -> 0.91-0.98; the outline a little lower on two, as the case is half a key shallower);
+  shifts 0.13-0.35 there, 0.016 (keychron-k2-top) and -0.105 (magic-keyboard-us) on full rows, unchanged.
+  macbook-12-gold measured 0.18 but only 36 % of its top row had a mark (HALF_ROW_FOUND 0.6): not halved.
+  office-black-100 and the iPad Magic Keyboard have no row right against the top one (layout gap): not judged.
+  HALF_ROW_SHIFT 0.08. **Running:** all 117 boards with `LETTER_LANGUAGE=1` too (check-run.sh keys k7,
+  TAG=halfrow+letters, Studio CPU), against `+studio` (0.9069); each board says which change acted.
+- **Where the e2e points go** (+studio, auto; points of e2e lost per part, the four parts weigh a quarter each):
+  all: keys 0.98, sizes 2.36, **legends 4.00**, outline 1.97; public: 1.34, 3.56, 4.69, 2.49; private: 0.54, 0.84,
+  3.14, 1.32. Of the reference main legends the chain gets wrong (keyRows), **1,190 the key reader read wrong too**,
+  117 it read right but was not sure enough, 254 on missed keys: the key reader is the legend lever, not the chain's
+  rules. Its misses: symbols 693, words 342, characters 155; most often Apple's media icons read as F1-F12 (☼ ☀ ⧉ ▦
+  🔉 🔊 ...), arrow spellings (← read ⟵, ↵ read ⟵), ⇧ read `<custom>`, - read =. 470 of the misses are on private boards.
+
 **2026-11-22, 17:30 (t19 stopped at step 5000: favouring Nordic renders does not teach Nordic; the Nordic group's
 points are lost on function-row heights).**
 - **t19 stopped by hand at step 5000** (`reader-studio.sh stop t19`; checkpoint kept, steps/1000-5000.pt kept,
