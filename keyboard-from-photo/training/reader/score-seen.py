@@ -51,7 +51,7 @@ def main():
     rows = random.Random(a.seed).sample(rows, min(a.rows, len(rows)))
     data = train_reader.Scenes(rows, False, folder)
     data.size = train_reader.SIZE
-    loader = DataLoader(data, batch_size=8, num_workers=4)
+    loader = DataLoader(data, batch_size=8, num_workers=0)       # workers cannot import train-reader.py by its file name
     net = load_run(run).to(a.device)
     got = train_reader.score_held(net, loader, a.device)
     print(json.dumps({"run": run.name, "scenes": folder.name, "rows": len(rows), **got}))
