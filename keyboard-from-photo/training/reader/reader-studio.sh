@@ -239,7 +239,7 @@ while true; do
       log "ALERT: $NAME ended with $status a fourth time; stopped for a look"; exit 4
     fi
     mkdir -p $LOCAL
-    rsync -a --exclude '*.tmp' --exclude checkpoint.pt --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $LOCAL/ && \
+    rsync -a --exclude '*.tmp' --exclude checkpoint.pt --exclude model-last.pt --exclude steps $H:$R/keyboard-from-photo/training/runs/$NAME/ $LOCAL/ && \
       $SSH $H "mkdir -p $SAFE && rsync -a --exclude '*.tmp' ~/$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/"
     log "$NAME done; fetched to $LOCAL and $SAFE"
     PY=$REPO/mug-from-photo/training/.venv/bin/python

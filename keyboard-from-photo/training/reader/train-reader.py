@@ -7,7 +7,11 @@ score alone, and a synthetic id (k<seed>-<view>) can never be a gold id (checked
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/train-reader.py --name r1 [--steps 20000] [--batch 32]
 
 Writes training/runs/<name>/: model.pt (best score), model-last.pt, metrics.json (args, the
-held-out and gold scores over time).
+held-out and gold scores over time), and with --keep-steps steps/<step>.pt at every score.
+
+--real-held <folder> (2026-11-22): real photos never trained on (training/real/hold-out-real.py), scored at every score
+(history rows' "real") and added to the score, so the step kept reads real photos best; the rendered held-out photos
+sit at the ceiling and said nothing about real ones (the teacher audit, docs/handoff.md).
 
 On several GPUs, launched by torchrun (one process per GPU; --batch stays the batch of each GPU):
 
@@ -252,6 +256,9 @@ def teaching(out, taught, temperature=2.0):
     return {"teachMask": mask, "teachCorner": 5 * corner, "teachName": name, "teachColour": 3 * colour}
 
 
+REAL_HEADS = ("ref", "language", "standard", "size", "profile", "build")   # what the real hold-out adds to the score
+
+
 @torch.no_grad()
 def score_held(net, loader, device):
     net.eval()
@@ -419,6 +426,10 @@ def main():
     ap.add_argument("--rows-dir", help="where --shared-rows writes them (default: a new temporary folder, removed at the end)")
     ap.add_argument("--save-every", type=int, default=0,
                     help="also write checkpoint.pt every this many steps, between the scores (0: only at a score); SIGTERM writes one too")
+    ap.add_argument("--real-held", help="real photos never trained on (training/real/hold-out-real.py), scored at every score and added to it, "
+                    "so the step kept is the one that reads real photos best, not only renders")
+    ap.add_argument("--real-held-weight", type=float, default=1.0, help="the real hold-out's accuracies (summed over REAL_HEADS) in the score")
+    ap.add_argument("--keep-steps", action="store_true", help="also keep the weights of every score, as steps/<step>.pt (several steps checked end to end)")
     a = ap.parse_args()
     assert a.accum >= 1 and a.batch % a.accum == 0 and a.key_batch % a.accum == 0, "--accum must divide --batch and --key-batch"
     ddp = distributed()                                      # (rank, local rank, world) under torchrun, else None
@@ -497,6 +508,15 @@ def main():
         sampler = torch.utils.data.distributed.DistributedSampler(sets, num_replicas=world, rank=rank, shuffle=True, seed=a.seed)
     loader = DataLoader(sets, batch_size=a.batch // a.accum, shuffle=sampler is None, sampler=sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers) if lead else None
+    real_held_loader = None
+    if a.real_held:                                          # never trained on: no id of it among the training rows
+        folder = Path(a.real_held)
+        real_rows = [slim(json.loads(line)) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
+        trained = {r["id"] for r in train} | {r["id"] for e in extra for r in e.rows}
+        assert not trained & {r["id"] for r in real_rows}, f"--real-held photos among the training rows: {sorted(trained & {r['id'] for r in real_rows})[:5]}"
+        if lead:
+            real_held_loader = DataLoader(Scenes(real_rows, False, folder), batch_size=32, num_workers=a.workers)
+            print(f"{len(real_rows)} real photos held out ({folder.name})", flush=True)
     key_loader = key_sampler = None
     key_held = {}
     if a.keys:                                               # the key sets: every 20th board held out, as the finder's
@@ -564,6 +584,7 @@ def main():
     if lead:
         out_dir.mkdir(parents=True, exist_ok=True)
     metrics = {"args": vars(a), "data": {"train": len(train), "extra": sum(len(e) for e in extra), "held": len(held), "gold": len(gold_ids),
+                                         **({"realHeld": len(real_held_loader.dataset)} if real_held_loader else {}),
                                          **({"keys": len(key_loader.dataset), "keysHeld": {k: len(v) for k, v in key_held.items()}} if a.keys else {})}, "history": []}
     if ddp:
         metrics["distributed"] = {"world": world, "globalBatch": a.batch * world, "lr": lr}
@@ -672,18 +693,26 @@ def main():
             held_score = score_held(model, held_loader, device)
             gold_iou = score_gold(model, gold, device)
             score = gold_iou + held_score["refAcc"] + held_score["languageAcc"] - 2 * held_score["cornerErr"] - 2 * held_score["colourErr"]
+            real = {}
+            if real_held_loader is not None:             # the rendered held-out photos sit at the ceiling: the real ones choose
+                real = score_held(model, real_held_loader, device)
+                real = {k: v for k, v in real.items() if k != "colourErr"}   # unweighted over unlabelled colours: not a measure
+                score += a.real_held_weight * sum(real[f"{k}Acc"] for k in REAL_HEADS)
             found = {}
             if a.keys:                                   # the key head as the finder is scored: recall, precision, IoU, colours, stickers
                 found = score_keys(KeysOnly(model), key_held, device)
                 score += found["all"]["recall"] + found["all"]["precision"] + (found["all"]["iou"] or 0)
             metrics["history"].append({"step": step, "goldMaskIoU": gold_iou, **held_score, **({"keys": found} if found else {}),
-                                       "score": round(score, 4), "minutes": round((time.time() - started) / 60, 1)})
+                                       **({"real": real} if real else {}), "score": round(score, 4), "minutes": round((time.time() - started) / 60, 1)})
             print(json.dumps(metrics["history"][-1]), flush=True)
             if score > best:
                 best = score
                 torch.save(model.state_dict(), out_dir / "model.pt")
                 metrics["best"] = metrics["history"][-1]
             torch.save(model.state_dict(), out_dir / "model-last.pt")
+            if a.keep_steps:
+                (out_dir / "steps").mkdir(exist_ok=True)
+                torch.save(model.state_dict(), out_dir / "steps" / f"{step}.pt")
             (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
             save()
             if stop:

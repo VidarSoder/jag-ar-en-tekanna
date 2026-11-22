@@ -338,6 +338,8 @@ training/
 │                      --second: the two teachers agree; the kind judge says keyboard), gold look-alikes left
 │                      out; writes the training set data/real/train. --write-private-hashes / --private-hashes:
 │                      the private gold photos' hashes made on the Air, so it can run where those photos never go
+│   ├── hold-out-real.py  a reviewed real set split into a training set and a real hold-out (the public photos a
+│   │                  later set added; train-reader.py --real-held scores it at every score), ja-JP on ANSI made en-US
 │   ├── read-step1.py  step 1 by several readers at once (t1-large-dinov3 and r6-m11), on the RTX 5070
 │   ├── pseudo-labels.py  real photos labelled by several witnesses (labelling/): the rest of the chain from
 │   │                  read-step1.py's readings (eval/end-to-end/chain.py), every field and legend with its
