@@ -322,6 +322,20 @@ def balanced(rows, spec, rounds=30):
     return weight * n / weight.sum()
 
 
+def favoured(rows, languages, share, cap, name=""):
+    """Per row, how often to draw it (mean 1) so rows labelled one of languages (vocab indices) make share of a set's
+    draws, each drawn at most cap times as often as the others; a set without them, or above share already, is left."""
+    hit = np.array([(r.get("labels") or {}).get("language") in languages for r in rows], bool)
+    n, part = len(hit), hit.mean() if len(hit) else 0.0
+    weight = np.ones(n)
+    if 0 < part < share:
+        weight[hit] = min(cap, share * (1 - part) / (part * (1 - share)))
+        weight *= n / weight.sum()
+    if name:
+        print(f"favoured in {name}: {part:.1%} of rows -> {weight[hit].sum() / max(1, n):.1%} of draws", flush=True)
+    return weight
+
+
 def shared(weights, shares):
     """The sets' row weights joined into one, with each set in shares (index: fraction) drawn that fraction of the
     time; the other sets split the rest as their weights stand (by size, unless balanced). Keeps a small set, such
@@ -431,6 +445,12 @@ def main():
     ap.add_argument("--real-held-weight", type=float, default=4.0,
                     help="the weight of the real hold-out's pooled accuracy (right over labelled, REAL_HEADS together) in the score: "
                     "t18's score moved 0.025 over its run, so 4 makes a real point (0.04) outweigh the rendered parts")
+    ap.add_argument("--favour-language", default="", help="languages (e.g. sv-SE,nb-NO,da-DK) whose rows are drawn --favour-share of "
+                    "each set's draws (scene and key sets alike; the sets' shares against each other stay), so the owner's first boards are most of the training")
+    ap.add_argument("--favour-share", type=float, default=0.55, help="the favoured languages' share of each set's draws (a set already above it is left)")
+    ap.add_argument("--favour-cap", type=float, default=8.0, help="at most this many times a favoured row's draws against the others'")
+    ap.add_argument("--favour-cap-for", action="append", default=[], metavar="FOLDER=CAP",
+                    help="another cap for one set: a small real set's favoured photos repeated too often would be learnt by heart")
     ap.add_argument("--keep-steps", action="store_true", help="also keep the weights of every score, as steps/<step>.pt (several steps checked end to end)")
     a = ap.parse_args()
     assert a.accum >= 1 and a.batch % a.accum == 0 and a.key_batch % a.accum == 0, "--accum must divide --batch and --key-batch"
@@ -495,8 +515,18 @@ def main():
         found = [i for i, f in enumerate(a.extra) if Path(f).resolve() == Path(folder).resolve()]
         assert found, f"--share names a folder that is not an --extra: {folder}"
         shares[found[0] + 1] = float(fraction)
-    if a.balance or shares:
+    favour = {VOCAB["language"].index(x) for x in a.favour_language.split(",") if x}
+    caps = {Path(f).resolve(): float(c) for f, c in (spec.rsplit("=", 1) for spec in a.favour_cap_for)}
+
+    def favour_weights(rows, folder):
+        if not favour:
+            return np.ones(len(rows))
+        return favoured(rows, favour, a.favour_share, caps.get(Path(folder).resolve(), a.favour_cap), Path(folder).name if lead else "")
+    if a.balance or shares or favour:
         weights = [balanced(train, a.balance) if a.balance else np.ones(len(train)), *(np.ones(len(e)) for e in extra)]
+        if favour:
+            weights = [w * f for w, f in zip(weights, [favour_weights(train, SYNTH), *(favour_weights(e.rows, d) for e, d in zip(extra, a.extra))])]
+            weights = [w * len(w) / w.sum() for w in weights]
         weight = shared(weights, shares)
         if ddp:
             sampler = DistributedWeightedSampler(weight, len(sets), rank, world, seed=a.seed)
@@ -539,6 +569,9 @@ def main():
         fake_n, real_n = sum(map(len, key_sets)), sum(map(len, real))
         share = a.key_real_share if real_n else 0.0
         key_weights = [(1 - share) / fake_n] * fake_n + ([share / real_n] * real_n if real_n else [])
+        if favour:                                           # the fake boards' draws within each key set; the real boxes carry no language
+            key_weights = list(np.concatenate([favour_weights(k.rows, f) for k, f in zip(key_sets, a.keys)])
+                               * (1 - share) / fake_n) + key_weights[fake_n:]
         key_data = torch.utils.data.ConcatDataset(key_sets + real)
         key_sampler = SplitWeightedSampler(key_weights, len(key_data), rank, world, a.seed)
         key_loader = DataLoader(key_data, batch_size=a.key_batch // a.accum, sampler=key_sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
