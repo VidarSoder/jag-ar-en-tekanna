@@ -354,6 +354,7 @@ training/
 │   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours;
 │   │                  with keys=True the key finder's head too (KeyHead: every key's cap top, colours, sticker)
 │   ├── compare-heads.py  the one model against the separate ones, head by head (gold, reference boards' keys)
+│   ├── score-seen.py     a run scored per head on photos of a set it trained on (beside gold: memorising or under-trained)
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
 │   │                  (--accum N: each step's batches in N parts, the same learning in less memory;
 │   │                  --ln-bf16: the ConvNeXt blocks' LayerNorm in bf16, 8 % faster blocks on the Studio;
