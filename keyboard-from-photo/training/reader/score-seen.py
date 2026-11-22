@@ -3,7 +3,10 @@ same way train-reader.py scores its held-out renders (score_held). Beside the go
 under-training: high here and low on gold means the run learnt these photos, not the task (more steps will not help);
 low on both means it has not learnt enough yet (2026-11-22).
 
-    python score-seen.py <run folder> <scene folder> [--rows 500] [--seed 0] [--device mps]
+    python score-seen.py <run folder> <scene folder> [--rows 500] [--seed 0] [--only-in | --not-in <scene folder>] [--device mps]
+
+A run that trained on an earlier set (t14 on real-reviewed-7-768) scored on a later one (real-reviewed-9-768) with
+--only-in and --not-in the earlier set gives seen and unseen photos from one source.
 """
 import argparse
 import importlib.util
@@ -30,12 +33,21 @@ def main():
     ap.add_argument("scenes")
     ap.add_argument("--rows", type=int, default=500)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--only-in", help="only the photos whose id is also in this scene folder (e.g. the set the run trained on)")
+    ap.add_argument("--not-in", help="only the photos whose id is not in this scene folder (photos the run has not seen)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     a = ap.parse_args()
     run, folder = Path(a.run), Path(a.scenes)
     args = json.loads((run / "metrics.json").read_text())["args"]
     train_reader.SIZE = args.get("input", train_reader.INPUT)        # the run's own input size (Scenes reads it)
     rows = [json.loads(line) for line in open(folder / "scenes.jsonl")]
+    ids = lambda f: {json.loads(line)["id"] for line in open(Path(f) / "scenes.jsonl")}  # noqa: E731
+    if a.only_in:
+        keep = ids(a.only_in)
+        rows = [r for r in rows if r["id"] in keep]
+    if a.not_in:
+        drop = ids(a.not_in)
+        rows = [r for r in rows if r["id"] not in drop]
     rows = random.Random(a.seed).sample(rows, min(a.rows, len(rows)))
     data = train_reader.Scenes(rows, False, folder)
     data.size = train_reader.SIZE
