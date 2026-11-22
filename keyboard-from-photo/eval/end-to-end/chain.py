@@ -58,7 +58,7 @@ HALF_ROWS = os.environ.get("HALF_ROWS", "1") != "0"
 HALF_ROW_KEYS = 6                                              # each row has at least this many keys to judge
 HALF_ROW_REACH = 0.5                                           # a key's mark within this share of the pitch counts
 HALF_ROW_FOUND = 0.6                                           # at least this share of the top row's keys found a mark
-HALF_ROW_SHIFT = float(os.environ.get("HALF_ROW_SHIFT", 0.12))  # u: the top row's median offset down past the next row's
+HALF_ROW_SHIFT = float(os.environ.get("HALF_ROW_SHIFT", 0.08))  # u: the top row's median offset down past the next row's (pilot, 2026-11-22: half rows 0.13-0.35, full rows 0.02 and -0.11)
 
 
 def _module(name, path):
