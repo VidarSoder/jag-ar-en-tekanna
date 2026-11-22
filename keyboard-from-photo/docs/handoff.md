@@ -19,6 +19,45 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-22, 03:30 (the baseline on today's hosts is 0.9069; style pooling small; k10 retried).**
+- **Baseline:** the shipped chain scored again on the Studio's CPU (`+studio`) and the Pro's CPU (`+styleP`) gives
+  **0.9069** on both (one board differs by 0.0001); the committed 0.9102 (2026-11-19, another host) differs only on
+  apple-iie-bilby, whose t15 reading flips to `qmk:numpad_6x4` here (0.81 -> 0.43, second-pass share 0.81: worth a
+  guard). Judge every new run against `+studio`, never the 0.9102 file. **k9 against it: 0.9056, -0.13; still out.**
+  The gap to the bar (0.92) is 1.3 points.
+- **styleP recording is free of side effects** (`+studio` has no styleP column and scores the same), committed.
+- **Board-level style pooling** (scratchpad style-pool.py on `+styleP`): at most +0.07 e2e points, positive on both
+  id-hash halves at every threshold; at min mass 0.6 it fixes 26 keys and breaks none. Small because the reader seldom
+  puts mass on a board's own style (the media rows' mass sits on the F-number): the reader has to learn the styles
+  (k10). Not in the chain yet; it goes in with the US "Alt" name as one live A/B.
+- **k10's first start failed in 8 s** (its push to the Studio met an untracked copy of k9's metrics.json, identical by
+  sha256, now removed; its wait also matched `finder-score`, not `score-finder.py`). Retried (scratchpad
+  k10-retry.sh): starts when t18's gold and key-head scores are done, end to end on the Studio's CPU when no other
+  `end-to-end/score.py` runs there. Expected first log line: about k7's 68,437 training photos with the set swap.
+- **t18** trained (12,000 steps); its runner scores gold, then t18 alone end to end on the Pro. Which place t18 takes
+  (t17's, t14's, or a fifth teacher) is to be replayed from those results before any live four-teacher check (one
+  takes ~6 hours on a CPU).
+
+**2026-11-21, 22:00 (where the legend points go; layout names fixed; fit-or-free stays).**
+- **The shipped chain's 1,309 wrong main legends** (k7 result's keyRows): 1,031 are the layout's spelling where the
+  board prints another style, 278 a wrong read. The biggest kinds: media F-rows (~130 keys: the icon is main, the
+  chain says F1..F12), arrow styles (˄ ‹ ◀ < for ↑ ←, ~75), Backspace ← vs ⟵ (29), the sign alone on Shift/Enter
+  (~36), Mac boards on PC layouts (option/⌘ where the layout has ⊞/Alt, ~30), dashes (− – for -, 17).
+- **Layout name change pending** (`description/layouts/make-layouts.py` NAMES_BY_LANGUAGE, not applied yet so the
+  queued t18/k10 checks measure one change each): US boards print "Alt" on the right Alt (44 boards, none "Alt
+  Gr"); replayed on the k7 result 20 keys fixed, none broken. It goes in with the board-style rules as one live A/B.
+  German Backspace "←" (5 of 5 boards) is left out: legend_rules.role() goes by spelling, so "←" would make
+  Backspace a left arrow. US Backspace stays ⟵: the gold boards split Backspace 28 / ← 22 / ⟵ 8.
+- **Fit or free per board** (auto = fit where `free_keys.library` says the layout stands): the per-board best of the
+  two is 0.9169 against auto's 0.9102, but a logistic rule over the run's own signals (free shares, second pass,
+  sure.ref, case shape, spread) gains only +0.10 out of sample (leave-one-out 0.9112, 5-fold 0.9110) and drops a
+  board below 0.80; with a margin it changes nothing. The big misses (razer-blackwidow-chroma-box wants fit at
+  free shares 0.94/0.97; private boards want free at 0.97/0.97) share no signal. Auto stays.
+- **Board-level styles** next: the chain now records the reader's probabilities for the style spellings per key
+  (`styleP`, keyRows' 12th column; recording only). A replay (scratchpad style-pool.py) pools them per board and
+  family (arrows, F-row, Shift/Enter/Tab/Caps sign or word, Backspace, dash, Mac modifiers) and respells a family
+  where a style beats the layout's; it ships only if it gains on both halves with no board falling below 0.80.
+
 **2026-11-21, 21:00 (media rows read on real photos; k10 queued after t18).**
 - **Finding the media rows:** F-row strips of the 520 real boards with key outlines (16 a sheet), one Sonnet pass:
   55 media, 200 plain, 265 unclear (the strip missed the row). Their 660 F-keys read with `--style` (Opus only on

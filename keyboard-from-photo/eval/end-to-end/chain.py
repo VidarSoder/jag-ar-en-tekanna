@@ -424,6 +424,21 @@ def legend_words(net_out, i):
     return out
 
 
+# The key reader's probabilities for the legends real boards spell in styles (2026-11-21), kept per key beside its
+# top reading (keyRows' last column) so a board-level style decision can pool them over every key of a kind: the
+# reader seldom reads a printed style as its top guess, but may give it weight on every arrow or every F-key.
+STYLE_LEGENDS = set("☼☀⧉▦◡◠⏪⏯⏩🔇🔉🔊🔈←↑→↓◀▲▶▼◁△▷▽‹˄›˅<>^v⬅⬆➡⬇⟵⇠⇡⇢⇣∧∨⇧⇪⇥↹↵↩⏎⌅⌫⌦-–−") | \
+    {f"F{i}" for i in range(1, 13)} | {n for names in legend_rules.ROLES.values() for n in names}
+STYLE_IDS = [i for i, v in enumerate(KEY_VOCAB["legend"]) if v in STYLE_LEGENDS]
+STYLE_MIN = 0.002
+
+
+def style_p(net_out, i):
+    """The key reader's main-legend probabilities for STYLE_LEGENDS on crop i, those of STYLE_MIN or more."""
+    p = torch.softmax(net_out["legends"]["main"][i], -1)
+    return {KEY_VOCAB["legend"][j]: round(float(p[j]), 4) for j in STYLE_IDS if float(p[j]) >= STYLE_MIN}
+
+
 def hexof(c):
     return "#" + "".join(f"{round(float(v) * 255):02x}" for v in c)
 
@@ -686,7 +701,8 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
         for e, r in zip(entries, reads):
             e.update(layoutMain=r["layoutMain"], layoutShift=r["layoutShift"])
             if r["read"]:
-                e["read"] = {w: list(r["read"][w]) for w in ("main", "shift") if r["read"].get(w)}
+                e["read"] = {**{w: list(r["read"][w]) for w in ("main", "shift") if r["read"].get(w)},
+                             **({"styleP": r["read"]["styleP"]} if r["read"].get("styleP") is not None else {})}
     return {"description": full, "how": how, "keys": entries, "case": case2,
             "camera": cam2, "silhouette": silhouette(built, cam2), "built": built}
 
@@ -728,7 +744,7 @@ def read_quads(photo, readers, corners_px, case, quads):
     xs = torch.from_numpy(np.stack([np.asarray(c, np.float32) for _, c in crops]) / 255).permute(0, 3, 1, 2).to(readers.device)
     with torch.no_grad():
         got = readers.keys(xs)
-    return [legend_words(got, n) for n in range(len(quads))]
+    return [{**legend_words(got, n), "styleP": style_p(got, n)} for n in range(len(quads))]
 
 
 def second_pass(photo, readers, corners_px, case, keys, split=False):
@@ -772,7 +788,7 @@ def second_pass(photo, readers, corners_px, case, keys, split=False):
             got = readers.keys(xs)
         state = torch.softmax(got["classes"]["state"], -1)
         for n, k in enumerate(placed):
-            k["read"] = {**{which: [v, round(p, 3)] for which, (v, p) in legend_words(got, n).items()},
+            k["read"] = {**{which: [v, round(p, 3)] for which, (v, p) in legend_words(got, n).items()}, "styleP": style_p(got, n),
                          "state": [KEY_VOCAB["state"][int(state[n].argmax())], round(float(state[n].max()), 3)],
                          "cap": hexof(got["cap"][n]), "legendColour": hexof(got["legendColour"][n])}
         out_crops = crops

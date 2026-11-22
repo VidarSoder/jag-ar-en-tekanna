@@ -233,7 +233,7 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
     return row
 
 
-KEY_ROW = ["label", "refMain", "refShift", "main", "shift", "layoutMain", "layoutShift", "readMain", "pMain", "readShift", "pShift"]
+KEY_ROW = ["label", "refMain", "refShift", "main", "shift", "layoutMain", "layoutShift", "readMain", "pMain", "readShift", "pShift", "styleP"]
 
 
 def key_rows(ref, keys, pairs):
@@ -247,7 +247,7 @@ def key_rows(ref, keys, pairs):
         read = (c or {}).get("read") or {}
         out.append([k["label"], k["main"], k["shift"], *((c["main"], c["shift"]) if c else (None, None)),
                     (c or {}).get("layoutMain"), (c or {}).get("layoutShift"),
-                    *(read.get("main") or [None, None]), *(read.get("shift") or [None, None])])
+                    *(read.get("main") or [None, None]), *(read.get("shift") or [None, None]), read.get("styleP")])
     return out
 
 
