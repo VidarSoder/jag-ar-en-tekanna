@@ -324,15 +324,24 @@ def balanced(rows, spec, rounds=30):
 
 def favoured(rows, languages, share, cap, name=""):
     """Per row, how often to draw it (mean 1) so rows labelled one of languages (vocab indices) make share of a set's
-    draws, each drawn at most cap times as often as the others; a set without them, or above share already, is left."""
-    hit = np.array([(r.get("labels") or {}).get("language") in languages for r in rows], bool)
+    draws, each drawn at most cap times as often as the others; within them each language is tempered (its share of
+    the favoured draws goes as its count ** 0.5), so sv-SE stays first and nb-NO and da-DK are not drowned. A set already
+    above share is only tempered; a set without them is left."""
+    lang = [(r.get("labels") or {}).get("language") for r in rows]
+    hit = np.array([x in languages for x in lang], bool)
     n, part = len(hit), hit.mean() if len(hit) else 0.0
     weight = np.ones(n)
-    if 0 < part < share:
-        weight[hit] = min(cap, share * (1 - part) / (part * (1 - share)))
+    if part > 0:
+        counts = {x: sum(1 for y in lang if y == x) for x in languages}
+        counts = {x: c for x, c in counts.items() if c}
+        mass = hit.sum() if part >= share or part == 1 else share / (1 - share) * (n - hit.sum())   # the favoured rows' draws
+        root = sum(c ** 0.5 for c in counts.values())
+        for x, c in counts.items():
+            weight[np.array([y == x for y in lang])] = min(cap, mass * c ** 0.5 / root / c)
         weight *= n / weight.sum()
     if name:
-        print(f"favoured in {name}: {part:.1%} of rows -> {weight[hit].sum() / max(1, n):.1%} of draws", flush=True)
+        per = {VOCAB["language"][x]: f"{weight[np.array([y == x for y in lang])].sum() / max(1, n):.1%}" for x in sorted(languages)}
+        print(f"favoured in {name}: {part:.1%} of rows -> {weight[hit].sum() / max(1, n):.1%} of draws {per}", flush=True)
     return weight
 
 
@@ -448,7 +457,7 @@ def main():
     ap.add_argument("--favour-language", default="", help="languages (e.g. sv-SE,nb-NO,da-DK) whose rows are drawn --favour-share of "
                     "each set's draws (scene and key sets alike; the sets' shares against each other stay), so the owner's first boards are most of the training")
     ap.add_argument("--favour-share", type=float, default=0.55, help="the favoured languages' share of each set's draws (a set already above it is left)")
-    ap.add_argument("--favour-cap", type=float, default=8.0, help="at most this many times a favoured row's draws against the others'")
+    ap.add_argument("--favour-cap", type=float, default=16.0, help="at most this many times a favoured row's draws against the others'")
     ap.add_argument("--favour-cap-for", action="append", default=[], metavar="FOLDER=CAP",
                     help="another cap for one set: a small real set's favoured photos repeated too often would be learnt by heart")
     ap.add_argument("--keep-steps", action="store_true", help="also keep the weights of every score, as steps/<step>.pt (several steps checked end to end)")

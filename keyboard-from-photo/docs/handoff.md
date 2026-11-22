@@ -19,6 +19,49 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-22, 16:00 (t19: the step chosen on real photos).**
+- **A fixed real hold-out:** `training/real/hold-out-real.py` splits real-reviewed-9-768 into real-reviewed-9b-768
+  (3,913 photos, training) and real-holdout-1-768 (206 public photos no teacher before t18 saw; 37 with a ref, 712
+  head labels over ref, language, standard, size, profile, build). The owner's photos all train: several photos of one
+  board would leak. 11 photos in the real key boxes (finder-boxes-clean-2.jsonl, whose key batches train the same
+  backbone) stay in training (`--trained`). Both folders live in the Studio's data/ and link to real-reviewed-9-768's
+  photos and masks: if that set is parked, bring it back first (the trainer silently drops rows without a photo).
+- **The ja-JP relabel is dropped:** gold labels the three ANSI boards with kana beside US legends ja-JP (the
+  2026-11-10 vocab), and 109 of the 132 ja-JP-on-ANSI labels are owner photos no one has looked at. The 13:30 entry's
+  (a) is wrong: those labels follow the vocab, so the teacher's en-US reads are its misses. Labels stay as reviewed.
+- **The trainer:** `train-reader.py --real-held <folder>` scores the hold-out at every score (history rows' `real`,
+  per head, `labelled` and `pooled` = right over labelled across the six heads) and adds `--real-held-weight` (4) x pooled
+  to the score, so the step kept is the one that reads real photos best; t18's whole score moved 0.025 over its run.
+  `--keep-steps` keeps every scored step as steps/<step>.pt (~0.8 GB each; reader-studio.sh leaves steps/ off the Air).
+  To check a step end to end: a run folder `runs/t19-s<N>/` with the run's metrics.json and model.pt linked to the
+  step (check-run.sh copies with rsync -L).
+- **Baseline on the hold-out** (score-seen.py --rows 0, pooled): t17 0.855 (609 of 712); t11, t14, t15 alike (ref
+  0.89-0.92, language 0.67-0.68, standard 0.92-0.94, size 0.89-0.92, profile 0.71-0.77, build 0.84-0.86); t18, which
+  trained on them, 0.958. Language misses sit on standard-none boards, where the trainer drops the language loss.
+- **Nordic first (the owner, 2026-11-22: "nordic keyboard and swedish things are the top priority, they must be the
+  majority of the training ... different versions ... custom things on it aswell").** Before: Nordic (sv-SE, nb-NO,
+  da-DK; fi-FI reads sv-SE) was 15-20 % of the renders' language labels (synth768b 35 %), ~20 % of the key sets
+  (keys-o* 10 %) and 145 of 3,913 real photos (6 % of the labelled). The renders do cover every Nordic variant on ISO,
+  60-100 % sizes, OEM/Cherry/SA/DSA/KAT/MT3 caps, MX, scissor and membrane builds: the mix, not the coverage, was short.
+  `train-reader.py --favour-language sv-SE,nb-NO,da-DK --favour-share 0.6` draws Nordic rows 60 % of every scene and key
+  set's draws (sets' shares against each other unchanged), the languages tempered within (count ** 0.5: sv-SE ~2/3, nb-NO
+  and da-DK ~1/6 each), each row at most `--favour-cap` 16 times another's; `--favour-cap-for <real set>=2` (its 145
+  Nordic photos are fit already; repeats would be learnt by heart). The step choice cannot see Nordic (the hold-out has 3
+  Nordic photos): the chosen step and step 12,000 both get the end-to-end check.
+  **Where Nordic stands:** e2e nordic group (6 boards) 0.9327 auto; the language read is wrong on 4 of them (both
+  Norwegian boards read sv-SE / da-DK, swedish-office-grey and a private Swedish board read en-GB), with language
+  sureness 0.3-0.77. Gold: every teacher reads the language of 6-7 of the 15 public Nordic gold boards right (78 % over
+  all 245): t17 misses ideapad-s10e-swedish-table (ja-JP), silver-multimedia-danish (sv-SE), thinkpad-x220-norwegian-open
+  (de-DE), logitech-k835-norwegian (sv-SE), ank-27-102-n olivetti (de-DE), and three standard-none Swedish vintage boards
+  (abc-80 x2, seven-s terminal; the trainer drops language where the standard is none: their layout is not built from a
+  language). This gold count (t17 7/15) is what t19's Nordic change is judged on; 6 e2e boards cannot show it.
+  **The real lever is labels:** 307 of the owner's ISO photos and 80 public ones in 9b have no language label; the
+  labellers (back 23 Nov 19:00) label those first. Custom legends are read by the chain's key reader (k7/k10,
+  train-finder.py), which this flag does not touch: its Nordic share is the next check.
+- **t19** = t18's recipe from t17 on 9b, Nordic favoured, scored every 1,000 steps on the hold-out, every step kept.
+  Expectation (the advisor): t18 had the same photos and earned no place, and the earlier Swedish lean (t15) cost the
+  nordic group 0.57; en-GB, de-DE and ja-JP lose about half their draws, so watch the public group (0.879) too.
+
 **2026-11-22, 13:30 (the teacher audit: steps are not the limit, distinct real photos and clean labels are).**
 - **A real held-out set exists now:** the 1,351 photos of real-reviewed-9-768 outside real-reviewed-8-768 (sets nest:
   7 in 8 in 9) were seen by no teacher before t18. `training/reader/score-seen.py` scores a run on them per head,
