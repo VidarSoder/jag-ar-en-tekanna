@@ -256,11 +256,11 @@ def teaching(out, taught, temperature=2.0):
     return {"teachMask": mask, "teachCorner": 5 * corner, "teachName": name, "teachColour": 3 * colour}
 
 
-REAL_HEADS = ("ref", "language", "standard", "size", "profile", "build")   # what the real hold-out adds to the score
+REAL_HEADS = ("ref", "language", "standard", "size", "profile", "build")   # the real hold-out's heads, pooled into its score
 
 
 @torch.no_grad()
-def score_held(net, loader, device):
+def score_held(net, loader, device, labelled=False):
     net.eval()
     hits, counts, n, iou, corner, colour = {k: 0 for k in VOCAB}, {k: 0 for k in VOCAB}, 0, 0.0, 0.0, 0.0
     for x, m, corners, inside, names, colours, weight in loader:
@@ -276,7 +276,7 @@ def score_held(net, loader, device):
         n += len(x)
     net.train()
     return {"maskIoU": round(iou / n, 4), "cornerErr": round(corner / n, 4), "colourErr": round(colour / n, 4),
-            **{f"{k}Acc": round(v / max(1, counts[k]), 4) for k, v in hits.items()}}
+            **{f"{k}Acc": round(v / max(1, counts[k]), 4) for k, v in hits.items()}, **({"labelled": counts} if labelled else {})}
 
 
 @torch.no_grad()
@@ -428,7 +428,9 @@ def main():
                     help="also write checkpoint.pt every this many steps, between the scores (0: only at a score); SIGTERM writes one too")
     ap.add_argument("--real-held", help="real photos never trained on (training/real/hold-out-real.py), scored at every score and added to it, "
                     "so the step kept is the one that reads real photos best, not only renders")
-    ap.add_argument("--real-held-weight", type=float, default=1.0, help="the real hold-out's accuracies (summed over REAL_HEADS) in the score")
+    ap.add_argument("--real-held-weight", type=float, default=4.0,
+                    help="the weight of the real hold-out's pooled accuracy (right over labelled, REAL_HEADS together) in the score: "
+                    "t18's score moved 0.025 over its run, so 4 makes a real point (0.04) outweigh the rendered parts")
     ap.add_argument("--keep-steps", action="store_true", help="also keep the weights of every score, as steps/<step>.pt (several steps checked end to end)")
     a = ap.parse_args()
     assert a.accum >= 1 and a.batch % a.accum == 0 and a.key_batch % a.accum == 0, "--accum must divide --batch and --key-batch"
@@ -695,9 +697,11 @@ def main():
             score = gold_iou + held_score["refAcc"] + held_score["languageAcc"] - 2 * held_score["cornerErr"] - 2 * held_score["colourErr"]
             real = {}
             if real_held_loader is not None:             # the rendered held-out photos sit at the ceiling: the real ones choose
-                real = score_held(model, real_held_loader, device)
+                real = score_held(model, real_held_loader, device, labelled=True)
                 real = {k: v for k, v in real.items() if k != "colourErr"}   # unweighted over unlabelled colours: not a measure
-                score += a.real_held_weight * sum(real[f"{k}Acc"] for k in REAL_HEADS)
+                n_real = sum(real["labelled"][k] for k in REAL_HEADS)     # pooled: ref alone rests on ~40 photos
+                real["pooled"] = round(sum(real[f"{k}Acc"] * real["labelled"][k] for k in REAL_HEADS) / max(1, n_real), 4)
+                score += a.real_held_weight * real["pooled"]
             found = {}
             if a.keys:                                   # the key head as the finder is scored: recall, precision, IoU, colours, stickers
                 found = score_keys(KeysOnly(model), key_held, device)
