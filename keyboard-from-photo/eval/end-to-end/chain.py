@@ -169,7 +169,13 @@ def run_best(photo, readers, builder, pass2=True, **kw):
         raise RuntimeError(f"every teacher failed: {shares}")
     if half_row_due(best[2].get("halfRow")):                 # the chosen teacher's top row halved, the pick unchanged
         m = next(m for m in readers.members if m.name == best[1])
-        best = (best[0], best[1], run(photo, m, builder, pass2, **kw))
+        halved = run(photo, m, builder, pass2, **kw)
+        library = [((got.get("free") or {}).get("how") or {}).get("library") for got in (best[2], halved)]
+        if library == [False, True]:                         # halving made a layout the free keys had beaten good enough to
+            best[2]["halfRow"]["kept"] = False               # trust (imac-g3-keyboard, qmk:96_iso, 12 keys made up, -3.9
+            best[2]["halfRow"]["why"] = "the free keys won unhalved"   # points): the free keys stay
+        else:
+            best = (best[0], best[1], halved)
     best[2]["teacher"] = {"chosen": best[1], "shares": shares}
     return best[2]
 
