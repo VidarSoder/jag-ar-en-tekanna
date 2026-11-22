@@ -19,6 +19,34 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-22, 13:30 (the teacher audit: steps are not the limit, distinct real photos and clean labels are).**
+- **A real held-out set exists now:** the 1,351 photos of real-reviewed-9-768 outside real-reviewed-8-768 (sets nest:
+  7 in 8 in 9) were seen by no teacher before t18. `training/reader/score-seen.py` scores a run on them per head,
+  the trainer's own way, with `--out` per photo (label, read, sureness). t11-t17 on them (Studio GPU, 8 minutes):
+  ref 0.861 / 0.877 / 0.872 / 0.870 / 0.872 / 0.870 / 0.872; profile t14 0.784 -> t17 0.860, build 0.881 -> 0.913,
+  model 0.820 -> 0.837 (446 ref answers, 894 profile, 612 build).
+- **Steps:** t12 -> t13 -> t14 trained the same real photos 12,000 steps more each: on unseen photos ref is flat
+  (0.877, 0.872, 0.870; paired flips t12 -> t14: 3 right, 6 wrong). Each run draws the real set ~21 times (75 % scene
+  steps x batch 32 x share 0.3 over 4,119 photos); on photos it trained on t14 is at 1.000 on every head it learnt
+  (ref, standard, size, profile, build, model) against 0.77-0.95 unseen. The run's best step is chosen on rendered
+  held photos, which have been at ceiling (ref 0.975) for many runs. More steps of this recipe add nothing.
+- **Distinct real photos do:** t17 = t14 + the 580 photos new in set 8: profile 74 photos right that t14 had wrong,
+  6 the other way; build 28 / 8; model 10 / 2.
+- **Label quality:** (a) language: 132 of the 2,381 language labels in set 9 are ja-JP on ANSI boards (37 on JIS),
+  half from the owner's collection; the public ones looked at are ANSI boards with US legends and kana sub-legends
+  (the taxonomy: the language is the primary printed script, so en-US). The teacher reads them en-US at >= 0.95 on 63
+  of the unseen ones: its "misses" are the labels'. (b) ref: of t17's 35 confident ref misses, ~30 are a catalogue
+  board against its generic layout (16 glorious-gmmk-pro -> qmk:75_ansi), the same key array.
+- **Fit to teach:** t17 at sureness >= 0.95 covers 97 % of photos for standard (0.978 right), 94 % size (0.956),
+  88 % ref (0.911 strict, ~0.99 counting a product as its generic layout), 83 % build (0.958), 73 % profile (0.958),
+  83 % language (0.868, the ja-JP labels). Four teachers agreeing is no better than sureness.
+- **Corners are not a material gap:** corners from the reviewed masks' own quad were measured on gold: on quad-shaped
+  masks (IoU with their quad >= 0.95, 45 %) their error (mean 0.0205, median 0.011) is no better than t14's (0.0236,
+  0.0083); the corner error's mean comes from non-quad boards, where masks cannot give corners either.
+- **The next teacher (t19), to be checked with the advisor before launch:** from t17; a fixed real hold-out (by source)
+  scored at every save (`--save-every` + score-seen.py) and the step chosen on it; the ja-JP-on-ANSI labels made en-US;
+  more distinct reviewed photos when the labellers resume (Claude account resets 23 Nov 19:00).
+
 **2026-11-22, 10:30 (t18 does not ship; k10 trained).**
 - **t18 alone end to end (Pro CPU): 0.8899**, the weakest single teacher (public 0.8515 vs t14's 0.8735; private
   0.9379, nordic 0.9292, study 0.9262). Replayed with the live pick (highest second-pass share) on the saved
