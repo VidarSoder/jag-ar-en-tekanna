@@ -40,8 +40,14 @@ the history.
   or Ö sv, Ü with Ä or Ö or ß de; reads at 0.5 or more). Replayed on `+studio`'s keyRows it changes 2 boards, both
   to the right language (the Raspberry Pi and the private board), breaks none (a lone Ü on two US boards named
   German until the rule wanted two letters). It is recorded on every run (`lettersSay`) and acts only with
-  `LETTER_LANGUAGE=1`: once a full run shows where it fires, those boards are checked live with it on.
-  swedish-office-grey is not reached: its key fit is off by a key there (Ä read on the Å cap).
+  `LETTER_LANGUAGE=1`. **Checked live on the 2 boards (Studio CPU, 3 minutes): no gain.** The Raspberry Pi is
+  rebuilt as nb-NO, but its e2e and legends stay to the digit (the key reader had already put Ø and Æ on the caps,
+  and nb and da differ nowhere else it scores); on the private board the live reads name nothing. The switch stays
+  off. swedish-office-grey is not reached: its key fit is off by a key there (Ä read on the Å cap); that board's
+  fit, not its language, is the Nordic lever.
+- **apple-iie-bilby's flip has no fix in the picker:** t15 beats t17 there by 0.002 of second-pass share on this host,
+  and three of the four teachers read `numpad_6x4` (a ref vote picks it too); breaking near-ties by sure.ref changes
+  ~30 boards for the worse on balance.
 - **t18** trained (12,000 steps); its runner scores gold, then t18 alone end to end on the Pro. Which place t18 takes
   (t17's, t14's, or a fifth teacher) is to be replayed from those results before any live four-teacher check (one
   takes ~6 hours on a CPU).
