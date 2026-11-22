@@ -61,6 +61,13 @@ the history.
 - **t19** = t18's recipe from t17 on 9b, Nordic favoured, scored every 1,000 steps on the hold-out, every step kept.
   Expectation (the advisor): t18 had the same photos and earned no place, and the earlier Swedish lean (t15) cost the
   nordic group 0.57; en-GB, de-DE and ja-JP lose about half their draws, so watch the public group (0.879) too.
+  **Started 2026-11-22 11:41 on the Studio** (reader-studio.sh t19, the launcher under nohup on the Air, log
+  /private/tmp/claude-501/runs/t19.log; ends about 00:30, then gold, key head and end to end on its own). Smoke runs
+  passed: extras 695,377 (t18's minus the hold-out), the hold-out pooled 0.854 at step 200 (t17 0.855), a kept step
+  scores the same through a linked run folder, every set's favour line (renders 60 %: sv-SE ~30 %, nb-NO ~15 %, da-DK
+  ~15 %; key sets 60 %, ~20 % each; the real set 3.7 % -> 7.1 %); 3.35 s/step, one score ~7 minutes.
+  After it: end to end on step 12,000 too if the kept step is another; gold Nordic language against t17's 7 of 15;
+  then the key reader (train-keys.py, 17 key sets ~20 % Nordic) with the same favour, past the advisor first.
 
 **2026-11-22, 13:30 (the teacher audit: steps are not the limit, distinct real photos and clean labels are).**
 - **A real held-out set exists now:** the 1,351 photos of real-reviewed-9-768 outside real-reviewed-8-768 (sets nest:
