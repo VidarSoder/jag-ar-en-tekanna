@@ -46,6 +46,19 @@ MASK_CASE = os.environ.get("MASK_CASE", "1") != "0"         # the case shaped by
 LETTER_LANGUAGE = os.environ.get("LETTER_LANGUAGE") == "1"
 LETTER_SURE = 0.5                                            # a letter read this sure counts
 SAME_LANGUAGE = {"fi-FI": "sv-SE", "nordic": "sv-SE"}         # the layout library's aliases (legends.json) among the Nordic ones
+# Half-height top rows (2026-11-22): Apple's 2007-2021 boards and MacBooks, iBooks, the Raspberry Pi keyboard and
+# others print their function row half a key tall right against the number row, while the library's layouts the
+# reader names (apple() in description/layouts/make-layouts.py, the 2021+ boards) have it full height: 14-18 keys a
+# board built too tall (16 reference boards; their key sizes 0.75-0.88). Pass 2 measures where the aligner's marks
+# put the top row against where the layout's fit does (top_row): a half row sits about a quarter key nearer the row
+# below than a full one, so its keys' offsets down the board exceed the next row's by HALF_ROW_SHIFT; then the row is
+# halved, the rows below move up by half a key and the board is laid again (halved_top). Recorded on every board
+# (halfRow); HALF_ROWS=0 turns the change off.
+HALF_ROWS = os.environ.get("HALF_ROWS", "1") != "0"
+HALF_ROW_KEYS = 6                                              # each row has at least this many keys to judge
+HALF_ROW_REACH = 0.5                                           # a key's mark within this share of the pitch counts
+HALF_ROW_FOUND = 0.6                                           # at least this share of the top row's keys found a mark
+HALF_ROW_SHIFT = float(os.environ.get("HALF_ROW_SHIFT", 0.12))  # u: the top row's median offset down past the next row's
 
 
 def _module(name, path):
@@ -509,6 +522,15 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
             picked = {**picked, "language": said}
             kb = read_photo.describe(builder, picked, colours, readers.name)
             laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
+    half = None
+    if do_pass2 and (laid["pass2"] or {}).get("topRow"):     # a half-height top row (top_row, halved_top)
+        half = dict(laid["pass2"]["topRow"], kept=False)
+        if HALF_ROWS and half["found"] >= HALF_ROW_FOUND and half["shift"] >= HALF_ROW_SHIFT:
+            kb_half = halved_top(laid["full"], half["y"])
+            if kb_half is not None:
+                laid_half = lay(photo, readers, builder, kb_half, corners_px, outline, do_pass2)
+                half.update(agreement=[laid["pass2"]["secondPass"]["agreement"], laid_half["pass2"]["secondPass"]["agreement"]], kept=True)
+                kb, laid = kb_half, laid_half
     grown = None
     if do_pass2:
         grown = grown_case(laid, corners_px)
@@ -528,6 +550,8 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
            "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
     if grown:
         out["caseGrown"] = grown
+    if half:
+        out["halfRow"] = half
     if said:
         out["lettersSay"] = said
     if lettered:
@@ -810,6 +834,7 @@ def second_pass(photo, readers, corners_px, case, keys, split=False):
         if two > one:
             centres, boxes = halves
             share = float((np.linalg.norm(centres[:, None] - np.asarray(marks)[None], axis=-1).min(1) < MATCH * pitch).mean())
+    row = top_row(g, placed, marks, pitch) if g is not None and not (split and split["kept"]) else None
     near = np.linalg.norm(centres[:, None] - np.asarray(marks)[None], axis=-1).min(1) < MATCH * pitch if len(marks) else np.zeros(len(placed), bool)
     for k, (x0, y0, x1, y1), c, on in zip(placed, boxes, centres, near):
         k["fitQuad"] = straighten.apply(back, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]).round(2).tolist()
@@ -829,7 +854,54 @@ def second_pass(photo, readers, corners_px, case, keys, split=False):
     else:
         out_crops = None
     return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch), **({"halves": split} if split else {})},
-            "marksPx": straighten.apply(back, marks).round(1).tolist(), "crops": out_crops}
+            "marksPx": straighten.apply(back, marks).round(1).tolist(), "crops": out_crops, **({"topRow": row} if row else {})}
+
+
+def top_row(g, placed, marks, pitch):
+    """Where the aligner's marks put the layout's top row, when it is full height (h 1) and a full-height row lies
+    right against it (y + 1): per key, its nearest mark's offset from where the fit g puts it, along the board's
+    down direction in u; the top row's median less the next row's ("shift", u), the share of the top row's keys
+    with a mark ("found") and the row's y. None for a layout without such a row (a gap under the function row)."""
+    ys = sorted({round(k["u"][1], 3) for k in placed})
+    if len(ys) < 3 or not len(marks):
+        return None
+    y0 = ys[0]
+    flat = [k for k in placed if not k.get("r")]
+    top = [k for k in flat if round(k["u"][1], 3) == y0]
+    below = [k for k in flat if abs(k["u"][1] - (y0 + 1)) < 1e-3 and k["u"][3] == 1]
+    if len(top) < HALF_ROW_KEYS or len(below) < HALF_ROW_KEYS or any(k["u"][3] != 1 for k in top):
+        return None
+    marks = np.asarray(marks, float)
+
+    def offsets(keys):
+        c = np.asarray([k["centreU"] for k in keys], float)
+        q = _apply(g, c)
+        down = _apply(g, c + [0, 0.5]) - _apply(g, c - [0, 0.5])            # one u down the board, in board px
+        j, d = _nearest(q, marks)
+        ok = d < HALF_ROW_REACH * pitch
+        dy = ((marks[j] - q) * down).sum(1) / (down * down).sum(1)
+        return dy[ok], float(ok.mean())
+
+    dt, found = offsets(top)
+    db, _ = offsets(below)
+    if not len(dt) or not len(db):
+        return None
+    return {"y": y0, "keys": len(top), "found": round(found, 3), "shift": round(float(np.median(dt) - np.median(db)), 3)}
+
+
+def halved_top(full, y0):
+    """The expanded description with its top row (at y0) half a key tall and every key below it half a key higher."""
+    import copy
+    if any(k.get("r") for k in full["keys"]):                # turned keys place y about their own origin: left alone
+        return None
+    kb = copy.deepcopy(full)
+    for k in kb["keys"]:
+        y = k.get("y", 0)
+        if abs(y - y0) < 1e-3 and k.get("h", 1) == 1:
+            k["h"] = 0.5
+        elif y >= y0 + 1 - 1e-3:
+            k["y"] = round(y - 0.5, 4)
+    return kb
 
 
 def patched(full, keys, label):

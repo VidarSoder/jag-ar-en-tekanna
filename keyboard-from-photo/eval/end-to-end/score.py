@@ -193,6 +193,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
         row["freeCaseShaped"] = got["free"]["caseShaped"]
     if "caseGrown" in got:                                 # chain.grown_case: the case grown to the marks
         row["caseGrown"] = got["caseGrown"]
+    if "halfRow" in got:                                   # chain.top_row: the top row measured, and halved where it is half height
+        row["halfRow"] = got["halfRow"]
     if "lettersSay" in got:                                # the language the key reader's letters name (recorded, chain.py)
         row["lettersSay"] = got["lettersSay"]
     if "languageFromLetters" in got:                       # chain.language_from_letters: the language the key reader's letters name
