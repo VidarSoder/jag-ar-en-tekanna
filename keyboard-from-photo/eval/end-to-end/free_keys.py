@@ -46,11 +46,13 @@ SIZES_U = (1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 6, 6.25, 7)   # widths key
 ONE_U_SHARE = 0.3                   # the found tops' widths at this quantile are a 1 u key's (corners_from_keys's too)
 SNAP_U = 0.2                        # a measured width this close to one of them is it; else to the nearest quarter
 HEIGHTS_U = (1, 2)
-LAYOUT_SIZE_U = float(os.environ.get("FREE_LAYOUT_SIZE", 0.2))   # a found key matched to a layout key takes the layout's width
+LAYOUT_SIZE_U = float(os.environ.get("FREE_LAYOUT_SIZE", 0.3))   # a found key matched to a layout key takes the layout's width
                                     # and height where its measured one (before snapping) is within this many u of it: the
                                     # tops measure to about 0.1 u, so 1 u keys snapped to 1.25 on whole boards (2026-11-22:
                                     # razer-blackwidow-chroma-box sizes 0.63 on free keys, 1.0 on the layout's; 35 boards
-                                    # place by free keys); 0 turns it off
+                                    # place by free keys). Pilot on 9 free-keys boards (Pro): 0.12 changes nothing, 0.2
+                                    # +0.073, 0.3 +0.152 summed (razer 0.728 -> 0.808, ducky 0.848 -> 0.901; filco and
+                                    # logitech-mx-keys -0.005 each); 0 turns it off
 TURN_DEG = 5                        # a key turned less than this is straight
 ROW_U = 0.2                         # keys whose centres are this close across share a row line
 MATCH_U = 0.45                      # a found key and a layout key are one within this many key widths
