@@ -46,6 +46,11 @@ SIZES_U = (1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 6, 6.25, 7)   # widths key
 ONE_U_SHARE = 0.3                   # the found tops' widths at this quantile are a 1 u key's (corners_from_keys's too)
 SNAP_U = 0.2                        # a measured width this close to one of them is it; else to the nearest quarter
 HEIGHTS_U = (1, 2)
+LAYOUT_SIZE_U = float(os.environ.get("FREE_LAYOUT_SIZE", 0.2))   # a found key matched to a layout key takes the layout's width
+                                    # and height where its measured one (before snapping) is within this many u of it: the
+                                    # tops measure to about 0.1 u, so 1 u keys snapped to 1.25 on whole boards (2026-11-22:
+                                    # razer-blackwidow-chroma-box sizes 0.63 on free keys, 1.0 on the layout's; 35 boards
+                                    # place by free keys); 0 turns it off
 TURN_DEG = 5                        # a key turned less than this is straight
 ROW_U = 0.2                         # keys whose centres are this close across share a row line
 MATCH_U = 0.45                      # a found key and a layout key are one within this many key widths
@@ -282,11 +287,17 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     taken = {layout[j]["index"] for j in pairs.values()}
     out_keys = []
     for i, f in enumerate(found):
+        mw, mh = 1 + (f["w"] - one[0]) / pitch[0], 1 + (f["d"] - one[1]) / pitch[1]     # measured, in u
         entry = {"cx": f["centre"][0] / PITCH_MM, "cy": (D - f["centre"][1]) / PITCH_MM,
-                 "w": snapped(1 + (f["w"] - one[0]) / pitch[0], SIZES_U), "h": snapped(1 + (f["d"] - one[1]) / pitch[1], HEIGHTS_U),
+                 "w": snapped(mw, SIZES_U), "h": snapped(mh, HEIGHTS_U),
                  "r": round(-f["turn"], 1) if abs(f["turn"]) >= TURN_DEG else 0, "found": i, "sure": f["sure"]}
         if i in pairs:
             entry["from"] = layout[pairs[i]]["index"]
+            lw, lh = keys[entry["from"]]["u"][2:4]                  # the layout's size where the measure agrees with it
+            if abs(mw - lw) <= LAYOUT_SIZE_U:
+                entry["w"] = float(lw)
+            if abs(mh - lh) <= LAYOUT_SIZE_U:
+                entry["h"] = float(lh)
         out_keys.append(entry)
     kept = []
     if where == "fitCentre" and found_share >= KEEP_SHARE and layout_share >= KEEP_SHARE:   # the layout holds: its marked keys
