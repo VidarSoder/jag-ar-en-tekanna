@@ -53,6 +53,14 @@ LAYOUT_SIZE_U = float(os.environ.get("FREE_LAYOUT_SIZE", 0.3))   # a found key m
                                     # place by free keys). Pilot on 9 free-keys boards (Pro): 0.12 changes nothing, 0.2
                                     # +0.073, 0.3 +0.152 summed (razer 0.728 -> 0.808, ducky 0.848 -> 0.901; filco and
                                     # logitech-mx-keys -0.005 each); 0 turns it off
+LAYOUT_BIAS_U = float(os.environ.get("FREE_LAYOUT_BIAS", 0.06))   # ... but only where the measure is off: the median
+                                    # measure, less 1, of the LAYOUT_BIAS_NEAR nearest keys the layout makes 1 u is past this.
+                                    # The whole check (2026-11-23) found the layout's sizes wrong where the measure was right:
+                                    # apple-keyboard-ii-blue (Delete, Tab 1.75 made 1.5, ...) -2.2, apple-keyboard-m0116
+                                    # (arrows 1 made 1.25) -1.9 points, while on razer and ducky the nav keys and the number
+                                    # pad's measured 1.25. Over the whole board the median is 0.005-0.044 on all 11 pilot
+                                    # boards (how["oneBias"]): the measure goes off in places (the far side of the photo)
+LAYOUT_BIAS_NEAR = 6
 TURN_DEG = 5                        # a key turned less than this is straight
 ROW_U = 0.2                         # keys whose centres are this close across share a row line
 MATCH_U = 0.45                      # a found key and a layout key are one within this many key widths
@@ -287,18 +295,35 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     found_share = len(pairs) / max(1, len(found))
     layout_share = len(pairs) / max(1, len(layout))
     taken = {layout[j]["index"] for j in pairs.values()}
+    measured = [(1 + (f["w"] - one[0]) / pitch[0], 1 + (f["d"] - one[1]) / pitch[1]) for f in found]   # in u
+    bias = [float(np.median([measured[i][d] - 1 for i, j in pairs.items() if keys[layout[j]["index"]]["u"][2 + d] == 1] or [0.0]))
+            for d in (0, 1)]                                  # how far off the layout's 1 u keys measure, across and down
+    ones = [i for i, j in pairs.items() if keys[layout[j]["index"]]["u"][2] == 1 and keys[layout[j]["index"]]["u"][3] == 1]
+    oc = np.array([found[i]["centre"] for i in ones], float).reshape(-1, 2)
+    om = np.array([measured[i] for i in ones], float).reshape(-1, 2) - 1
+
+    def off_near(i):                                          # how far off the nearest 1 u keys measure here, across and down
+        if len(ones) < LAYOUT_BIAS_NEAR:
+            return bias
+        d = np.linalg.norm(oc - np.asarray(found[i]["centre"], float), axis=1)
+        d[[n for n, k in enumerate(ones) if k == i]] = np.inf  # not the key itself
+        return np.median(om[np.argsort(d)[:LAYOUT_BIAS_NEAR]], axis=0)
+    sized = 0
     out_keys = []
     for i, f in enumerate(found):
-        mw, mh = 1 + (f["w"] - one[0]) / pitch[0], 1 + (f["d"] - one[1]) / pitch[1]     # measured, in u
+        mw, mh = measured[i]
         entry = {"cx": f["centre"][0] / PITCH_MM, "cy": (D - f["centre"][1]) / PITCH_MM,
                  "w": snapped(mw, SIZES_U), "h": snapped(mh, HEIGHTS_U),
                  "r": round(-f["turn"], 1) if abs(f["turn"]) >= TURN_DEG else 0, "found": i, "sure": f["sure"]}
         if i in pairs:
             entry["from"] = layout[pairs[i]]["index"]
             lw, lh = keys[entry["from"]]["u"][2:4]                  # the layout's size where the measure agrees with it
-            if abs(mw - lw) <= LAYOUT_SIZE_U:
+            near = off_near(i)
+            if abs(near[0]) > LAYOUT_BIAS_U and abs(mw - lw) <= LAYOUT_SIZE_U:
+                sized += entry["w"] != float(lw)
                 entry["w"] = float(lw)
-            if abs(mh - lh) <= LAYOUT_SIZE_U:
+            if abs(near[1]) > LAYOUT_BIAS_U and abs(mh - lh) <= LAYOUT_SIZE_U:
+                sized += entry["h"] != float(lh)
                 entry["h"] = float(lh)
         out_keys.append(entry)
     kept = []
@@ -412,7 +437,7 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     prov["/case/bezelMm"] = {"source": "seen", "by": label, "note": "Between the found keys and the case's corners."}
     how = {"found": len(found), "matched": len(pairs), "kept": len(kept), "new": len(unmatched), "keys": len(new),
            "layoutFrom": where, "foundShare": round(found_share, 4), "layoutShare": round(layout_share, 4),
-           "pitchMm": [round(pitch[0], 2), round(pitch[1], 2)], "shiftMm": [round(float(shift[0]), 2), round(float(shift[1]), 2)],
+           "pitchMm": [round(pitch[0], 2), round(pitch[1], 2)], "oneBias": [round(b, 3) for b in bias], "layoutSized": sized, "shiftMm": [round(float(shift[0]), 2), round(float(shift[1]), 2)],
            "library": stands, "legends": tally, "bodies": [len(m) for m in apart] if apart else None,
            "reads": reads}                                    # chain.free pops it onto the keys (score's keyRows)
     return kb, how
