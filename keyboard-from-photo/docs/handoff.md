@@ -19,6 +19,28 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-23, 10:30 (the labellers; combined Nordic photos have no language label; split boards).**
+- **The labellers:** Codex (gpt-6.1-sol) on the Pro hit the ChatGPT plan's limit on 20 Nov 20:06, after 29 batches
+  of 12 photos, and has tried every 30 minutes since (the CLI said "try again at Nov 26 16:54"). The owner used a
+  reset on 23 Nov. The Claude runner waits for its weekly limit (resets 19:00). 538 photos are unreviewed
+  (`photo-review.py next` hands only unreviewed photos, spread over the sources).
+- **Correction to the 2026-11-22 16:00 entry:** "the labellers label those first" (the Nordic language labels) was
+  never wired. Those labels are blank because the vocab cannot name the language, not for want of labelling.
+- **Combined Nordic photos:** 277 kept photos (272 the owner's) print Ö with Ø and Ä with Æ on the same caps, and
+  their reviews leave the language unconfirmed. 259 are in real-reviewed-9b-768, all without a language label, so
+  no teacher has learnt language from them; they show about 180 different models (Logitech, Razer, Ducky,
+  SteelSeries, Corsair, HP, Xtrfy, Asus ...). The four teachers on them (score-seen.py --out, Studio GPU, 62 s;
+  language list index 2 = sv-SE): sv-SE 37-45 %, de-DE 19-31 %, nb-NO 15-19 %, the rest en-GB, da-DK, en-US; mean
+  sureness 0.66-0.74. The ids: `/Volumes/SSD/seetangent/training-data/real-reviewed-9-combined-nordic-ids.txt`.
+  **The gold takes the primary letter:** of the three combined boards in the 117, the one with Ø and Æ as main is
+  nb-NO, the two with Ö and Ä as main are sv-SE. So these photos need a label each by their primary letters (the
+  brief's rule, "the language is the primary printed script"), not one value for all and not a new language. End to
+  end the three score 0.958-0.967, above the mean, one of them read en-GB: no run for this before 28 Nov. When the
+  labellers have time: re-review the 259 for language only (`photo-review.py next --ids`).
+- **Split boards** (read split, or split in fact): ergodox-wood 0.40 (33 of 76 keys land), kinesis-advantage-kb500
+  0.67 (the gold's sizes), three split boards at 0.67-0.69 that lose most on legends (0.54-0.96 of the legend part:
+  custom caps), two sofle boards 0.88. No shared failure a rule could fix.
+
 **2026-11-23, 09:00 (the three chain changes pass the whole check; where the rest of the points are).**
 - **The whole check** (check-run.sh keys k7, TAG=halfrow2+letters+freelocal, Studio CPU, 3.1 h; results/ and
   runs/k7/end-to-end-free-halfrow2+letters+freelocal.json) has the guarded half rows, the letter rule and the free
