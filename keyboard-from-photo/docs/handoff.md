@@ -19,6 +19,36 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-23, 07:00 (the three chain changes pass the whole check; where the legend points are).**
+- **The whole check** (check-run.sh keys k7, TAG=halfrow2+letters+freelocal, Studio CPU, 3.1 h; results/ and
+  runs/k7/end-to-end-free-halfrow2+letters+freelocal.json) has the guarded half rows, the letter rule and the free
+  keys' local size gate. Against `+studio`: all 0.9069 -> **0.9098**, public 0.8792 -> 0.8836, private 0.9416 ->
+  0.9426, **nordic 0.9327 -> 0.9449**, study 0.9273 -> 0.9305. **No board is worse**; 11 are better, every other
+  board equals `+studio` exactly. Gains: razer-blackwidow-chroma-box +7.10, ducky-shine-3-yellow-desk +4.62,
+  macbook-pro-thai +4.05, apple-wireless-keyboard-swedish +3.74, raspberry-pi-keyboard-norwegian +3.58 (halved
+  row and da-DK -> nb-NO), ibook-g4-12-white +3.26, lisa-2-museum +2.25, steelseries +0.25, three private boards
+  +0.48 to +3.68. This is the new baseline. **LETTER_LANGUAGE is now on by default** (`LETTER_LANGUAGE=0` turns it off).
+- **The run before it** (TAG=halfrow2+letters+freesize, FREE_LAYOUT_SIZE 0.3 everywhere, kept in results/) scored
+  0.9100 but broke the ship rule: apple-keyboard-ii-blue -2.17, apple-keyboard-m0116 -1.85, a private board -0.94.
+  Those Apple boards' free keys measure their own sizes right; snapping them to the layout's sizes was wrong.
+  A board-wide gate (snap only where the board's 1 u keys measure off) shut the gain off everywhere. The gate that
+  works is local (b85ac0e5): a key takes the layout's size only where its LAYOUT_BIAS_NEAR 6 nearest 1 u keys
+  measure more than FREE_LAYOUT_BIAS 0.06 u off. The Apple boards are back to `+studio` exactly; razer, ducky,
+  lisa and steelseries keep most of the gain.
+- **Tried and dropped:** a 1 u read box for the halved row's keys (the reader reads half-height crops worse,
+  raspberry's legends 0.844 -> 0.823). The pilot was a wash, so it was reverted.
+- **HALF_ROW_SHIFT 0.115 sits in a thin gap** (full rows up to 0.094, half rows from 0.131), set on these same
+  117 boards. Don't tune these chain rules further on them; the next real check needs new boards.
+- **Where the legend points are** (main legends on matched keys, this check): 7,538 right; 123 where the layout was
+  right but the reader's read won; 117 where the read was right but the layout's won; **1,071 where both were
+  wrong**; 251 keys missed. The 1,071 by kind: symbols 644, words 207, letters and digits 106, icons 57, F-numbers 53.
+  Most are conventions, not misreads: ← read as ⟵, ⇧ read as "⇧ Shift", − and – read as -, and the Apple and
+  Keychron function rows, where the reference takes the icon as the main legend while the reader reads F1.
+  The function-row fit is not the lever: 117 of about 890 matched F keys carry a layout legend one or two keys
+  off (qmk:fullsize layouts with gaps laid on boards whose F keys sit edge to edge), worth about 0.1 point of e2e.
+  The lever is the key reader's conventions. That needs relabelled training (one convention for icons over
+  F-numbers, arrow and shift variants), and the advisor before any run.
+
 **2026-11-22, 23:30 (the half-row rule guarded; the whole check again with all three changes).**
 - **The 19:00 check** (117 boards, HALF_ROW_SHIFT 0.08, `LETTER_LANGUAGE=1`, TAG=halfrow+letters, the result kept
   in results/ but not shipped) broke the ship rule. It halved three private 75 % and 65 % boards (qmk:75_ansi,
@@ -39,7 +69,7 @@ the history.
     boards are unchanged.
 - **The letter rule acted once in the 19:00 check:** raspberry-pi-keyboard-norwegian da-DK -> nb-NO, right.
   LETTER_LANGUAGE is still off by default. Turn it on once the whole check passes.
-- **Running:** check-run.sh keys k7, TAG=halfrow2+letters+freesize, `LETTER_LANGUAGE=1`, Studio CPU. It has all
+- **Ran (finished; see 2026-11-23, 07:00):** check-run.sh keys k7, TAG=halfrow2+letters+freesize, `LETTER_LANGUAGE=1`, Studio CPU. It has all
   three changes (guarded half rows, letters, FREE_LAYOUT_SIZE 0.3), against `+studio` (0.9069). A board that ends up
   more than 1 point worse is re-run with the switches off to find which change did it.
 

@@ -42,8 +42,9 @@ import mask_case  # noqa: E402
 
 MASK_CASE = os.environ.get("MASK_CASE", "1") != "0"         # the case shaped by step 1's mask (mask_case.py); 0: the library's
 # The language from the key reader's letters (2026-11-22): step 1 read 3 of the 6 Nordic gold boards in another
-# language, while the key reader read their Å Ä Ö / Ø Æ. Off until checked live: LETTER_LANGUAGE=1 turns it on.
-LETTER_LANGUAGE = os.environ.get("LETTER_LANGUAGE") == "1"
+# language, while the key reader read their Å Ä Ö / Ø Æ. On since the 117-board check of 2026-11-23 (it acted once,
+# raspberry-pi-keyboard-norwegian da-DK -> nb-NO, right; no board worse); LETTER_LANGUAGE=0 turns it off.
+LETTER_LANGUAGE = os.environ.get("LETTER_LANGUAGE", "1") != "0"
 LETTER_SURE = 0.5                                            # a letter read this sure counts
 SAME_LANGUAGE = {"fi-FI": "sv-SE", "nordic": "sv-SE"}         # the layout library's aliases (legends.json) among the Nordic ones
 # Half-height top rows (2026-11-22): Apple's 2007-2021 boards and MacBooks, iBooks, the Raspberry Pi keyboard and
@@ -533,7 +534,7 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
     do_pass2 = pass2 and readers.aligner is not None
     laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
     lettered = said = None
-    if do_pass2 and readers.keys is not None:                # recorded always (lettersSay); acted on with LETTER_LANGUAGE=1
+    if do_pass2 and readers.keys is not None:                # recorded always (lettersSay); acted on unless LETTER_LANGUAGE=0
         said, was = language_from_letters(laid["keys"]), picked.get("language")
         if LETTER_LANGUAGE and said and SAME_LANGUAGE.get(said, said) != SAME_LANGUAGE.get(was, was):
             lettered = {"from": was, "to": said}
