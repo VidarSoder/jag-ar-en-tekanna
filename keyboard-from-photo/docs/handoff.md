@@ -19,7 +19,7 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
-**2026-11-23, 07:00 (the three chain changes pass the whole check; where the legend points are).**
+**2026-11-23, 09:00 (the three chain changes pass the whole check; where the rest of the points are).**
 - **The whole check** (check-run.sh keys k7, TAG=halfrow2+letters+freelocal, Studio CPU, 3.1 h; results/ and
   runs/k7/end-to-end-free-halfrow2+letters+freelocal.json) has the guarded half rows, the letter rule and the free
   keys' local size gate. Against `+studio`: all 0.9069 -> **0.9098**, public 0.8792 -> 0.8836, private 0.9416 ->
@@ -39,15 +39,35 @@ the history.
   raspberry's legends 0.844 -> 0.823). The pilot was a wash, so it was reverted.
 - **HALF_ROW_SHIFT 0.115 sits in a thin gap** (full rows up to 0.094, half rows from 0.131), set on these same
   117 boards. Don't tune these chain rules further on them; the next real check needs new boards.
-- **Where the legend points are** (main legends on matched keys, this check): 7,538 right; 123 where the layout was
-  right but the reader's read won; 117 where the read was right but the layout's won; **1,071 where both were
-  wrong**; 251 keys missed. The 1,071 by kind: symbols 644, words 207, letters and digits 106, icons 57, F-numbers 53.
-  Most are conventions, not misreads: ← read as ⟵, ⇧ read as "⇧ Shift", − and – read as -, and the Apple and
-  Keychron function rows, where the reference takes the icon as the main legend while the reader reads F1.
-  The function-row fit is not the lever: 117 of about 890 matched F keys carry a layout legend one or two keys
-  off (qmk:fullsize layouts with gaps laid on boards whose F keys sit edge to edge), worth about 0.1 point of e2e.
-  The lever is the key reader's conventions. That needs relabelled training (one convention for icons over
-  F-numbers, arrow and shift variants), and the advisor before any run.
+- **Where the legend points are** (freelocal, main and shift legends on matched keys; scratchpad legend-pairs.py,
+  legend-buckets.py, gold-conv.py): 1,440 legends wrong. **The gold is consistent**: it writes each cap's printed
+  glyph (Left: ← 46, ◀ 20, ‹ 12, < 7; Up: ↑ 45, ▲ 21, ˄ 13) and takes the larger legend as main (icon over F-number on
+  281 keys of 23 Apple, Keychron, Lofree, NuPhy and Logitech boards; F-number over icon on 108 gaming-board keys). No
+  fixed respelling table can match it, and the scorer stays as it is. Three kinds of miss, in e2e points if all were
+  right: arrow, dash and Enter glyph variants 161 legends (+0.34), a lone sign given with its word (⇧ / "⇧ Shift",
+  ↵ / "Enter ↵") 34 (+0.07), icon against F-number on the function row 203 (+0.41). The reader puts no probability
+  on the gold icon for 123 of 180 such keys (median 0): no chain rule can recover them, only training.
+- **Why k10 did not move them:** real-keys-settled (720 boards, share 0.1) still labels the F-row with F-numbers as a
+  confident main on 182 boards (2,117 keys), the pseudo-labels' layout spelling. k10's media set had 6 boards beside
+  that. The fix is at the source: read those 182 boards' F-rows (and arrows) with `claude-reads.py --style` and
+  correct the set, then k11 = k7 + the corrected set, past the advisor. Labellers' queue from 23 Nov 19:00: the
+  Nordic language labels first (the owner's priority), then these F-rows.
+- **The teacher pick** (scratchpad pick-replay.py, on the saved single-teacher results): share 0.9083, oracle 0.9193.
+  Picking by agreement gives 0.9089 (public +0.19, private -0.12) but makes eight boards worse by more than a point
+  (powerbook-180c -10.7, ducky-shine-3 -4.2, three private boards -2.5 to -4.2); by marksOnKeys or by the smaller share,
+  worse still. No pick rule ships. apple-iie-bilby is a near tie: the singles pick t17 (apple-ii-plus, 0.81), the
+  four-teacher run t15 on 0.002 (a 6x4 numpad, 0.43). Five boards have a collapsed fit (keysOnMarks 1.0, marksOnKeys
+  0.02-0.06: one or two keys laid, all on marks); the free keys cover them, except lisa-2-museum, where the aligned
+  placing (0.754) would beat its free keys (0.584).
+- **The groups under the bar:** public 0.8836 (65 boards; points lost: keys 1.34, sizes 3.10, legends 5.48, outline
+  1.72): ergodox-wood 0.40, apple-iie-bilby 0.43 and lisa-2-museum 0.58 hold most of the gap (those three at the
+  median: 0.905). Study 0.9305 (49 boards; keys 0.88, sizes 1.64, legends 2.86, outline 1.57): ergodox-wood 0.40 and
+  kinesis-advantage-kb500 0.67 at 0.93 would give 1.6 of its 1.95 points. ergodox-wood is read right
+  (kle:preset/ErgoDox) but only 33 of 76 keys land; kinesis-advantage-kb500's gold measures the visible caps of its
+  key wells (0.62-0.85 u), the preset lays 1 u keys (sizes right 0.19). That is a question about the gold, not
+  changed here.
+- **The Studio's GPU is idle on purpose** (no teacher or reader run has a hypothesis that is ready: k11 waits for the
+  corrected F-rows). This departs from "teacher never idle"; the advisor agreed.
 
 **2026-11-22, 23:30 (the half-row rule guarded; the whole check again with all three changes).**
 - **The 19:00 check** (117 boards, HALF_ROW_SHIFT 0.08, `LETTER_LANGUAGE=1`, TAG=halfrow+letters, the result kept
