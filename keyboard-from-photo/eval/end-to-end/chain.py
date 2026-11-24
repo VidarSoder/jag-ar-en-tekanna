@@ -61,8 +61,8 @@ ACCENTS = os.environ.get("ACCENTS", "1") == "1"
 # A split board seen through one view per half (2026-11-24, SPLIT_VIEWS=1, off until checked): step 1's one quad round
 # a split board ends inside a half (ergodox-wood's right half: 33 of 76 keys found), but its case mask falls in two
 # parts, one per half. Where step 1 reads the board as split and the mask's two biggest parts each hold at least
-# SPLIT_PART of it, pass 2 straightens each part through its own quad (frames.mask_quad) for the aligner and lays the
-# layout on the marks of both (brought into the main view through the photo), half by half as before.
+# SPLIT_PART of it, pass 2 straightens each part through its own quad (frames.mask_quad) for the aligner and fits each
+# layout half there, at that view's scale (view_fit), bringing its keys into the main view through the photo.
 SPLIT_VIEWS = os.environ.get("SPLIT_VIEWS", "0") == "1"
 SPLIT_PART = 0.25
 HEIGHTS_MM = {("standard", "floating"): (14.0, 20.0), ("standard", "framed"): (19.0, 30.0),
@@ -902,10 +902,12 @@ def split_views(seen, corners_px, photo_size):
     return sorted((np.asarray(q, float) for q in quads), key=lambda q: q[:, 0].mean())
 
 
-def view_marks(photo, readers, views, case, placed, split, hu):
-    """The aligner's marks seen through each half's own view (split_views), in the main view's board px (hu: photo px
-    -> board px): each half straightened at its own size (its layout half's keys' span and the case's bezel, the
-    case's depth), the halves paired left to right. None when the layout is not in two halves."""
+def view_fit(photo, readers, views, case, placed, split, hu):
+    """The layout laid half by half, each half in its own view (split_views): each half straightened through its own
+    quad at its own size (its keys' span and the case's bezel, the case's depth), the aligner's marks read there, the
+    half fitted to them at that view's scale and turn (fit_turned) and snapped, then its keys and cap tops brought
+    through the photo into the main view (hu: photo px -> board px). Returns (centres, boxes, marks) in the main view,
+    or None when the layout is not in two halves or a half finds no fit."""
     halves = layout_halves(placed, split)
     if halves is None:
         return None
@@ -914,16 +916,28 @@ def view_marks(photo, readers, views, case, placed, split, hu):
     halves = sorted(halves, key=lambda ks: span(ks)[0])
     lo, hi = span(range(len(placed)))
     bezel = max(0.0, (case[0] - (hi - lo) * PITCH_MM) / 2)
-    out = []
+    centres, boxes, seen = np.zeros((len(placed), 2)), [None] * len(placed), []
     for quad, ks in zip(views, halves):
         a, b = span(ks)
-        canvas, _, _, hv = board_view(photo, quad, ((b - a) * PITCH_MM + 2 * bezel, case[1]))
+        canvas, _, ppm, hv = board_view(photo, quad, ((b - a) * PITCH_MM + 2 * bezel, case[1]))
         x = torch.from_numpy(np.asarray(canvas, np.float32) / 255).permute(2, 0, 1)[None].to(readers.device)
         with torch.no_grad():
             m, _ = peaks(torch.sigmoid(readers.aligner(x))[0, 0].float().cpu())
-        if len(m):
-            out.append(straighten.apply(hu, straighten.apply(np.linalg.inv(hv), m)))
-    return np.concatenate(out) if out else None
+        m = np.asarray(m, float).reshape(-1, 2)
+        u = [placed[i]["centreU"] for i in ks]
+        g = fit_turned(m, u, ppm) if len(m) >= 6 else None
+        if g is None:
+            return None
+        to_main = lambda pts: straighten.apply(hu, straighten.apply(np.linalg.inv(hv), pts))   # noqa: E731
+        at = _apply(g, u) + snap(g, u, m, ppm)
+        for n, (i, c) in enumerate(zip(ks, u)):
+            w, d = placed[i]["u"][2] - GAP_U, placed[i]["u"][3] - GAP_U
+            q = _apply(g, [[c[0] - w / 2, c[1] - d / 2], [c[0] + w / 2, c[1] - d / 2], [c[0] + w / 2, c[1] + d / 2], [c[0] - w / 2, c[1] + d / 2]])
+            q = to_main(q - _apply(g, [c])[0] + at[n])
+            centres[i] = to_main([at[n]])[0]
+            boxes[i] = (*q.min(0), *q.max(0))
+        seen.append(to_main(m))
+    return centres, boxes, np.concatenate(seen)
 
 
 def second_pass(photo, readers, corners_px, case, keys, split=False, views=None):
@@ -938,12 +952,12 @@ def second_pass(photo, readers, corners_px, case, keys, split=False, views=None)
     pitch = PITCH_MM * px_per_mm
     placed = [k for k in keys if k["state"] != "empty"]
     u = [k["centreU"] for k in placed]
-    seen_half = view_marks(photo, readers, views, case, placed, split, hu) if views else None
-    if seen_half is not None and len(seen_half) >= 12:      # the halves' own views see what the one view cut off
-        marks = seen_half
+    viewed = view_fit(photo, readers, views, case, placed, split, hu) if views else None
+    if viewed is not None:                                   # the halves' own views see what the one view cut off
+        marks = viewed[2]
     g, share = fit(marks, u, px_per_mm)
     back = np.linalg.inv(hu)
-    halves = fit_halves(marks, placed, px_per_mm, split)      # a split layout: half by half, where that agrees better
+    halves = viewed[:2] if viewed is not None else fit_halves(marks, placed, px_per_mm, split)   # a split layout: half by half
     if g is None and halves is None:
         return {"secondPass": {"fit": False, "share": 0.0, **agreement(marks, [], pitch)}, "marksPx": straighten.apply(back, marks).round(1).tolist() if len(marks) else []}
     split = None
@@ -978,7 +992,7 @@ def second_pass(photo, readers, corners_px, case, keys, split=False, views=None)
     else:
         out_crops = None
     return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch), **({"halves": split} if split else {}),
-                           **({"views": 2} if seen_half is not None and len(seen_half) >= 12 else {})},
+                           **({"views": 2} if viewed is not None else {})},
             "marksPx": straighten.apply(back, marks).round(1).tolist(), "crops": out_crops, **({"topRow": row} if row else {})}
 
 

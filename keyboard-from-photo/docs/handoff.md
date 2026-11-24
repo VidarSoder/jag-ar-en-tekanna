@@ -36,8 +36,16 @@ the history.
   0.693 -> 0.786, ergodox-wood 0.400 -> 0.496, private boards +0.012, -0.003, +0.003. ErgoDox gains through its free
   keys (34 of 76), which now beat its layout; its layout fit got worse (f1 0.434 -> 0.382), against the design: to be
   understood before it ships (each half's view is sized from its keys' span, while the mask part takes in the palm
-  area). Two more boards have a teacher that reads them split (atreus-and-anne-pro-2, a private one): piloted with
-  three unibody controls next.
+  area). Two more boards have a teacher that reads them split (atreus-and-anne-pro-2, a private one).
+- **Looked at, then redone:** that first version's ErgoDox model was its free keys, the right half six scattered keys
+  (worse than the layout's two whole halves, though it scored higher): it does not ship. The marks were fitted in the
+  main view, at its scale and through its wrong quad. **view_fit** now fits each layout half inside its own view, at that
+  view's scale and turn, and brings the keys into the main view through the photo. Pilot (same five boards):
+  ergodox-wood 0.400 -> 0.719 (layout fit f1 0.434 -> 0.868, still the layout placing), private boards +0.008, -0.003,
+  0.000; corne-split-oled-wood unchanged (a half finds no fit in its view, so the one view stands). Scope: the boards any
+  teacher reads split and three unibody controls (gmmk-pro-honey, keychron-k2, filco-105) came out identical to the
+  accents run. The built ErgoDox looks as before (two straight halves): the description does not carry each half's turn
+  yet; writing the fit's turn per half into the bodies is the next step for the look. Whole check with SPLIT_VIEWS=1 next.
 
 **2026-11-24, 17:00 (where public loses; ErgoDox diagnosed; a split-quad rule failed).**
 - **Public loses** (65 boards, auto 0.8844, 1.56 points under 0.90 on the mean): legends 4.33 points, sizes 3.10, outline 2.42, keys 1.34.
