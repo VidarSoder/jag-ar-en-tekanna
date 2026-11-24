@@ -124,6 +124,8 @@ keyboard-from-photo/
     ├── end-to-end/        the whole chain scored on the references: the built keyboard put back on the photo, keys
     │                      found and made up, sizes, legends, colours, outline (own README)
     ├── teachers/          which offline mask teacher labels the real training photos, tried on gold (own README)
+    ├── looks/             the built models looked at beside their photos: GLBs from kept descriptions, render sheets
+    │                      without a browser, a side-by-side viewer (own README; out/ git-ignored)
     ├── scoreboard.py      every big teacher run and the live r3 side by side on gold and the references, against
     │                      the game plan's targets (from the runs' own scores)
     └── scoreboard.md      what it last wrote

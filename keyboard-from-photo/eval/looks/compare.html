@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Jämför modeller</title>
+<style>
+body{margin:0;background:#1a1a1a;color:#ddd;font:12px system-ui;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:100vh;gap:2px}
+div{position:relative;min-height:0}
+span{position:absolute;left:6px;top:4px;z-index:1}
+img{width:100%;height:100%;object-fit:contain;background:#111}
+model-viewer{width:100%;height:100%;background:#3a3a3a}
+</style>
+<div><span id="t"></span><img id="p" alt="Fotot"></div>
+<script>
+// The photo beside each built model of a board (build.py's out/look-<id><kind>.glb), all from the same angle.
+// ?id=<board>&kinds=,-rect,-smooth&view=front|top|side|low|<theta phi>&photos=<folder of <id>.jpg, from this page>
+// document.title becomes "klar" once every model is drawn at the end of its build animation.
+const q = new URLSearchParams(location.search), id = q.get("id");
+const views = {top: "0deg 0deg", front: "0deg 55deg", side: "-35deg 60deg", low: "0deg 75deg"};
+const names = {"": "som körd", "-rect": "rektangel", "-smooth": "utjämnad"};
+const kinds = (q.get("kinds") ?? ",-rect,-smooth").split(",");
+document.getElementById("t").textContent = id;
+document.getElementById("p").src = (q.get("photos") || "../gold/photos") + "/" + id + ".jpg";
+let left = kinds.length;
+for (const k of kinds) {
+  const box = document.createElement("div"), mv = document.createElement("model-viewer"), tag = document.createElement("span");
+  tag.textContent = names[k] ?? k;
+  for (const [a, v] of [["camera-controls", ""], ["animation-name", "build"], ["exposure", "1.1"], ["shadow-intensity", "0.6"], ["environment-image", "neutral"], ["field-of-view", "20deg"]]) mv.setAttribute(a, v);
+  mv.cameraOrbit = (views[q.get("view") || "front"] || q.get("view")) + " auto";
+  mv.src = "out/look-" + id + k + ".glb";
+  mv.addEventListener("load", async () => { mv.play(); await new Promise(r => setTimeout(r, 100)); mv.pause(); mv.currentTime = mv.duration - 0.01; if (--left === 0) setTimeout(() => document.title = "klar", 1500); });
+  box.append(tag, mv); document.body.append(box);
+}
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>

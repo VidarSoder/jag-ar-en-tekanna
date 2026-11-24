@@ -54,3 +54,6 @@ keyboard-from-photo/eval/gold/private
 keyboard-from-photo/app/models/reader-*/
 # keyboard-from-photo: the end-to-end check's per-board sheets (photos drawn over; made again by score.py)
 keyboard-from-photo/eval/end-to-end/sheets/
+
+# keyboard-from-photo: built models and render sheets for looking at (eval/looks/README.md); private boards among them
+keyboard-from-photo/eval/looks/out/
