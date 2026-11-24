@@ -46,6 +46,7 @@ def main():
     ap.add_argument("--photos", type=int, default=150)
     ap.add_argument("--wide", type=float, default=0.1, help="share of photos with 3x the corner error")
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--only", help="count only keys whose main legend is one of these (comma-separated, e.g. the media icons), and list what was read on them")
     a = ap.parse_args()
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     folder = Path(a.keys)
@@ -68,9 +69,11 @@ def main():
             net.load_state_dict(torch.load(RUNS / way / "model.pt", map_location="cpu"))
             finders[way] = net.to(device).eval()
     legends = VOCAB["legend"]
+    only = set(a.only.split(",")) if a.only else None
     report = {}
     for way in a.find:
         errs, right, count, lost, started = [], {"main": 0, "shift": 0}, {"main": 0, "shift": 0}, 0, time.time()
+        reads = {}                                              # --only: what was read on those keys
         for i, row in enumerate(rows):
             rng = np.random.default_rng([i])                    # every way sees the same misplaced corners
             board = json.loads((folder / "boards" / f"{row['seed']}.json").read_text())
@@ -111,14 +114,20 @@ def main():
                     key = board["keys"][k]
                     if key["state"] != "complete":
                         continue
+                    if only is not None and legend_of(key, "main") not in only:
+                        continue
                     want = legend_of(key, which)
+                    if only is not None and which == "main":
+                        reads[legends[q]] = reads.get(legends[q], 0) + 1
                     count[which] += 1
                     right[which] += legends[q] == (want if want in legends else "?")
         e = np.array(errs)
         report[way] = {"photos": len(rows), "noFit": lost, **({"keyErr": round(float(np.median(e)), 4), "within25": round(float((e < 0.25).mean()), 4),
                        "within50": round(float((e < 0.5).mean()), 4)} if len(e) else {}),
                        **{which: round(right[which] / max(1, count[which]), 4) for which in right}, "seconds": round(time.time() - started)}
-        print(way, json.dumps(report[way]), flush=True)
+        if only is not None:
+            report[way]["reads"] = dict(sorted(reads.items(), key=lambda kv: -kv[1])[:15])
+        print(way, json.dumps(report[way], ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":

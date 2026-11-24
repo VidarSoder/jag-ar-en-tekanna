@@ -27,6 +27,7 @@ outline (IoU with the gold mask). Made-up keys and invented legends are reported
 import argparse
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -213,6 +214,12 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
             placed["free"] = placed[base]
             row["free"] = {"failed": fr["failed"], **({"how": fr["how"]} if "how" in fr else {})}
         placed["auto"] = placed[base] if row["free"].get("library", True) else placed["free"]
+    if os.environ.get("DESCRIPTIONS"):                     # the auto placing's keyboard/1 description, for looking at the built model
+        free_won = free and not row["free"].get("library", True) and "description" in (got.get("free") or {})
+        auto_desc = got["free"]["description"] if free_won else got["description"]
+        where = Path(os.environ["DESCRIPTIONS"]) / f"{id_}.json"
+        where.parent.mkdir(parents=True, exist_ok=True)
+        where.write_text(json.dumps({"id": id_, "placing": "free" if free_won else "layout", "description": auto_desc}))
     drawn = None
     for how, (ks, cs, iou) in placed.items():
         chain_keys = [{"w": k["u"][2], "h": k["u"][3], "main": k["main"], "shift": k["shift"], "cap": k["cap"], "centre": c} for k, c in zip(ks, cs)]
