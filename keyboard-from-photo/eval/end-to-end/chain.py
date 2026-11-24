@@ -47,6 +47,27 @@ MASK_CASE = os.environ.get("MASK_CASE", "1") != "0"         # the case shaped by
 LETTER_LANGUAGE = os.environ.get("LETTER_LANGUAGE", "1") != "0"
 LETTER_SURE = 0.5                                            # a letter read this sure counts
 SAME_LANGUAGE = {"fi-FI": "sv-SE", "nordic": "sv-SE"}         # the layout library's aliases (legends.json) among the Nordic ones
+# The case's height by kind (2026-11-24, CASE_HEIGHTS=1; off until checked end to end): the builder gives every case
+# 18 mm at the front and 26 at the back, so a Magic Keyboard or a Corne was built as a tall slab. The medians of the
+# 117 reference boards' case.heightMm by profile class and key exposure, for the classes of six boards or more
+# (chiclet framed: four, laptops among them, keeps the builder's).
+CASE_HEIGHTS = os.environ.get("CASE_HEIGHTS", "0") == "1"
+HEIGHTS_MM = {("standard", "floating"): (14.0, 20.0), ("standard", "framed"): (19.0, 30.0),
+              ("standard", "recessed"): (20.0, 35.0), ("standard", "flush"): (20.5, 32.0),
+              ("low-profile", "floating"): (12.5, 15.5), ("chiclet", "floating"): (4.5, 12.0)}
+
+
+def described(builder, picked, colours, name):
+    """read_photo.describe, with the case's height by kind (CASE_HEIGHTS)."""
+    kb = read_photo.describe(builder, picked, colours, name)
+    if CASE_HEIGHTS:
+        profile = picked.get("profile") if picked.get("profile") in ("chiclet", "low-profile") else "standard"
+        h = HEIGHTS_MM.get((profile, picked.get("exposure")))
+        if h:
+            kb.setdefault("case", {})["heightMm"] = {"front": h[0], "back": h[1]}
+    return kb
+
+
 # Half-height top rows (2026-11-22): Apple's 2007-2021 boards and MacBooks, iBooks, the Raspberry Pi keyboard and
 # others print their function row half a key tall right against the number row, while the library's layouts the
 # reader names (apple() in description/layouts/make-layouts.py, the 2021+ boards) have it full height: 14-18 keys a
@@ -530,7 +551,7 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
                 if check and check["holds"] and check["iou"] > guard["iou"]:
                     corners_px, corners_from = np.asarray(alt, float), name
                     break
-    kb = read_photo.describe(builder, picked, colours, readers.name)
+    kb = described(builder, picked, colours, readers.name)
     do_pass2 = pass2 and readers.aligner is not None
     laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
     lettered = said = None
@@ -539,7 +560,7 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
         if LETTER_LANGUAGE and said and SAME_LANGUAGE.get(said, said) != SAME_LANGUAGE.get(was, was):
             lettered = {"from": was, "to": said}
             picked = {**picked, "language": said}
-            kb = read_photo.describe(builder, picked, colours, readers.name)
+            kb = described(builder, picked, colours, readers.name)
             laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
     half = None
     if do_pass2 and (laid["pass2"] or {}).get("topRow"):     # a half-height top row (top_row, halved_top)
