@@ -19,6 +19,37 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-24, 17:00 (where public loses; ErgoDox diagnosed; a split-quad rule failed).**
+- **Public loses** (65 boards, auto 0.8844, 1.56 points under 0.90 on the mean): legends 4.33 points, sizes 3.10, outline 2.42, keys 1.34.
+  Legends are a long tail; the one cluster, media F-rows (icon main, F-number extra in the gold), was weighed at line 60
+  (k11 not before the 28th). Sizes: 308 keys missed, 358 found at the wrong size; after kinesis (its gold measures the
+  wells' visible caps), the top boards are shallow function rows built 1 u deep (next entry).
+- **Laptops read as 60 %** (macbook-air-11-table qmk:60_ansi, ibook-g3-clamshell-blue a Tsangan 60 %; step 1 says
+  chiclet and scissor): of the six teachers only t18 reads the Air right (0.866), none the iBook; t18 as a fifth teacher
+  replayed worse (22 Nov). A reading problem for the next t-run, not a rule.
+- **ergodox-wood (0.40)**: the layout fit lays the left half exactly (every key on its gold key); the right half is
+  lost because step 1's one quad ends inside it (right edge at x 1030-1128 of 1400), so the aligner sees little of it.
+  The preset (QMK's ergodox_ez data) has no turned thumb keys either. The quad counts as broken (40 % off the mask,
+  IoU 0.53 < 0.6), but neither the peak's nor the mask's quad fits the mask better (a quad round two splayed halves takes
+  in the gap). Needs one quad per half: step 1 for splits (as line 200 says).
+- **SPLIT_QUAD tried and dropped** (scratchpad, Pro, the 5 boards read as split, 4 teachers): a split-read board takes
+  the peak's or the mask's quad when it fits the mask better though failing the guard. corne-split-oled-wood 0.693 ->
+  0.781 (legends 0.375 -> 0.646), ergodox-wood unchanged, one private board 0.885 -> 0.587 (the new quad counts as
+  trusted, so the layout beat its free keys; its free keys alone fall 0.885 -> 0.830). Fails "no board down".
+- **ErgoDox's way out (next):** step 1's own mask (t11) falls in two parts, one per half (29,002 and 20,039 px of the
+  square; the rest specks), and each part's mask_quad covers its half (IoU 0.763 and 0.673 with its part; step 1's one
+  quad cuts through the right half). So a split-read board whose mask is two big parts can lay each half through its
+  own quad, camera and marks, with no training (scratchpad split-mask/mask-dump.py on the Pro). The left half already
+  shows the fit works where the quad covers it.
+- **Shallow function rows in the free keys (not shipped):** the free keys snap heights to 1 or 2 u (HEIGHTS_U), so
+  half-height rows are built 1 u deep (apple-keyboard-aluminium-numpad, imac-g3-keyboard, logitech-mx-keys-top's
+  0.75 u; about 90 keys found at the wrong size). The key head's measure is compressed: the shallow top rows median
+  0.851-0.893, every full-height top row in the pilot 0.983-1.081 (10 free-placed boards, Pro, FREE_SHALLOW_TOP; the
+  0.85 threshold fired on none). It says shallow or not, not how shallow (the 0.75 u row measures above the 0.5 u
+  ones), and the aluminium board's free keys are sheared (centres sloping 0.5 -> 2.4 u along the top), so a top-row
+  window catches 6 of 21. Gain about +0.08 summed over public: left for when the free frame's turn is fixed.
+- **Turned free keys, the accent smoke and the sheet colours**: see 14:30 below.
+
 **2026-11-24, 14:30 (the outline ships; accents pass their replay; heights wait; what the unseen photos showed).**
 - **The whole check of the outline** (results/...+freelocal+case.json, SIMPLER 0.015): auto e2e 0.9098 -> 0.9105,
   every group up (public 0.8836 -> 0.8844, private 0.9426 -> 0.9432, nordic 0.9449 -> 0.9462, study 0.9305 ->
