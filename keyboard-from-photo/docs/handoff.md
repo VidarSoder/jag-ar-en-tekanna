@@ -19,6 +19,26 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-24, 19:30 (accents on; the outline back to 0.015, my 0.03 replay was wrong; split views piloted).**
+- **The whole check with accents** (TAG=halfrow2+letters+freelocal+case+accents, Studio CPU, 3.8 h, SIMPLER 0.03):
+  keys, sizes and legends identical on all 117 boards; cap colour error down in every group (all 0.0859 -> 0.0839,
+  public 0.0720 -> 0.0705, private 0.1033 -> 0.1006, nordic 0.0681 -> 0.0615, study 0.0999 -> 0.0966); up on 5 boards
+  by 0.001-0.008 (the public ones glorious-gmmk-parts and macintosh-plus-keyboard, looked at in the replay).
+  **ACCENTS is on by default.**
+- **The outline at 0.03 lost**: every board matched its replay exactly, but outline 0.9238 -> 0.9227 (auto e2e 0.9105 ->
+  0.9103), the worst board -0.031. The replay that made 0.03 the default was wrong (it compared with the library's case,
+  not the 0.015 run). Replayed on one file: SIMPLER 0 0.9235, 0.015 0.9238, 0.02 0.9230, 0.03 0.9227. **Back to 0.015.**
+  So the 14:30 entry's "default is now rect,smooth at SIMPLER 0.03" no longer holds.
+- **SPLIT_VIEWS** (chain.py, off until checked): a board step 1 reads as split whose case mask falls in two big parts
+  (each at least a quarter) has pass 2 straighten each part through its own quad for the aligner; the marks of both,
+  brought into the main view through the photo, take the place of the one view's, and the layout is laid half by half
+  as before. Pilot (Pro, the 5 split-read boards, 4 teachers, against the same code off): corne-split-oled-wood
+  0.693 -> 0.786, ergodox-wood 0.400 -> 0.496, private boards +0.012, -0.003, +0.003. ErgoDox gains through its free
+  keys (34 of 76), which now beat its layout; its layout fit got worse (f1 0.434 -> 0.382), against the design: to be
+  understood before it ships (each half's view is sized from its keys' span, while the mask part takes in the palm
+  area). Two more boards have a teacher that reads them split (atreus-and-anne-pro-2, a private one): piloted with
+  three unibody controls next.
+
 **2026-11-24, 17:00 (where public loses; ErgoDox diagnosed; a split-quad rule failed).**
 - **Public loses** (65 boards, auto 0.8844, 1.56 points under 0.90 on the mean): legends 4.33 points, sizes 3.10, outline 2.42, keys 1.34.
   Legends are a long tail; the one cluster, media F-rows (icon main, F-number extra in the gold), was weighed at line 60

@@ -27,9 +27,10 @@ laptop's deck keeps its shape. CASE_KINDS=raw is the raw raster as before; CASE_
 (each scored on gold by score.py, so the choice can be replayed).
 The 117-board check (2026-11-24, SIMPLER 0.015): auto e2e 0.9098 -> 0.9105, every group up (nordic 0.9449 -> 0.9462,
 study 0.9305 -> 0.9312), outline on gold 0.9209 -> 0.9238, no board's outline more than 0.0099 worse, keys unchanged.
-Replayed from each try's gold IoU, SIMPLER 0.03 builds the rectangle on 68 boards instead of 55 for +0.0004 (worst
-outline -0.016, every group still up), and on unseen photos the rectangle looked right where the smoothed shape was
-kept: 0.03 is the default (CASE_SIMPLER).
+SIMPLER 0.03 was the default for one check on a replay that was wrong (it compared against the library's case, not
+the 0.015 run); the whole check at 0.03 (+accents, 2026-11-24) matched each board's replay exactly and lost: outline
+0.9238 -> 0.9227, the worst board -0.031 (past the -0.03 limit). Replayed on that file: 0 0.9235, 0.015 0.9238, 0.02
+0.9230, 0.03 0.9227. 0.015 is the default (CASE_SIMPLER).
 
 Boards of more than one body (split, modular, bodies[]) keep their cases: the mask's largest part is one half.
 """
@@ -51,7 +52,7 @@ TOLERANCE = 1.0    # the polygon's simplification, mm (raised until it has at mo
 MAX_POINTS = 240   # keyboard/1 allows 512
 SMOOTH_MM = float(os.environ.get("CASE_SMOOTH_MM", "3"))   # the raster's signed distance blurred this much (mm); 0: raw
 KINDS = os.environ.get("CASE_KINDS", "rect,smooth").split(",")   # the outlines tried, simplest first (raw: the raster as it is)
-SIMPLER = float(os.environ.get("CASE_SIMPLER", 0.03))   # the simplest try within this agreement (with the mask) of the best is kept
+SIMPLER = float(os.environ.get("CASE_SIMPLER", 0.015))   # the simplest try within this agreement (with the mask) of the best is kept
 RADII_MM = (2.0, 5.0, 10.0)   # the rounded rectangle's corner, the best agreeing with the raster
 
 

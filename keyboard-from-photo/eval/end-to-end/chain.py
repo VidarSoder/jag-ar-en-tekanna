@@ -54,8 +54,17 @@ SAME_LANGUAGE = {"fi-FI": "sv-SE", "nordic": "sv-SE"}         # the layout libra
 # 117 reference boards' case.heightMm by profile class and key exposure, for the classes of six boards or more
 # (chiclet framed: four, laptops among them, keeps the builder's).
 CASE_HEIGHTS = os.environ.get("CASE_HEIGHTS", "0") == "1"
-# Accent caps from the key reader's per-key colours (accent_colours.py, 2026-11-24; ACCENTS=1, off until checked).
-ACCENTS = os.environ.get("ACCENTS", "0") == "1"
+# Accent caps from the key reader's per-key colours (accent_colours.py, 2026-11-24; on since the 117-board check:
+# keys, sizes and legends unchanged on every board, cap colour error down in every group, all 0.0859 -> 0.0839, nordic
+# 0.0681 -> 0.0615; up on 5 boards by 0.001-0.008; ACCENTS=0 turns it off).
+ACCENTS = os.environ.get("ACCENTS", "1") == "1"
+# A split board seen through one view per half (2026-11-24, SPLIT_VIEWS=1, off until checked): step 1's one quad round
+# a split board ends inside a half (ergodox-wood's right half: 33 of 76 keys found), but its case mask falls in two
+# parts, one per half. Where step 1 reads the board as split and the mask's two biggest parts each hold at least
+# SPLIT_PART of it, pass 2 straightens each part through its own quad (frames.mask_quad) for the aligner and lays the
+# layout on the marks of both (brought into the main view through the photo), half by half as before.
+SPLIT_VIEWS = os.environ.get("SPLIT_VIEWS", "0") == "1"
+SPLIT_PART = 0.25
 HEIGHTS_MM = {("standard", "floating"): (14.0, 20.0), ("standard", "framed"): (19.0, 30.0),
               ("standard", "recessed"): (20.0, 35.0), ("standard", "flush"): (20.5, 32.0),
               ("low-profile", "floating"): (12.5, 15.5), ("chiclet", "floating"): (4.5, 12.0)}
@@ -568,7 +577,8 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
                     break
     kb = described(builder, picked, colours, readers.name)
     do_pass2 = pass2 and readers.aligner is not None
-    laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
+    views = split_views(seen, corners_px, photo.size) if SPLIT_VIEWS and seen is not None and picked.get("split") == "split" else None
+    laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2, views)
     lettered = said = None
     if do_pass2 and readers.keys is not None:                # recorded always (lettersSay); acted on unless LETTER_LANGUAGE=0
         said, was = language_from_letters(laid["keys"]), picked.get("language")
@@ -576,14 +586,14 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
             lettered = {"from": was, "to": said}
             picked = {**picked, "language": said}
             kb = described(builder, picked, colours, readers.name)
-            laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2)
+            laid = lay(photo, readers, builder, kb, corners_px, outline, do_pass2, views)
     half = None
     if do_pass2 and (laid["pass2"] or {}).get("topRow"):     # a half-height top row (top_row, halved_top)
         half = dict(laid["pass2"]["topRow"], kept=False)
         if halve and half_row_due(half):
             kb_half = halved_top(laid["full"], half["y"])
             if kb_half is not None:
-                laid_half = lay(photo, readers, builder, kb_half, corners_px, outline, do_pass2)
+                laid_half = lay(photo, readers, builder, kb_half, corners_px, outline, do_pass2, views)
                 before, after = laid["pass2"]["secondPass"], laid_half["pass2"]["secondPass"]
                 half.update(share=[before["share"], after["share"]], agreement=[before["agreement"], after["agreement"]], kept=True)
                 kb, laid = kb_half, laid_half
@@ -592,7 +602,7 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
         grown = grown_case(laid, corners_px)
         if grown:                                            # a deck or computer round the keys: the case grown to the marks
             kb2 = {**kb, "case": {**(kb.get("case") or {}), "bezelMm": grown["bezelMm"]}}
-            laid2 = lay(photo, readers, builder, kb2, corners_px, outline, do_pass2)
+            laid2 = lay(photo, readers, builder, kb2, corners_px, outline, do_pass2, views)
             before, after = laid["pass2"]["secondPass"], laid2["pass2"]["secondPass"]
             grown.update(share=[before["share"], after["share"]], agreement=[before["agreement"], after["agreement"]],
                          kept=after["agreement"] >= before["agreement"] + GROW_GAIN)
@@ -648,7 +658,7 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
     return out
 
 
-def lay(photo, readers, builder, kb, corners_px, outline, pass2):
+def lay(photo, readers, builder, kb, corners_px, outline, pass2, views=None):
     """A description built and laid through the corners: the expanded description, the built board, its case (W, D,
     front and back heights, mm), the camera and the focal it found, the cap tops, the keys (key_entries) and, with
     pass2, pass 2 on them (second_pass, which fills the keys' fit in place)."""
@@ -661,7 +671,7 @@ def lay(photo, readers, builder, kb, corners_px, outline, pass2):
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
     keys = key_entries(full, caps, tops, cam)
     return {"full": full, "built": built, "case": case, "cam": cam, "found": found, "tops": tops, "keys": keys,
-            "pass2": second_pass(photo, readers, corners_px, case, keys, split_said(kb)) if pass2 else None}
+            "pass2": second_pass(photo, readers, corners_px, case, keys, split_said(kb), views) if pass2 else None}
 
 
 def grown_case(laid, corners_px):
@@ -873,7 +883,50 @@ def read_quads(photo, readers, corners_px, case, quads):
     return [{**legend_words(got, n), "styleP": style_p(got, n), "cap": hexof(got["cap"][n])} for n in range(len(quads))]
 
 
-def second_pass(photo, readers, corners_px, case, keys, split=False):
+def split_views(seen, corners_px, photo_size):
+    """Step 1's case mask in two big parts (SPLIT_VIEWS): each part's own quad (frames.mask_quad, photo px), left part
+    first; None when the mask is one piece or its second part is under SPLIT_PART of it."""
+    import frames
+    from scipy import ndimage
+    mask = seen["mask"]
+    lab, n = ndimage.label(mask)
+    if n < 2:
+        return None
+    sizes = ndimage.sum(mask, lab, range(1, n + 1))
+    big = np.argsort(-sizes)[:2]
+    if sizes[big[1]] < SPLIT_PART * mask.sum():
+        return None
+    quads = [frames.mask_quad(corners_px, photo_size, {**seen, "mask": lab == k + 1}) for k in big]
+    if any(q is None for q in quads):
+        return None
+    return sorted((np.asarray(q, float) for q in quads), key=lambda q: q[:, 0].mean())
+
+
+def view_marks(photo, readers, views, case, placed, split, hu):
+    """The aligner's marks seen through each half's own view (split_views), in the main view's board px (hu: photo px
+    -> board px): each half straightened at its own size (its layout half's keys' span and the case's bezel, the
+    case's depth), the halves paired left to right. None when the layout is not in two halves."""
+    halves = layout_halves(placed, split)
+    if halves is None:
+        return None
+    span = lambda ks: (min(placed[i]["centreU"][0] - placed[i]["u"][2] / 2 for i in ks),   # noqa: E731
+                       max(placed[i]["centreU"][0] + placed[i]["u"][2] / 2 for i in ks))
+    halves = sorted(halves, key=lambda ks: span(ks)[0])
+    lo, hi = span(range(len(placed)))
+    bezel = max(0.0, (case[0] - (hi - lo) * PITCH_MM) / 2)
+    out = []
+    for quad, ks in zip(views, halves):
+        a, b = span(ks)
+        canvas, _, _, hv = board_view(photo, quad, ((b - a) * PITCH_MM + 2 * bezel, case[1]))
+        x = torch.from_numpy(np.asarray(canvas, np.float32) / 255).permute(2, 0, 1)[None].to(readers.device)
+        with torch.no_grad():
+            m, _ = peaks(torch.sigmoid(readers.aligner(x))[0, 0].float().cpu())
+        if len(m):
+            out.append(straighten.apply(hu, straighten.apply(np.linalg.inv(hv), m)))
+    return np.concatenate(out) if out else None
+
+
+def second_pass(photo, readers, corners_px, case, keys, split=False, views=None):
     """Pass 2 on the chain's keys: the aligner's marks on the board straightened through step 1's corners,
     the layout fitted to them and each key snapped to its mark; then each key cut where the fit puts it
     and read. Fills each key's "fitQuad", "fitCentre", "onMark" and "read" in place; returns the marks'
@@ -885,6 +938,9 @@ def second_pass(photo, readers, corners_px, case, keys, split=False):
     pitch = PITCH_MM * px_per_mm
     placed = [k for k in keys if k["state"] != "empty"]
     u = [k["centreU"] for k in placed]
+    seen_half = view_marks(photo, readers, views, case, placed, split, hu) if views else None
+    if seen_half is not None and len(seen_half) >= 12:      # the halves' own views see what the one view cut off
+        marks = seen_half
     g, share = fit(marks, u, px_per_mm)
     back = np.linalg.inv(hu)
     halves = fit_halves(marks, placed, px_per_mm, split)      # a split layout: half by half, where that agrees better
@@ -921,7 +977,8 @@ def second_pass(photo, readers, corners_px, case, keys, split=False):
         out_crops = crops
     else:
         out_crops = None
-    return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch), **({"halves": split} if split else {})},
+    return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch), **({"halves": split} if split else {}),
+                           **({"views": 2} if seen_half is not None and len(seen_half) >= 12 else {})},
             "marksPx": straighten.apply(back, marks).round(1).tolist(), "crops": out_crops, **({"topRow": row} if row else {})}
 
 

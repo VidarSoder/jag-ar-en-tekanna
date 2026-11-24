@@ -33,6 +33,7 @@ esac
 [ -n "${CASE_KINDS:-}" ] && RENV="$RENV CASE_KINDS=$CASE_KINDS"   # and mask_case.py's outlines tried
 [ -n "${CASE_HEIGHTS:-}" ] && RENV="$RENV CASE_HEIGHTS=$CASE_HEIGHTS"   # and the case heights by kind
 [ -n "${ACCENTS:-}" ] && RENV="$RENV ACCENTS=$ACCENTS"   # and the accent caps
+[ -n "${SPLIT_VIEWS:-}" ] && RENV="$RENV SPLIT_VIEWS=$SPLIT_VIEWS"   # and a split board seen through one view per half
 [ -n "${DESCRIPTIONS:-}" ] && RENV="$RENV DESCRIPTIONS=$DESCRIPTIONS"   # score.py keeps each board's description there (on the host)
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 cd "$(dirname "$0")/../../.."
