@@ -88,6 +88,7 @@ keyboard-from-photo/
 │   ├── test_free_keys.py   the free key array's geometry (eval/end-to-end/free_keys.py): cap tops on the board and back,
 │   │                      sizes snapped, rows, the pitch measured on turned or staggered keys, a frame made from the keys
 │   ├── test_legend_rules.py  when the key reader's legend replaces the layout's (eval/end-to-end/legend_rules.py)
+│   ├── test_accent_colours.py  accent caps from the key reader's colours (eval/end-to-end/accent_colours.py)
 │   ├── test_mask_case.py   the case shaped by step 1's mask (eval/end-to-end/mask_case.py): the mask on the plane, the
 │   │                      layout frame from the keys, the outline, the overshoot taken off, kept only when better
 │   ├── test_swedish_retail.py   every keyboard Swedish shops sell builds out of the box (catalog/swedish-retail.json): each

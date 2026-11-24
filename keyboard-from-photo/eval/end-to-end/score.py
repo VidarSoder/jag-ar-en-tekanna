@@ -196,6 +196,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
         row["caseGrown"] = got["caseGrown"]
     if "halfRow" in got:                                   # chain.top_row: the top row measured, and halved where it is half height
         row["halfRow"] = got["halfRow"]
+    if got.get("accents"):                                 # chain.with_accents: accent caps written in (ACCENTS)
+        row["accents"] = got["accents"]
     if "lettersSay" in got:                                # the language the key reader's letters name (recorded, chain.py)
         row["lettersSay"] = got["lettersSay"]
     if "languageFromLetters" in got:                       # chain.language_from_letters: the language the key reader's letters name

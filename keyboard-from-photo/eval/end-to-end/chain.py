@@ -39,6 +39,7 @@ from keynet import VOCAB as KEY_VOCAB, KeyNet  # noqa: E402
 from model import load_run  # noqa: E402
 from viewing.render import rasterize  # noqa: E402
 import mask_case  # noqa: E402
+import accent_colours  # noqa: E402
 
 MASK_CASE = os.environ.get("MASK_CASE", "1") != "0"         # the case shaped by step 1's mask (mask_case.py); 0: the library's
 # The language from the key reader's letters (2026-11-22): step 1 read 3 of the 6 Nordic gold boards in another
@@ -52,9 +53,22 @@ SAME_LANGUAGE = {"fi-FI": "sv-SE", "nordic": "sv-SE"}         # the layout libra
 # 117 reference boards' case.heightMm by profile class and key exposure, for the classes of six boards or more
 # (chiclet framed: four, laptops among them, keeps the builder's).
 CASE_HEIGHTS = os.environ.get("CASE_HEIGHTS", "0") == "1"
+# Accent caps from the key reader's per-key colours (accent_colours.py, 2026-11-24; ACCENTS=1, off until checked).
+ACCENTS = os.environ.get("ACCENTS", "0") == "1"
 HEIGHTS_MM = {("standard", "floating"): (14.0, 20.0), ("standard", "framed"): (19.0, 30.0),
               ("standard", "recessed"): (20.0, 35.0), ("standard", "flush"): (20.5, 32.0),
               ("low-profile", "floating"): (12.5, 15.5), ("chiclet", "floating"): (4.5, 12.0)}
+
+
+def with_accents(kb, reads, label):
+    """kb with accent_colours' accent caps written in (ACCENTS): reads {key index: read cap hex}. Records how many."""
+    alpha = (((kb.get("keycaps") or {}).get("colourway") or {}).get("alpha") or {}).get("cap")
+    got = accent_colours.accents(reads, alpha) if ACCENTS else {}
+    for i, colour in got.items():
+        kb["keys"][i]["colour"] = {**(kb["keys"][i].get("colour") or {}), "cap": colour}
+        kb.setdefault("provenance", {})[f"/keys/{i}/colour"] = {"source": "seen", "by": label,
+                                                                 "note": "An accent cap's colour as the key reader read it (accent_colours.py)."}
+    return kb, len(got)
 
 
 def described(builder, picked, colours, name):
@@ -601,6 +615,7 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
         out.update(laid["pass2"])
         if readers.keys is not None:
             out["description"] = patched(full, keys, readers.label)
+            out["description"], out["accents"] = with_accents(out["description"], {k["index"]: k["read"]["cap"] for k in keys if (k.get("read") or {}).get("cap")}, readers.label)
     out.setdefault("description", full)
     if free and outline and readers.key_input:
         halved = (out.get("secondPass") or {}).get("halves") or {}   # each half laid on its own marks: the corners only straighten
@@ -776,6 +791,8 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
         return {"failed": "no keys on the board"}
     kb, how = made
     reads = how.pop("reads", None)                           # kept off the result's how (one entry per key)
+    if reads is not None and len(reads) == len(kb["keys"]):  # the free keys' accent caps, as the layout's (with_accents)
+        kb, how["accents"] = with_accents(kb, {i: r["read"]["cap"] for i, r in enumerate(reads) if (r.get("read") or {}).get("cap")}, readers.label)
     how["frame"] = chosen["name"]
     how["frames"] = [{k: f[k] for k in ("name", "share", "pitch", "spread", "guard") if k in f} for f in tried]
     head_failed = how["foundShare"] and how["layoutShare"] / how["foundShare"] < free_keys.HEAD_SAW
