@@ -17,10 +17,21 @@ the chain has laid the keys, the case top's outline is taken from the mask itsel
    and the mask's shape only when it agrees at least GAIN better than the library's case. No gold is used: the photo
    decides, as the grown case's agreement does.
 
+With CASE_KINDS=rect,smooth (2026-11-24; the default once the 117-board check passes) each outline is tried twice,
+both cleaner than the raw raster: looked at beside their photos, the
+mask's raw edge left the built case with 3-6 mm teeth all round (white on white, dark on dark) and bites where the
+mask fell short. The rounded rectangle (`rounded_rect`: sides where the raster is half full, never inside the keys)
+and the smoothed raster (`smooth`: its signed distance blurred SMOOTH_MM) are both drawn; the simplest whose agreement
+is within SIMPLER of the best is kept (the rectangle before the smoothed shape; the mask's shape at all only when its best
+try is GAIN better than the library's case), so a slab is a slab and an Alice or a
+laptop's deck keeps its shape. CASE_KINDS=raw is the raw raster as before; CASE_KINDS=rect,smooth,raw draws all three
+(each scored on gold by score.py, so the choice can be replayed).
+
 Boards of more than one body (split, modular, bodies[]) keep their cases: the mask's largest part is one half.
 """
 
 import copy
+import os
 
 import numpy as np
 from PIL import Image
@@ -34,6 +45,10 @@ REACH = 40.0
 KEY_PAD = 1.5      # mm round each key's footprint that the case always covers
 TOLERANCE = 1.0    # the polygon's simplification, mm (raised until it has at most MAX_POINTS)
 MAX_POINTS = 240   # keyboard/1 allows 512
+SMOOTH_MM = float(os.environ.get("CASE_SMOOTH_MM", "3"))   # the raster's signed distance blurred this much (mm); 0: raw
+KINDS = os.environ.get("CASE_KINDS", "raw").split(",")   # the outlines tried, simplest first (raw: the raster as it is); rect,smooth once the 117-board check passes
+SIMPLER = 0.015    # the simplest try within this agreement (with the mask) of the best is kept
+RADII_MM = (2.0, 5.0, 10.0)   # the rounded rectangle's corner, the best agreeing with the raster
 
 
 def photo_mask(seen, photo_size, shape):
@@ -78,6 +93,38 @@ def solid(r):
         return r
     sizes = ndimage.sum(r, lab, range(1, n + 1))
     return ndimage.binary_fill_holes(lab == 1 + int(np.argmax(sizes)))
+
+
+def smooth(r):
+    """The raster with the mask's edge noise taken off: its signed distance blurred by SMOOTH_MM, the largest part."""
+    if SMOOTH_MM <= 0:
+        return r
+    s = SMOOTH_MM / CELL
+    return solid(ndimage.gaussian_filter(np.clip(signed(r), -4 * s, 4 * s), s) > 0)
+
+
+def rounded_rect(r, keys):
+    """The rounded rectangle (sides along the case's axes) standing for raster r: each side where the raster's columns
+    (rows) are half as full as most, so a bite out of one edge does not pull it in, and never inside the keys; the
+    corner's radius the one of RADII_MM agreeing best with r. None when r is empty."""
+    if not r.any():
+        return None
+
+    def span(p, k):
+        full = np.median(p[p > 0.5 * p.max()])
+        on, ks = np.flatnonzero(p >= 0.5 * full), np.flatnonzero(k)
+        lo, hi = on[0], on[-1] + 1
+        return (min(lo, ks[0]), max(hi, ks[-1] + 1)) if len(ks) else (lo, hi)
+    c0, c1 = span(r.sum(0), keys.any(0))
+    r0, r1 = span(r.sum(1), keys.any(1))
+    yy, xx = np.mgrid[0:r.shape[0], 0:r.shape[1]] + 0.5
+    best, best_iou = None, -1.0
+    for rad in RADII_MM:
+        k = min(rad / CELL, (c1 - c0) / 2, (r1 - r0) / 2)
+        box = (xx - np.clip(xx, c0 + k, c1 - k)) ** 2 + (yy - np.clip(yy, r0 + k, r1 - k)) ** 2 <= k * k
+        if iou(box, r) > best_iou:
+            best, best_iou = box, iou(box, r)
+    return best
 
 
 def signed(r):
@@ -152,7 +199,7 @@ def moved(cam, built, built2, Camera):
 
 def shape(full, built, cam, case, mask, build, draw, Camera):
     """The case shaped by `mask` (photo-space bool at the silhouette's size). build(description) -> built,
-    draw(built, camera) -> silhouette. Returns {"how": {...}} and, when the mask's case is kept, "description",
+    draw(built, camera) -> silhouette. Returns {"how": {...}, "silhouettes": [each try drawn]} and, when the mask's case is kept, "description",
     "built", "camera", "silhouette"; None when it does not apply (no keys to place the frame, several bodies)."""
     if full.get("bodies") or (full.get("form") or {}).get("split") not in (None, "unibody") or full.get("split"):
         return None
@@ -163,31 +210,47 @@ def shape(full, built, cam, case, mask, build, draw, Camera):
     keys = footprints(built, xs, ys)
     m_plane = solid(on_plane(mask, cam, case, xs, ys))
     base = draw(built, cam)
-    tries = [{"iou": iou(base, mask), "silhouette": base}]
-    plane = m_plane | keys
-    for step in (1, 2):
-        outline = polygon(solid(plane), xs, ys, frame)
+    tries = [{"iou": iou(base, mask), "silhouette": base, "kind": "library"}]
+
+    def attempt(r, kind):
+        """Build and draw the case of raster r; the try (its agreement with the mask), None when it cannot be."""
+        outline = polygon(solid(r), xs, ys, frame) if r is not None and r.any() else None
         if outline is None:
-            break
+            return None
         kb = shaped(full, outline)
         try:
             built2 = build(kb)
         except Exception as err:                             # noqa: BLE001 - the builder refused the outline: keep the case
-            tries.append({"iou": 0.0, "failed": str(err)[:200]})
-            break
+            tries.append({"iou": 0.0, "kind": kind, "failed": str(err)[:200]})
+            return None
         cam2 = moved(cam, built, built2, Camera)
         if cam2 is None:
-            break
+            return None
         sil = draw(built2, cam2)
-        tries.append({"iou": iou(sil, mask), "silhouette": sil, "description": kb, "built": built2, "camera": cam2,
-                      "points": len(outline)})
+        tries.append({"iou": iou(sil, mask), "kind": kind, "silhouette": sil, "description": kb, "built": built2,
+                      "camera": cam2, "points": len(outline)})
+        return tries[-1]
+
+    plane = m_plane | keys
+    for step in (1, 2):
+        r = solid(plane)
+        made = {"rect": lambda: rounded_rect(r, keys), "smooth": lambda: smooth(r) | keys, "raw": lambda: r}
+        got = {k: attempt(made[k](), k) for k in KINDS}
+        got = got.get("smooth") or got.get("raw") or got.get("rect")   # drawn to take the overshoot off
+        if got is None:
+            break
         if step == 1:                                        # the overshoot of walls and caps, taken off once
-            drawn = solid(on_plane(sil, cam, case, xs, ys))
+            drawn = solid(on_plane(got["silhouette"], cam, case, xs, ys))
             plane = ((2 * signed(m_plane) - signed(drawn)) > 0) | keys
-    best = max(range(len(tries)), key=lambda i: tries[i]["iou"])
-    kept = best > 0 and tries[best]["iou"] >= tries[0]["iou"] + GAIN
-    how = {"iou": [t["iou"] for t in tries], "kept": bool(kept), "chosen": best if kept else 0}
+    rank = {"rect": 0, "smooth": 1, "raw": 2}
+    shapes = [i for i in range(1, len(tries)) if "silhouette" in tries[i]]
+    top = max((tries[i]["iou"] for i in shapes), default=0.0)
+    kept = bool(shapes) and top >= tries[0]["iou"] + GAIN      # the mask's shape earns its place by its best try
+    pick = min((i for i in shapes if tries[i]["iou"] >= top - SIMPLER), key=lambda i: (rank[tries[i]["kind"]], -tries[i]["iou"]), default=0)
+    how = {"iou": [t["iou"] for t in tries], "kinds": [t["kind"] for t in tries], "kept": bool(kept), "chosen": pick if kept else 0,
+           "outlines": [t["description"]["case"]["outlineMm"] if "description" in t else None for t in tries]}   # to rebuild any choice
+    every = [t.get("silhouette") for t in tries]            # each try drawn (None: failed), for scoring them all on gold
     if kept:
-        how["points"] = tries[best]["points"]
-        return {"how": how, **{k: tries[best][k] for k in ("description", "built", "camera", "silhouette")}}
-    return {"how": how}
+        how["points"] = tries[pick]["points"]
+        return {"how": how, "silhouettes": every, **{k: tries[pick][k] for k in ("description", "built", "camera", "silhouette")}}
+    return {"how": how, "silhouettes": every}

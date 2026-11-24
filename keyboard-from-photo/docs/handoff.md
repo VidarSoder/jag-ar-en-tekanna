@@ -19,6 +19,38 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-24, 10:30 (the built models looked at beside their photos; the case outline; colours).**
+- **The owner (24 Nov): "generate and make sure the 3d model works, more pictures to see if it looks good".** Claude
+  sets the goals: (1) look at the built model for every board, not only the e2e number; (2) fix what looks worst;
+  (3) k11 (F-row icons) is not worth a run before the 28th (only 7 of 165 visible F-rows are icon-main; k7 reads
+  synthetic icons at 0.76, so the gap is real icon-main examples, not labels); (4) the site still reads own photos
+  with r3, step 1 only (app/models/reader): none of the chain's work reaches the page; no deploy work until asked.
+- **How to look:** `DESCRIPTIONS=<dir>` on score.py (or `--descriptions` on check-photos.py, which now also takes
+  several teachers and `--free`) keeps each board's auto description; build each with `building/builder.py`
+  (`Builder().build(d, desk=False).glb`) into the git-ignored `eval/gold/gallery/look-<id>.glb` and open
+  `eval/gold/gallery/look.html?id=<id>` (photo beside the model; `compare.html?id=<id>&kinds=,-smooth,-rect` for
+  variants) on the keyboard-gold server (port 8771). Wait for `document.title == "klar"` before a screenshot.
+- **Defects seen on the first 13 of 17 public boards (look-1):**
+  - *the case outline traced from step 1's mask* (89 of 117 boards build it): 3-6 mm teeth all round (the mask's
+    edge on white-on-white, dark-on-dark), bites where the mask fell short (gmmk-pro front, hhkb front), 67-149
+    points where a slab needs 8: on 5 of 7 slabs looked at. The outline IoU barely sees it.
+  - *colours*: 4 of 7 boards wrong: accent caps lost (corne's cyan, gmmk-pro's honey, keychron-q6's teal and
+    yellow), ducky's yellow caps orange on a beige case (black), ergodox's wood case grey. The key reader reads
+    every key's cap colour (`read.cap`) but the chain never writes it in: every cap takes the board's alpha or
+    modifier colour, and the reader's `accentCap` is dropped by describe(). As read, per key, it is noisier than
+    the board colourway (readCapColourErr 0.113 vs capColourErr 0.086), so it needs a rule (accent groups only).
+  - *free placing*: ducky's free keys are turned at random angles and overlap; apple-iie-bilby finds 17 keys.
+  - *thickness*: corne and apple-wireless build tall slabs where the real boards are thin.
+- **The outline change** (mask_case.py, tests/test_mask_case.py): each outline is tried as a rounded rectangle
+  (sides where the raster is half full, never inside the keys) and as the raster smoothed 3 mm; the simplest within
+  SIMPLER (0.015) of the best agreement with the mask is built, once the best try clears GAIN over the library's case.
+  `CASE_KINDS=raw` is the old outline. Every try's outline and its IoU on gold are kept (`caseShaped.outlines`,
+  `.goldIoU`), so any rule can be replayed and rebuilt offline. **Pass rule, fixed before results:** mean e2e
+  (117 boards) down no more than 0.001; no board's outline on gold more than 0.03 worse; the Nordic group not
+  down; and by eye on unseen photos (real-holdout-1-768) the cases look cleaner. keyRows now also carry each key's
+  colour on the reference, as built and as read (`refCap`, `cap`, `readCap`) for an accent rule offline; free
+  placings keep their key readings too.
+
 **2026-11-23, 10:30 (the labellers; combined Nordic photos have no language label; split boards).**
 - **The labellers:** Codex (gpt-6.1-sol) on the Pro hit the ChatGPT plan's limit on 20 Nov 20:06, after 29 batches
   of 12 photos, and has tried every 30 minutes since (the CLI said "try again at Nov 26 16:54"). The owner used a

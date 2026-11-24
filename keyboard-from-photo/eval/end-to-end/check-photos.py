@@ -5,6 +5,10 @@ may be making keys up; where marks find no key, it may be leaving real keys out.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/end-to-end/check-photos.py <photo or folder> [...] --reader r6-m11 [--aligner a1 --keys k3] --out <folder>
 
+--reader may name several step-1 runs (t11,t15,t17,t14: chain.Teachers, the live chain); --free also lays the free key
+array and places keys "auto" as the live chain does; --descriptions <folder> keeps each photo's auto description there
+(<stem>.json, as score.py's DESCRIPTIONS), to build and look at the model beside its photo.
+
 Writes <out>/checked.jsonl (per photo: what step 1 read and how sure, the agreement, keys without a mark,
 marks without a key, the legends pass 2 wrote in, the verdict), <out>/summary.json, and <out>/sheets/<name>.jpg:
 the photo with the layout's keys (green: a mark confirmed it, magenta: none did), the marks no key took
@@ -73,8 +77,13 @@ def main():
     ap.add_argument("--keys", default="k3")
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-sheets", action="store_true")
+    ap.add_argument("--free", action="store_true", help="also the free key array; keys placed auto, as the live chain")
+    ap.add_argument("--descriptions", help="a folder for each photo's auto description")
     a = ap.parse_args()
-    readers = chain.Readers(a.reader, a.aligner or None, a.keys or None)
+    if "," in a.reader:                                       # several step-1 runs as one teacher
+        readers = chain.Teachers(a.reader.split(","), a.aligner or None, a.keys or None)
+    else:
+        readers = chain.Readers(a.reader, a.aligner or None, a.keys or None)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rows, started = [], time.time()
@@ -82,7 +91,7 @@ def main():
         for path in photos_in(a.photos):
             photo = Image.open(path).convert("RGB")
             try:
-                got = chain.run(photo, readers, builder, pass2=bool(a.aligner))
+                got = chain.run_best(photo, readers, builder, pass2=bool(a.aligner), free=a.free)
             except Exception as err:                         # noqa: BLE001 - said and counted, as the page would show its standard keyboard
                 row = {"photo": str(path), "verdict": "failed", "why": f"{type(err).__name__}: {err}"[:300]}
             else:
@@ -95,6 +104,15 @@ def main():
                        "verdict": "agrees" if second.get("agreement", 0) >= AGREES else "review"}
                 if not a.no_sheets:
                     sheet(out / "sheets" / f"{path.stem}.jpg", photo, got)
+                if a.descriptions:                           # the auto placing: free where it does not trust the layout
+                    fr = got.get("free") or {}
+                    free_won = a.free and "description" in fr and not (fr.get("how") or {}).get("library", True)
+                    row["placing"] = "free" if free_won else "layout"
+                    d = Path(a.descriptions) / f"{path.stem}.json"
+                    d.parent.mkdir(parents=True, exist_ok=True)
+                    d.write_text(json.dumps({"id": path.stem, "placing": row["placing"],
+                                             "caseShaped": (fr if free_won else got).get("caseShaped"),   # every try's outline
+                                             "description": fr["description"] if free_won else got["description"]}))
             rows.append(row)
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             f.flush()

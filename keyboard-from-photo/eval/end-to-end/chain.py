@@ -599,6 +599,7 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
                 continue
             target = out if where == "layout" else fr
             target["caseShaped"] = got["how"]
+            target["caseTries"] = got["silhouettes"]       # score.py scores each on gold (caseShaped.goldIoU), then drops them
             if got["how"]["kept"]:
                 target.update(description=got["description"], silhouette=got["silhouette"], cameraShaped=got["camera"])
         fr.pop("built", None)
@@ -780,7 +781,8 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
             e.update(layoutMain=r["layoutMain"], layoutShift=r["layoutShift"])
             if r["read"]:
                 e["read"] = {**{w: list(r["read"][w]) for w in ("main", "shift") if r["read"].get(w)},
-                             **({"styleP": r["read"]["styleP"]} if r["read"].get("styleP") is not None else {})}
+                             **({"styleP": r["read"]["styleP"]} if r["read"].get("styleP") is not None else {}),
+                             **({"cap": r["read"]["cap"]} if r["read"].get("cap") else {})}
     return {"description": full, "how": how, "keys": entries, "case": case2,
             "camera": cam2, "silhouette": silhouette(built, cam2), "built": built}
 
@@ -812,7 +814,8 @@ def refit(centres, placed, corners_px, case, split=False):
 
 def read_quads(photo, readers, corners_px, case, quads):
     """The key reader on cap tops given as photo quads: per quad {"main": (legend, p), "shift": (legend, p)}, its
-    reading and how sure it is of each (free_keys.legend_for decides what is written in)."""
+    reading and how sure it is of each (free_keys.legend_for decides what is written in), the style spellings'
+    probabilities and the cap's colour as read."""
     _, _, _, hu = board_frame(corners_px, case[:2])
     boxes = []
     for q in quads:
@@ -822,7 +825,7 @@ def read_quads(photo, readers, corners_px, case, quads):
     xs = torch.from_numpy(np.stack([np.asarray(c, np.float32) for _, c in crops]) / 255).permute(0, 3, 1, 2).to(readers.device)
     with torch.no_grad():
         got = readers.keys(xs)
-    return [{**legend_words(got, n), "styleP": style_p(got, n)} for n in range(len(quads))]
+    return [{**legend_words(got, n), "styleP": style_p(got, n), "cap": hexof(got["cap"][n])} for n in range(len(quads))]
 
 
 def second_pass(photo, readers, corners_px, case, keys, split=False):

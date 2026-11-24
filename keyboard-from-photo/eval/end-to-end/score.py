@@ -188,10 +188,10 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
         row["secondPass"] = got["secondPass"]
     if "teacher" in got:                                   # chain.Teachers: which step-1 run's reading was kept
         row["teacher"] = got["teacher"]
-    if "caseShaped" in got:                                # mask_case: the case shaped by step 1's mask
-        row["caseShaped"] = got["caseShaped"]
-    if "caseShaped" in (got.get("free") or {}):
-        row["freeCaseShaped"] = got["free"]["caseShaped"]
+    for where, key in ((got, "caseShaped"), (got.get("free") or {}, "freeCaseShaped")):
+        if "caseShaped" in where:                          # mask_case: the case shaped by step 1's mask, each try's outline on gold
+            tried = where.pop("caseTries", None) or []
+            row[key] = {**where["caseShaped"], "goldIoU": [mask_iou(t, gold_mask, hidden) if t is not None else None for t in tried]}
     if "caseGrown" in got:                                 # chain.grown_case: the case grown to the marks
         row["caseGrown"] = got["caseGrown"]
     if "halfRow" in got:                                   # chain.top_row: the top row measured, and halved where it is half height
@@ -246,12 +246,14 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
     return row
 
 
-KEY_ROW = ["label", "refMain", "refShift", "main", "shift", "layoutMain", "layoutShift", "readMain", "pMain", "readShift", "pShift", "styleP"]
+KEY_ROW = ["label", "refMain", "refShift", "main", "shift", "layoutMain", "layoutShift", "readMain", "pMain", "readShift", "pShift", "styleP",
+           "refCap", "cap", "readCap"]
 
 
 def key_rows(ref, keys, pairs):
     """Per reference key (KEY_ROW, 2026-11-16): what its cap shows, what the chain drew on the key matched to it (None:
-    missed), the layout's legend there and the key reader's reading and how sure it was. With these, the rules for
+    missed), the layout's legend there and the key reader's reading and how sure it was; since 2026-11-24 also the
+    cap's colour on the reference, as built and as the key reader read it (for an accent-colour rule). With these, the rules for
     writing in moved caps, blanks and a person's own print (chain.patched, free_keys.legend_for) are tuned offline."""
     got = {r: c for r, c in pairs}
     out = []
@@ -260,7 +262,8 @@ def key_rows(ref, keys, pairs):
         read = (c or {}).get("read") or {}
         out.append([k["label"], k["main"], k["shift"], *((c["main"], c["shift"]) if c else (None, None)),
                     (c or {}).get("layoutMain"), (c or {}).get("layoutShift"),
-                    *(read.get("main") or [None, None]), *(read.get("shift") or [None, None]), read.get("styleP")])
+                    *(read.get("main") or [None, None]), *(read.get("shift") or [None, None]), read.get("styleP"),
+                    k.get("cap"), (c or {}).get("cap"), read.get("cap")])
     return out
 
 

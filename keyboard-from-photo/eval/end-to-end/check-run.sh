@@ -30,6 +30,8 @@ case ${E2E_HOST:-gpu} in      # where the public boards are scored: its ssh name
   *) echo "E2E_HOST is gpu, pro, pro-all or studio"; exit 2 ;;
 esac
 [ -n "${LETTER_LANGUAGE:-}" ] && RENV="$RENV LETTER_LANGUAGE=$LETTER_LANGUAGE"   # chain.py's switches reach the host's score.py
+[ -n "${CASE_KINDS:-}" ] && RENV="$RENV CASE_KINDS=$CASE_KINDS"   # and mask_case.py's outlines tried
+[ -n "${DESCRIPTIONS:-}" ] && RENV="$RENV DESCRIPTIONS=$DESCRIPTIONS"   # score.py keeps each board's description there (on the host)
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 cd "$(dirname "$0")/../../.."
 MAIN=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)        # the main checkout, which holds the venv in a worktree too
