@@ -17,8 +17,7 @@ the chain has laid the keys, the case top's outline is taken from the mask itsel
    and the mask's shape only when it agrees at least GAIN better than the library's case. No gold is used: the photo
    decides, as the grown case's agreement does.
 
-With CASE_KINDS=rect,smooth (2026-11-24; the default once the 117-board check passes) each outline is tried twice,
-both cleaner than the raw raster: looked at beside their photos, the
+Since 2026-11-24 each outline is tried twice, both cleaner than the raw raster: looked at beside their photos, the
 mask's raw edge left the built case with 3-6 mm teeth all round (white on white, dark on dark) and bites where the
 mask fell short. The rounded rectangle (`rounded_rect`: sides where the raster is half full, never inside the keys)
 and the smoothed raster (`smooth`: its signed distance blurred SMOOTH_MM) are both drawn; the simplest whose agreement
@@ -26,6 +25,11 @@ is within SIMPLER of the best is kept (the rectangle before the smoothed shape; 
 try is GAIN better than the library's case), so a slab is a slab and an Alice or a
 laptop's deck keeps its shape. CASE_KINDS=raw is the raw raster as before; CASE_KINDS=rect,smooth,raw draws all three
 (each scored on gold by score.py, so the choice can be replayed).
+The 117-board check (2026-11-24, SIMPLER 0.015): auto e2e 0.9098 -> 0.9105, every group up (nordic 0.9449 -> 0.9462,
+study 0.9305 -> 0.9312), outline on gold 0.9209 -> 0.9238, no board's outline more than 0.0099 worse, keys unchanged.
+Replayed from each try's gold IoU, SIMPLER 0.03 builds the rectangle on 68 boards instead of 55 for +0.0004 (worst
+outline -0.016, every group still up), and on unseen photos the rectangle looked right where the smoothed shape was
+kept: 0.03 is the default (CASE_SIMPLER).
 
 Boards of more than one body (split, modular, bodies[]) keep their cases: the mask's largest part is one half.
 """
@@ -46,8 +50,8 @@ KEY_PAD = 1.5      # mm round each key's footprint that the case always covers
 TOLERANCE = 1.0    # the polygon's simplification, mm (raised until it has at most MAX_POINTS)
 MAX_POINTS = 240   # keyboard/1 allows 512
 SMOOTH_MM = float(os.environ.get("CASE_SMOOTH_MM", "3"))   # the raster's signed distance blurred this much (mm); 0: raw
-KINDS = os.environ.get("CASE_KINDS", "raw").split(",")   # the outlines tried, simplest first (raw: the raster as it is); rect,smooth once the 117-board check passes
-SIMPLER = 0.015    # the simplest try within this agreement (with the mask) of the best is kept
+KINDS = os.environ.get("CASE_KINDS", "rect,smooth").split(",")   # the outlines tried, simplest first (raw: the raster as it is)
+SIMPLER = float(os.environ.get("CASE_SIMPLER", 0.03))   # the simplest try within this agreement (with the mask) of the best is kept
 RADII_MM = (2.0, 5.0, 10.0)   # the rounded rectangle's corner, the best agreeing with the raster
 
 
