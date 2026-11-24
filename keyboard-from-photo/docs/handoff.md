@@ -19,6 +19,41 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-24, 14:30 (the outline ships; accents pass their replay; heights wait; what the unseen photos showed).**
+- **The whole check of the outline** (results/...+freelocal+case.json, SIMPLER 0.015): auto e2e 0.9098 -> 0.9105,
+  every group up (public 0.8836 -> 0.8844, private 0.9426 -> 0.9432, nordic 0.9449 -> 0.9462, study 0.9305 ->
+  0.9312), the auto placing's outline on gold 0.9209 -> 0.9238, 66 boards better and 16 worse, the worst outline -0.0099, keys and legends
+  unchanged on all 117 (the pass rule held). Replayed from each try's gold IoU: SIMPLER 0.02-0.03 +0.0004-0.0005 with
+  64-68 boards built as rectangles (55 at 0.015); 0.05 has 3 boards past -0.03, 0.10 nine, "rectangle always" -0.0023.
+  **The default is now rect,smooth at SIMPLER 0.03** (68 rectangles, every group up). The local check-run.sh died at
+  its wait loop because it was edited while it ran (the old rule: never edit a script a process runs); the Studio's
+  run was whole and was merged by hand.
+- **Unseen photos** (real-holdout-1-768, every 10th from the 3rd: 21 public photos, check-photos.py --free
+  --descriptions, eval/looks/sheet.py): where the smoothed outline was kept (7), the rectangle looked right by eye
+  (C64, a QMK PCB board, a Japanese home computer, a teletype, a Siemens full-size), but SIMPLER 0.03 turns only 2 of
+  the 7 into rectangles: the mask agrees with the lobes. The C64's mask takes in the shadow under its feet (two lobes
+  in front); the Japanese computer's frame failed outright (the outline wanders off the board). Next lever there:
+  take narrow lobes off the plane raster (an opening of about 10 mm) before smoothing, or gate on gold-like shape.
+- **Accent caps** (accent_colours.py, ACCENTS=1): replayed on the 117 boards' keyRows (refCap, cap, readCap):
+  151 keys flagged, 137 of them accents on the reference, cap colour error 0.0847 -> 0.0830 (pass rule: error not up,
+  at most a quarter wrong, every public board with wrong ones looked at: glorious-gmmk-parts, whose V B N M caps are
+  off and the lit blue switches show; macintosh-plus-keyboard, B and M read a little more yellowed). The hue test
+  (HUE 0.06) took ducky's shading out. Smoke in the chain (gmmk-honey, corne, ducky; ACCENTS=1): keys, legends and
+  placings unchanged; free accents 10, 6 and 0, the free cap colour error 0.058 -> 0.028 (gmmk) and 0.131 -> 0.086
+  (corne). Looked at: gmmk's honey caps sit on Esc, the knob key, Backspace, Enter, left Shift, space and the arrows as
+  on the photo; corne has 6 of its 8 cyan keys (the right half, turned about 30 degrees, is short of keys). Two fixes
+  after it: the free pass now takes the description before the layout's accents (a free key copied a matched layout
+  key's accent with no read of its own), and the layout's scored keys carry the accents (its cap colour error could
+  not see them). eval/looks/sheet.py took a texture's mean over the whole atlas, so every cap rendered grey: it now
+  takes the median of each geometry's own part of the texture.
+- **Case heights** (CASE_HEIGHTS=1) replayed leave-one-out against the references' heightMm: 56 boards closer, 38
+  farther, mean |front|+|back| error 13.4 -> 12.6 mm; the read profile/exposure class is right on 52 of 117. Not worth a
+  run now; off.
+- **Free keys turned with the frame**: razer-blackwidow-chroma-box's free keys sit about 12 degrees turned in a straight
+  case (-0.068 against the layout fit); lisa-2-museum -0.17. Free placing gains +0.149 on average over the layout fit
+  on its 35 boards. A board-wide turn on one body is a frame error, but Alice boards turn halves ±12 degrees for real:
+  a fix must tell them apart (the turns' spatial split).
+
 **2026-11-24, 10:30 (the built models looked at beside their photos; the case outline; colours).**
 - **The owner (24 Nov): "generate and make sure the 3d model works, more pictures to see if it looks good".** Claude
   sets the goals: (1) look at the built model for every board, not only the e2e number; (2) fix what looks worst;
@@ -43,8 +78,8 @@ the history.
   - *thickness*: corne and apple-wireless build tall slabs where the real boards are thin.
 - **The outline change** (mask_case.py, tests/test_mask_case.py): each outline is tried as a rounded rectangle
   (sides where the raster is half full, never inside the keys) and as the raster smoothed 3 mm; the simplest within
-  SIMPLER (0.015) of the best agreement with the mask is built, once the best try clears GAIN over the library's case.
-  `CASE_KINDS=raw` is the old outline. Every try's outline and its IoU on gold are kept (`caseShaped.outlines`,
+  SIMPLER of the best agreement with the mask is built, once the best try clears GAIN over the library's case
+  (the default since the 14:30 check below). `CASE_KINDS=raw` is the old outline. Every try's outline and its IoU on gold are kept (`caseShaped.outlines`,
   `.goldIoU`), so any rule can be replayed and rebuilt offline. **Pass rule, fixed before results:** mean e2e
   (117 boards) down no more than 0.001; no board's outline on gold more than 0.03 worse; the Nordic group not
   down; and by eye on unseen photos (real-holdout-1-768) the cases look cleaner. keyRows now also carry each key's

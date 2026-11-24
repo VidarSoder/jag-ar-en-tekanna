@@ -1,6 +1,6 @@
 """The photo beside software renders of built GLBs, one JPEG per board, to look at the built models without a browser
-(a hidden or headless browser draws no WebGL): painter's algorithm, Lambert shading, each material's colour (a
-texture's mean). Tiles: the photo, each GLB from the front and above, and the first GLB from straight above. Rough:
+(a hidden or headless browser draws no WebGL): painter's algorithm, Lambert shading, each material's colour (the
+median of the geometry's part of its texture). Tiles: the photo, each GLB from the front and above, and the first GLB from straight above. Rough:
 far faces can show through near ones where triangles cross.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/looks/sheet.py <photo> <out.jpg> <glb> [<glb> ...]
@@ -22,8 +22,15 @@ def colour_of(geom):
         if c is None and getattr(m, "main_color", None) is not None:
             c = m.main_color
         tex = getattr(m, "baseColorTexture", None)
-        if tex is not None:
-            t = np.asarray(tex.convert("RGB"), float).reshape(-1, 3).mean(0)
+        if tex is not None:                     # the median of the geometry's own part of the texture (an atlas)
+            a = np.asarray(tex.convert("RGB"), float)
+            uv = getattr(geom.visual, "uv", None)
+            if uv is not None and len(uv):
+                h, w = a.shape[:2]
+                (u0, v0), (u1, v1) = np.clip(uv.min(0), 0, 1), np.clip(uv.max(0), 0, 1)
+                a = a[int((1 - v1) * h):max(int((1 - v0) * h), int((1 - v1) * h) + 1),
+                      int(u0 * w):max(int(u1 * w), int(u0 * w) + 1)]
+            t = np.median(a.reshape(-1, 3), 0)
             c = np.r_[t, 255] if c is None else np.r_[np.asarray(c[:3], float) * t / 255, 255]
     if c is None:
         return np.array([180, 180, 180], float)

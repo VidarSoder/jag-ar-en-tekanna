@@ -14,6 +14,7 @@ Everything is in photo pixels, so it can be compared with a reference board's ha
 a photo nobody labelled, with the aligner's marks alone (agreement()).
 """
 
+import copy
 import importlib.util
 import math
 import os
@@ -61,14 +62,14 @@ HEIGHTS_MM = {("standard", "floating"): (14.0, 20.0), ("standard", "framed"): (1
 
 
 def with_accents(kb, reads, label):
-    """kb with accent_colours' accent caps written in (ACCENTS): reads {key index: read cap hex}. Records how many."""
+    """kb with accent_colours' accent caps written in (ACCENTS): reads {key index: read cap hex}. Returns them too."""
     alpha = (((kb.get("keycaps") or {}).get("colourway") or {}).get("alpha") or {}).get("cap")
     got = accent_colours.accents(reads, alpha) if ACCENTS else {}
     for i, colour in got.items():
         kb["keys"][i]["colour"] = {**(kb["keys"][i].get("colour") or {}), "cap": colour}
         kb.setdefault("provenance", {})[f"/keys/{i}/colour"] = {"source": "seen", "by": label,
                                                                  "note": "An accent cap's colour as the key reader read it (accent_colours.py)."}
-    return kb, len(got)
+    return kb, got
 
 
 def described(builder, picked, colours, name):
@@ -615,13 +616,18 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
         out.update(laid["pass2"])
         if readers.keys is not None:
             out["description"] = patched(full, keys, readers.label)
-            out["description"], out["accents"] = with_accents(out["description"], {k["index"]: k["read"]["cap"] for k in keys if (k.get("read") or {}).get("cap")}, readers.label)
     out.setdefault("description", full)
+    plain = out["description"]                               # before the accents: free keys take their own (free_pass)
+    if do_pass2 and readers.keys is not None:
+        out["description"], got = with_accents(copy.deepcopy(plain), {k["index"]: k["read"]["cap"] for k in keys if (k.get("read") or {}).get("cap")}, readers.label)
+        out["accents"] = len(got)
     if free and outline and readers.key_input:
         halved = (out.get("secondPass") or {}).get("halves") or {}   # each half laid on its own marks: the corners only straighten
-        out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px, seen,
+        out["free"] = free_pass(photo, readers, builder, plain, keys, case, cam, tops, corners_px, seen,
                                 trusted=guard is None or guard["holds"] or corners_from != "step 1",
                                 halved=bool(halved.get("kept") and halved["halves"] >= HALF_TRUST))
+    for k in keys if out.get("accents") else ():           # the layout's keys as scored carry its accents (as the
+        k["cap"] = got.get(k["index"], k["cap"])           # free keys' do, built); after free_pass, which reads them
     if outline and seen is not None:                         # step 1's own case mask over the photo, and the case shaped by it
         out["caseMask"] = mask = mask_case.photo_mask(seen, photo.size, out["silhouette"].shape)
         build = lambda d: builder.build(d, keep=SEEN_PARTS, parts=True, mesh=True)   # noqa: E731
@@ -792,7 +798,8 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
     kb, how = made
     reads = how.pop("reads", None)                           # kept off the result's how (one entry per key)
     if reads is not None and len(reads) == len(kb["keys"]):  # the free keys' accent caps, as the layout's (with_accents)
-        kb, how["accents"] = with_accents(kb, {i: r["read"]["cap"] for i, r in enumerate(reads) if (r.get("read") or {}).get("cap")}, readers.label)
+        kb, got = with_accents(kb, {i: r["read"]["cap"] for i, r in enumerate(reads) if (r.get("read") or {}).get("cap")}, readers.label)
+        how["accents"] = len(got)
     how["frame"] = chosen["name"]
     how["frames"] = [{k: f[k] for k in ("name", "share", "pitch", "spread", "guard") if k in f} for f in tried]
     head_failed = how["foundShare"] and how["layoutShare"] / how["foundShare"] < free_keys.HEAD_SAW
