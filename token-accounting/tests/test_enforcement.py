@@ -185,6 +185,23 @@ class HistoryTests(unittest.TestCase):
         with mock.patch.dict(commit_rules.C5_EXCEPTIONS, {x: (entries[-2]["hash"], "test")}):
             self.assertEqual(len(c5()), 1)                           # a head the trailers do not name
 
+    def test_a_named_untrailered_commit_passes_only_while_its_ledger_is_its_parents(self):
+        # X has no Token-* trailers (made where commit-msg did not run, as 836ba55) and records no usage.
+        self.add_file("x.txt")
+        self.git_unhooked("commit", "-q", "-m", "x")
+        x = self.git("rev-parse", "HEAD").stdout.strip()
+        c5 = lambda: [p for p in self.problems() if "(C5)" in p]
+        self.assertEqual(len(c5()), 1)
+        with mock.patch.dict(commit_rules.C5_UNTRAILERED, {x: "test"}):
+            self.assertEqual(self.problems(), [])
+        # Z has no trailers either but its ledger grew: named or not, it fails.
+        self.record("c", 3)
+        self.git("add", "-A")
+        self.git_unhooked("commit", "-q", "-m", "z")
+        z = self.git("rev-parse", "HEAD").stdout.strip()
+        with mock.patch.dict(commit_rules.C5_UNTRAILERED, {x: "test", z: "test"}):
+            self.assertEqual([p[:10] for p in c5()], [z[:10]])
+
     def test_commits_before_policy_are_not_held_to_it(self):
         repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, repo)

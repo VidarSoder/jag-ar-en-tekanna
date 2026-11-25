@@ -76,6 +76,14 @@ actually had.
   2026-11-16 merge of the Air into the Pro. Its ledger is exactly its second
   parent's, and it keeps every request recorded on both parents; it is held to
   both of those. No other commit may be added there.
+- One commit made where the `commit-msg` hook did not run is let through C5's
+  trailer test by name, with the owner's go on 2026-11-25 (`C5_UNTRAILERED` in
+  `enforcement/commit_rules.py`): `836ba55bff`, three time-log lines committed by
+  Claude in the Mac Studio's checkout and merged into the Air and the Pro before
+  `verify-history` ran. It is held to this: no Token-* trailers, one parent, and
+  that parent's ledger byte for byte (it recorded no usage, so its children's
+  trailers count everything). Commits are not made in that checkout any more.
+  No other commit may be added there.
 
 ### Branch protection
 

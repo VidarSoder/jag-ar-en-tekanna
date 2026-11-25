@@ -44,6 +44,17 @@ C5_EXCEPTIONS = {
         "child ac06dbc895 carries them"),
 }
 
+# Commits let through C5's trailer check by name that carry no Token-* trailers at all because they were made in a
+# checkout whose commit-msg hook did not run (the owner's go, 2026-11-25), each with what happened. Each one must
+# still have no Token-* trailers, one parent, and that parent's ledger byte for byte: it recorded no usage, so there
+# was nothing for trailers to count, and its children's trailers count everything since.
+C5_UNTRAILERED = {
+    "836ba55bff8bd60fa4b34def8dc2bd4ff4a738a0":
+        "2026-11-25 time-log commit made by Claude in the Mac Studio's checkout (three time-log lines from its runs, "
+        "to let a push through), where the commit-msg hook did not run; merged into the Air (7c97dfa7) and the Pro "
+        "before verify-history caught it. Commits are no longer made in that checkout",
+}
+
 TRAILER_PREFIXES = ("Token-Ledger-", "Token-Usage:")
 CLAUDE_HOOKS = ['"Stop"', '"SubagentStop"', '"SessionEnd"', '"SessionStart"', '"PreToolUse"',
                 'tokenledger\\" hook', 'tokenledger\\" guard', 'tokenledger\\" doctor']
@@ -206,7 +217,10 @@ def verify_history(repo, rev="HEAD"):
         problems += [f"{short}: {p} (C2)" for p in setup_problems(repo, commit, lay)]
         message = git(repo, "show", "-s", "--format=%B", commit)
         found = token_trailers(repo, message)
-        if found != expected_trailers(entries) and not c5_excepted(repo, commit, data, found, kids.get(commit, ())):
+        untrailered = (commit in C5_UNTRAILERED and not found and len(parents) == 1
+                       and ledgers[parents[0]] is not None and data == ledgers[parents[0]])
+        if found != expected_trailers(entries) and not untrailered \
+                and not c5_excepted(repo, commit, data, found, kids.get(commit, ())):
             problems.append(f"{short}: Token-* trailers missing or do not match the ledger in this commit (C5)")
     return problems, checked
 
