@@ -19,6 +19,32 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-25, 05:00 (the whole check of 04878a88; frame turn too eager; keypads as bodies; true-size scale parked).**
+- **The whole check of 04878a88** (TAG=...+accents2+views2+frames, Studio CPU, 3.6 h): exactly the three boards written
+  down beforehand changed on the shipped placing (corne 0.693 -> 0.786, razer 0.799 -> 0.896, ducky 0.894 -> 0.930), the
+  other 114 identical on every term. Public auto 0.8928, nordic 0.9462, study 0.9404, private 0.9433, all 0.9152.
+  **But the frame clause failed:** FRAME_TURN also switched the free frame on two boards that ship the layout
+  (macbook-air-11-table at 11.7 deg: free placing 0.413 -> 0.470; a private board at 7.5 deg: 0.963 -> 0.897, keys,
+  sizes and legends down). The 01:30 entry's "only razer turns that far" was wrong: three boards with step 1 holding do.
+  The pilots missed it because their comparisons read only placings.auto; compare placings.free and free.frame too.
+  Next: FRAME_TURN_DEG = 10 (a threshold resting on three boards, one shipping free keys), piloted.
+- **Keypads built as bodies.** free_keys.apart_groups makes bodies of key groups 1 u apart; lisa-2-museum (one case,
+  keypad 1.6 u from the main block, step 1 read unibody) was built as two thin shells, and no gap separates it from a
+  real split (corne's halves stand 1.17 u apart). Offline replay over the free descriptions: of 6 boards with bodies,
+  the 4 read split by step 1 and one more with even halves (27 + 26 keys) are splits; lisa (41 + 13) is the one keypad.
+  **BODIES_EVEN** (0.5): unless step 1 reads split, groups are bodies only when the smaller holds half the larger's
+  keys. Pilot: lisa 0.584 -> 0.691 (outline +0.24; keys, sizes, legends +0.06 each), one case with the keypad in the
+  render. The keys moving too points at the bodies' shift: built with bodies, lisa's keys sit (-24, -45) mm from the
+  one-body build, but shiftMm differs by only (-17, -2): the split boards may carry the same offset (diagnostic next).
+- **A true-size scale (PITCH_SCALE, parked, not in the code).** Free boards laid through a frame whose pitch is off 19.05
+  build as heaps or stretched (powerbook-180c 5.95 mm a key). Scaling the case and the camera's distance together
+  (the photo unchanged, the heights kept in mm) to 19.05: on the 5 public free-shipped boards it touched, net about
+  -0.002 (apple-iie +0.07 from a misread case, apple-keyboard-ii -0.06 from the keypad-as-body rule above, at true size
+  its keypad stands 1.003 u apart). Parked because pitch_of's down pitch falls back to the across pitch when rows are
+  more than 1.4 key apart, so the square-pitch gate cannot see the stretched rows the renders show (apple-ii, powerbook:
+  rows about two pitches apart). Four unrelated boards report the same step-1 case depth, 111.2 mm (apple-keyboard-ii,
+  powerbook, m0116, apple-ii): a default, not a reading, worth tracing before any scale fix.
+
 **2026-11-25, 01:30 (split views on; two frame rules for how the free keys look; judged by renders too).**
 - **The whole check with SPLIT_VIEWS=1** (TAG=halfrow2+letters+freelocal+case+accents2+views, Studio CPU, 3.6 h):
   the 5 split-read boards exactly as the views pilot, the other 112 identical to the accents run on every term (keys,
