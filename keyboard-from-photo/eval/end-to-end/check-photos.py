@@ -79,11 +79,12 @@ def main():
     ap.add_argument("--no-sheets", action="store_true")
     ap.add_argument("--free", action="store_true", help="also the free key array; keys placed auto, as the live chain")
     ap.add_argument("--descriptions", help="a folder for each photo's auto description")
+    ap.add_argument("--device", default="cpu", help="where the networks run (mps: the Studio's GPU, as score.py --device)")
     a = ap.parse_args()
     if "," in a.reader:                                       # several step-1 runs as one teacher
-        readers = chain.Teachers(a.reader.split(","), a.aligner or None, a.keys or None)
+        readers = chain.Teachers(a.reader.split(","), a.aligner or None, a.keys or None, device=a.device)
     else:
-        readers = chain.Readers(a.reader, a.aligner or None, a.keys or None)
+        readers = chain.Readers(a.reader, a.aligner or None, a.keys or None, device=a.device)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rows, started = [], time.time()
@@ -102,6 +103,12 @@ def main():
                        "keysWithoutMark": sum(not k["onMark"] for k in keys),
                        "legendsSeen": sum(1 for p in (got["description"].get("provenance") or {}).values() if isinstance(p, dict) and p.get("source") == "seen"),
                        "verdict": "agrees" if second.get("agreement", 0) >= AGREES else "review"}
+                for key in ("teacher", "splitPlaced"):       # which teacher's reading (and why), the halves placed (split_place.py)
+                    if got.get(key):
+                        row[key] = got[key]
+                for where, key in ((got, "mediaRow"), ((got.get("free") or {}).get("how") or {}, "freeMediaRow")):   # media_row.py's icons written in
+                    if where.get("mediaRow"):
+                        row[key] = where["mediaRow"]
                 if not a.no_sheets:
                     sheet(out / "sheets" / f"{path.stem}.jpg", photo, got)
                 if a.descriptions:                           # the auto placing: free where it does not trust the layout

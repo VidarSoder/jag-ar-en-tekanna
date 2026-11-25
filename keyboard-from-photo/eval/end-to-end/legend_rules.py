@@ -9,7 +9,7 @@ not from the reference boards:
   shows and the layout only knows the key (ISO boards print ⇧ ↵ ⟵ alone, Apple prints "option" and "command");
 - characters that look alike (O and 0, I 1 | l /, B and 8, S and 5, Z and 2): the layout's stays unless the reader
   is all but certain (CONFUSE_SURE), since the key's place says which one it is far more often than a moved cap does;
-- the numpad's second prints (End, PgUp, arrows ...) never replace its digit: the cap shows both, the digit is its
+- the numpad's second prints (End, PgUp, arrows, Del ...) never replace its digit or point: the cap shows both, the digit is its
   main legend.
 """
 from matching import word
@@ -42,6 +42,9 @@ for _role, _names in ROLES.items():
         _ROLE[word(_n)] = _role
 LOOK_ALIKE = [set("O0"), set("I1|l/"), set("B8"), set("S5"), set("Z2")]
 NUMPAD_SECOND = {"End", "Home", "PgUp", "PgDn", "Pg Up", "Pg Dn", "Ins", "Insert", "Del", "Delete", "←", "→", "↑", "↓"}
+NUMPAD_POINT = {".", ","}   # the numpad's point prints Del below it as the digits print End, PgUp ...: on the 117 boards'
+                            # keyRows (2026-11-25) a second print read over a "." or "," replaced a right legend 8 times
+                            # (Del 7, End 1) and a wrong one 3 times; never the right one
 
 
 def role(text):
@@ -56,7 +59,7 @@ def look_alike(read, have):
 
 
 def numpad_second(read, have):
-    return bool(have) and have.isdigit() and read in NUMPAD_SECOND
+    return bool(have) and (have.isdigit() or have in NUMPAD_POINT) and read in NUMPAD_SECOND
 
 
 def keep_layout(read, have):

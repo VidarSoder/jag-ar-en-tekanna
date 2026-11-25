@@ -41,6 +41,8 @@ from model import load_run  # noqa: E402
 from viewing.render import rasterize  # noqa: E402
 import mask_case  # noqa: E402
 import accent_colours  # noqa: E402
+import media_row  # noqa: E402
+import split_place  # noqa: E402
 
 MASK_CASE = os.environ.get("MASK_CASE", "1") != "0"         # the case shaped by step 1's mask (mask_case.py); 0: the library's
 # The language from the key reader's letters (2026-11-22): step 1 read 3 of the 6 Nordic gold boards in another
@@ -121,6 +123,21 @@ def described(builder, picked, colours, name):
 # halved, the rows below move up by half a key and the board is laid again (halved_top). Recorded on every board
 # (halfRow); HALF_ROWS=0 turns the change off.
 HALF_ROWS = os.environ.get("HALF_ROWS", "1") != "0"
+# The teacher pick (run_best) picks the run whose pass 2 share is largest. Two gaps (2026-11-25, forced-ref ceiling runs):
+# - MARKS_PICK: a layout that explains under MARKS_FLOOR of the aligner's marks, where another teacher's is within
+#   NEAR_SHARE on share and explains MARKS_LIFT more of them, gives way to it. apple-iie-bilby: t15's 6x4 numpad (21 keys,
+#   share 0.8095, marks on keys 0.53) beat t17's Apple II layout (0.8077, 0.74 in the single run) by 0.002: 0.428, where
+#   t17 scores 0.824. On the four saved single-teacher results it changes no board up to NEAR_SHARE 0.02 (at 0.05 it
+#   costs powerbook-180c 10.7 points and a private board 4.2). Only another layout (ref) counts: the pilot (10 boards)
+#   also switched a private split board between two teachers reading the same layout, whose marks differed (0.893 ->
+#   0.845).
+# - LAPTOP_REF: a board step 1 reads as a scissor-membrane, chiclet 60 % layout is a laptop: the MacBook layout of its
+#   standard (a standard read "none" in US English: ANSI) is laid too and kept where its share is larger. Of the 117
+#   boards it fires on two: ibook-g3-clamshell-blue (read standard "none")
+#   (t17 forced: share 0.742 -> 0.795, e2e 0.731 -> 0.904) and macbook-air-11-table (0.918 -> 0.795: the 60 % stays).
+MARKS_PICK = os.environ.get("MARKS_PICK", "1") == "1"
+MARKS_FLOOR, NEAR_SHARE, MARKS_LIFT = 0.6, 0.01, 0.15
+LAPTOP_REF = os.environ.get("LAPTOP_REF", "1") == "1"
 HALF_ROW_KEYS = 6                                              # each row has at least this many keys to judge
 HALF_ROW_REACH = 0.5                                           # a key's mark within this share of the pitch counts
 HALF_ROW_FOUND = 0.6                                           # at least this share of the top row's keys found a mark
@@ -220,7 +237,7 @@ def run_best(photo, readers, builder, pass2=True, **kw):
     which, and every run's share); one Readers: run() itself."""
     if not hasattr(readers, "members"):
         return run(photo, readers, builder, pass2, **kw)
-    best, shares = None, {}
+    best, shares, runs = None, {}, {}
     for m in readers.members:
         try:
             got = run(photo, m, builder, pass2, **{**kw, "halve": False})
@@ -229,20 +246,43 @@ def run_best(photo, readers, builder, pass2=True, **kw):
             continue
         share = (got.get("secondPass") or {}).get("share", 0.0)
         shares[m.name] = share
+        runs[m.name] = got
         if best is None or share > best[0]:
             best = (share, m.name, got)
     if best is None:
         raise RuntimeError(f"every teacher failed: {shares}")
+    picked_by = None
+    marks = lambda got: (got.get("secondPass") or {}).get("marksOnKeys", 1.0)   # noqa: E731
+    if MARKS_PICK and marks(best[2]) < MARKS_FLOOR:          # a layout that leaves most marks unexplained (MARKS_PICK)
+        ref = lambda g: g["reading"]["picked"].get("ref")   # noqa: E731 - another layout, not the same one's marks found again
+        near = [(shares[n], n, g) for n, g in runs.items() if n != best[1] and best[0] - shares[n] <= NEAR_SHARE
+                and marks(g) >= marks(best[2]) + MARKS_LIFT and ref(g) != ref(best[2])]
+        if near:
+            best, picked_by = max(near, key=lambda t: t[0]), "marks"
+    p = best[2]["reading"]["picked"]
+    standard = p.get("standard") if p.get("standard") in ("ansi", "iso") else "ansi" if p.get("language") == "en-US" else None
+    if (LAPTOP_REF and kw.get("reading") is None and p.get("build") == "scissor-membrane" and p.get("profile") == "chiclet"
+            and str(p.get("ref", "")).startswith("qmk:60_") and standard):
+        m = next(m for m in readers.members if m.name == best[1])
+        laptop = f"catalog:apple-macbook-{standard}"
+        try:
+            got = run(photo, m, builder, pass2, **{**kw, "halve": False, "ref": laptop})
+            share = (got.get("secondPass") or {}).get("share", 0.0)
+            shares[f"{m.name}+{laptop}"] = share
+            if share > best[0]:
+                best, picked_by = (share, m.name, got), "laptop"
+        except Exception as err:  # noqa: BLE001 - the candidate failing leaves the teachers' pick
+            shares[f"{m.name}+{laptop}"] = f"failed: {type(err).__name__}: {err}"[:200]
     if half_row_due(best[2].get("halfRow")):                 # the chosen teacher's top row halved, the pick unchanged
         m = next(m for m in readers.members if m.name == best[1])
-        halved = run(photo, m, builder, pass2, **kw)
+        halved = run(photo, m, builder, pass2, **{**kw, **({"ref": best[2]["reading"]["picked"]["ref"]} if picked_by == "laptop" else {})})
         library = [((got.get("free") or {}).get("how") or {}).get("library") for got in (best[2], halved)]
         if library == [False, True]:                         # halving made a layout the free keys had beaten good enough to
             best[2]["halfRow"]["kept"] = False               # trust (imac-g3-keyboard, qmk:96_iso, 12 keys made up, -3.9
             best[2]["halfRow"]["why"] = "the free keys won unhalved"   # points): the free keys stay
         else:
             best = (best[0], best[1], halved)
-    best[2]["teacher"] = {"chosen": best[1], "shares": shares}
+    best[2]["teacher"] = {"chosen": best[1], "shares": shares, **({"by": picked_by} if picked_by else {})}
     return best[2]
 
 
@@ -562,7 +602,7 @@ def hexof(c):
     return "#" + "".join(f"{round(float(v) * 255):02x}" for v in c)
 
 
-def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=False, halve=True):
+def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=False, halve=True, ref=None):
     """The chain on a photo (PIL RGB). Returns a dict: reading (names, sureness, colours, corners in photo
     px), description (keyboard/1, patched by pass 2 where it read a key with confidence), case (W, D,
     front and back heights, mm), camera (and the focal found from the corners, or None), keys (per key of
@@ -585,6 +625,8 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
         picked, sure, colours, corners, seen = frames.read(readers, photo, read_photo.read)
     else:
         picked, sure, colours, corners = (reading[k] for k in ("picked", "sure", "colours", "corners"))
+    if ref:                                                  # run_best's candidate layout (laptop_ref) in place of step 1's
+        picked = {**picked, "ref": ref}
     corners_px = np.asarray(corners, float) * [w, h]
     corners_from, guard = "step 1", None
     if seen is not None:                                     # step 1's quad checked against its own case mask (frames.py)
@@ -646,6 +688,11 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
         out.update(laid["pass2"])
         if readers.keys is not None:
             out["description"] = patched(full, keys, readers.label)
+            icons = media_row.with_icons(out["description"], {k["index"]: k["read"].get("styleP") for k in keys if k.get("read")}, readers.label)
+            for k in keys:                                   # a media row's icons as the main legends scored
+                k["main"] = icons.get(k["index"], k["main"])
+            if icons:
+                out["mediaRow"] = len(icons)
     out.setdefault("description", full)
     plain = out["description"]                               # before the accents: free keys take their own (free_pass)
     if do_pass2 and readers.keys is not None:
@@ -658,6 +705,17 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
                                 halved=bool(halved.get("kept") and halved["halves"] >= HALF_TRUST))
     for k in keys if out.get("accents") else ():           # the layout's keys as scored carry its accents (as the
         k["cap"] = got.get(k["index"], k["cap"])           # free keys' do, built); after free_pass, which reads them
+    halved = (out.get("secondPass") or {}).get("halves") or {}
+    if split_place.SPLIT_PLACE and outline and seen is not None and do_pass2 and split_said(kb) and halved.get("kept"):
+        halves = layout_halves(keys, True)                   # the halves moved where the fit by halves lays them
+        if halves:
+            build = lambda d: builder.build(d, keep=SEEN_PARTS, parts=True, mesh=True)   # noqa: E731
+            got = split_place.place(out["description"], built, cam, tops, keys, halves, build, silhouette, Camera,
+                                    mask_case.photo_mask(seen, photo.size, out["silhouette"].shape), out["silhouette"])
+            if got:
+                out["splitPlaced"] = got["how"]
+                if got["how"]["kept"]:
+                    out.update(description=got["description"], silhouette=got["silhouette"], camera=got["camera"])
     if outline and seen is not None:                         # step 1's own case mask over the photo, and the case shaped by it
         out["caseMask"] = mask = mask_case.photo_mask(seen, photo.size, out["silhouette"].shape)
         build = lambda d: builder.build(d, keep=SEEN_PARTS, parts=True, mesh=True)   # noqa: E731
@@ -839,6 +897,10 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
         return {"failed": "no keys on the board"}
     kb, how = made
     reads = how.pop("reads", None)                           # kept off the result's how (one entry per key)
+    if reads is not None and len(reads) == len(kb["keys"]):  # the free keys' media row, as the layout's (media_row)
+        icons = media_row.with_icons(kb, {i: r["read"].get("styleP") for i, r in enumerate(reads) if r.get("read")}, readers.label)
+        if icons:
+            how["mediaRow"] = len(icons)
     if reads is not None and len(reads) == len(kb["keys"]):  # the free keys' accent caps, as the layout's (with_accents)
         kb, got = with_accents(kb, {i: r["read"]["cap"] for i, r in enumerate(reads) if (r.get("read") or {}).get("cap")}, readers.label)
         how["accents"] = len(got)

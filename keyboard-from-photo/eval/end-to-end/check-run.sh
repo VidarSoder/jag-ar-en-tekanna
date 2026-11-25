@@ -26,7 +26,8 @@ case ${E2E_HOST:-gpu} in      # where the public boards are scored: its ssh name
   pro-all) HOST=vidarsoderquist@vidars-macbook-pro; BASE=seetangent/e2e; RPY='~/seemugg/venv/bin/python'; SET=all
        RENV='PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH PYTHONPATH=$HOME/seetangent/pylib OMP_NUM_THREADS=6' ;;
   studio) HOST=vidar@vidars-mac-studio; BASE=seetangent-studio/e2e; RPY='~/Desktop/develop/keyboard-training/venv/bin/python'; SET=all
-       RENV='PATH=$HOME/seetangent-studio/tools/node/bin:$PATH PYTHONPATH=$HOME/seetangent-studio/pylib OMP_NUM_THREADS=8' ;;
+       RENV='PATH=$HOME/seetangent-studio/tools/node/bin:$PATH PYTHONPATH=$HOME/seetangent-studio/pylib OMP_NUM_THREADS=8'
+       DEVICE=${DEVICE:-mps} ;;   # its GPU (2026-11-25: the 4 smoke boards scored as on its CPU, 87 s a board, ~2.8 h for all)
   *) echo "E2E_HOST is gpu, pro, pro-all or studio"; exit 2 ;;
 esac
 [ -n "${LETTER_LANGUAGE:-}" ] && RENV="$RENV LETTER_LANGUAGE=$LETTER_LANGUAGE"   # chain.py's switches reach the host's score.py
@@ -61,11 +62,13 @@ rsync -a --exclude __pycache__ $PART/description/ $HOST:$REMOTE/description/   #
 rsync -a --exclude __pycache__ $PART/catalog/ $HOST:$REMOTE/catalog/
 rsync -a --exclude __pycache__ $PART/training/reader/ $HOST:$REMOTE/training/reader/ --exclude readings
 rsync -a --exclude __pycache__ $PART/training/keys/ $HOST:$REMOTE/training/keys/
+rsync -a --include '*/' --include key-units.json --exclude '*' $PART/eval/references/boards/ $HOST:$REMOTE/eval/references/boards/   # sizes in u where a reference draws caps as seen
 [ $SET = public ] || rsync -aL $PART/eval/gold/private/ $HOST:$REMOTE/eval/gold/private/ || exit 1   # the private gold too
 for r in ${READER//,/ } $ALIGNER $KEYS; do   # READER may be several runs joined by commas (chain.Teachers)
   $SSH $HOST "mkdir -p $REMOTE/training/runs/$r"
   rsync -aL $PART/training/runs/$r/model.pt $PART/training/runs/$r/metrics.json $HOST:$REMOTE/training/runs/$r/ || exit 1
 done
+[ "${SYNC_ONLY:-0}" = 1 ] && { echo "the code and runs are on $HOST (SYNC_ONLY): nothing scored"; exit 0; }   # e.g. before check-photos there
 # On the Pro (16 GB; a watchdog reset on 2026-11-17 with a check, verify-history and the labellers' SAM 3 at once) a check
 # waits until no other heavy job runs there and at least FREE_MIN % of its memory is free. The owner (2026-11-18):
 # heavy jobs may run there, but never overload it.
@@ -77,7 +80,7 @@ if [ "${HOST#*@}" = vidars-macbook-pro ]; then
 fi
 # the boards there, under nohup (it outlives a dropped connection)
 $SSH $HOST "cd ~/$BASE && rm -f check-$label.done && nohup sh -c 'export $RENV; \
-  nice -n 10 $RPY -u $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS $FREEARG --set $SET ${TIDY:+--no-sheets} \
+  nice -n 10 $RPY -u $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS $FREEARG --set $SET ${TIDY:+--no-sheets} ${DEVICE:+--device $DEVICE} \
   --out results-public-$label.json > check-$label.log 2>&1; echo \$? > check-$label.done' > /dev/null 2>&1 &"
 # with E2E_HOST=pro, the private boards here, meanwhile, only with PRIVATE=1: the owner (2026-11-12) wants nothing
 # heavy on the Air

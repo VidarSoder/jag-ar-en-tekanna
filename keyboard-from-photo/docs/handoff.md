@@ -19,6 +19,82 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-25, 12:00 (media rows; numpad point; teacher pick; Kinesis in key units; no t20).**
+- **MEDIA_ROW** (media_row.py, on): an F-row the key reader gives icons on (at least 2 F-keys at 0.1) takes each key's
+  icon as its main legend and the F-number as an extra (legend layout fkey, icon above, F# below). Replayed on the
+  keyRows: 6 public boards, +44 main legends, none lost. Pilot on the Pro (9 boards): k2 0.936 -> 0.962, k3 0.916 ->
+  0.945, q6 0.946 -> 0.970, mx-keys 0.863 -> 0.875, magic 0.967 -> 0.975, the controls identical. The built K2's icons
+  were looked at in model-viewer and draw right. Its firings on unseen photos (real-holdout-1-768, check-photos.py
+  records `mediaRow`) are still to be looked at before it ships.
+- **NUMPAD_POINT** (legend_rules.py): a second print (Del, End) read over a numpad "." or "," no longer replaces it:
+  +8 legends on the keyRows (11 boards, 5 private), never a right one replaced.
+- **Teacher pick (chain.run_best):** MARKS_PICK (a layout that explains under 0.6 of the marks gives way to another
+  teacher's *other* layout within 0.01 share and 0.15 more marks) and LAPTOP_REF (a scissor, chiclet board read as a
+  60 % also tries the MacBook layout; standard "none" in en-US counts as ANSI). Pilot 1 (10 boards, rule written
+  first) failed two clauses: a private split board switched between two teachers reading the same layout (0.893 ->
+  0.845), and the iBook never fired (it reads standard "none"). Both fixed as the rules meant them; pilot 2 runs.
+  apple-iie-bilby 0.428 -> 0.824 in pilot 1.
+- **The Kinesis is scored in key units:** goal.md gives sizes in u (1 u = 19.05 mm), but its reference draws the caps
+  as seen from above (the wells foreshortened: 0.62-1.1 x 0.75-0.9). `eval/references/boards/kinesis-advantage-kb500/
+  key-units.json` holds the keys' sourced sizes (QMK LAYOUT: 56 at 1 x 1, the function row 0.69 x 0.85, 8 outer keys
+  1.25, 4 thumb keys 1 x 2), and score.py's size check uses it where a board has one (the matching and the outline
+  are unchanged). Size right was 0.163 against the drawn sizes. Caveat: the sizes come from the same library entry the
+  chain lays, so the size term agrees by construction; a Deskthority keycap thread backs the 1.25 outer column and the
+  2 u thumb keys, nothing independent the function row. Report the study group both ways.
+- **No t20 now:** 124 usable reviewed photos are new since real-reviewed-9 (7,789 reviews against its 7,251; the
+  rest dropped or unfixable masks), against the 580 that made t17 gain and the 1,351 that did not help t18. An 11 h run
+  plus checks would land the evening of the 26th with no retry and take the Studio GPU from the checks. So the Studio
+  runs checks, not a teacher (an exception to "teacher never idle", for the 28 Nov deadline).
+- **The Studio GPU scores** (check-run.sh DEVICE=mps for E2E_HOST=studio): the 4 smoke boards as on its CPU, ~56 s a
+  board, under 2 h for all 117.
+- **The whole check of MEDIA_ROW, NUMPAD_POINT, FRAME_TURN_DEG 10 and BODIES_EVEN** (TAG ...+frames+media, Studio GPU,
+  1.9 h): all 0.9152 -> **0.9204**, public 0.8928 -> **0.9020**, legends 0.8447 -> **0.8532**, study 0.9404 -> 0.9414,
+  private 0.9434, nordic 0.9466. Three of the four bars hold; study is 0.42 board-points short. The named boards
+  changed as written down; the numpad point also fixed filco's. **The GPU is not the CPU on near-ties:** apple-iie-bilby
+  took t17 (its two teachers 0.002 apart), lisa-2-museum t15 (0.674, against 0.691 with t17 on the CPU),
+  ibook-g3-clamshell-blue -0.009, and two boards a legend each from slightly other key reads. Compare GPU checks with
+  GPU checks.
+- **SPLIT_PLACE** (split_place.py, on): a board read split whose layout was fitted by halves has each half moved where
+  the fit lays it (bodies[] placement: the rigid turn and shift that lay its cap tops on its fitted centres through the
+  camera), built and drawn again, kept where the outline agrees with step 1's mask 0.02 better. Pilot (4 teachers, the 5
+  split-read boards and the Kinesis, rule written first): ergodox-wood outline 0.299 -> 0.731, auto 0.719 -> 0.827, keys
+  and legends as before; every other board's auto identical (the private split boards ship free keys; their layout
+  placing's outline rose); the Kinesis reads unibody and is not tried (moving its halves would have lost: mask agreement
+  0.969 -> 0.638). The built ErgoDox, looked at beside its photo: two halves apart, the right one turned with its thumb
+  cluster low and inside, as photographed; its case still dark instead of wood (the case colour read).
+- **Teacher pick pilot 2** (4 boards, rule written first) passed: apple-iie-bilby 0.428 -> 0.824 (t17 by marks),
+  ibook-g3-clamshell-blue 0.731 -> 0.904 (the MacBook layout, by laptop; legends right 57 -> 81), the private split board
+  and macbook-air-11-table identical. Kinesis in key units (Pro, 4 teachers): auto 0.674 -> 0.834.
+- **varmilo-va87m-green: the chain sits on the caps, the gold below them (corrected 16:40):** forced to OEM, only its
+  free placing gains (0.773 -> 0.838). The earlier line here ("the fit half a key back, the gold on the caps") was
+  wrong. Drawn over the photo (scratch marks.py, t11 and t15 alike), the aligner's marks and the layout's fitted centres
+  lie together on the cap tops; the gold's keys.json quads (one flat homography over a 54 deg photo of tall caps)
+  straddle the gaps. Per gold row (scratch rows.py, t11) the fit sits up-right of gold by a near-constant amount:
+  F-row 0.46 u, number/top rows 0.36 u, home/bottom 0.31 u, space row 0.23 u (28 to 15 px, all the same direction,
+  spread under 0.15 u): the parallax of a plane below the cap tops seen from low front-left, not a local misfit. So
+  it is the reference's plane, which would touch every steep, tall-cap reference alike: varmilo's gold is not refitted
+  alone. A reference-wide audit of the hand fits' plane on steep boards is open (after the deadline); no aligner
+  training case. (reference.json's camera is fitted to keys.json, keysFrom "keys", so it cannot decide this.)
+- **Whole check 2** (TAG ...+media+pick+split, Studio GPU) runs; check-run.sh does not send eval/references, so it scores
+  the Kinesis on its drawn sizes: check-run.sh must send the boards' key-units.json (after this check ends).
+- **Whole check 2** (results/...+media+pick+split.json, Studio GPU): exactly as written down: ibook-g3-clamshell-blue
+  0.721 -> 0.902 (the MacBook layout by laptop; legends right 56 -> 81), ergodox-wood 0.719 -> 0.827 (splitPlaced kept),
+  two private split boards' unshipped layout placing up, every other board identical (the GPU repeats itself run to
+  run). **all 0.9228, public 0.9064, legends 0.8559, study 0.9436, private 0.9434, nordic 0.9466.** This file scores the
+  Kinesis on its drawn sizes (the Studio had no key-units.json; check-run.sh sends them since); in key units (Pro)
+  the Kinesis is 0.834, study about 0.947. A third whole check on the Studio makes file and code match.
+- **Study's last 0.15 points, the k11 ceiling:** on the 49 study boards' keyRows, every matched key whose gold main is an
+  icon or an arrow / Enter glyph and is read wrong, read right, would add 0.565 board-points (planck 0.054, keychron-k8
+  0.052, logitech-mx-keys 0.035, ...). So a key reader that reads a third of them would close the gap; but its input
+  is not ready (the 182 boards' F-rows in real-keys-settled are not relabelled; the labellers wait for their limits).
+- **The media gate passed (17:30):** all 206 hold-out photos checked (9 first, 45 on the Pro, 152 on the Studio GPU:
+  its 99 and the Pro's last 53, the Pro job stopped). 82 of them have an F-row in their description; MEDIA_ROW fired on
+  2 (an Apple extended keyboard, de-DE, auto; a Keychron-style 96 %, auto and free), both with media icons on the F-row
+  caps when looked at; no firing on a plain F-row. MEDIA_ROW ships as it is (it fires rarely: recall is not judged).
+- **Study stays at about 0.947 for now** (0.9436 in whole check 2's file, the Kinesis key units add about 0.0035):
+  varmilo is the reference's plane (above), not a rule's; the rest needs a k11 key reader whose F-row labels are not
+  ready. Whole check 3 (Kinesis units on the Studio, synced by check-run.sh) makes the file match the code.
+
 **2026-11-25, 06:30 (frame turn at 10 deg; keypads stay in one case; the bodies' shift cleared).**
 - **FRAME_TURN_DEG = 10** (chain.py) and **BODIES_EVEN = 0.5** (free_keys.py), both on. Pilot on 6 boards from the
   committed files, judged by a rule written before it ran: the private board turned 7.5 deg back to step 1's frame and

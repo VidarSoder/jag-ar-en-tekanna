@@ -99,6 +99,8 @@ eval/references/
     ├── model.glb           the reference model
     ├── overlay.jpg, compare.jpg, turntable.jpg
     └── check.json          IoU against the gold mask, camera residual, sizes
+    (key-units.json)        only where the caps are drawn as seen, not at their size (welled boards: kinesis-advantage-kb500):
+                            each key's sourced size in u, which the end-to-end size check scores against
 ```
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/references/measuring/keys.py <id>
@@ -192,7 +194,7 @@ overlay.jpg and compare.jpg stay out of git.
 | leopold-fc660c-top | Leopold FC660C (Topre), Korean legends (한/영, 한자), 66 keys, from above; border by eye | 97.8 % | 1.86 px | Topre drawn with the rubber-dome build (no Topre build) |
 | corsair-k65-rgb-box | Corsair K65 RGB (first TKL), caps floating over a black aluminium plate, US ANSI, Corsair's stacked print; one cap pulled (state cap-missing) | 94.0 % | 1.90 px | heights and border by eye; the plate's brushed finish drawn flat |
 | atreus-and-anne-pro-2 | Anne Pro 2, 60 % ANSI, white with shine-through legends lit by RGB; the mask is the Anne alone (an Atreus lies below) | 96.5 % | 0.45 px | legends drawn in one colour, not lit; heights assumed |
-| kinesis-advantage-kb500 | Kinesis Advantage (KB500), black with blue home-row caps, two key wells, turned thumb clusters, from above | 95.0 % | 0.56 px | the concave wells drawn flat; footprint 425 x 211 mm against the sourced two halves |
+| kinesis-advantage-kb500 | Kinesis Advantage (KB500), black with blue home-row caps, two key wells, turned thumb clusters, from above | 95.0 % | 0.56 px | the concave wells drawn flat, the caps at the size they show from above; key-units.json holds their sourced sizes in u (QMK LAYOUT) for the size check; footprint 425 x 211 mm against the sourced two halves |
 | steelseries-apex-7-tkl-desk | SteelSeries Apex 7 TKL, black, US ANSI, per-key light, OLED and roller; the wrist rest outside the mask | 96.6 % | 1.34 px | legend colour assumed (lit); heights assumed |
 | apple-extended-keyboard | Apple Extended Keyboard M0115 (1987), platinum, US ANSI, 105 keys with F13-F15, lock lights and the power key, from above | 99.2 % | 0.39 px | heights from the sourced overall height |
 | apple-extended-keyboard-ii | Apple Extended Keyboard II (M3501), German ISO, yellowed, 106 keys, from in front and above | 97.3 % | 0.82 px | the flared sides drawn straight |

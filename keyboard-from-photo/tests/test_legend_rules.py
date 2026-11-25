@@ -29,6 +29,8 @@ class LegendRules(unittest.TestCase):
     def test_numpad_second_prints_never_replace_the_digit(self):
         for read in ("End", "PgUp", "←", "Ins", "Del"):
             self.assertFalse(rules.take_main(read, 0.999, "1"), read)
+        self.assertFalse(rules.take_main("Del", 0.999, "."))           # the numpad's point and its Del
+        self.assertFalse(rules.take_main("Del", 0.999, ","))
 
     def test_sure_readings_still_go_in(self):
         self.assertTrue(rules.take_main("Q", 0.95, "A"))              # a moved cap

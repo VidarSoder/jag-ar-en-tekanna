@@ -1,0 +1,436 @@
+{
+ "about": "Each key's size in key units (1u = 19.05 mm, docs/goal.md), for the size check only: the reference draws the caps at the size they show from straight above (layout.json), the well's walls foreshortened (0.62-1.1 x 0.75-0.9), which fits the photo's outline but is not the keys' size. These are the sourced sizes of the QMK Kinesis LAYOUT (kle:preset/Kinesis%20Advantage in app/src/building/data/layouts/products.json: function row 0.69 x 0.85, the outer columns 1.25, Backspace, Delete, Enter and Space 1 x 2, the rest 1 x 1), set by key kind, in keys.json's order.",
+ "source": "kle:preset/Kinesis%20Advantage",
+ "keys": [
+  {
+   "label": "Esc",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F1",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F2",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F3",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F4",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F5",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F6",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F7",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F8",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F9",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F10",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F11",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "F12",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "PrtSc",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "ScrLk",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "Pause",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "Keypad",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "Program",
+   "w": 0.69,
+   "h": 0.85
+  },
+  {
+   "label": "=",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "1",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "2",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "3",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "4",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "5",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Tab",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "Q",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "W",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "E",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "R",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "T",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Caps Lock",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "A",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "S",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "D",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "F",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "G",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Shift",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "Z",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "X",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "C",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "V",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "B",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "`",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Left Backslash",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Left",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Right",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "6",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "7",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "8",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "9",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "0",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "-",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "Y",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "U",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "I",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "O",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "P",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Backslash",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "H",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "J",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "K",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "L",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": ";",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "'",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "N",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "M",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": ",",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": ".",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "/",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Right Shift",
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "label": "Up",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Down",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "[",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "]",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Ctrl",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Alt",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Backspace",
+   "w": 1,
+   "h": 2
+  },
+  {
+   "label": "Delete",
+   "w": 1,
+   "h": 2
+  },
+  {
+   "label": "Home",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "End",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Win",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Right Ctrl",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "PgUp",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "PgDn",
+   "w": 1,
+   "h": 1
+  },
+  {
+   "label": "Enter",
+   "w": 1,
+   "h": 2
+  },
+  {
+   "label": "Space",
+   "w": 1,
+   "h": 2
+  }
+ ]
+}

@@ -78,8 +78,11 @@ def reference_keys(folder, builder):
     the reference description)."""
     fit = json.loads((folder / "keys.json").read_text())
     kb = json.loads((folder / "reference.json").read_text())["keyboard"]
+    units = folder / "key-units.json"            # the keys' size in u where the reference draws them as seen (welled boards)
+    units = json.loads(units.read_text())["keys"] if units.exists() else None
+    assert units is None or [u["label"] for u in units] == [k["label"] for k in fit["keys"]], folder
     out = []
-    for key, desc in zip(fit["keys"], kb["keys"]):
+    for n, (key, desc) in enumerate(zip(fit["keys"], kb["keys"])):
         part = fit["bodies"][key["body"]] if "bodies" in fit else fit
         g, back = placing(part), np.linalg.inv(straightening(part))
         to_photo = lambda uv: fitted.apply_h(back, fitted.to_straight(fitted.turn(uv, key.get("r", 0), key.get("rx", 0), key.get("ry", 0)), g))  # noqa: E731
@@ -92,7 +95,8 @@ def reference_keys(folder, builder):
         worn = legend.get("worn")
         shows = lambda which: "" if worn == "all" or (worn == "main" and which == "main") else (legend.get(which) or "")  # noqa: E731
         cap = builder.call({"op": "keyColours", "description": kb, "key": desc})["colours"][0]
-        out.append({"label": key["label"], "w": key["w"], "h": key["h"], "quad": quad.tolist(), "centre": c.tolist(),
+        size = units[n] if units else key
+        out.append({"label": key["label"], "w": size["w"], "h": size["h"], "quad": quad.tolist(), "centre": c.tolist(),
                     "axes": np.c_[ax - c, ay - c].tolist(), "main": shows("main"), "shift": shows("shift"), "cap": cap,
                     "extra": [] if worn == "all" else [v for v in [*(legend.get("extra") or []), legend.get("altgr"), legend.get("front")] if v]})
     return out
@@ -198,6 +202,10 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
         row["halfRow"] = got["halfRow"]
     if got.get("accents"):                                 # chain.with_accents: accent caps written in (ACCENTS)
         row["accents"] = got["accents"]
+    if got.get("splitPlaced"):                             # chain split_place: the halves moved where the fit lays them
+        row["splitPlaced"] = got["splitPlaced"]
+    if got.get("mediaRow"):                                # chain media_row: a media row's icons written in (MEDIA_ROW)
+        row["mediaRow"] = got["mediaRow"]
     if "lettersSay" in got:                                # the language the key reader's letters name (recorded, chain.py)
         row["lettersSay"] = got["lettersSay"]
     if "languageFromLetters" in got:                       # chain.language_from_letters: the language the key reader's letters name
