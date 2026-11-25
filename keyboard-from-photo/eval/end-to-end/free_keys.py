@@ -80,6 +80,11 @@ FRAME_SHARE = 0.6                   # step 1's frame holds when at least this sh
 BORDER_U = 0.4                      # the case border round the keys when the frame is made from them
 APART_U = 1.0                       # groups of found keys this far apart (edge to edge, u) are bodies of their own
 APART_SHARE = 0.2                   # each holding at least this share of the keys (a smaller group joins the nearest)
+BODIES_EVEN = float(os.environ.get("BODIES_EVEN", 0.5))   # unless step 1 read the board as split, groups apart are bodies
+                                    # only when the smaller holds at least this share of the larger's keys: a split board's
+                                    # halves are about even, a keypad beside the main block of one case is not (lisa-2-museum:
+                                    # 41 + 13 keys 1.6 u apart, read unibody, built as two thin shells; a real split stands
+                                    # 1.2 u apart on corne, so no gap tells them apart). 0: any groups apart are bodies
 BODY_BORDER_MM = 5.0                # a body's shell round its keys (split halves are thin: a PCB, a slim case)
 
 
@@ -406,6 +411,9 @@ def free_description(full, keys, readers, found, case, cam, plane, photo, read_l
     kb.setdefault("case", {})["bezelMm"] = bezel
     kb["case"].pop("outlineMm", None)
     apart = apart_groups(new)                                 # a split board's halves (or a keypad standing apart)
+    if apart and ((full.get("form") or {}).get("split") != "split"
+                  and min(map(len, apart)) < BODIES_EVEN * max(map(len, apart))):
+        apart = None                                          # one board with a keypad (or cluster) set apart: one case
     if apart:
         kb["bodies"] = []
         names = ("left", "right") if len(apart) == 2 else tuple(f"body-{n + 1}" for n in range(len(apart)))

@@ -68,9 +68,13 @@ ACCENTS = os.environ.get("ACCENTS", "1") == "1"
 SPLIT_VIEWS = os.environ.get("SPLIT_VIEWS", "1") == "1"
 # A frame turned against the board (2026-11-25, FRAME_TURN): step 1's corners can hold the mask yet sit turned against
 # the keys (razer-blackwidow-chroma-box: the keys lie 12 deg turned in it, rows climbing across the board). Where the
-# found keys' median turn in step 1's frame is TURN_DEG or more, the other frames are tried too and the least turned
-# wins (frames.best by_turn): razer 0.799 -> 0.896 (outline 0.55 -> 0.89), no other board of 117 turns that far.
+# found keys' median turn in step 1's frame is FRAME_TURN_DEG or more, the other frames are tried too and the least
+# turned wins (frames.best by_turn): razer 0.799 -> 0.896 (outline 0.55 -> 0.89). The whole check at free_keys.TURN_DEG
+# (5 deg) also switched two boards that ship the layout: macbook-air-11-table (11.7 deg; free placing 0.413 -> 0.470)
+# and a private board (7.5 deg; free 0.963 -> 0.897, keys -0.06, sizes -0.11, legends -0.10), so it waits for 10 deg:
+# a threshold resting on three boards, one of which ships its free keys.
 FRAME_TURN = os.environ.get("FRAME_TURN", "1") == "1"
+FRAME_TURN_DEG = 10.0
 # A perspective frame from the layout (2026-11-25, LAYOUT_FRAME): the keys' own frame (free_keys.corners_from_keys) is
 # affine, so on a board seen at a slant it squashes the rows (ducky-shine-3-yellow-desk: 16.6 x 12.0 mm a key, keys
 # piled on each other in the built board). Where that frame is chosen on a unibody board and its pitch is off by more
@@ -800,7 +804,7 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
     step = frame("step 1", corners_px, case[:2], free_keys.cap_plane(tops))
     tried = [step]
     chosen = step
-    turned = FRAME_TURN and abs(step.get("turn", 0)) >= free_keys.TURN_DEG
+    turned = FRAME_TURN and abs(step.get("turn", 0)) >= FRAME_TURN_DEG
     if not frames.holds(step) or turned:
         if seen is not None:
             tried.append(frame("peak", np.asarray(seen["cornersPeak"]) * photo.size, case[:2]))

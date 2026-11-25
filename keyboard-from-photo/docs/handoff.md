@@ -19,6 +19,18 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-25, 06:30 (frame turn at 10 deg; keypads stay in one case; the bodies' shift cleared).**
+- **FRAME_TURN_DEG = 10** (chain.py) and **BODIES_EVEN = 0.5** (free_keys.py), both on. Pilot on 6 boards from the
+  committed files, judged by a rule written before it ran: the private board turned 7.5 deg back to step 1's frame and
+  identical to the accents2+views run on auto, free placing and frame; razer, macbook-air-11-table, ducky and corne
+  identical to the whole check; lisa-2-museum as the bodies pilot (auto 0.584 -> 0.691, one case). Offline, no other
+  board has a step-1 turn in [5, 10) deg except ibook-g3-clamshell-blue (its frame holds and is kept either way), and
+  the even-bodies rule changes only lisa among the free descriptions, so no whole check was rerun for these two.
+- **The bodies' shift is not misplacing keys** (diagnostic, BODIES_OFF, not in the code): corne and 4 private split
+  boards built as one body score the same on keys and sizes (one board -0.017), and worse on the outline (-0.03 to
+  -0.22; one +0.03), so bodies stay right for real splits. The 05:00 entry's (-24, -45) mm compared lisa's two-body build
+  with its mask-shaped one-case build: not like for like. Why lisa's keys rose 0.06 with one body is not explained.
+
 **2026-11-25, 05:00 (the whole check of 04878a88; frame turn too eager; keypads as bodies; true-size scale parked).**
 - **The whole check of 04878a88** (TAG=...+accents2+views2+frames, Studio CPU, 3.6 h): exactly the three boards written
   down beforehand changed on the shipped placing (corne 0.693 -> 0.786, razer 0.799 -> 0.896, ducky 0.894 -> 0.930), the
