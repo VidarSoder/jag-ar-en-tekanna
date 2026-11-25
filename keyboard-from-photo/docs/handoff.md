@@ -109,8 +109,12 @@ the history.
   spelling for that arrow (or ← = ⟵ in matching) is an evaluation change for the owner, applied to every board.
 - **Whole check 3** (results/...+media+pick+split+units.json, Studio GPU, the committed code with the Kinesis key units
   synced): exactly as written down: kinesis-advantage-kb500 0.674 -> 0.834, the other 116 boards identical to check 2.
-  **all 0.9242, public 0.9089, legends 0.8559, study 0.9469**: three bars met, study 0.003 short. This is the current
-  file of record.
+  **all 0.9242, public 0.9089, legends 0.8559, study 0.9469**: three bars met, study 0.003 short.
+- **← = ⟵ (the owner's go, 2026-11-25):** matching.SAME_SIGN counts Backspace's lone arrow ← and ⟵ as one sign on
+  every board (scorer and labelling tools only; the chain does not use same_legend). Predicted from check 3's keyRows
+  before it ran: 30 boards up, none down. **Whole check 4** (results/...+units+arrow.json, Studio GPU, 2.1 h): every
+  board's auto e2e equals the prediction (117 of 117 within 0.0002). **all 0.9248, public 0.9095, legends 0.8583,
+  study 0.9477**: three bars met, study 0.0023 short. This is the current file of record.
 
 **2026-11-25, 06:30 (frame turn at 10 deg; keypads stay in one case; the bodies' shift cleared).**
 - **FRAME_TURN_DEG = 10** (chain.py) and **BODIES_EVEN = 0.5** (free_keys.py), both on. Pilot on 6 boards from the
