@@ -62,8 +62,24 @@ ACCENTS = os.environ.get("ACCENTS", "1") == "1"
 # a split board ends inside a half (ergodox-wood's right half: 33 of 76 keys found), but its case mask falls in two
 # parts, one per half. Where step 1 reads the board as split and the mask's two biggest parts each hold at least
 # SPLIT_PART of it, pass 2 straightens each part through its own quad (frames.mask_quad) for the aligner and fits each
-# layout half there, at that view's scale (view_fit), bringing its keys into the main view through the photo.
-SPLIT_VIEWS = os.environ.get("SPLIT_VIEWS", "0") == "1"
+# layout half there, at that view's scale (view_fit), bringing its keys into the main view through the photo; where a
+# half finds no fit in its own view (corne's left view: 8 marks), the marks of both views feed the main view's fit by
+# halves. The pilot on 7 split boards and the whole check: ergodox-wood 0.400 -> 0.719, corne 0.693 -> 0.786.
+SPLIT_VIEWS = os.environ.get("SPLIT_VIEWS", "1") == "1"
+# A frame turned against the board (2026-11-25, FRAME_TURN): step 1's corners can hold the mask yet sit turned against
+# the keys (razer-blackwidow-chroma-box: the keys lie 12 deg turned in it, rows climbing across the board). Where the
+# found keys' median turn in step 1's frame is TURN_DEG or more, the other frames are tried too and the least turned
+# wins (frames.best by_turn): razer 0.799 -> 0.896 (outline 0.55 -> 0.89), no other board of 117 turns that far.
+FRAME_TURN = os.environ.get("FRAME_TURN", "1") == "1"
+# A perspective frame from the layout (2026-11-25, LAYOUT_FRAME): the keys' own frame (free_keys.corners_from_keys) is
+# affine, so on a board seen at a slant it squashes the rows (ducky-shine-3-yellow-desk: 16.6 x 12.0 mm a key, keys
+# piled on each other in the built board). Where that frame is chosen on a unibody board and its pitch is off by more
+# than LAYOUT_PITCH (either way from 19.05 mm, or across against down), the layout laid on the found keys (refit)
+# gives a homography from its key centres to the photo, and the case is the layout's extent through it (layout_frame):
+# ducky 0.894 -> 0.930, 18.8 x 18.4 mm a key. Not where the keys' frame lays a sane pitch: the pilot on 13 boards lost
+# legends there (apple-adjustable-keyboard -0.025, a splayed board one homography cannot hold).
+LAYOUT_FRAME = os.environ.get("LAYOUT_FRAME", "1") == "1"
+LAYOUT_PITCH = 0.1
 SPLIT_PART = 0.25
 HEIGHTS_MM = {("standard", "floating"): (14.0, 20.0), ("standard", "framed"): (19.0, 30.0),
               ("standard", "recessed"): (20.0, 35.0), ("standard", "flush"): (20.5, 32.0),
@@ -777,14 +793,15 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
         pl = plane or (0.0, (bh - fh) / c[1], fh + lift)
         f = {"name": name, "corners": np.asarray(corners, float), "case": c, "cam": cam_, "plane": pl,
              **frames.laid(found, cam_, pl)}
-        if seen is not None and name != "keys":
+        if seen is not None and name not in ("keys", "layout"):
             f["guard"] = frames.quad_check(corners, photo.size, seen)
         return f
 
     step = frame("step 1", corners_px, case[:2], free_keys.cap_plane(tops))
     tried = [step]
     chosen = step
-    if not frames.holds(step):
+    turned = FRAME_TURN and abs(step.get("turn", 0)) >= free_keys.TURN_DEG
+    if not frames.holds(step) or turned:
         if seen is not None:
             tried.append(frame("peak", np.asarray(seen["cornersPeak"]) * photo.size, case[:2]))
             mq = frames.mask_quad(corners_px, photo.size, seen)
@@ -792,7 +809,18 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
                 tried.append(frame("mask", mq, case[:2]))
         kc, size = free_keys.corners_from_keys(found)
         tried.append(frame("keys", kc, size))
-        chosen = frames.best(tried)
+        chosen = frames.best(tried, by_turn=turned)
+        off = lambda p: abs(p - 1) > LAYOUT_PITCH                                    # noqa: E731
+        laid_u = np.asarray(chosen["pitch"], float) / PITCH_MM          # the chosen frame's pitch, in keys
+        if (LAYOUT_FRAME and chosen["name"] == "keys" and not halved and not split_said(description)
+                and (off(laid_u[0]) or off(laid_u[1]) or off(laid_u[0] / laid_u[1]))):
+            made_frame = layout_frame(found, [k for k in keys if k["state"] != "empty"], chosen["corners"], chosen["case"])
+            if made_frame is not None:
+                lf = frame("layout", *made_frame)
+                lf["made"] = [np.round(made_frame[0], 1).tolist(), [round(v, 1) for v in made_frame[1]]]
+                tried.append(lf)
+                if lf["share"] >= chosen["share"]:
+                    chosen = lf
     free_keys.lay(found, chosen["cam"], chosen["plane"])      # the keys as the chosen frame lays them
     if chosen is not step:
         corners_px, case, cam, plane = chosen["corners"], chosen["case"], chosen["cam"], chosen["plane"]
@@ -811,7 +839,7 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
         kb, got = with_accents(kb, {i: r["read"]["cap"] for i, r in enumerate(reads) if (r.get("read") or {}).get("cap")}, readers.label)
         how["accents"] = len(got)
     how["frame"] = chosen["name"]
-    how["frames"] = [{k: f[k] for k in ("name", "share", "pitch", "spread", "guard") if k in f} for f in tried]
+    how["frames"] = [{k: f[k] for k in ("name", "share", "pitch", "spread", "turn", "guard", "made") if k in f} for f in tried]
     head_failed = how["foundShare"] and how["layoutShare"] / how["foundShare"] < free_keys.HEAD_SAW
     if not trusted and how["library"] and not (halved and head_failed):   # the layout's fit went through corners the mask
         how["library"], how["libraryWhy"] = False, "the corners failed the mask check"   # rejects (unless laid half by half
@@ -840,6 +868,56 @@ def free_pass(photo, readers, builder, description, keys, case, cam, tops, corne
                              **({"cap": r["read"]["cap"]} if r["read"].get("cap") else {})}
     return {"description": full, "how": how, "keys": entries, "case": case2,
             "camera": cam2, "silhouette": silhouette(built, cam2), "built": built}
+
+
+def homography(src, dst):
+    """The plane-to-plane homography taking src points to dst (direct linear transform, least squares)."""
+    rows = []
+    for (x, y), (u, v) in zip(src, dst):
+        rows += [[-x, -y, -1, 0, 0, 0, u * x, u * y, u], [0, 0, 0, -x, -y, -1, v * x, v * y, v]]
+    h = np.linalg.svd(np.asarray(rows, float))[2][-1].reshape(3, 3)
+    return h / h[2, 2]
+
+
+def through(h, points):
+    p = np.c_[np.asarray(points, float), np.ones(len(points))] @ h.T
+    return p[:, :2] / p[:, 2:]
+
+
+def layout_frame(found, placed, corners_px, case):
+    """A perspective frame from the layout laid on the found keys (refit): the homography from the layout's key
+    centres (mm, 19.05 a key) to the found keys they land on (photo px), the case the layout's extent plus BORDER_U.
+    The keys' own frame is affine, so on a photo seen at a slant it squashes the rows (ducky: 12 mm a row).
+    -> (corners photo px, (W, D) mm) or None."""
+    import free_keys
+    if len(found) < 8 or not placed:
+        return None
+    fc = np.array([f["photoCentre"] for f in found], float)
+    got = refit(fc, placed, corners_px, case)
+    if not got:
+        return None
+    at = np.array([c for c, _ in got], float)
+    u = np.array([k["centreU"] for k in placed], float) * PITCH_MM
+    pitch = float(np.median(np.sort(np.linalg.norm(fc[:, None] - fc[None], axis=-1), 1)[:, 1]))
+    d = np.linalg.norm(at[:, None] - fc[None], axis=-1)
+    j, on = d.argmin(1), d.min(1) < MATCH * pitch
+    if on.sum() < max(8, len(found) // 2):
+        return None
+    src, dst = u[on], fc[j[on]]
+    keep = np.ones(len(src), bool)
+    for _ in range(3):
+        h = homography(src[keep], dst[keep])
+        keep = np.linalg.norm(through(h, src) - dst, axis=1) < 0.35 * pitch
+        if keep.sum() < 8:
+            return None
+    h = homography(src[keep], dst[keep])
+    half = np.array([k["u"][2:4] for k in placed], float) * PITCH_MM / 2
+    lo = (u - half).min(0) - free_keys.BORDER_U * PITCH_MM
+    hi = (u + half).max(0) + free_keys.BORDER_U * PITCH_MM
+    corners = through(h, [[lo[0], lo[1]], [hi[0], lo[1]], [hi[0], hi[1]], [lo[0], hi[1]]])
+    if not free_keys.convex(corners):
+        return None
+    return corners, (float(hi[0] - lo[0]), float(hi[1] - lo[1]))
 
 
 def refit(centres, placed, corners_px, case, split=False):
@@ -906,8 +984,9 @@ def view_fit(photo, readers, views, case, placed, split, hu):
     """The layout laid half by half, each half in its own view (split_views): each half straightened through its own
     quad at its own size (its keys' span and the case's bezel, the case's depth), the aligner's marks read there, the
     half fitted to them at that view's scale and turn (fit_turned) and snapped, then its keys and cap tops brought
-    through the photo into the main view (hu: photo px -> board px). Returns (centres, boxes, marks) in the main view,
-    or None when the layout is not in two halves or a half finds no fit."""
+    through the photo into the main view (hu: photo px -> board px). Returns (centres, boxes, marks) in the main view;
+    (None, None, marks) when a half finds no fit in its view (corne-split-oled-wood's left view holds 8 marks): the
+    marks of both views alone, for the main view's fit by halves; None when the layout is not in two halves."""
     halves = layout_halves(placed, split)
     if halves is None:
         return None
@@ -916,7 +995,7 @@ def view_fit(photo, readers, views, case, placed, split, hu):
     halves = sorted(halves, key=lambda ks: span(ks)[0])
     lo, hi = span(range(len(placed)))
     bezel = max(0.0, (case[0] - (hi - lo) * PITCH_MM) / 2)
-    centres, boxes, seen = np.zeros((len(placed), 2)), [None] * len(placed), []
+    centres, boxes, seen, fitted = np.zeros((len(placed), 2)), [None] * len(placed), [], True
     for quad, ks in zip(views, halves):
         a, b = span(ks)
         canvas, _, ppm, hv = board_view(photo, quad, ((b - a) * PITCH_MM + 2 * bezel, case[1]))
@@ -925,10 +1004,13 @@ def view_fit(photo, readers, views, case, placed, split, hu):
             m, _ = peaks(torch.sigmoid(readers.aligner(x))[0, 0].float().cpu())
         m = np.asarray(m, float).reshape(-1, 2)
         u = [placed[i]["centreU"] for i in ks]
+        to_main = lambda pts: straighten.apply(hu, straighten.apply(np.linalg.inv(hv), pts))   # noqa: E731
+        if len(m):
+            seen.append(to_main(m))
         g = fit_turned(m, u, ppm) if len(m) >= 6 else None
         if g is None:
-            return None
-        to_main = lambda pts: straighten.apply(hu, straighten.apply(np.linalg.inv(hv), pts))   # noqa: E731
+            fitted = False
+            continue
         at = _apply(g, u) + snap(g, u, m, ppm)
         for n, (i, c) in enumerate(zip(ks, u)):
             w, d = placed[i]["u"][2] - GAP_U, placed[i]["u"][3] - GAP_U
@@ -936,8 +1018,8 @@ def view_fit(photo, readers, views, case, placed, split, hu):
             q = to_main(q - _apply(g, [c])[0] + at[n])
             centres[i] = to_main([at[n]])[0]
             boxes[i] = (*q.min(0), *q.max(0))
-        seen.append(to_main(m))
-    return centres, boxes, np.concatenate(seen)
+    marks = np.concatenate(seen) if seen else np.zeros((0, 2))
+    return (centres, boxes, marks) if fitted else (None, None, marks)
 
 
 def second_pass(photo, readers, corners_px, case, keys, split=False, views=None):
@@ -953,11 +1035,13 @@ def second_pass(photo, readers, corners_px, case, keys, split=False, views=None)
     placed = [k for k in keys if k["state"] != "empty"]
     u = [k["centreU"] for k in placed]
     viewed = view_fit(photo, readers, views, case, placed, split, hu) if views else None
-    if viewed is not None:                                   # the halves' own views see what the one view cut off
-        marks = viewed[2]
+    if viewed is not None and (viewed[0] is not None or len(viewed[2]) >= 12):   # the halves' own views see what the
+        marks = viewed[2]                                    # one view cut off
+    else:
+        viewed = None
     g, share = fit(marks, u, px_per_mm)
     back = np.linalg.inv(hu)
-    halves = viewed[:2] if viewed is not None else fit_halves(marks, placed, px_per_mm, split)   # a split layout: half by half
+    halves = viewed[:2] if viewed is not None and viewed[0] is not None else fit_halves(marks, placed, px_per_mm, split)   # a split layout: half by half
     if g is None and halves is None:
         return {"secondPass": {"fit": False, "share": 0.0, **agreement(marks, [], pitch)}, "marksPx": straighten.apply(back, marks).round(1).tolist() if len(marks) else []}
     split = None
@@ -992,7 +1076,7 @@ def second_pass(photo, readers, corners_px, case, keys, split=False, views=None)
     else:
         out_crops = None
     return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch), **({"halves": split} if split else {}),
-                           **({"views": 2} if viewed is not None else {})},
+                           **({"views": "fitted" if viewed[0] is not None else "marks"} if viewed is not None else {})},
             "marksPx": straighten.apply(back, marks).round(1).tolist(), "crops": out_crops, **({"topRow": row} if row else {})}
 
 

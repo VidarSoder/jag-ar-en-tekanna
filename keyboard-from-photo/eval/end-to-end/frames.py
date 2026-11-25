@@ -8,7 +8,10 @@ swaps step 1's corners for the peak-decoded ones or the mask's own quad when ste
 and keeps no layout fit through corners that fail with nothing to replace them. Candidate
 frames are step 1's corners, the peak-decoded ones, the mask's own quad and a frame made from the found keys
 (free_keys.corners_from_keys). chain.free_pass keeps step 1's frame when it holds (`holds`) and otherwise picks among
-the candidates (`best`): most keys laid sanely, a quad the mask allows, the pitch most even across the board. A frame
+the candidates (`best`): most keys laid sanely, a quad the mask allows, the pitch most even across the board. Where
+step 1's frame holds but the found keys lie turned in it (chain.FRAME_TURN), the others are tried too and the least
+turned comes first (`best(by_turn=True)`); where the keys' own frame wins with a pitch far off 19.05 mm on a unibody
+board, chain.layout_frame makes a perspective "layout" frame from the layout laid on the found keys. A frame
 is never rescaled to make its pitch 19.05 mm: the free board is drawn back through the same camera, so a wrong case size
 costs nothing, and a rescaled case moves the camera (tried on 2026-11-13: t8 end to end 0.833 -> 0.826, the Corsair
 K100's sizes 0.97 -> 0.05). The pitch is still recorded.
@@ -229,7 +232,8 @@ def laid(found, cam, plane):
     share = free_keys.lay(found, cam, plane)
     keys = free_keys.dedupe([f for f in found if free_keys.sane(f)])
     pitch = free_keys.pitch_of(keys) if keys else (np.nan, np.nan)
-    return {"share": round(float(share), 4), "pitch": [round(float(p), 2) for p in pitch], "spread": spread(keys)}
+    turn = float(np.median([f["turn"] for f in keys])) if keys else 0.0   # the keys' common turn: a frame turned against the board
+    return {"share": round(float(share), 4), "pitch": [round(float(p), 2) for p in pitch], "spread": spread(keys), "turn": round(turn, 1)}
 
 
 def holds(frame):
@@ -238,13 +242,14 @@ def holds(frame):
                 and frame["share"] >= free_keys.FRAME_SHARE)
 
 
-ORDER = ("step 1", "peak", "mask", "keys")    # on a tie, the frame nearer step 1's own reading
+ORDER = ("step 1", "peak", "mask", "keys", "layout")    # on a tie, the frame nearer step 1's own reading
 SPREAD_STEP = 0.04            # spreads this close are a tie (the measure's noise on a board laid right)
 
 
-def best(frames):
+def best(frames, by_turn=False):
     """The candidate frame the found keys say is the board: enough keys laid sanely first, then a quad the mask allows
     (the keys' own frame always is), then the most even pitch across the board, then the frame nearer step 1's."""
     ok = [f for f in frames if np.isfinite(f["pitch"]).all()]
     return max(ok or frames, key=lambda f: (f["share"] >= free_keys.FRAME_SHARE, (f.get("guard") or {"holds": True})["holds"],
+                                           -round(abs(f.get("turn", 0)) / free_keys.TURN_DEG) if by_turn else 0,
                                            -round(f["spread"] / SPREAD_STEP), -ORDER.index(f["name"])))

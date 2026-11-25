@@ -19,6 +19,36 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-25, 01:30 (split views on; two frame rules for how the free keys look; judged by renders too).**
+- **The whole check with SPLIT_VIEWS=1** (TAG=halfrow2+letters+freelocal+case+accents2+views, Studio CPU, 3.6 h):
+  the 5 split-read boards exactly as the views pilot, the other 112 identical to the accents run on every term (keys,
+  sizes, legends, cap colour; outline as the 0.015 run), no split views anywhere else. Public auto 0.8842 -> 0.8893,
+  nordic 0.9462, study 0.9377, private 0.9433.
+- **The views fallback** (chain.view_fit): where a half finds no fit in its own view, the marks of both views still feed
+  the main view's fit by halves (corne-split-oled-wood: its left view holds 8 marks): corne 0.693 -> 0.786, ergodox-wood
+  0.719 kept, no board of the pilot's 16 down more than 0.0034. **SPLIT_VIEWS is on by default**, with the fallback.
+- **Looked at, not only scored.** razer-blackwidow-chroma-box built with its keys climbing across the board: step 1's
+  corners hold the mask (IoU 0.81) but sit 12 deg turned against the keys. **FRAME_TURN** (on): where the found keys'
+  median turn in step 1's frame is TURN_DEG or more, the other frames are tried and the least turned wins: razer
+  0.799 -> 0.896 (outline +0.34, legends +0.05), straight rows in the render; of 117 boards only razer turns that far.
+- **ducky-shine-3-yellow-desk scored 0.894 but built as a heap of overlapping keys**: step 1's corners fail, and the
+  keys' own frame is affine, so on a photo seen at a slant it lays the rows 12 mm apart (16.6 x 12.0 mm a key). The
+  score compares keys in the photo, so it cannot see this; the 2D plan of the description shows it. **LAYOUT_FRAME**
+  (on): where the keys' frame is chosen on a unibody board and its pitch is more than LAYOUT_PITCH (10 %) off 19.05 mm
+  or off square, the layout laid on the found keys gives a homography to the photo and the case is the layout's extent
+  through it (chain.layout_frame): ducky 0.894 -> 0.930 (sizes 0.80 -> 0.88, outline 0.90 -> 0.97), a straight
+  full-size board in the render. Ungated it lost on boards whose keys' frame was sane (pilot on 13 boards:
+  apple-adjustable-keyboard -0.025 in legends, a splayed board one homography cannot hold; razer -0.007, 2 more -0.005).
+- **Tried and dropped:** STRAIGHT (every free key straight on a unibody board whose layout turns none): lisa-2-museum
+  -0.012 (one key unmatched) and apple-adjustable-keyboard loses its real splay. KEYS_PITCH (the keys' frame rescaled to
+  19.05 mm): ducky's rows still overlap (13.8 mm down after one rescale), 0.894 -> 0.869, sizes 0.80 -> 0.68, as the
+  2026-11-13 rescale found.
+- **Render note:** looks/sheet.py draws the build animation's scan plane (fx-scan, scale 0 at rest) as a light sliver on
+  some boards; model-viewer shows the board clean. A sheet artefact, not the model.
+- **Still wrong in the looks:** ErgoDox's halves sit straight (the description carries no turn per half) and its wood
+  case comes out black; Ducky's yellow caps read orange and step 1 calls it low-profile scissor (a reading error).
+- **Next:** the whole check with all three on (expected: razer and ducky up as above, everything else as this check).
+
 **2026-11-24, 19:30 (accents on; the outline back to 0.015, my 0.03 replay was wrong; split views piloted).**
 - **The whole check with accents** (TAG=halfrow2+letters+freelocal+case+accents, Studio CPU, 3.8 h, SIMPLER 0.03):
   keys, sizes and legends identical on all 117 boards; cap colour error down in every group (all 0.0859 -> 0.0839,
