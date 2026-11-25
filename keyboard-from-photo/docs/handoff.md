@@ -86,14 +86,27 @@ the history.
 - **Study's last 0.15 points, the k11 ceiling:** on the 49 study boards' keyRows, every matched key whose gold main is an
   icon or an arrow / Enter glyph and is read wrong, read right, would add 0.565 board-points (planck 0.054, keychron-k8
   0.052, logitech-mx-keys 0.035, ...). So a key reader that reads a third of them would close the gap; but its input
-  is not ready (the 182 boards' F-rows in real-keys-settled are not relabelled; the labellers wait for their limits).
+  is not ready. (Corrected 2026-11-25 evening: no limit was in the way. The photo review ended DONE on 23 Nov, Codex
+  stopped at its Plus limit the same night, and the 182-board F-row relabel was never queued; the 21 Nov `--style`
+  reads ran as Sonnet/Opus subagents from the session. The relabel is the wrong job anyway, see "Sizing" below.)
 - **The media gate passed (17:30):** all 206 hold-out photos checked (9 first, 45 on the Pro, 152 on the Studio GPU:
   its 99 and the Pro's last 53, the Pro job stopped). 82 of them have an F-row in their description; MEDIA_ROW fired on
   2 (an Apple extended keyboard, de-DE, auto; a Keychron-style 96 %, auto and free), both with media icons on the F-row
   caps when looked at; no firing on a plain F-row. MEDIA_ROW ships as it is (it fires rarely: recall is not judged).
 - **Study stays at about 0.947 for now** (0.9436 in whole check 2's file, the Kinesis key units add about 0.0035):
-  varmilo is the reference's plane (above), not a rule's; the rest needs a k11 key reader whose F-row labels are not
-  ready. Whole check 3 (Kinesis units on the Studio, synced by check-run.sh) makes the file match the code.
+  varmilo is the reference's plane (above), not a rule's. Whole check 3 (Kinesis units on the Studio, synced by
+  check-run.sh) makes the file match the code.
+- **Sizing study's legend ceiling (check 3's keyRows, 49 study boards, gap 0.152 board-points):** every F-row key read
+  right would add 0.111 (a private board 0.049, keychron-k8-grey-wood 0.023, kinesis 0.014, gmmk-pro 0.012), arrow /
+  dash / Enter glyph variants 0.186 (gold ← vs the chain's ⟵ 17, ˄/˅ vs ↑/↓ 14, ‹ › < > vs arrows 15; the reader read
+  the gold glyph on 2 of 78), a lone sign vs sign + word 0.045. So the F-row relabel cannot close study even if
+  perfect, and the 24 Nov finding stands (real icon-main F-rows are rare; k10 with 6 boards did not move). The glyph
+  variants need the reader to put mass on a board's own style, which it does not (style pooling: at most +0.07 e2e
+  points, 22 Nov). No labelling job or k11 run lands study by the 28th. The largest glyph pair (gold ← vs the chain's
+  ⟵, all on Backspace: layout ⟵, the reader ⟵ on 16 of them) is the gold's own spelling split: gold spells the lone
+  Backspace arrow ← on 34 boards and ⟵ on 11, and the caps look alike (Backspace crops of 8 public boards, scratch
+  backspace-tiles.jpg). Respelling the chain toward the gold's majority would fit the key, not the photos; one gold
+  spelling for that arrow (or ← = ⟵ in matching) is an evaluation change for the owner, applied to every board.
 - **Whole check 3** (results/...+media+pick+split+units.json, Studio GPU, the committed code with the Kinesis key units
   synced): exactly as written down: kinesis-advantage-kb500 0.674 -> 0.834, the other 116 boards identical to check 2.
   **all 0.9242, public 0.9089, legends 0.8559, study 0.9469**: three bars met, study 0.003 short. This is the current
