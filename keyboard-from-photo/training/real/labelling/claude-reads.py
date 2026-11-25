@@ -116,8 +116,8 @@ blank). Write a picture, an icon or an artisan as a short description in angle b
 KINDS = ("layout", "custom-text", "icon", "artisan", "blank", "other-set", "other-language", "sticker")
 
 # --style (2026-11-21): the keys whose spelling varies between boards (modifiers, F-keys, nav keys, arrows), read for how
-# THIS board prints them. The end-to-end score compares a one-character legend exactly (matching.same_legend: ← is not
-# ⟵, ⇧ is not "⇧ Shift") and an Apple-style media F-row's main legend is its icon; the layout library spells all of
+# THIS board prints them. The end-to-end score compares a one-character legend exactly (matching.same_legend: ↑ is not
+# ▲, ⇧ is not "⇧ Shift"; since 2026-11-25 ← and ⟵ count as one, matching.SAME_SIGN) and an Apple-style media F-row's main legend is its icon; the layout library spells all of
 # these one way, which is what the pseudo-labels taught (k9, 2026-11-21: leaving them out does not help either).
 STYLE_EXTRA = """
 These keys are read for HOW this board spells them, so copy each legend exactly, character for character

@@ -100,6 +100,10 @@ class Legends(unittest.TestCase):
         self.assertFalse(matching.same_legend("Home", "page\nup"))
         self.assertFalse(matching.same_legend("q", "Q"))      # one character is compared exactly
         self.assertFalse(matching.same_legend("↵", "Enter"))  # signs alone are not the word
+        self.assertTrue(matching.same_legend("⟵", "←"))       # Backspace's arrow, one sign spelled two ways
+        self.assertTrue(matching.same_legend("←", "⟵"))
+        self.assertFalse(matching.same_legend("⟵", "→"))
+        self.assertFalse(matching.same_legend("⟵", ""))
 
     def test_invented_and_right(self):
         c, ax = grid(2)
