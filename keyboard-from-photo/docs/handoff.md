@@ -94,6 +94,10 @@ the history.
 - **Study stays at about 0.947 for now** (0.9436 in whole check 2's file, the Kinesis key units add about 0.0035):
   varmilo is the reference's plane (above), not a rule's; the rest needs a k11 key reader whose F-row labels are not
   ready. Whole check 3 (Kinesis units on the Studio, synced by check-run.sh) makes the file match the code.
+- **Whole check 3** (results/...+media+pick+split+units.json, Studio GPU, the committed code with the Kinesis key units
+  synced): exactly as written down: kinesis-advantage-kb500 0.674 -> 0.834, the other 116 boards identical to check 2.
+  **all 0.9242, public 0.9089, legends 0.8559, study 0.9469**: three bars met, study 0.003 short. This is the current
+  file of record.
 
 **2026-11-25, 06:30 (frame turn at 10 deg; keypads stay in one case; the bodies' shift cleared).**
 - **FRAME_TURN_DEG = 10** (chain.py) and **BODIES_EVEN = 0.5** (free_keys.py), both on. Pilot on 6 boards from the
