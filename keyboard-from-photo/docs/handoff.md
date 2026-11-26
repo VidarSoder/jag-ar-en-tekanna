@@ -115,6 +115,16 @@ the history.
   before it ran: 30 boards up, none down. **Whole check 4** (results/...+units+arrow.json, Studio GPU, 2.1 h): every
   board's auto e2e equals the prediction (117 of 117 within 0.0002). **all 0.9248, public 0.9095, legends 0.8583,
   study 0.9477**: three bars met, study 0.0023 short. This is the current file of record.
+- **The other glyph pairs, looked at on the caps (2026-11-26; crops of the public boards behind every sign-vs-sign
+  miss in check 4, scratch glyphs/{up,down,left,right,dash}.jpg):** the arrow keys stay strict. Where the gold says
+  ˄ ‹ ∧ < it is a chevron cap, ▲ ◀ a filled triangle, ⇡ ⇠ a dashed arrow, and the chain's ↑ ← is a different
+  shape: the reader is wrong there, not the gold (the 0.186 of glyph variants is the reader's to win). The gold does
+  spell one chevron several ways (Up ˄ 13, ∧ 5, ^ 2, ⌃ 1; Left ‹ 12, < 7, ˂ 2; Right › 12, > 7, ˃ 2; Down ˅ 13,
+  ∨ 5, ⌄ 1): no score moves on that today (the chain reads arrows), but the reader learns a chevron under up to
+  four labels, which may be part of why it never reads one; one spelling per look in its training labels is a lever
+  for a reader after the deadline. Keypad minus is spelled - 15, − 11, – 9 on caps that show one plain bar (the
+  chain reads -): the Backspace case again. Counting − and – as - (predicted from check 4's keyRows): 18 boards up,
+  none down, all 0.9248 -> 0.9251, study 0.9477 -> 0.9481. An evaluation change for the owner; study stays short.
 
 **2026-11-25, 06:30 (frame turn at 10 deg; keypads stay in one case; the bodies' shift cleared).**
 - **FRAME_TURN_DEG = 10** (chain.py) and **BODIES_EVEN = 0.5** (free_keys.py), both on. Pilot on 6 boards from the
