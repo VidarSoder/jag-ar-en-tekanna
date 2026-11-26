@@ -104,6 +104,9 @@ class Legends(unittest.TestCase):
         self.assertTrue(matching.same_legend("←", "⟵"))
         self.assertFalse(matching.same_legend("⟵", "→"))
         self.assertFalse(matching.same_legend("⟵", ""))
+        self.assertTrue(matching.same_legend("−", "-"))       # the minus bar, spelled - / − / –
+        self.assertTrue(matching.same_legend("–", "−"))
+        self.assertFalse(matching.same_legend("-", "="))
 
     def test_invented_and_right(self):
         c, ax = grid(2)

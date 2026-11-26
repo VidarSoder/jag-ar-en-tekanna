@@ -93,9 +93,10 @@ def legend_group(text):
     return "blank" if not text else "characters" if len(text) == 1 else "words"
 
 
-# One-character legends that are one sign spelled two ways (the owner, 2026-11-25): the gold spells Backspace's lone
-# arrow ← on 34 boards and ⟵ on 11 while the caps look alike, so the two count as the same on every board.
-SAME_SIGN = {"⟵": "←"}
+# One-character legends that are one sign spelled more than one way, counted as the same on every board (the owner):
+# Backspace's lone arrow, ← on 34 boards and ⟵ on 11, caps alike (2026-11-25); the minus bar, - / − / – (keypad
+# minus - 15, − 11, – 9), one plain bar on the caps (2026-11-26).
+SAME_SIGN = {"⟵": "←", "−": "-", "–": "-"}
 
 
 def same_legend(a, b):
