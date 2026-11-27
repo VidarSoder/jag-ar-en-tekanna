@@ -1,0 +1,23 @@
+# The Pages project "tangent" (https://tangent-xgm.pages.dev): this file is its configuration, deployed
+# with the site (wrangler pages deploy, from this folder). sharing/README.md says what each binding is for.
+name = "tangent"
+pages_build_output_dir = "../dist"
+compatibility_date = "2026-10-29"
+
+# Shared keyboards: KV namespace "worker-seetangent-delade" for the live site.
+[[kv_namespaces]]
+binding = "DELADE"
+id = "e106ef299bf647288841161d5fc80fde"
+
+# The keyboard check (sharing/keyboard-check.js).
+[ai]
+binding = "AI"
+
+# Preview deploys (any branch but main) keep their shares apart, in "kbcheck-local-seetangent-delade-preview".
+[env.preview]
+[[env.preview.kv_namespaces]]
+binding = "DELADE"
+id = "3c5f02ad22e14ebb83051a0fe73120cd"
+
+[env.preview.ai]
+binding = "AI"

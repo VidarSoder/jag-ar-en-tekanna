@@ -106,6 +106,8 @@ keyboard-from-photo/
 │   └── fixtures/          the reader's reference outputs and gold readings (training/reader/export-js.py)
 ├── building/              how everything outside the page calls the builder: cli.mjs (Node, many jobs per process),
 │                          builder.py (the Python client) (own README)
+├── sharing/                 photo sharing on the site (Cloudflare KV + Workers AI keyboard check): see sharing/README.md; not wired into the build yet
+
 ├── publishing/
 │   ├── build.mjs          app/ -> dist/ with web-shell's builder
 │   ├── make-examples.py   eval/references/boards/ -> app/examples/ (each merged into the desk)
