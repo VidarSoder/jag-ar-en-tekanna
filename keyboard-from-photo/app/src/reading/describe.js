@@ -9,8 +9,9 @@
 // saturation 0.55-0.9, lightness 0.35-0.55), so a colour that strong and apart from both cap colours is taken as
 // an accent; else none. Cream and beige boards under warm light read as a tan in between (hue 24-40, saturation
 // under 0.62: IBM Model F and M, iMac G3), so that band is no accent. Set on 2026-11-27 against r7-t15's gold
-// readings: 18 of 66 boards with accents get theirs, 2 of 242 without get one (a Razer lit orange, a Hama); 9 of
-// the 43 new photos in the handoff's check (every one real), none false.
+// readings, counted on the descriptions (so after NO_ESC_ACCENT below): 14 of 66 boards with accents get theirs,
+// 2 of 242 without get one (a Razer lit orange, a Hama); 9 of the 43 new photos in the handoff's check (every one
+// real), none false. The thresholds were tuned on those same photos.
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 export function accentShown(colours) {
   if (!/^#[0-9a-f]{6}$/i.test(colours?.accentCap ?? "")) return null;

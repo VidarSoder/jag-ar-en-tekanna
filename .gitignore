@@ -57,3 +57,6 @@ keyboard-from-photo/eval/end-to-end/sheets/
 
 # keyboard-from-photo: built models and render sheets for looking at (eval/looks/README.md); private boards among them
 keyboard-from-photo/eval/looks/out/
+
+# keyboard-from-photo: the new public photos judged by eye (eval/fresh-photos/manifest.json says where each comes from)
+keyboard-from-photo/eval/fresh-photos/photos/

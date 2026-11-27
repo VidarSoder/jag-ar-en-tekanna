@@ -19,6 +19,39 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-27, 23:30 (r7 judged on 43 new public photos; accents reach the build; no more training for language).**
+- **New photos:** 463 public candidates from Commons and Openverse (not in photo_lists or gold), 43 kept as real
+  keyboard photos, about 35 different boards (Keychron K6 x4, Corsair K70 x2, Logitech, Apple, Lenovo, vintage, shop
+  rows from the Tokyo Game Show). Read with r7 through the site's own chain (reader-net.js -> describe.js ->
+  build-keyboard.js in Node) and judged by eye against each photo. Layout right on 33 of 43 (partly 6, wrong 4),
+  colours right on 35 (partly 6: multicolour and accent keys lost, wrong 2). Misses: angled shop photos (one read as a numpad, one as an ortho 5x15, both ja-JP); an extreme
+  side view's colours; a white-capped Commodore SX-64 drawn from the dark C64 catalogue board. The list, with
+  source, licence and author per photo: `eval/fresh-photos/manifest.json`.
+- **Every orange or red Esc was lost:** the reader names an accentCap but describe() never used it. Now (commit
+  3a15f672) a strong colour apart from both cap colours goes on the layout's top-left key (describe.js
+  `accentShown`, `NO_ESC_ACCENT`). **Corrected numbers** (the commit message's are off): counted on r7's gold
+  descriptions, after NO_ESC_ACCENT, 14 of 66 boards with accents get theirs and 2 of 242 without get one (Razer
+  Ornata lit orange, Hama SL570's orange edge). On the new photos 9 get one, all real. The thresholds were tuned on
+  these photos, and Esc is a guess at where the accent sits. Checked in the page (WebGPU, 413 ms): the orange is in
+  the built model's key texture.
+- **Language is the weak head, and training will not fix it now.** On the new photos with readable legends: the
+  Swedish Apple Pro (Å Ö Ä printed) read de-DE at 0.89, a Swedish Luxor ABC 800 read de-DE, two Norwegian boards read
+  sv-SE and en-GB; one Swedish Apple and a UK Logitech read right; three Spanish boards (Ñ) read de-DE, since es-ES is
+  not in the vocabulary. Left out of the tally: a Realforce with blank caps, a Lenovo with Chinese legends on ANSI
+  (read en-US, right for its layout) and a Roccat whose legends are not legible at its angle.
+  - On gold r7 reads Nordic 6 of 15 (t15 6, t17 7, t18 7, a 768 px teacher trained on the labels).
+  - On the real photos it trained on (real-reviewed-9b-768, score-seen.py --out, Studio): sv-SE 70/111, nb-NO 4/11,
+    da-DK 4/23. t15 reads them alike (71, 4, 5), and on 40 of r7's 67 Nordic misses r7 picks the same wrong name as
+    t15: the student follows its teacher (teach 1.0). 28 of the 67 have the standard read as none, where describe()
+    drops the language anyway.
+  - On its own renders (synth512h-0, 3,000): sv-SE 223/257, nb-NO 23/92, da-DK 10/75, de-DE 83/162. It does not tell
+    Ø from Ö or Æ from Ä even where it has every label.
+  - So no student run can be gated as better (no teacher reads gold Nordic better, and two render pushes failed on
+    2026-11-22), and the input size is not shown to be the cause (t18 at 768 px is no better on gold). The levers
+    are real Nordic labels (11 nb, 23 da of 2,277; the 259 combined-Nordic photos by primary letter, days of
+    labelling) and the key reader's letters (`chain.language_from_letters`). For the site: a language picker,
+    always offered when a standard layout is read, since wrong reads are often sure (19 of the 67 at 0.8 or more).
+
 **2026-11-27, 22:00 (r7-t15 is the best small reader we can show; the site reads exactly as PyTorch).**
 - **No r8 tonight, on the numbers.** On the 297 non-laptop gold photos every run scored, r7-t15 matches or beats every
   teacher (t12-t19) on ref, size, standard, build and corners, and is within 1-2 photos on language and profile.

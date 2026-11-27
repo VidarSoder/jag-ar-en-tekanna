@@ -1,0 +1,893 @@
+{
+ "about": "43 public keyboard photos no list of ours held, read by r7-t15 through the site's chain and judged by eye against the built model (2026-11-27). Photos are not committed; page and licence say where each comes from.",
+ "run": "r7-t15",
+ "photos": [
+  {
+   "photo": "007",
+   "board": "Commodore SX-64",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Commodore_SX-64_-_Museo_scienza_tecnologia_Milano_09662.jpg",
+   "title": "Commodore SX-64 - Museo scienza tecnologia Milano 09662.jpg",
+   "licence": "CC BY-SA 4.0",
+   "author": "Commodore Business Machines (CBM) (progettista/ costruttore)",
+   "read": {
+    "ref": "catalog:commodore-64",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "wrong",
+    "colours": "wrong",
+    "language": "n/a"
+   },
+   "note": "white caps drawn dark: built from the C64 catalogue board"
+  },
+  {
+   "photo": "011",
+   "board": "rendered compact board",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboard_computer_no_case.png",
+   "title": "Keyboard computer no case.png",
+   "licence": "CC0",
+   "author": "Wikideas1",
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "012",
+   "board": "rendered compact board with trackpad cover",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboard_computer_with_fold_out_trackpad_cover.png",
+   "title": "Keyboard computer with fold out trackpad cover.png",
+   "licence": "CC0",
+   "author": "Wikideas1",
+   "read": {
+    "ref": "catalog:apple-macbook-ansi",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "015",
+   "board": "Lenovo full size, Chinese legends on ANSI",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Lenovo_Black_Keyboard.jpg",
+   "title": "Lenovo Black Keyboard.jpg",
+   "licence": "CC BY 4.0",
+   "author": "Sheikh09",
+   "read": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "left out"
+   },
+   "note": "Chinese (zhuyin) legends are outside the vocabulary; the ANSI layout under them is read"
+  },
+  {
+   "photo": "021",
+   "board": "75 % with multicolour modifiers",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboard_given_out_at_Cursor_Compile_2026_conference_(55338822322).jpg",
+   "title": "Keyboard given out at Cursor Compile 2026 conference (55338822322).jpg",
+   "licence": "CC BY-SA 4.0",
+   "author": "vonguard",
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "partly",
+    "language": "right"
+   },
+   "note": "blue, green, red and yellow modifiers drawn grey"
+  },
+  {
+   "photo": "022",
+   "board": "custom board in a shop, steep angle",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboards_at_Tokyo_Game_Show_2026.jpg",
+   "title": "Keyboards at Tokyo Game Show 2026.jpg",
+   "licence": "CC0",
+   "author": "Syced",
+   "read": {
+    "ref": "qmk:numpad_6x4",
+    "language": "ja-JP",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "wrong",
+    "colours": "partly",
+    "language": "wrong"
+   },
+   "note": "read as a 6x4 numpad, ja-JP"
+  },
+  {
+   "photo": "023",
+   "board": "75 % with Japanese legends, shop",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboards_at_Tokyo_Game_Show_2026_(21164).jpg",
+   "title": "Keyboards at Tokyo Game Show 2026 (21164).jpg",
+   "licence": "CC0",
+   "author": "Syced",
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "profile": "dsa",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "partly"
+   },
+   "note": "Japanese kana on a 75 %, read en-US"
+  },
+  {
+   "photo": "024",
+   "board": "compact low-profile board with red keys, shop",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboards_at_Tokyo_Game_Show_2026_(27588).jpg",
+   "title": "Keyboards at Tokyo Game Show 2026 (27588).jpg",
+   "licence": "CC0",
+   "author": "Syced",
+   "read": {
+    "ref": "qmk:ortho_5x15",
+    "language": "ja-JP",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "wrong",
+    "colours": "partly",
+    "language": "wrong"
+   },
+   "note": "read as ortho 5x15, ja-JP; red keys lost"
+  },
+  {
+   "photo": "025",
+   "board": "full-size JIS low-profile, shop",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboards_at_Tokyo_Game_Show_2026_(39751).jpg",
+   "title": "Keyboards at Tokyo Game Show 2026 (39751).jpg",
+   "licence": "CC0",
+   "author": "Syced",
+   "read": {
+    "ref": "qmk:fullsize_jis",
+    "language": "ja-JP",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "027",
+   "board": "JIS TKL, beige, red Esc",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboards_at_Tokyo_Game_Show_2026_(50923).jpg",
+   "title": "Keyboards at Tokyo Game Show 2026 (50923).jpg",
+   "licence": "CC0",
+   "author": "Syced",
+   "read": {
+    "ref": "qmk:tkl_jis",
+    "language": "ja-JP",
+    "profile": "dsa",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "red Esc lost before the accent fix"
+  },
+  {
+   "photo": "030",
+   "board": "round-key compact board, shop",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboards_at_Tokyo_Game_Show_2026_(70653).jpg",
+   "title": "Keyboards at Tokyo Game Show 2026 (70653).jpg",
+   "licence": "CC0",
+   "author": "Syced",
+   "read": {
+    "ref": "catalog:apple-macbook-ansi",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "partly",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "round caps drawn square (no round profile)"
+  },
+  {
+   "photo": "034",
+   "board": "65 % with yellow accents",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboards_at_Tokyo_Game_Show_2026_(99175).jpg",
+   "title": "Keyboards at Tokyo Game Show 2026 (99175).jpg",
+   "licence": "CC0",
+   "author": "Syced",
+   "read": {
+    "ref": "qmk:65_ansi_blocker",
+    "language": "en-US",
+    "profile": "mt3",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "partly",
+    "language": "right"
+   },
+   "note": "yellow keys lost"
+  },
+  {
+   "photo": "040",
+   "board": "System76 Launch, box contents",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:S76-tech-docs_launch_3b_box-contents.png",
+   "title": "S76-tech-docs launch 3b box-contents.png",
+   "licence": "CC BY-SA 4.0",
+   "author": "System76",
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "057",
+   "board": "System76 Launch, top",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:S76-tech-docs_launch_3b_top.png",
+   "title": "S76-tech-docs launch 3b top.png",
+   "licence": "CC BY-SA 4.0",
+   "author": "System76",
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "profile": "sa",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "080",
+   "board": "Apple Wireless Keyboard, Swedish",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/33907867@N02/5077889167",
+   "title": "CreativeTools.se - PackshotCreator - Apple tangentbord 02",
+   "licence": "by 2.0",
+   "author": "Creative Tools",
+   "read": {
+    "ref": "catalog:apple-magic-keyboard-iso",
+    "language": "sv-SE",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "082",
+   "board": "Apple Pro Keyboard, Swedish (Å Ö Ä printed)",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/82365211@N00/2214516613",
+   "title": "apple wireless",
+   "licence": "by 2.0",
+   "author": "kalleboo",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "profile": "oem",
+    "build": "rubber-dome-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "wrong"
+   },
+   "note": "read de-DE at 0.89"
+  },
+  {
+   "photo": "103",
+   "board": "IBM Model M style 101-key",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/58027470@N00/515786093",
+   "title": "tangentbord",
+   "licence": "by-nc-nd 2.0",
+   "author": "sugplopp",
+   "read": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "106",
+   "board": "Luxor ABC 800 terminal, Swedish",
+   "source": "openverse:europeana",
+   "page": "http://digitaltmuseum.se/011024821413",
+   "title": "Tangentbord",
+   "licence": "by-sa 4.0",
+   "author": "",
+   "read": {
+    "ref": "catalog:ibm-model-f-xt",
+    "language": "de-DE",
+    "profile": "mt3",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "wrong",
+    "colours": "partly",
+    "language": "wrong"
+   },
+   "note": "built from the IBM Model F XT board; read de-DE"
+  },
+  {
+   "photo": "125",
+   "board": "Realforce 105U, blank caps",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/29862082@N06/5148519774",
+   "title": "Black Topre Realforce 105U keyboard",
+   "licence": "by-sa 2.0",
+   "author": "Adrián Pérez",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "sv-SE",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "left out"
+   },
+   "note": "no legends to read"
+  },
+  {
+   "photo": "159",
+   "board": "IBM keyboard, Norwegian (Ø Æ)",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/90839007@N00/19352366",
+   "title": "Norwegian Keyboard",
+   "licence": "by-nc-nd 2.0",
+   "author": "DarlingSnail",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "sv-SE",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "wrong"
+   },
+   "note": "read sv-SE at 0.60"
+  },
+  {
+   "photo": "174",
+   "board": "Dell keyboard, Norwegian (Ø Æ)",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/90151774@N00/224881825",
+   "title": "no_NO",
+   "licence": "by-nc 2.0",
+   "author": "tripu",
+   "read": {
+    "ref": "catalog:apple-macbook-iso",
+    "language": "en-GB",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "partly",
+    "colours": "right",
+    "language": "wrong"
+   },
+   "note": "read as a MacBook ISO board, en-GB"
+  },
+  {
+   "photo": "216",
+   "board": "60 % WKL, blue-grey and navy caps",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/47581723@N00/31006251357",
+   "title": "2018 Bay Area Mechanical Keyboard Meetup",
+   "licence": "by 2.0",
+   "author": "Nebulant",
+   "read": {
+    "ref": "qmk:60_ansi_wkl",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "partly",
+    "language": "right"
+   },
+   "note": "blue-grey alphas drawn light grey"
+  },
+  {
+   "photo": "240",
+   "board": "full-size board at a meetup",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/47581723@N00/31006557487",
+   "title": "2018 Bay Area Mechanical Keyboard Meetup",
+   "licence": "by 2.0",
+   "author": "Nebulant",
+   "read": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "rubber-dome-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "252",
+   "board": "60 % on a desk",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/15087210@N00/16085529583",
+   "title": "Nice loud mechanical keyboard",
+   "licence": "by-sa 2.0",
+   "author": "henribergius",
+   "read": {
+    "ref": "qmk:60_ansi_arrow",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "291",
+   "board": "Logitech K750 solar",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/38856921@N03/7449723290",
+   "title": "Logitech Keyboard",
+   "licence": "by-nc-nd 2.0",
+   "author": "Gadgetmac // Nest Photo",
+   "read": {
+    "ref": "catalog:apple-magic-keyboard-ansi",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "partly",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "drawn as an Apple Magic Keyboard: close, no solar strip"
+  },
+  {
+   "photo": "293",
+   "board": "Logitech K750 solar",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/38856921@N03/7449725364",
+   "title": "Logitech Keyboard",
+   "licence": "by-nc-nd 2.0",
+   "author": "Gadgetmac // Nest Photo",
+   "read": {
+    "ref": "catalog:apple-magic-keyboard-ansi",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "partly",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "drawn as an Apple Magic Keyboard: close, no solar strip"
+  },
+  {
+   "photo": "309",
+   "board": "Logitech Internet keyboard, UK",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/46315235@N00/4270629653",
+   "title": "Keyboard",
+   "licence": "by-nc-nd 2.0",
+   "author": "Lynne Hand",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "profile": "oem",
+    "build": "rubber-dome-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "316",
+   "board": "Apple Magic Keyboard JIS, space grey",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/46876569@N03/49952621322",
+   "title": "Apple Magic Keyboard",
+   "licence": "by-nc-sa 2.0",
+   "author": "imp98",
+   "read": {
+    "ref": "qmk:fullsize_jis",
+    "language": "ja-JP",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "319",
+   "board": "Apple Magic Keyboard with keypad, side view",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/185514373@N06/49062046717",
+   "title": "Apple Magic Keyboard with Numeric Keypad (Wireless, Rechargable) (US English) - Silver",
+   "licence": "cc0 1.0",
+   "author": "shop8447",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "wrong",
+    "language": "right"
+   },
+   "note": "white caps drawn mid grey at this angle"
+  },
+  {
+   "photo": "336",
+   "board": "Keychron K2, orange Esc",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/35468141938@N01/49280553722",
+   "title": "In the house: @keychron K2 mechanical keyboard, compact at 84 keys, connected via wire or wireless (3 x Bluetooth). Full RGB for the gamer vibe. Entirely hardware configured across all OS (no bloaty software!). With Brown switches, 4000mAh battery, makes",
+   "licence": "by-nc-sa 2.0",
+   "author": "inju",
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "orange Esc lost before the accent fix"
+  },
+  {
+   "photo": "339",
+   "board": "Keychron TKL on a desk",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/97699482@N00/51844953871",
+   "title": "Keychron mechanical keyboard",
+   "licence": "by-nc-sa 2.0",
+   "author": "MarkGregory007",
+   "read": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "343",
+   "board": "Keychron K8, red Esc",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/66451944@N03/52766711146",
+   "title": "Keychron K8 Non-Backlight Wireless Mechanical Keyboard",
+   "licence": "by 2.0",
+   "author": "Triple-green",
+   "read": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "red Esc lost before the accent fix"
+  },
+  {
+   "photo": "351",
+   "board": "Keychron K6, orange Esc, cropped",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/94977883@N08/49900062107",
+   "title": "Keychron K6 Wireless Mechanical Keyboard",
+   "licence": "by-nd 2.0",
+   "author": "TheBetterDay",
+   "read": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "partly",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "read as a 60 % (the K6 is 65 %); size head said 40 %"
+  },
+  {
+   "photo": "352",
+   "board": "Keychron K6, orange Esc",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/94977883@N08/49899754901",
+   "title": "Keychron K6 Wireless Mechanical Keyboard",
+   "licence": "by-nd 2.0",
+   "author": "TheBetterDay",
+   "read": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   },
+   "note": "orange Esc drawn since the accent fix"
+  },
+  {
+   "photo": "353",
+   "board": "Keychron K6, orange Esc",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/94977883@N08/49899754886",
+   "title": "Keychron K6 Wireless Mechanical Keyboard",
+   "licence": "by-nd 2.0",
+   "author": "TheBetterDay",
+   "read": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "366",
+   "board": "Keychron K6, orange Esc",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/94977883@N08/49899754871",
+   "title": "Keychron K6 Wireless Mechanical Keyboard",
+   "licence": "by-nd 2.0",
+   "author": "TheBetterDay",
+   "read": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "374",
+   "board": "gaming TKL, Spanish (Ñ)",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/46191841@N00/49426451032",
+   "title": "Mars Gaming: MK6 gaming keyboard",
+   "licence": "by 2.0",
+   "author": "Jorge Franganillo",
+   "read": {
+    "ref": "qmk:tkl_iso",
+    "language": "de-DE",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "out of vocabulary"
+   },
+   "note": "es-ES is not in the vocabulary; read de-DE"
+  },
+  {
+   "photo": "376",
+   "board": "Corsair K70, Spanish (Ñ)",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/94296782@N06/24957977783",
+   "title": "Corsair Gaming K70 RGB",
+   "licence": "by-nd 2.0",
+   "author": "HardwareSchotte.de",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "profile": "oem",
+    "build": "rubber-dome-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "out of vocabulary"
+   },
+   "note": "read de-DE"
+  },
+  {
+   "photo": "388",
+   "board": "Corsair K70 with wrist rest, Spanish (Ñ)",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/94296782@N06/25289046620",
+   "title": "Corsair Gaming K70 RGB",
+   "licence": "by-nd 2.0",
+   "author": "HardwareSchotte.de",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "profile": "sa",
+    "build": "rubber-dome-membrane"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "out of vocabulary"
+   },
+   "note": "read de-DE"
+  },
+  {
+   "photo": "409",
+   "board": "Roccat full size, steep angle",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/28478778@N05/5729006082",
+   "title": "Computer Keyboard - stock photo",
+   "licence": "by 2.0",
+   "author": "espensorvik",
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "profile": "dsa",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "left out"
+   },
+   "note": "legends not legible at this angle; read de-DE"
+  },
+  {
+   "photo": "422",
+   "board": "slim board, Greek legends, cropped",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/125267949@N02/28977593234",
+   "title": "Greek computer keyboard",
+   "licence": "by 2.0",
+   "author": "Albert Lugosi",
+   "read": {
+    "ref": "qmk:tkl_f13_ansi_tsangan",
+    "language": "en-US",
+    "profile": "chiclet",
+    "build": "scissor-membrane"
+   },
+   "judged": {
+    "layout": "partly",
+    "colours": "right",
+    "language": "out of vocabulary"
+   },
+   "note": "Greek legends; read TKL from a cropped full-size"
+  },
+  {
+   "photo": "439",
+   "board": "SteelSeries Apex 7 TKL, RGB",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/35448539@N00/49644760256",
+   "title": "Steelseries Apex 7 TKL keyboard",
+   "licence": "by 2.0",
+   "author": "blakespot",
+   "read": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  },
+  {
+   "photo": "443",
+   "board": "Alps 60 %, beige",
+   "source": "openverse:flickr",
+   "page": "https://www.flickr.com/photos/55485938@N00/21060305002",
+   "title": "Custom Alps 60% Keyboard",
+   "licence": "by-sa 2.0",
+   "author": "Nick Bair",
+   "read": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "profile": "oem",
+    "build": "mx-plate-pcb"
+   },
+   "judged": {
+    "layout": "right",
+    "colours": "right",
+    "language": "right"
+   }
+  }
+ ]
+}

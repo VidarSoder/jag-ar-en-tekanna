@@ -132,6 +132,8 @@ keyboard-from-photo/
     ├── teachers/          which offline mask teacher labels the real training photos, tried on gold (own README)
     ├── looks/             the built models looked at beside their photos: GLBs from kept descriptions, render sheets
     │                      without a browser, a side-by-side viewer (own README; out/ git-ignored)
+    ├── fresh-photos/      the shipped reader on 43 public photos it never saw, judged by eye: source, licence and
+    │                      verdict per photo (manifest.json), the site's chain in Node (own README; photos/ git-ignored)
     ├── scoreboard.py      every big teacher run and the live r3 side by side on gold and the references, against
     │                      the game plan's targets (from the runs' own scores)
     └── scoreboard.md      what it last wrote
