@@ -19,6 +19,27 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-27, 16:30 (sharing live on the site; r7-t15: the small reader taught by t15).**
+- **Sharing is live** on https://tangent-xgm.pages.dev (deployed with wrangler from `publishing/`, whose
+  `wrangler.toml` now configures the Pages project: KV `DELADE`, live and preview stores apart, Workers AI).
+  "Dela" sends the photo shrunk to 384 px (about 11-25 kB) and the reader's names and colours; the server
+  (`sharing/worker.js`) keeps it only if Workers AI's ResNet-50 sees a keyboard (300/317 public keyboards, 0/102
+  mugs, 3/151 hard photos, no portraits: `sharing/README.md`). Delade (`app/delade.html`) lists them; `?delad=<id>`
+  rebuilds one; three reports hide one; the sharer can take it back. Tested end to end on a preview deploy (store,
+  classifier, edge cache), Lighthouse CLS 0 on both pages, wide, tall and phone. The site still reads with r3.
+- **r7-t15 is training on the Studio** (started 15:57, 25,000 steps at 0.44 s, done about 19:05; gold scoring
+  follows in the same command; log `~/Desktop/develop/keyboard-training/logs/r7-t15.log`): r6s2-m11 (RepViT-M1.1,
+  512 px, weights from the SSD's runs archive) taught by t15 (`--teacher t15`: its mask, corners, colours and
+  softened name guesses on every photo), on synth512v2/e/f/h/i, meshes and real-reviewed-9-768 at 0.3. t15 was
+  picked because it was trained at 512 px (t17 at 768) and leads on ref, language and corners; on the 311 shared
+  gold photos t15 reads ref 0.886, language 0.784, size 0.929, profile 0.731 against r3's 0.726, 0.589, 0.743,
+  0.224. **Its ship gate was written before the run** (session scratchpad `r7-gate.txt`): against r3 on the shared
+  gold photos with today's answers, ref, language, size and standard each at least r3's, colour error no worse,
+  split at least 0.975, corner error no more than r3 + 0.005 and no more wild corners, Nordic language no worse;
+  then the JS export must answer as PyTorch, every ref it picks must build, and a CPU read must stay under 3 s.
+  Otherwise r3 stays. The 5070 is unreachable; a rented 5090 was priced ($0.70-0.95/h, about $4 with the upload)
+  and not needed.
+
 **2026-11-25, 12:00 (media rows; numpad point; teacher pick; Kinesis in key units; no t20).**
 - **MEDIA_ROW** (media_row.py, on): an F-row the key reader gives icons on (at least 2 F-keys at 0.1) takes each key's
   icon as its main legend and the F-number as an extra (legend layout fkey, icon above, F# below). Replayed on the
