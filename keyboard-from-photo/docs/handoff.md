@@ -27,8 +27,10 @@ the history.
   `training/runs/r7-t15/{gold-scores,metrics}.json`; the weights stay on the Studio (`training/runs/r7-t15/`).
 - **The gate's speed clause was changed at 16:20, before any result was in:** "a CPU read under 3 s" became "WebGPU
   under 1 s, the CPU fallback under 10 s, float16 drift at most 0.2 with the same picks", because a 512 px RepViT
-  cannot read in 3 s on a CPU. Measured: WebGPU about 0.42 s in Chrome on the Air (r3 0.18 s; the first read after a
-  load about 1.0 s while shaders compile), CPU about 6.3 s (r3 0.6 s). The JS export picks as PyTorch with logits
+  cannot read in 3 s on a CPU. Measured: WebGPU 0.41-0.43 s in Chrome on the Air (r3 0.18 s; one first read after a
+  fresh load on production took 1.0 s, the preview's first 0.43 s; cause not checked), CPU about 6.3 s (r3 0.6 s),
+  no phone measured yet. r3 shares still open: r7's vocabulary and refForm hold every r3 name; a share made with
+  r7 on the preview stored run r7-t15, rebuilt from its link and was taken back. The JS export picks as PyTorch with logits
   within 0.1; every ref it picks on gold builds.
 - **Exporting** (`training/reader/export-js.py`) runs on the Pro: the Studio has no node and the Pro's
   /usr/local/bin/node (20.9) is too old, so `PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH` with
