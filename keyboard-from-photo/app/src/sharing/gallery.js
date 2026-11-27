@@ -1,6 +1,7 @@
 // Delade (delade.html): the shared keyboards, newest first, in tiles of one size (each photo fitted into
 // its square, so a tile never changes size when its photo arrives); a click opens it on the main page
 // (./?delad=<id>), where it is built. "Anmäl" reports one (three reports hide it, sharing/worker.js).
+// "Visa fler" is the list's last tile, added after the tiles, so nothing already on the page moves.
 
 import { report } from "./share.js";
 
@@ -33,23 +34,29 @@ function tile({ id, shared }) {
 async function more() {
   if (loading) return;
   loading = true;
-  $("more").setAttribute("aria-disabled", "true");
+  document.getElementById("more")?.closest("li").remove();
   try {
     const res = await fetch(`api/delade${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
     if (!res.ok) throw new Error(`list ${res.status}`);
     const page = await res.json();
-    $("tiles").append(...page.items.map(tile));
     cursor = page.cursor;
-    const n = $("tiles").children.length;
+    $("tiles").append(...page.items.map(tile), ...(cursor ? [moreTile()] : []));
+    const n = $("tiles").querySelectorAll(".tile").length;
     $("gallery-status").textContent = n ? `${n.toLocaleString("sv-SE")} ${n === 1 ? "delat" : "delade"} tangentbord${cursor ? " hittills" : ""}` : "Inga delade tangentbord än. Bli först: lägg till ett foto och tryck Dela.";
   } catch (err) {
     console.warn("gallery:", err);
     $("gallery-status").textContent = "Det gick inte att hämta de delade tangentborden just nu.";
   }
-  $("more").setAttribute("aria-disabled", String(!cursor));
-  $("more").style.visibility = cursor ? "visible" : "hidden";
   loading = false;
 }
 
-$("more").onclick = () => $("more").getAttribute("aria-disabled") !== "true" && more();
+function moreTile() {
+  const li = document.createElement("li");
+  li.className = "more-tile";
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "pill", id: "more", textContent: "Visa fler" });
+  b.onclick = more;
+  li.append(b);
+  return li;
+}
+
 more();
