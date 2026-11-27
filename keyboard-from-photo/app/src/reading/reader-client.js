@@ -38,7 +38,7 @@ export function warm() {
   worker.postMessage({ warm: true, folder: folder() });
 }
 
-// file: the photo. Resolves to { reading: { picked, sure, colours, corners }, description, backend, ms }.
+// file: the photo. Resolves to { reading: { picked, sure, colours, corners }, description, run, backend, ms }.
 export function readInBrowser(file) {
   if (!worker) start();
   const id = ++nextId;

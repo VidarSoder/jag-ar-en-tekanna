@@ -26,14 +26,11 @@
 
 import { bounded, dayFull, hex, ID, json, jpegSize, newId, overLimit, sameSite, sha256, TOKEN } from "./guards.js";
 import { checkKeyboard } from "./keyboard-check.js";
+import { base64Bytes, cleanReading, MAX_PHOTO, MAX_SIDE, NAME } from "./share-input.js";
 
-export const MAX_BODY = 96 * 1024, MAX_PHOTO = 64 * 1024; // bytes (a 384 px JPEG is about 20-40 kB)
-export const MAX_SIDE = 384; // px: the reader's own input, so the photo is as small as it can be and still read
+const MAX_BODY = 96 * 1024; // bytes
 const PER_HOUR = 6, PER_DAY = 250; // tries per sender, and for the site
 const PAGE = 24, REPORTS_TO_HIDE = 3, LIST_SECONDS = 60;
-const PICKED = ["ref", "language", "standard", "size", "split", "profile", "build", "exposure", "model"];
-const COLOURS = ["case", "alphaCap", "alphaLegend", "modifierCap", "accentCap"];
-const NAME = /^[A-Za-z0-9:_.+-]{1,64}$/, HEX = /^#[0-9a-f]{6}$/;
 
 export default {
   async fetch(request, env, ctx) {
@@ -88,34 +85,6 @@ async function cached(request, ctx, make) {
   return response;
 }
 
-// The reading as the reader gives it, only its names and colours, each checked.
-export function cleanReading(r) {
-  if (!r || typeof r !== "object" || !r.picked || typeof r.picked !== "object" || !r.colours || typeof r.colours !== "object") return null;
-  const picked = {}, colours = {};
-  for (const k of PICKED) {
-    const v = r.picked[k];
-    if (v === undefined) continue;
-    if (typeof v !== "string" || !NAME.test(v)) return null;
-    picked[k] = v;
-  }
-  for (const k of COLOURS) {
-    const v = r.colours[k];
-    if (v === undefined) continue;
-    if (typeof v !== "string" || !HEX.test(v)) return null;
-    colours[k] = v;
-  }
-  return picked.ref ? { picked, colours } : null;
-}
-
-export function base64Bytes(text) {
-  if (typeof text !== "string" || text.length > Math.ceil(MAX_PHOTO / 3) * 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(text)) return null;
-  let bin;
-  try { bin = atob(text); } catch { return null; }
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-
 async function share(request, env) {
   if (!(request.headers.get("content-type") ?? "").startsWith("application/json")) return json({ error: "json only" }, 415);
   const text = await bounded(request, MAX_BODY);
@@ -152,7 +121,7 @@ async function one(env, id) {
   const { metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
   if (!visible(metadata)) return json({ error: "not found" }, 404);
   const { shared, reading, run } = metadata;
-  return json({ id, shared, reading, run }, 200, { "cache-control": "public, max-age=300" });
+  return json({ id, shared, reading, run }, 200, { "cache-control": "public, max-age=60" });
 }
 
 async function photo(env, id) {

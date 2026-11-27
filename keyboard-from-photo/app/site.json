@@ -11,6 +11,11 @@
    "page": "index"
   },
   {
+   "href": "delade.html",
+   "label": "Delade",
+   "page": "delade"
+  },
+  {
    "href": "hur-funkar-det.html",
    "label": "Om appen",
    "page": "hur-funkar-det"
@@ -19,7 +24,7 @@
  "facts": [
   {
    "icon": "<rect x=\"2.5\" y=\"6.5\" width=\"19\" height=\"11\" rx=\"2\"/><path d=\"M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8\"/>",
-   "text": "Varje tangent läst från fotot"
+   "text": "Layout och färger lästa från fotot"
   },
   {
    "icon": "<path d=\"M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM12 12l7.5-4.3M12 12v8.5M12 12L4.5 7.7\"/>",
@@ -31,7 +36,7 @@
   },
   {
    "icon": "<rect x=\"5.5\" y=\"11\" width=\"13\" height=\"9\" rx=\"2\"/><path d=\"M8.5 11V8a3.5 3.5 0 0 1 7 0v3\"/>",
-   "text": "Allt sker lokalt"
+   "text": "Fotot läses i din webbläsare"
   }
  ],
  "extraLinks": [

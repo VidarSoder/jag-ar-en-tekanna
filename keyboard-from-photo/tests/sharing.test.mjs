@@ -3,7 +3,8 @@
 // (`node --test keyboard-from-photo/tests/`).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { base64Bytes, cleanReading } from "../sharing/worker.js";
+import worker from "../sharing/worker.js";
+import { base64Bytes, cleanReading } from "../sharing/share-input.js";
 import { keyboardScore, THRESHOLD } from "../sharing/keyboard-check.js";
 
 // A minimal whole baseline JPEG header of w×h, padded to `bytes`.

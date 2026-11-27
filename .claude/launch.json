@@ -88,6 +88,16 @@
       ],
       "port": 4822,
       "autoPort": false
+    },
+    {
+      "name": "seetangent-pages",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd keyboard-from-photo/publishing && mkdir -p .wrangler/tmp && TMPDIR=$PWD/.wrangler/tmp exec npx -y wrangler@3.114.0 pages dev --port 4823 --ip 127.0.0.1"
+      ],
+      "port": 4823,
+      "autoPort": false
     }
   ]
 }

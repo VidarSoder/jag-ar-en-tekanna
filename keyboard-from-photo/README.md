@@ -50,6 +50,7 @@ keyboard-from-photo/
 ├── dev-server.py          the site locally (web-shell's server), or --dist the built one
 ├── app/                   the site: open index.html through any web server
 │   ├── index.html         the stage (shared markup), the examples; the shared header and footer
+│   ├── delade.html        Delade: the keyboards visitors shared (src/sharing/gallery.js)
 │   ├── hur-funkar-det.html, licenser.html  made by publishing/make-about.py from the records, never by hand
 │   ├── site.json          the shared header and footer's contents: logo, name, motto, menu, facts
 │   ├── src/main.js        reading an example (scan, trace, stamp), the photo's flight, the 3D build; one's own photo
@@ -74,6 +75,7 @@ keyboard-from-photo/
 │   │                      reader-gpu.js (the same on WebGPU), describe.js (the one describe()), reader-worker.js
 │   │                      and reader-client.js (it runs in a worker, which loads the model once the page is idle)
 │   ├── models/reader/     the trained reader for the page: model.json, model.bin (training/reader/export-js.py)
+│   ├── src/sharing/       the Dela button's side (share.js: shrink to 384 px, send, take back, load ?delad=) and gallery.js
 │   ├── src/style.css      only what differs from the shared stage: the key trace, the 3D view element
 │   ├── examples/          the 3D gold as examples, on the desk: photo, thumb, model.glb, trace.json (make-examples.py)
 │   ├── standard/          the standard keyboard built for one's own photo: model.glb, description.json (make-standard.py)
@@ -106,8 +108,7 @@ keyboard-from-photo/
 │   └── fixtures/          the reader's reference outputs and gold readings (training/reader/export-js.py)
 ├── building/              how everything outside the page calls the builder: cli.mjs (Node, many jobs per process),
 │                          builder.py (the Python client) (own README)
-├── sharing/                 photo sharing on the site (Cloudflare KV + Workers AI keyboard check): see sharing/README.md; not wired into the build yet
-
+├── sharing/               photo sharing, the site's server (_worker.js: Cloudflare KV + a Workers AI keyboard check): sharing/README.md
 ├── publishing/
 │   ├── build.mjs          app/ -> dist/ with web-shell's builder
 │   ├── make-examples.py   eval/references/boards/ -> app/examples/ (each merged into the desk)

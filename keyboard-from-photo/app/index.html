@@ -5,7 +5,7 @@
 <meta name="app-version" content="dev">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SeeTangent – ett foto in, ett 3D-tangentbord ut</title>
-<meta name="description" content="SeeTangent: gör ett 3D-tangentbord av ett foto, tangent för tangent, direkt i webbläsaren, och fotot stannar hos dig.">
+<meta name="description" content="SeeTangent: gör ett 3D-tangentbord av ett foto, tangent för tangent, direkt i webbläsaren. Fotot stannar hos dig om du inte väljer att dela det.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5efe7">
 <meta name="application-name" content="SeeTangent">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="SeeTangent">
 <meta property="og:url" content="https://tangent-xgm.pages.dev/">
 <meta property="og:title" content="SeeTangent – ett foto in, ett 3D-tangentbord ut">
-<meta property="og:description" content="Tangent eller inte tangent? Ett foto in, ett 3D-tangentbord ut, tangent för tangent. Direkt i webbläsaren, och fotot stannar hos dig.">
+<meta property="og:description" content="Tangent eller inte tangent? Ett foto in, ett 3D-tangentbord ut, tangent för tangent. Direkt i webbläsaren. Fotot stannar hos dig om du inte delar det.">
 <meta property="og:image" content="https://tangent-xgm.pages.dev/og.jpg">
 <meta property="og:image:secure_url" content="https://tangent-xgm.pages.dev/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -52,6 +52,7 @@
       <div class="photo-actions" role="group" aria-label="Fotot">
         <button type="button" class="pill" id="again" aria-disabled="true" data-tip="Välj ett foto först, så kan du göra om det"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Gör om</button>
         <button type="button" class="pill pick" aria-disabled="true" data-tip="Lägg först till ett foto i rutan nedanför"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Nytt foto</button>
+        <button type="button" class="pill" id="share" aria-label="Dela" aria-disabled="true" aria-haspopup="dialog" data-tip="Lägg till ett eget foto först, så kan du dela det"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span class="label">Dela</span></button>
       </div>
       <div class="photo" id="photo" hidden><button type="button" class="frame" id="frame" aria-label="Jämför med fotot" aria-pressed="false" disabled><svg id="trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none"></svg></button></div>
       <p class="empty" id="empty">Släpp ett foto av ett tangentbord här, eller välj ett nedan.</p>
@@ -80,6 +81,42 @@
     </div>
   </section>
 </main>
+<dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title" data-state="ask">
+  <div class="share-views">
+    <section class="share-view" data-view="ask">
+      <h2 id="share-title">Dela ditt tangentbord?</h2>
+      <p>Fotot förminskas till 384 pixlar och visas öppet under Delade, med det appen läste av: layout och färger. Inget annat sparas. Vi kollar först att fotot verkligen visar ett tangentbord.</p>
+      <p class="share-small">Dela bara foton du själv har tagit, utan personer i bild. Du kan ta bort det när du vill, från den här webbläsaren.</p>
+      <div class="share-buttons"><button type="button" class="pill primary" id="share-yes">Dela</button><button type="button" class="pill" data-close>Avbryt</button></div>
+    </section>
+    <section class="share-view" data-view="done">
+      <h2>Tack, nu är det delat!</h2>
+      <p>Ditt tangentbord finns nu under Delade. Med länken kan vem som helst se fotot och bygga samma tangentbord.</p>
+      <div class="share-link"><input id="share-link" readonly aria-label="Länk till ditt delade tangentbord"><button type="button" class="pill" id="share-copy">Kopiera</button></div>
+      <div class="share-buttons"><button type="button" class="pill" id="share-undo">Ta bort</button><button type="button" class="pill primary" data-close>Stäng</button></div>
+    </section>
+    <section class="share-view" data-view="gone">
+      <h2>Borttaget</h2>
+      <p>Fotot och det som lästes av är borttaget från Delade.</p>
+      <div class="share-buttons"><button type="button" class="pill primary" data-close>Stäng</button></div>
+    </section>
+    <section class="share-view" data-view="keyboard">
+      <h2>Vi såg inget tangentbord</h2>
+      <p>Bara foton där vi säkert ser ett tangentbord kan delas, så det här delas inte. Laptops och gamla datorer känns ibland inte igen. Ditt 3D-tangentbord kan du fortfarande ladda ner.</p>
+      <div class="share-buttons"><button type="button" class="pill primary" data-close>Stäng</button></div>
+    </section>
+    <section class="share-view" data-view="busy">
+      <h2>Många delar just nu</h2>
+      <p>Det går bara att dela några foton i timmen, och ett visst antal om dagen. Försök igen om en stund.</p>
+      <div class="share-buttons"><button type="button" class="pill primary" data-close>Stäng</button></div>
+    </section>
+    <section class="share-view" data-view="failed">
+      <h2>Det gick inte att dela</h2>
+      <p>Något gick fel på vägen. Försök igen om en stund.</p>
+      <div class="share-buttons"><button type="button" class="pill primary" data-close>Stäng</button></div>
+    </section>
+  </div>
+</dialog>
 <!--shell:foot index-->
 <script type="module" src="vendor/model-viewer@3.5.0/model-viewer.min.js"></script>
 <script type="module" src="src/main.js"></script>

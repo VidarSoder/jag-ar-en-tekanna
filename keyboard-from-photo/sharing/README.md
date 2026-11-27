@@ -12,6 +12,7 @@ visitor types is shown anywhere: a share carries only names from the reader's vo
 | File | What it does |
 |---|---|
 | `worker.js` | The server, bundled as the site's `_worker.js` (`publishing/build.mjs`); only `/api/*` reaches it. Its header lists the routes. |
+| `share-input.js` | What a share may carry: the photo's size and the reading's names and colours, each checked. |
 | `keyboard-check.js` | Whether a photo shows a keyboard: `@cf/microsoft/resnet-50`, the keyboard classes' summed score against `THRESHOLD`. |
 | `guards.js` | Same-site only, bounded bodies, whole JPEGs, tries per sender and hour (a salted hash of the address that expires with the hour), a day cap, token hashes. Taken from SeeKopp's `mug-from-photo/reporting/guards.js`. |
 

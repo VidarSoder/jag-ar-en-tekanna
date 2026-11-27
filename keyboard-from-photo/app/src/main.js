@@ -17,6 +17,8 @@
 
 import { buildKeyboard, loadKit } from "./building/build-keyboard.js";
 import { readInBrowser, warm } from "./reading/reader-client.js";
+import { describe } from "./reading/describe.js";
+import { loadShared, shareKeyboard, shareUrl, takeBack } from "./sharing/share.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -27,6 +29,7 @@ let comparing = false;   // the photo beside the model, rather than docked in th
 let last = null;         // what was shown last, for "Gör om": { example }, { file } or { description }
 let current = null;      // the example on screen: { id, name, keys }
 let generation = 0;      // a newer click makes older work stale
+let shareable = null;    // one's own photo, read and built: { file, reading, run }, what "Dela" sends
 const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then((r) => r.json());
 
 // --- progress -------------------------------------------------------------------------
@@ -311,6 +314,7 @@ async function fromPhoto(file) {
     try {
       bytes = (await buildKeyboard(reading.description, await loadKit())).buffer;
       readBuilt = true;
+      shareable = { file, reading: reading.reading, run: reading.run };
     } catch (err) {
       console.warn("building the reading failed:", err);
     }
@@ -357,6 +361,7 @@ async function creep(stageName, work, stale) {
 
 function begin() {
   playing++;                                               // a build still narrating stops
+  shareable = null;
   $("notice").hidden = true;
   stage.classList.add("busy");
   stage.classList.remove("has-mug");
@@ -484,6 +489,7 @@ const TIPS = {
   pick: { on: "Välj ett nytt foto", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, tangentbordet byggs" },
   save: { on: "Ladda ner 3D-modellen", empty: "Det finns inget tangentbord att ladda ner än", busy: "Vänta, tangentbordet byggs" },
   rebuild: { on: "Bygg tangentbordet igen", empty: "Det finns inget tangentbord än", busy: "Vänta, tangentbordet byggs" },
+  share: { on: "Dela fotot och tangentbordet med andra", empty: "Lägg till ett eget foto först, så kan du dela det", busy: "Vänta, tangentbordet byggs" },
 };
 const usable = (el) => el.getAttribute("aria-disabled") !== "true";
 function setActions(state) {
@@ -492,6 +498,7 @@ function setActions(state) {
   set(document.querySelector(".pill.pick"), "pick", state !== "busy" && state !== "empty");
   set($("save"), "save", state === "ready");
   set($("rebuild"), "rebuild", state === "ready");
+  set($("share"), "share", state === "ready" && Boolean(shareable));
 }
 setActions("empty");
 
@@ -546,3 +553,63 @@ function run(task) {
     notice("Något gick fel", "Försök igen, eller välj ett annat exempel.");
   });
 }
+
+// --- sharing (sharing/share.js; the server is keyboard-from-photo/sharing/) ---------------------------
+
+// "Dela": one's own photo, shrunk, and what was read from it go to the gallery (Delade), only when the
+// visitor says yes in the dialog, and only if the server's check sees a keyboard in it. A photo shared
+// once opens on its link the next time instead of being shared twice.
+const dialog = $("share-dialog");
+const showShareState = (state) => { dialog.dataset.state = state; };
+$("share").onclick = () => {
+  if (!usable($("share")) || !shareable) return;
+  if (shareable.id) { $("share-link").value = shareUrl(shareable.id); showShareState("done"); }
+  else showShareState("ask");
+  $("share-copy").textContent = "Kopiera";
+  dialog.showModal();
+};
+$("share-yes").onclick = async () => {
+  if (dialog.dataset.state !== "ask" || !shareable) return;
+  const what = shareable;
+  showShareState("sending");
+  $("share-yes").textContent = "Delar …";
+  let result;
+  try { result = await shareKeyboard({ bitmap: await createImageBitmap(what.file), reading: what.reading, run: what.run }); }
+  catch (err) { console.warn("share failed:", err); result = { error: "failed" }; }
+  $("share-yes").textContent = "Dela";
+  if (result.id) {
+    what.id = result.id;
+    $("share-link").value = shareUrl(result.id);
+    showShareState("done");
+  } else showShareState(result.error);
+};
+$("share-copy").onclick = async () => {
+  const url = $("share-link").value;
+  if (navigator.share) {
+    try { await navigator.share({ url, title: "Mitt tangentbord på SeeTangent" }); return; } catch (err) { if (err?.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); $("share-copy").textContent = "Kopierat"; } catch { $("share-link").select(); }
+};
+$("share-undo").onclick = async () => {
+  const id = shareable?.id;
+  if (id && (await takeBack(id))) { shareable.id = null; showShareState("gone"); }
+  else showShareState("failed");
+};
+for (const b of dialog.querySelectorAll("[data-close]")) b.onclick = () => dialog.close();
+
+// A shared keyboard (?delad=<id>, from Delade or a link): its photo and reading fetched, built here as
+// one's own reading is, and shown with the photo docked in the corner.
+async function fromShared(id) {
+  const [shared, net] = await Promise.all([loadShared(id), fetch("models/reader/model.json").then((r) => r.json()).catch(() => null)]);
+  const ref = shared?.reading?.picked?.ref;
+  if (!shared || !net || !net.refForm?.[ref]) {
+    if (shared) console.warn("shared keyboard not buildable here:", ref);
+    notice("Det delade tangentbordet finns inte", "Det kan ha tagits bort, eller lästs av en äldre version av appen. Välj ett exempel eller lägg till ett eget foto.");
+    return;
+  }
+  const description = describe({ ...shared.reading.picked }, shared.reading.colours, net, shared.run ?? net.run);
+  description.name = "Delat tangentbord";
+  await fromDescription(description, shared.bitmap);
+}
+const sharedId = new URLSearchParams(location.search).get("delad");
+if (sharedId) run(() => fromShared(sharedId));

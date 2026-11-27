@@ -57,17 +57,16 @@ export function buildSite({ app, dist, liveSite, entries, pages, copy = [], work
     "--legal-comments=none", "--entry-names=[name]", `--outdir=${dist}`, "--log-level=warning"], { stdio: "inherit" });
 
   // The pages: their stylesheets inlined, minified, with their paths made the pages' own (a
-  // site's src/ one level up, the shared ones under shell/); the page script pointed at its bundle.
+  // site's src/ one level up, the shared ones under shell/); each page script that is an entry pointed at its bundle.
   const minified = (file) => file.startsWith("shell/")
     ? execFileSync("npx", ["-y", ESBUILD, join(SHARED, file.slice(6)), "--minify", "--log-level=warning"]).toString().trim().replace(/url\((["']?)fonts\//g, "url($1shell/fonts/")
     : execFileSync("npx", ["-y", ESBUILD, join(app, file), "--minify", "--log-level=warning"]).toString().trim().replaceAll("../fonts/", "fonts/");
-  const script = entries[0], bundle = basename(script);
   const inlineScripts = new Set();
   for (const page of pages) {
     let html = renderChrome(app, readFileSync(join(app, page), "utf8"))  // the shared header and footer, if the page asks
       .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
       .replace(/<link rel="stylesheet" href="((?:src|shell)\/[a-z-]+\.css)">\n?/g, (_, file) => `<style>${minified(file)}</style>`)
-      .replace(`<script type="module" src="${script}"></script>`, `<script type="module" src="${bundle}"></script>`)
+      .replace(/<script type="module" src="([^"]+)"><\/script>/g, (tag, src) => (entries.includes(src) ? `<script type="module" src="${basename(src)}"></script>` : tag))
       .replace('<meta name="app-version" content="dev">', `<meta name="app-version" content="${version}">`);
     // Each inline script by its hash, for the content security policy below (JSON data is not run).
     for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) inlineScripts.add(`'sha256-${createHash("sha256").update(code).digest("base64")}'`);
