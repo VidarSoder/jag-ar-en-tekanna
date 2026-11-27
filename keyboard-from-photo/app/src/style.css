@@ -64,3 +64,14 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
   #share .label { display: none; }
   #share[data-tip]::after { left: auto; right: 0; }
 }
+
+/* The legends' language, under the key count when a keyboard is read from a photo with a standard layout: the reader
+   often mixes the Nordic languages up and has no name for some (Spanish, Greek), so the visitor can say. Its line is
+   always there inside .spec (positioned over the stage), hidden until it applies, so showing it moves nothing. */
+.spec .lang { display: flex; align-items: center; gap: 6px; margin-top: 4px; visibility: hidden; pointer-events: none; }
+.spec.on.lang-on .lang { visibility: visible; pointer-events: auto; }
+.busy .spec .lang { pointer-events: none; }
+.spec .lang label { font-size: 12px; color: var(--muted); }
+.spec .lang select { height: 28px; padding: 0 8px; border: 1px solid var(--line, #d9cfc2); border-radius: 999px; font: inherit; font-size: 13px;
+  background: var(--surface, #fffaf0); color: var(--ink, #1d1a16); cursor: pointer; }
+.has-mug .spec .lang label { color: rgb(255 255 255 / 0.72); }

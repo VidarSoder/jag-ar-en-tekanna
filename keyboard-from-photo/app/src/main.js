@@ -30,6 +30,8 @@ let last = null;         // what was shown last, for "Gör om": { example }, { f
 let current = null;      // the example on screen: { id, name, keys }
 let generation = 0;      // a newer click makes older work stale
 let shareable = null;    // one's own photo, read and built: { file, reading, run }, what "Dela" sends
+let readNow = null;      // the reading on screen (one's own photo or a shared one): { reading, run, vocab }, for the language picker
+const vocabulary = () => fetch("models/reader/model.json").then((r) => r.json());   // the reader's names (describe()'s vocab)
 const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then((r) => r.json());
 
 // --- progress -------------------------------------------------------------------------
@@ -72,7 +74,8 @@ async function fromExample(id) {
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
   const model = showModel(bytes);                          // loads while the photo is read
-  showPhotoOnStage(bitmap);
+  await showPhotoOnStage(bitmap);
+  if (stale()) return;
   await sweep("read", reduced ? 200 : 1100, stale);       // the scan line runs over the photo
   if (stale()) return;
   frame.classList.add("traced");
@@ -97,13 +100,15 @@ async function fromExample(id) {
 // A keyboard/1 description built into the animated 3D keyboard on the desk, then shown and
 // narrated as an example is (its GLB carries the build). `photo` (an ImageBitmap) is the photo it
 // was read from, docked in the corner as an example's; without one the stage shows the model alone.
-async function fromDescription(description, photo = null) {
+async function fromDescription(description, photo = null, reading = null) {
   last = { description };
   const gen = ++generation;
   const stale = () => gen !== generation;
   begin();
-  if (photo) showPhotoOnStage(photo);
+  readNow = reading;
+  if (photo) await showPhotoOnStage(photo);
   else $("photo").hidden = true;
+  if (stale()) return;
   progress("build", 0);
   await new Promise(requestAnimationFrame);                // the status shows before the work starts
   const bytes = await buildKeyboard(description, await loadKit());
@@ -113,7 +118,8 @@ async function fromDescription(description, photo = null) {
   await loaded;
   if (stale()) return;
   const id = String(description.id ?? "tangentbord").replace(/[^\w-]+/g, "-");
-  current = { id, name: description.name ?? "", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm };
+  current = { id, name: description.name ?? "", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
+              description: descriptionUrl(description) };
   mv.pause();
   mv.currentTime = 0;
   reveal();
@@ -149,6 +155,7 @@ function reveal() {
   $("speed").textContent = num(current.keys);
   $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto gick inte att läsa"
     : current.read ? "tangenter, lästa från ditt foto (provläsning)" : "tangenter, var och en på sin plats";
+  showLanguage();
   $("spec").classList.add("on");
   setActions("ready");
   window.ready = true;                                     // for capturing the page when it is done
@@ -296,7 +303,8 @@ async function fromPhoto(file) {
     return;
   }
   if (stale()) return;
-  showPhotoOnStage(bitmap);
+  await showPhotoOnStage(bitmap);
+  if (stale()) return;
   // The reader reads the photo in a worker (the model is fetched on the first photo), the builder
   // builds what it read; if either fails, the standard keyboard (publishing/make-standard.py).
   const read = readInBrowser(file).catch((err) => { console.warn("reading failed:", err); return null; });
@@ -315,6 +323,7 @@ async function fromPhoto(file) {
       bytes = (await buildKeyboard(reading.description, await loadKit())).buffer;
       readBuilt = true;
       shareable = { file, reading: reading.reading, run: reading.run };
+      readNow = { reading: reading.reading, run: reading.run, description: reading.description, vocab: await vocabulary().catch(() => null) };
     } catch (err) {
       console.warn("building the reading failed:", err);
     }
@@ -335,9 +344,55 @@ async function fromPhoto(file) {
   }
   if (stale()) return;
   current = readBuilt
-    ? { id: "mitt-tangentbord", read: true, name: "Ditt tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm }
+    ? { id: "mitt-tangentbord", read: true, name: "Ditt tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
+        description: descriptionUrl(readNow.description) }
     : { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
         footprintMm: model.footprintMm, description: "standard/description.json" };
+  mv.pause();
+  mv.currentTime = 0;
+  reveal();
+}
+// The description as a file to download ("Ladda ner beskrivningen"), for a keyboard built here.
+let descriptionBlob = null;
+function descriptionUrl(description) {
+  if (descriptionBlob) URL.revokeObjectURL(descriptionBlob);
+  descriptionBlob = URL.createObjectURL(new Blob([JSON.stringify(description, null, 1)], { type: "application/json" }));
+  return descriptionBlob;
+}
+
+// The legends' language: offered under the key count whenever a reading with a standard layout is on screen (the
+// reader is often sure and still wrong between the Nordic languages, so it is not kept for unsure reads only). A
+// change builds the same reading again with the chosen language; a share sent after it carries that language.
+function showLanguage() {
+  const pick = $("lang-pick"), r = readNow;
+  const on = Boolean(r?.vocab && r.description?.layout?.standard !== "none" && [...pick.options].some((o) => o.value === r.reading.picked.language));
+  if (on) pick.value = r.reading.picked.language;
+  pick.disabled = !on;
+  $("spec").classList.toggle("lang-on", on);
+}
+$("lang-pick").onchange = (e) => run(() => relabel(e.target.value));
+async function relabel(language) {
+  const r = readNow;
+  if (!r || language === r.reading.picked.language) return;
+  const gen = ++generation;
+  const stale = () => gen !== generation;
+  playing++;                                               // a build still narrating stops
+  $("lang-pick").disabled = true;
+  stage.classList.add("busy");
+  setActions("busy");
+  const reading = { ...r.reading, picked: { ...r.reading.picked, language } };
+  const description = { ...describe(reading.picked, reading.colours, r.vocab, r.run), name: r.description.name };
+  progress("build", 0);
+  await new Promise(requestAnimationFrame);
+  const bytes = await buildKeyboard(description, await loadKit());
+  if (stale()) return;
+  const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
+  const model = showModel(bytes.buffer);
+  await loaded;
+  if (stale()) return;
+  readNow = { ...r, reading, description };
+  if (shareable) shareable = { ...shareable, reading, id: null };   // a share already sent keeps what it was sent with
+  current = { ...current, keys: keyCount(model), build: model.build, footprintMm: model.footprintMm, description: descriptionUrl(description) };
   mv.pause();
   mv.currentTime = 0;
   reveal();
@@ -362,6 +417,8 @@ async function creep(stageName, work, stale) {
 function begin() {
   playing++;                                               // a build still narrating stops
   shareable = null;
+  readNow = null;
+  $("spec").classList.remove("lang-on");
   $("notice").hidden = true;
   stage.classList.add("busy");
   stage.classList.remove("has-mug");
@@ -393,10 +450,17 @@ function notice(title, text) {
 // --- the photo on the stage -------------------------------------------------------------
 
 // The new photo goes in while its layer is hidden: something appearing is not a layout shift,
-// but a visible box changing its proportions would be.
-function showPhotoOnStage(bitmap) {
+// but a visible box changing its proportions would be. When a photo is already shown (docked after
+// an example), the layer is hidden for a drawn frame first: hidden and shown again in one task, the
+// browser would only see the box change shape.
+async function showPhotoOnStage(bitmap) {
   const layer = $("photo");
-  layer.hidden = true;
+  if (!layer.hidden) {
+    const gen = generation;
+    layer.hidden = true;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (gen !== generation) return;                        // a newer click shows its own photo
+  }
   viewEl.classList.remove("docked");
   frame.disabled = true;
   frame.style.transition = "none";
@@ -609,7 +673,7 @@ async function fromShared(id) {
   }
   const description = describe({ ...shared.reading.picked }, shared.reading.colours, net, shared.run ?? net.run);
   description.name = "Delat tangentbord";
-  await fromDescription(description, shared.bitmap);
+  await fromDescription(description, shared.bitmap, { reading: shared.reading, run: shared.run ?? net.run, description, vocab: net });
 }
 const sharedId = new URLSearchParams(location.search).get("delad");
 if (sharedId) run(() => fromShared(sharedId));

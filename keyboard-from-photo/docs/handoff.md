@@ -49,8 +49,17 @@ the history.
   - So no student run can be gated as better (no teacher reads gold Nordic better, and two render pushes failed on
     2026-11-22), and the input size is not shown to be the cause (t18 at 768 px is no better on gold). The levers
     are real Nordic labels (11 nb, 23 da of 2,277; the 259 combined-Nordic photos by primary letter, days of
-    labelling) and the key reader's letters (`chain.language_from_letters`). For the site: a language picker,
-    always offered when a standard layout is read, since wrong reads are often sure (19 of the 67 at 0.8 or more).
+    labelling) and the key reader's letters (`chain.language_from_letters`).
+- **The site has a language picker** ("Språk på tangenterna", under the key count): offered whenever a reading with a
+  standard layout is on screen (one's own photo or a shared one), never only when the reader is unsure, since wrong
+  reads are often sure (19 of the 67 at 0.8 or more; 082 at 0.89). A change builds the same reading again with that
+  language; a share sent after it carries it (checked by catching the POST in the page: picked.language sv-SE, nothing
+  sent). "Ladda ner beskrivningen" now works for a keyboard built in the page (it fetched nothing before). Its line
+  sits inside `.spec`, positioned over the stage, so it moves nothing.
+- **A layout shift fixed:** one's own photo after an example changed the docked photo's box shape while visible
+  (0.011 at 820 x 1180). `showPhotoOnStage` now hides the layer for a drawn frame first. Example -> own photo ->
+  language change -> example gives no layout shift at 1280 x 900, 820 x 1180 and 375 x 812 (PerformanceObserver;
+  no Lighthouse run).
 
 **2026-11-27, 22:00 (r7-t15 is the best small reader we can show; the site reads exactly as PyTorch).**
 - **No r8 tonight, on the numbers.** On the 297 non-laptop gold photos every run scored, r7-t15 matches or beats every
