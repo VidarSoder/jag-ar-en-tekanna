@@ -451,6 +451,18 @@
      "standard": "ansi",
      "ref": "qmk:fullsize_ansi"
     },
+    "keysMode": "patch",
+    "keys": [
+     {
+      "at": [
+       0.5,
+       0.5
+      ],
+      "colour": {
+       "cap": "#de591f"
+      }
+     }
+    ],
     "keycaps": {
      "profile": "low-profile",
      "legends": {

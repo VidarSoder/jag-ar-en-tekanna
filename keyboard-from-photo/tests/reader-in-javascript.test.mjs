@@ -16,7 +16,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildKeyboard, makeKit } from "../app/src/building/build-keyboard.js";
 import { readGlb } from "../app/src/building/merge-setting.js";
-import { describe } from "../app/src/reading/describe.js";
+import { accentShown, describe } from "../app/src/reading/describe.js";
 import { createReaderNet, modelWeights, pillowBilinear } from "../app/src/reading/reader-net.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -59,6 +59,19 @@ test("the photo is shrunk exactly as Pillow shrinks it", () => {
   }
   const small = pillowBilinear({ width: W, height: H, data }, w, h);
   assert.equal(createHash("sha256").update(small).digest("hex"), sha256);
+});
+
+test("an accent is drawn only when the photo shows one", () => {
+  const caps = { alphaCap: "#4c4e57", modifierCap: "#7a7a86", alphaLegend: "#e1dfde", case: "#403f40" };
+  assert.equal(accentShown({ ...caps, accentCap: "#da6b3e" }), "#da6b3e");          // a Keychron's orange Esc
+  assert.equal(accentShown({ ...caps, accentCap: "#bd834b" }), null);               // a cream IBM in warm light
+  assert.equal(accentShown({ ...caps, accentCap: "#a17a7b" }), null);               // a muddy guess on a plain board
+  assert.equal(accentShown({ ...caps, accentCap: "#5f6170" }), null);               // grey, near the caps
+  const picked = { ref: "qmk:65_ansi", language: "en-US", split: "unibody", profile: "oem", build: "mx-plate-pcb", exposure: "framed" };
+  const kb = describe(picked, { ...caps, accentCap: "#da6b3e" }, graph, graph.run);
+  assert.deepEqual(kb.keys, [{ at: [0.5, 0.5], colour: { cap: "#da6b3e" } }]);
+  assert.equal(kb.keysMode, "patch");
+  assert.equal(describe({ ...picked, ref: "catalog:apple-magic-keyboard-iso" }, { ...caps, accentCap: "#da6b3e" }, graph, graph.run).keys, undefined);
 });
 
 test("a reading becomes the description recorded with it", () => {
