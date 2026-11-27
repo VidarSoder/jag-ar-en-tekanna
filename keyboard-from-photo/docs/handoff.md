@@ -156,6 +156,18 @@ the history.
   3. *Shape:* ergodox-wood's halves built as plain rectangles (no splayed thumb clusters); kinesis-advantage a box
      (no palm rests; its bowls, thumb clusters and blue home keys are right); gmmk-pro's knob missing.
   4. atreus-and-anne-pro-2: only the Anne Pro 2 is built (the photo holds two boards; one board per photo by design).
+- **The colours tried offline (2026-11-27, check 5's keyRows: refCap, built cap, readCap; scratch colours/):** no
+  rule from what the chain has beats the teacher's colourway on the gold. Mean cap error per board (117 boards):
+  built 0.0865, the key reader's per-key read 0.107, its median per built-colour group 0.108; the group median only
+  where its reads agree (spread < S) and sit far from the built colour (> T), over S 0.01-0.05 x T 0.05-0.2: never
+  below 0.0865, more boards worse than better at every setting; an affine colour calibration, leave one board out:
+  built alone 0.0897, built + read 0.0877 (21 boards worse, 28 better); sampling the cap tops from the photo at the
+  gold's own key quads (64 public boards, legends left out): 0.114 vs built 0.0726 (wins on the vintage beige boards
+  and varmilo, loses badly on backlit and black ones); read and sample agreeing outvoting built: 0.078-0.080 vs
+  0.0726. Looked at (scratch colours/swatches.jpg): built is wrong on wooting, k835 (a purple cast, black built
+  dark grey) and ducky-shine-3 (yellow built orange); the read is wrong on keychron-k2/k3 (lit grey read near black)
+  and under RGB backlight (atreus); none of the three knows when it is the one to trust. The fix is the teacher's
+  colour heads (real colour labels, or a colour confidence), not a rule after them: not for the 28th.
   Good as they are: cherry-g80, ibm-model-m-uk, realforce-103, filco-105, cooler-master-quickfire, hhkb-pro-2,
   tofu65-black-white, ducky-one-2-sf, keychron-q6, gmmk-pro, apple-wireless-swedish, swedish-office-grey, kinesis's keys.
 
