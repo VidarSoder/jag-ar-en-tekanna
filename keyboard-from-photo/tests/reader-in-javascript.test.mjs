@@ -73,6 +73,9 @@ test("what the reader reads from gold photos builds", async () => {
     const [gltf] = readGlb(await buildKeyboard(r.description, kit));
     const keys = gltf.nodes.filter((n) => n.name?.startsWith("key-")).length;
     assert.ok(keys > 40, `${r.photo}: ${keys} keys`);
-    assert.equal(gltf.scenes[0].extras.assembly.internals, r.picked.build, r.photo);
+    // the builder draws three kinds of internals (building/internals.js TRAVEL); a build it has none for (topre,
+    // buckling-spring, which readers since r7 can name) is drawn as plate-mounted MX switches for now
+    const drawn = ["mx-plate-pcb", "rubber-dome-membrane", "scissor-membrane"].includes(r.picked.build) ? r.picked.build : "mx-plate-pcb";
+    assert.equal(gltf.scenes[0].extras.assembly.internals, drawn, r.photo);
   }
 });

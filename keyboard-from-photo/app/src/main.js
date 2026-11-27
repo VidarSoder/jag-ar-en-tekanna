@@ -540,7 +540,7 @@ saveMenu.querySelector('[data-format="glb"]').onclick = async (e) => {
 addEventListener("pointerdown", (e) => !saveMenu.contains(e.target) && openSaveMenu(false));
 addEventListener("keydown", (e) => e.key === "Escape" && openSaveMenu(false));
 
-// The reader's model (7 MB) loads in the background once the page has drawn and gone quiet, so
+// The reader's model (17 MB) loads in the background once the page has drawn and gone quiet, so
 // the first photo is read at once; reader-client.js leaves it for the first photo on a slow
 // connection or when the visitor saves data.
 addEventListener("load", () => (window.requestIdleCallback ?? ((f) => setTimeout(f, 3000)))(warm, { timeout: 4000 }), { once: true });

@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="shell/base.css">
 <link rel="stylesheet" href="shell/about.css">
 <link rel="stylesheet" href="src/style.css">
-<script type="application/json" id="numbers" data-made="2026-10-30T09:28:45.000Z">{"gold": 302, "main": 218, "wide": 84, "references": 15, "meanIou": 0.92, "corpus": 184, "mechanisms": 25, "tokens": 1778625517}</script>
+<script type="application/json" id="numbers" data-made="2026-11-27T18:00:01.000Z">{"gold": 322, "main": 236, "wide": 86, "references": 65, "meanIou": 0.9661, "corpus": 184, "mechanisms": 25, "tokens": 7118037543}</script>
 </head>
 <body class="about">
 <!--shell:top hur-funkar-det-->
@@ -38,9 +38,9 @@
     <h1>Från ett foto till ett 3D-tangentbord, tangent för tangent.</h1>
     <p class="lede">SeeTangent läser varje tangent på fotot, var den sitter, hur bred den är och vad som står på den, och bygger tangentbordet i 3D så som det faktiskt ser ut. Egna foton läses av en första tränad läsare, direkt i din webbläsare: en provläsning som känner igen layouten, språket, färgerna och mekaniken, men ännu inte varje tangent för sig. Exemplen på startsidan är lästa och byggda för hand, och är det facit allt mäts mot.</p>
     <div class="stats">
-      <div class="stat"><b>302</b><span>tangentbord i guldsetet, fritt licensierade foton</span></div>
-      <div class="stat"><b>15</b><span>byggda i 3D från sina foton, tangent för tangent</span></div>
-      <div class="stat"><b>92,0 %</b><span>av konturen träffar fotot, i snitt</span></div>
+      <div class="stat"><b>322</b><span>tangentbord i guldsetet, fritt licensierade foton</span></div>
+      <div class="stat"><b>65</b><span>byggda i 3D från sina foton, tangent för tangent</span></div>
+      <div class="stat"><b>96,6 %</b><span>av konturen träffar fotot, i snitt</span></div>
       <div class="stat"><b>184</b><span>riktiga tangentbord som beskrivningen klarar</span></div>
     </div>
   </section>
@@ -55,7 +55,7 @@
     <header class="chapter c1" id="sa-funkar-det"><span class="big">1</span><div><p class="kicker">Del 1 av 3</p><h2>Så funkar det</h2><p>Fem steg från ett foto till ett tangentbord du kan vrida på. Här med kontorstangentbordet bland exemplen.</p></div></header>
     <ol class="steps">
       <li class="step"><figure class="shot"><img src="about/1-photo.webp" alt="Exempelfotot: ett svart kontorstangentbord på ett bord" width="520" height="520" decoding="async"></figure><div><h3><span class="no">1</span>Fotot</h3><p class="sum">Ett vanligt foto av ett tangentbord, ovanifrån eller snett.</p><p class="fact">Adbh266, CC BY-SA 4.0.</p></div></li>
-      <li class="step"><figure class="shot"><img src="about/2-outline.webp" alt="Samma foto där allt utom tangentbordet är nedtonat, med konturen inritad" width="520" height="520" decoding="async"></figure><div><h3><span class="no">2</span>Konturen</h3><p class="sum">Tangentbordet skärs ut ur fotot, utan sladd.</p><p class="fact">I guldsetet granskas varje kontur för hand; 24 av 302 fick ritas om där fotot lurade ögat (vitt mot vitt, trä mot trä).</p></div></li>
+      <li class="step"><figure class="shot"><img src="about/2-outline.webp" alt="Samma foto där allt utom tangentbordet är nedtonat, med konturen inritad" width="520" height="520" decoding="async"></figure><div><h3><span class="no">2</span>Konturen</h3><p class="sum">Tangentbordet skärs ut ur fotot, utan sladd.</p><p class="fact">I guldsetet granskas varje kontur för hand; 38 av 322 fick ritas om där fotot lurade ögat (vitt mot vitt, trä mot trä).</p></div></li>
       <li class="step"><figure class="shot"><img src="about/3-keys.webp" alt="Varje tangent inritad över fotot" width="520" height="520" decoding="async"></figure><div><h3><span class="no">3</span>Tangenterna</h3><p class="sum">Layouten passas in på fotot så att varje tangent hamnar på sin knapp och glipan mellan dem på mörka fogar.</p><p class="fact">104 tangenter, 81,7 pixlar per tangentbredd.</p></div></li>
       <li class="step"><figure class="shot"><img src="about/4-model.webp" alt="Det byggda tangentbordet sett genom samma kamera som fotot" width="520" height="520" decoding="async"></figure><div><h3><span class="no">4</span>3D-modellen</h3><p class="sum">Varje tangent byggs med sin profil, sin färg och sitt tryck, på sin brytare, i ett hölje i rätt storlek.</p><p class="fact">430 × 123 mm, 19 502 trianglar. Konturen träffar fotot till 94,6 %.</p></div></li>
       <li class="step"><figure class="shot"><img src="about/5-build.webp" alt="Tangentbordet i 3D, snett ovanifrån" width="520" height="520" decoding="async"></figure><div><h3><span class="no">5</span>Bygget</h3><p class="sum">Först ritas tangentbordets plan på skrivbordsmattan. Sedan växer varje del fram i en sprängskiss: höljet, lagren, brytarna (eller gummikupolerna) och tangenterna överst. Så monteras det nerifrån och upp: lagren faller på plats, brytarna klickar ner i plattan och varje tangent landar på sin brytare. Det skriver SEETANGENT, och har en tangent något eget, som en fläck, en dekal eller slitet tryck, läggs fotots eget tryck på just den. Ett eget foto byggs, också det i webbläsaren, av det läsaren läste; går det inte att läsa, får det vårt standardtangentbord.</p><p class="fact">Höljet, varje lager och varje tangents brytare och tangent är egna delar i modellen. Det inre syns sällan på ett foto; då byggs det som sådana tangentbord brukar vara byggda, och det står att det är antaget.</p></div></li>
@@ -65,29 +65,79 @@
   <section class="part p2">
     <header class="chapter c2" id="guldet"><span class="big">2</span><div><p class="kicker">Del 2 av 3</p><h2>Guldet</h2><p>Facit som varje ändring mäts mot: foton med granskade svar, och tangentbord byggda för hand.</p></div></header>
     <div class="stats">
-      <div class="stat"><b>218</b><span>i huvudsetet</span></div>
-      <div class="stat"><b>84</b><span>svåra fall i det breda setet</span></div>
-      <div class="stat"><b>42</b><span>från Apple</span></div>
-      <div class="stat"><b>23</b><span>med nordisk layout</span></div>
+      <div class="stat"><b>236</b><span>i huvudsetet</span></div>
+      <div class="stat"><b>86</b><span>svåra fall i det breda setet</span></div>
+      <div class="stat"><b>45</b><span>från Apple</span></div>
+      <div class="stat"><b>22</b><span>med nordisk layout</span></div>
     </div>
     <p>Alla foton är fritt licensierade, och inget av dem används någonsin i träningen. Varje kontur är granskad för hand. De tangentbord som byggts i 3D är lästa tangent för tangent från sina foton, med det som faktiskt står på varje tangent, också slitna och utbytta.</p>
     <table>
       <tr><th>Tangentbord</th><th>Tangenter</th><th>Storlek</th><th>Kontur mot fotot</th></tr>
-<tr><th scope="row">Apple Wireless Keyboard, svensk layout (Å Ä Ö)</th><td>79</td><td>323 × 131 mm</td><td>78,9 %</td></tr>
+<tr><th scope="row">Apple Adjustable Keyboard (1993), delat med handledsstöd</th><td>63</td><td>420 × 298 mm</td><td>95,7 %</td></tr>
+<tr><th scope="row">Apple Extended Keyboard (1987)</th><td>105</td><td>486 × 192 mm</td><td>99,2 %</td></tr>
+<tr><th scope="row">Apple Extended Keyboard II, gulnat</th><td>106</td><td>475 × 195 mm</td><td>97,3 %</td></tr>
+<tr><th scope="row">Apple II (1977) på Computer History Museum, utan bildskärm</th><td>52</td><td>381 × 153 mm</td><td>95,9 %</td></tr>
+<tr><th scope="row">Apple II Plus (1979), bruna tangenter i datorns hölje</th><td>52</td><td>384 × 147 mm</td><td>93,8 %</td></tr>
+<tr><th scope="row">Apple IIc Plus (1988) ovanifrån</th><td>63</td><td>305 × 292 mm</td><td>97,8 %</td></tr>
+<tr><th scope="row">Apple IIe, tangentbordet sitter i datorns hölje</th><td>63</td><td>384 × 134 mm</td><td>96,5 %</td></tr>
+<tr><th scope="row">Apple Keyboard A1048 (2003) på ett skrivbord</th><td>109</td><td>451 × 126 mm</td><td>96,2 %</td></tr>
+<tr><th scope="row">Apple Keyboard (2007), aluminium med numerisk del</th><td>110</td><td>431 × 115 mm</td><td>98,4 %</td></tr>
+<tr><th scope="row">Apple Keyboard II (1990), beige med numerisk del, på blått tyg</th><td>81</td><td>409 × 148 mm</td><td>93,9 %</td></tr>
+<tr><th scope="row">Apple Keyboard M0116 (1987, ADB)</th><td>81</td><td>418 × 142 mm</td><td>99,3 %</td></tr>
+<tr><th scope="row">Apple M0110, det första Macintosh-tangentbordet (1984)</th><td>58</td><td>338 × 138 mm</td><td>99,5 %</td></tr>
+<tr><th scope="row">Apple Pro Keyboard (2000), vita tangenter i klar akryl</th><td>110</td><td>460 × 128 mm</td><td>96,2 %</td></tr>
+<tr><th scope="row">Apple Wireless Keyboard, svensk layout (Å Ä Ö)</th><td>79</td><td>279 × 130 mm</td><td>94,9 %</td></tr>
+<tr><th scope="row">AppleDesign Keyboard (1994), brittisk ISO, på asfalt</th><td>106</td><td>466 × 176 mm</td><td>96,0 %</td></tr>
+<tr><th scope="row">ASUS ROG Azoth med silverfärgat hölje, ovanifrån på grå bakgrund</th><td>81</td><td>325 × 139 mm</td><td>94,2 %</td></tr>
+<tr><th scope="row">ASUS ROG Strix Scope II 96 med koreanska tecken på en mässa</th><td>99</td><td>388 × 134 mm</td><td>98,9 %</td></tr>
+<tr><th scope="row">Två tangentbord: Anne Pro 2 och Atreus 42</th><td>61</td><td>287 × 97 mm</td><td>96,5 %</td></tr>
 <tr><th scope="row">Cherry G80-3000, tysk ISO, på ett träbord</th><td>105</td><td>468 × 186 mm</td><td>99,2 %</td></tr>
+<tr><th scope="row">Cooler Master QuickFire Ultimate, svart 100 %, på ett ljust bord</th><td>104</td><td>445 × 146 mm</td><td>99,1 %</td></tr>
+<tr><th scope="row">Corne, delat tangentbord med OLED-skärmar, på mörkt trä</th><td>42</td><td>267 × 253 mm</td><td>93,3 %</td></tr>
+<tr><th scope="row">Corsair K65 RGB med regnbågsljus på sin kartong</th><td>87</td><td>350 × 159 mm</td><td>94,0 %</td></tr>
+<tr><th scope="row">Ducky One 2 Mini med lila ram, två tangenter borttagna, på vit bakgrund</th><td>61</td><td>302 × 108 mm</td><td>98,8 %</td></tr>
+<tr><th scope="row">Vit Ducky One 2 SF ovanifrån på mörkt skrivbord</th><td>67</td><td>317 × 106 mm</td><td>98,1 %</td></tr>
+<tr><th scope="row">Ducky Shine 3 med gula tangenter på skrivbord</th><td>104</td><td>441 × 142 mm</td><td>98,2 %</td></tr>
+<tr><th scope="row">Handbyggt delat ErgoDox i cederträ</th><td>76</td><td>487 × 315 mm</td><td>94,5 %</td></tr>
+<tr><th scope="row">Filco Majestouch, svart 100 %, med USB-sladd på ett ljust bord</th><td>108</td><td>437 × 134 mm</td><td>99,0 %</td></tr>
+<tr><th scope="row">Glorious GMMK med lösa strömbrytare på skrivbord</th><td>104</td><td>440 × 129 mm</td><td>95,8 %</td></tr>
+<tr><th scope="row">Glorious GMMK Pro med gula och vita tangenter, ovanifrån på mörkt bord</th><td>82</td><td>324 × 132 mm</td><td>96,9 %</td></tr>
 <tr><th scope="row">HHKB Professional 2, svart, snett med kabel</th><td>60</td><td>299 × 107 mm</td><td>99,5 %</td></tr>
 <tr><th scope="row">IBM Model M (1391406), brittisk ISO, på betong</th><td>102</td><td>489 × 209 mm</td><td>93,7 %</td></tr>
+<tr><th scope="row">Apple iBook G3 (snäckskal, blåbär), öppen framifrån</th><td>77</td><td>324 × 251 mm</td><td>95,5 %</td></tr>
+<tr><th scope="row">Apple iBook G4 12 tum, öppen, snett på vit bakgrund</th><td>82</td><td>284 × 224 mm</td><td>99,1 %</td></tr>
+<tr><th scope="row">Apple USB Keyboard till iMac G3 (1998), genomskinligt</th><td>103</td><td>396 × 139 mm</td><td>96,3 %</td></tr>
 <tr><th scope="row">Keychron K2, 75 %, ovanifrån på marmor</th><td>84</td><td>311 × 122 mm</td><td>96,1 %</td></tr>
-<tr><th scope="row">Keychron K8, TKL, grå, på ett träbord</th><td>87</td><td>356 × 130 mm</td><td>94,4 %</td></tr>
+<tr><th scope="row">Keychron K3 V2 med låga tangenter, snett på vit bakgrund</th><td>84</td><td>306 × 116 mm</td><td>96,0 %</td></tr>
+<tr><th scope="row">Keychron K8, TKL, grå, på ett träbord</th><td>87</td><td>356 × 127 mm</td><td>94,4 %</td></tr>
 <tr><th scope="row">Keychron Q6 med vred och tysk ISO, på en skärmatta</th><td>109</td><td>445 × 140 mm</td><td>94,4 %</td></tr>
+<tr><th scope="row">Kinesis Advantage, konkavt, på ett trägolv</th><td>86</td><td>425 × 210 mm</td><td>95,0 %</td></tr>
+<tr><th scope="row">Leopold FC660C ovanifrån, med koreanska tecken</th><td>66</td><td>326 × 104 mm</td><td>97,8 %</td></tr>
+<tr><th scope="row">Apple Lisa 2 med tangentbord, i en museimonter</th><td>76</td><td>428 × 124 mm</td><td>93,8 %</td></tr>
 <tr><th scope="row">Logitech K835 TKL, norsk layout</th><td>85</td><td>346 × 123 mm</td><td>94,5 %</td></tr>
 <tr><th scope="row">Logitech MX Keys, låg profil, 100 %</th><td>109</td><td>434 × 133 mm</td><td>96,8 %</td></tr>
+<tr><th scope="row">MacBook 12 tum (2015) i guld</th><td>79</td><td>280 × 196 mm</td><td>99,2 %</td></tr>
+<tr><th scope="row">MacBook Air 11 tum (2010) på ett träbord</th><td>78</td><td>300 × 192 mm</td><td>97,5 %</td></tr>
+<tr><th scope="row">MacBook Pro (2006) med thailändsk layout</th><td>80</td><td>364 × 247 mm</td><td>97,4 %</td></tr>
+<tr><th scope="row">Vit MacBook (2006) med platta öns-tangenter</th><td>78</td><td>325 × 227 mm</td><td>96,7 %</td></tr>
+<tr><th scope="row">Macintosh-tangentbordet M0110 (utan numerisk del)</th><td>58</td><td>337 × 146 mm</td><td>95,8 %</td></tr>
+<tr><th scope="row">Magic Keyboard för iPad Pro</th><td>66</td><td>263 × 199 mm</td><td>97,8 %</td></tr>
+<tr><th scope="row">Magic Keyboard (2015), amerikansk ANSI</th><td>78</td><td>279 × 117 mm</td><td>98,1 %</td></tr>
 <tr><th scope="row">Svart kontorstangentbord, 100 %, röda accenttangenter</th><td>104</td><td>430 × 123 mm</td><td>94,6 %</td></tr>
-<tr><th scope="row">Planck EZ, ortolinjärt 40 %, på turkos botten</th><td>47</td><td>225 × 78 mm</td><td>94,2 %</td></tr>
+<tr><th scope="row">Planck EZ, ortolinjärt 40 %, på turkos botten</th><td>47</td><td>232 × 80 mm</td><td>94,2 %</td></tr>
+<tr><th scope="row">PowerBook 180c (1993), tangentbord och styrkula</th><td>63</td><td>286 × 236 mm</td><td>94,3 %</td></tr>
 <tr><th scope="row">Raspberry Pi-tangentbordet, norsk layout, med kartong och dator</th><td>79</td><td>286 × 125 mm</td><td>93,1 %</td></tr>
-<tr><th scope="row">Topre Realforce 103, svart, 100 %</th><td>103</td><td>447 × 165 mm</td><td>98,9 %</td></tr>
+<tr><th scope="row">Razer BlackWidow Chroma på sin kartong</th><td>109</td><td>487 × 177 mm</td><td>96,8 %</td></tr>
+<tr><th scope="row">Razer Huntsman Elite med tysk layout på blå skrivbordsmatta</th><td>105</td><td>431 × 138 mm</td><td>95,8 %</td></tr>
+<tr><th scope="row">Razer Huntsman Tournament Edition snett på vit bakgrund</th><td>87</td><td>358 × 141 mm</td><td>97,9 %</td></tr>
+<tr><th scope="row">Topre Realforce 103, svart, 100 %</th><td>103</td><td>452 × 170 mm</td><td>98,9 %</td></tr>
+<tr><th scope="row">SteelSeries Apex 7 TKL med färgat ljus på skrivbord</th><td>84</td><td>358 × 131 mm</td><td>96,6 %</td></tr>
+<tr><th scope="row">SteelSeries Apex Pro med handledsstöd, ovanifrån på vitt papper</th><td>104</td><td>437 × 128 mm</td><td>99,1 %</td></tr>
 <tr><th scope="row">Svenskt kontorstangentbord, ljusgrått, 100 %</th><td>108</td><td>443 × 161 mm</td><td>98,0 %</td></tr>
-<tr><th scope="row">Varmilo VA87M med genomskinliga gröna tangenter och belysning</th><td>87</td><td>356 × 134 mm</td><td>53,7 %</td></tr>
+<tr><th scope="row">KBDfans Tofu65 med svart hölje, ljusa bokstavstangenter och mörkgrå modifierare</th><td>68</td><td>312 × 105 mm</td><td>98,8 %</td></tr>
+<tr><th scope="row">KBDfans Tofu65 med silverfärgat hölje och vita tangenter, ovanifrån</th><td>68</td><td>318 × 107 mm</td><td>98,7 %</td></tr>
+<tr><th scope="row">Varmilo VA87M med genomskinliga gröna tangenter och belysning</th><td>87</td><td>356 × 134 mm</td><td>94,4 %</td></tr>
+<tr><th scope="row">Wooting 60HE snett ovanifrån på grå skrivbordsmatta</th><td>61</td><td>302 × 116 mm</td><td>95,8 %</td></tr>
     </table>
   </section>
 
@@ -100,20 +150,28 @@
       <div class="stat"><b>47</b><span>fria 3D-modeller att träna på</span></div>
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Den första läsaren finns: den säger vilket tangentbord fotot visar och var det ligger, och körs i webbläsaren. Härnäst tränas modellerna som läser varje tangent: en som skär ut tangentbordet och hittar tangenterna, och en som läser trycket på varje tangent. De tränas på fritt licensierade foton och på renderade tangentbord där svaret är känt, och mäts mot guldet. En modell tas i bruk först när den är bättre på allt.</p>
+    <p>Läsaren i webbläsaren (r7-t15, 16,9 MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen (t15) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i 89 %, språket i 79 % och storleken i 94 % av fallen. Härnäst ska modellerna som läser varje tangent och trycket på den bli små nog för webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
   </section>
 
   <section>
     <h2>Siffrorna</h2>
     <p>Allt arbete med SeeTangent hittills, räknat ur projektets egna loggar.</p>
     <div class="stats">
-      <div class="stat"><b>1 778 625 517</b><span>tokens, varje anrop loggat</span></div>
-      <div class="stat"><b>16,1 h</b><span>arbetstid</span></div>
+      <div class="stat"><b>7 118 037 543</b><span>tokens, varje anrop loggat</span></div>
+      <div class="stat"><b>186,7 h</b><span>arbetstid</span></div>
     </div>
     <table>
       <tr><th>Modell</th><th>Anrop</th><th>Tokens</th></tr>
-<tr><th scope="row">claude-opus-5-5</th><td>5 281</td><td>1 476 280 938</td></tr>
-<tr><th scope="row">claude-sonnet-5-5</th><td>1 116</td><td>302 344 579</td></tr>
+<tr><th scope="row">claude-fable-5-2</th><td>75</td><td>13 335 172</td></tr>
+<tr><th scope="row">claude-haiku-5-5</th><td>10</td><td>141 375</td></tr>
+<tr><th scope="row">claude-opus-5-5</th><td>25 858</td><td>6 265 753 293</td></tr>
+<tr><th scope="row">claude-sonnet-5-5</th><td>1 195</td><td>309 552 076</td></tr>
+<tr><th scope="row">Claude Opus 5.5 300K High</th><td>13</td><td>287 811 164</td></tr>
+<tr><th scope="row">Claude Opus 5.5 300K Low</th><td>3</td><td>72 341</td></tr>
+<tr><th scope="row">gpt-6-astra</th><td>81</td><td>7 256 713</td></tr>
+<tr><th scope="row">gpt-6-luna</th><td>204</td><td>32 764 494</td></tr>
+<tr><th scope="row">gpt-6.1-sol</th><td>1 139</td><td>199 964 217</td></tr>
+<tr><th scope="row">gpt-6.1-terra</th><td>33</td><td>1 386 698</td></tr>
     </table>
   </section>
 </main>

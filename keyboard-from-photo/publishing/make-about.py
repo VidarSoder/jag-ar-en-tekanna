@@ -50,6 +50,17 @@ def hours():
     return total / 3600
 
 
+def reader_facts():
+    """The reader the site ships (app/models/reader/model.json's run): its size, its teacher and its gold scores
+    (training/runs/<run>/gold-scores.json)."""
+    model = json.loads((APP / "models" / "reader" / "model.json").read_text())
+    run = model["run"]
+    summary = json.loads((PART / "training" / "runs" / run / "gold-scores.json").read_text())["summary"]
+    args = json.loads((PART / "training" / "runs" / run / "metrics.json").read_text())["args"]
+    return {"run": run, "teacher": args.get("teacher") or "ingen", "mb": (APP / "models" / "reader" / "model.bin").stat().st_size / 1e6,
+            **{k: summary[k]["mean"] for k in ("ref", "language", "size")}}
+
+
 def square(img, side=520, fill=(29, 25, 22)):
     img = img.convert("RGB")
     img.thumbnail((side, side))
@@ -152,6 +163,7 @@ def about(made):
                 count(v)
     count(mechanisms)
     models3d = json.loads((PART / "training" / "sources" / "models3d.json").read_text())
+    reader = reader_facts()
     led = tokens()
     total_tokens = led["total"]["total"]
     by_model = [(r["model"], r["total"], r["requests"]) for r in led["rows"]]
@@ -227,7 +239,7 @@ def about(made):
       {stat(sv(len(models3d["models"])), "fria 3D-modeller att träna på")}
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Den första läsaren finns: den säger vilket tangentbord fotot visar och var det ligger, och körs i webbläsaren. Härnäst tränas modellerna som läser varje tangent: en som skär ut tangentbordet och hittar tangenterna, och en som läser trycket på varje tangent. De tränas på fritt licensierade foton och på renderade tangentbord där svaret är känt, och mäts mot guldet. En modell tas i bruk först när den är bättre på allt.</p>
+    <p>Läsaren i webbläsaren ({e(reader["run"])}, {sv(reader["mb"], 1)} MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen ({e(reader["teacher"])}) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i {sv(reader["ref"] * 100)} %, språket i {sv(reader["language"] * 100)} % och storleken i {sv(reader["size"] * 100)} % av fallen. Härnäst ska modellerna som läser varje tangent och trycket på den bli små nog för webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
   </section>
 
   <section>

@@ -1,53 +1,53 @@
 {
- "run": "r3",
+ "run": "r7-t15",
  "readings": [
   {
    "photo": "eval/gold/photos/swedish-office-grey.jpg",
    "picked": {
     "ref": "qmk:fullsize_iso",
-    "language": "de-DE",
+    "language": "sv-SE",
     "standard": "iso",
     "size": "100",
-    "profile": "cherry",
-    "build": "mx-plate-pcb",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
     "exposure": "framed",
     "split": "unibody",
     "model": "none"
    },
    "sure": {
     "ref": 1.0,
-    "language": 0.919,
+    "language": 0.889,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.646,
-    "build": 1.0,
+    "profile": 0.794,
+    "build": 0.708,
     "exposure": 1.0,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#cad0d2",
-    "alphaCap": "#cedad8",
-    "alphaLegend": "#3d3135",
-    "modifierCap": "#c2c9d1",
-    "accentCap": "#827d48"
+    "case": "#cecdcd",
+    "alphaCap": "#dadad8",
+    "alphaLegend": "#2d2c2e",
+    "modifierCap": "#d9dcdc",
+    "accentCap": "#7a697d"
    },
    "corners": [
     [
-     0.1034,
-     0.2485
+     0.1032,
+     0.2473
     ],
     [
-     0.9242,
-     0.302
+     0.9256,
+     0.3024
     ],
     [
-     0.9757,
-     0.6292
+     0.9747,
+     0.6295
     ],
     [
-     0.0185,
-     0.5527
+     0.0166,
+     0.553
     ]
    ],
    "description": {
@@ -57,141 +57,141 @@
      "size": "100",
      "arrangement": "row-stagger",
      "split": "unibody",
-     "height": "standard"
+     "height": "low-profile"
     },
     "layout": {
      "standard": "iso",
      "ref": "qmk:fullsize_iso"
     },
     "keycaps": {
-     "profile": "cherry",
+     "profile": "low-profile",
      "legends": {
-      "language": "de-DE"
+      "language": "sv-SE"
      },
      "colourway": {
       "alpha": {
-       "cap": "#cedad8",
-       "legend": "#3d3135"
+       "cap": "#dadad8",
+       "legend": "#2d2c2e"
       },
       "modifier": {
-       "cap": "#c2c9d1",
-       "legend": "#3d3135"
+       "cap": "#d9dcdc",
+       "legend": "#2d2c2e"
       }
      }
     },
     "internals": {
-     "mechanism": "cherry-mx",
+     "mechanism": "scissor",
      "resolution": {
       "step": "cues",
-      "build": "mx-plate-pcb",
+      "build": "scissor-membrane",
       "note": "The reader's guess from how the board looks."
      }
     },
     "case": {
-     "colour": "#cad0d2",
+     "colour": "#cecdcd",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
   {
    "photo": "eval/gold/photos/apple-wireless-keyboard-swedish.jpg",
    "picked": {
-    "ref": "qmk:60_ansi",
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "60",
-    "profile": "dsa",
-    "build": "rubber-dome-membrane",
+    "ref": "catalog:apple-magic-keyboard-iso",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
     "exposure": "framed",
     "split": "unibody",
     "model": "none"
    },
    "sure": {
-    "ref": 0.954,
-    "language": 0.999,
-    "standard": 0.884,
-    "size": 0.992,
+    "ref": 0.967,
+    "language": 0.936,
+    "standard": 1.0,
+    "size": 1.0,
     "profile": 1.0,
-    "build": 0.954,
-    "exposure": 1.0,
+    "build": 1.0,
+    "exposure": 0.954,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#c1c2c6",
-    "alphaCap": "#dee0e5",
-    "alphaLegend": "#3f3b37",
-    "modifierCap": "#dad4d9",
-    "accentCap": "#4f63a3"
+    "case": "#d4d3d4",
+    "alphaCap": "#eae8e9",
+    "alphaLegend": "#3f3f40",
+    "modifierCap": "#eeebed",
+    "accentCap": "#7e5a58"
    },
    "corners": [
     [
-     0.4286,
-     0.1507
+     0.4228,
+     0.1506
     ],
     [
-     0.4151,
-     0.3674
+     0.9591,
+     0.5639
     ],
     [
-     0.5181,
-     0.8897
+     0.5219,
+     0.8866
     ],
     [
-     0.483,
-     0.415
+     0.1523,
+     0.2705
     ]
    ],
    "description": {
     "schema": "keyboard/1",
     "name": "Läst från fotot",
     "form": {
-     "size": "60",
+     "size": "other",
      "arrangement": "row-stagger",
      "split": "unibody",
-     "height": "standard"
+     "height": "low-profile"
     },
     "layout": {
-     "standard": "ansi",
-     "ref": "qmk:60_ansi"
+     "standard": "iso",
+     "ref": "catalog:apple-magic-keyboard-iso"
     },
     "keycaps": {
-     "profile": "dsa",
+     "profile": "chiclet",
      "legends": {
-      "language": "en-US"
+      "language": "sv-SE"
      },
      "colourway": {
       "alpha": {
-       "cap": "#dee0e5",
-       "legend": "#3f3b37"
+       "cap": "#eae8e9",
+       "legend": "#3f3f40"
       },
       "modifier": {
-       "cap": "#dad4d9",
-       "legend": "#3f3b37"
+       "cap": "#eeebed",
+       "legend": "#3f3f40"
       }
      }
     },
     "internals": {
-     "mechanism": "rubber-dome-membrane",
+     "mechanism": "scissor",
      "resolution": {
       "step": "cues",
-      "build": "rubber-dome-membrane",
+      "build": "scissor-membrane",
       "note": "The reader's guess from how the board looks."
      }
     },
     "case": {
-     "colour": "#c1c2c6",
+     "colour": "#d4d3d4",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -199,49 +199,49 @@
    "photo": "eval/gold/photos/logitech-k835-norwegian.jpg",
    "picked": {
     "ref": "qmk:tkl_iso",
-    "language": "nb-NO",
+    "language": "da-DK",
     "standard": "iso",
     "size": "tkl",
     "profile": "sa",
     "build": "mx-plate-pcb",
-    "exposure": "framed",
+    "exposure": "floating",
     "split": "unibody",
     "model": "none"
    },
    "sure": {
     "ref": 1.0,
-    "language": 0.674,
+    "language": 0.523,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.916,
-    "build": 1.0,
-    "exposure": 0.889,
+    "profile": 0.599,
+    "build": 0.987,
+    "exposure": 0.83,
     "split": 1.0,
-    "model": 1.0
+    "model": 0.996
    },
    "colours": {
-    "case": "#c2c4c3",
-    "alphaCap": "#3a3536",
-    "alphaLegend": "#dddcde",
-    "modifierCap": "#373638",
-    "accentCap": "#836b4c"
+    "case": "#a2a1a5",
+    "alphaCap": "#424546",
+    "alphaLegend": "#dddedd",
+    "modifierCap": "#4f4f51",
+    "accentCap": "#9f6879"
    },
    "corners": [
     [
-     0.1041,
-     0.2051
+     0.1052,
+     0.2091
     ],
     [
-     0.8946,
-     0.2089
+     0.8955,
+     0.2099
     ],
     [
-     0.9079,
-     0.7896
+     0.9076,
+     0.7972
     ],
     [
-     0.0915,
-     0.7955
+     0.0896,
+     0.7985
     ]
    ],
    "description": {
@@ -260,16 +260,16 @@
     "keycaps": {
      "profile": "sa",
      "legends": {
-      "language": "nb-NO"
+      "language": "da-DK"
      },
      "colourway": {
       "alpha": {
-       "cap": "#3a3536",
-       "legend": "#dddcde"
+       "cap": "#424546",
+       "legend": "#dddedd"
       },
       "modifier": {
-       "cap": "#373638",
-       "legend": "#dddcde"
+       "cap": "#4f4f51",
+       "legend": "#dddedd"
       }
      }
     },
@@ -282,160 +282,160 @@
      }
     },
     "case": {
-     "colour": "#c2c4c3",
-     "keyExposure": "framed"
+     "colour": "#a2a1a5",
+     "keyExposure": "floating"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
   {
    "photo": "eval/gold/photos/raspberry-pi-keyboard-norwegian.jpg",
    "picked": {
-    "ref": "qmk:fullsize_iso",
-    "language": "de-DE",
+    "ref": "catalog:apple-macbook-iso",
+    "language": "sv-SE",
     "standard": "iso",
-    "size": "tkl",
-    "profile": "cherry",
-    "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
     "split": "unibody",
     "model": "none"
    },
    "sure": {
-    "ref": 0.499,
-    "language": 0.992,
+    "ref": 0.938,
+    "language": 0.857,
     "standard": 1.0,
-    "size": 0.748,
-    "profile": 0.584,
-    "build": 0.877,
-    "exposure": 0.77,
+    "size": 1.0,
+    "profile": 0.99,
+    "build": 0.986,
+    "exposure": 1.0,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#373937",
-    "alphaCap": "#44474d",
-    "alphaLegend": "#d6d4d6",
-    "modifierCap": "#31393a",
-    "accentCap": "#b71b2b"
+    "case": "#2b2d2e",
+    "alphaCap": "#1e2424",
+    "alphaLegend": "#ebeaea",
+    "modifierCap": "#1e2121",
+    "accentCap": "#7b7175"
    },
    "corners": [
     [
-     0.1699,
-     0.5222
+     0.172,
+     0.5226
     ],
     [
-     0.6601,
-     0.5336
+     0.6613,
+     0.5296
     ],
     [
-     0.6589,
-     0.8984
+     0.6654,
+     0.8949
     ],
     [
-     0.1603,
-     0.8988
+     0.1602,
+     0.8917
     ]
    ],
    "description": {
     "schema": "keyboard/1",
     "name": "Läst från fotot",
     "form": {
-     "size": "100",
+     "size": "other",
      "arrangement": "row-stagger",
      "split": "unibody",
-     "height": "standard"
+     "height": "low-profile"
     },
     "layout": {
      "standard": "iso",
-     "ref": "qmk:fullsize_iso"
+     "ref": "catalog:apple-macbook-iso"
     },
     "keycaps": {
-     "profile": "cherry",
+     "profile": "chiclet",
      "legends": {
-      "language": "de-DE"
+      "language": "sv-SE"
      },
      "colourway": {
       "alpha": {
-       "cap": "#44474d",
-       "legend": "#d6d4d6"
+       "cap": "#1e2424",
+       "legend": "#ebeaea"
       },
       "modifier": {
-       "cap": "#31393a",
-       "legend": "#d6d4d6"
+       "cap": "#1e2121",
+       "legend": "#ebeaea"
       }
      }
     },
     "internals": {
-     "mechanism": "cherry-mx",
+     "mechanism": "scissor",
      "resolution": {
       "step": "cues",
-      "build": "mx-plate-pcb",
+      "build": "scissor-membrane",
       "note": "The reader's guess from how the board looks."
      }
     },
     "case": {
-     "colour": "#373937",
-     "keyExposure": "floating"
+     "colour": "#2b2d2e",
+     "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
   {
    "photo": "eval/gold/photos/office-black-100.jpg",
    "picked": {
-    "ref": "qmk:fullsize_iso",
-    "language": "nb-NO",
-    "standard": "iso",
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
     "size": "100",
-    "profile": "dsa",
-    "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
     "split": "unibody",
     "model": "none"
    },
    "sure": {
-    "ref": 0.985,
-    "language": 0.673,
-    "standard": 0.981,
+    "ref": 0.947,
+    "language": 0.905,
+    "standard": 0.894,
     "size": 1.0,
-    "profile": 0.761,
-    "build": 1.0,
-    "exposure": 1.0,
+    "profile": 0.645,
+    "build": 0.846,
+    "exposure": 0.995,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#353631",
-    "alphaCap": "#363e4b",
-    "alphaLegend": "#e5e4e5",
-    "modifierCap": "#39474b",
-    "accentCap": "#bf3029"
+    "case": "#212121",
+    "alphaCap": "#2b3135",
+    "alphaLegend": "#ebeaea",
+    "modifierCap": "#353739",
+    "accentCap": "#de591f"
    },
    "corners": [
     [
-     0.0287,
-     0.2037
+     0.0275,
+     0.2007
     ],
     [
-     0.964,
-     0.1801
+     0.9663,
+     0.1813
     ],
     [
-     0.9875,
-     0.78
+     0.9939,
+     0.7698
     ],
     [
-     0.0065,
-     0.7955
+     0.0082,
+     0.7969
     ]
    ],
    "description": {
@@ -445,44 +445,44 @@
      "size": "100",
      "arrangement": "row-stagger",
      "split": "unibody",
-     "height": "standard"
+     "height": "low-profile"
     },
     "layout": {
-     "standard": "iso",
-     "ref": "qmk:fullsize_iso"
+     "standard": "ansi",
+     "ref": "qmk:fullsize_ansi"
     },
     "keycaps": {
-     "profile": "dsa",
+     "profile": "low-profile",
      "legends": {
-      "language": "nb-NO"
+      "language": "en-US"
      },
      "colourway": {
       "alpha": {
-       "cap": "#363e4b",
-       "legend": "#e5e4e5"
+       "cap": "#2b3135",
+       "legend": "#ebeaea"
       },
       "modifier": {
-       "cap": "#39474b",
-       "legend": "#e5e4e5"
+       "cap": "#353739",
+       "legend": "#ebeaea"
       }
      }
     },
     "internals": {
-     "mechanism": "cherry-mx",
+     "mechanism": "rubber-dome-membrane",
      "resolution": {
       "step": "cues",
-      "build": "mx-plate-pcb",
+      "build": "rubber-dome-membrane",
       "note": "The reader's guess from how the board looks."
      }
     },
     "case": {
-     "colour": "#353631",
-     "keyExposure": "floating"
+     "colour": "#212121",
+     "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -490,10 +490,10 @@
    "photo": "eval/gold/photos/cherry-g80-german.jpg",
    "picked": {
     "ref": "qmk:fullsize_iso",
-    "language": "sv-SE",
+    "language": "de-DE",
     "standard": "iso",
     "size": "100",
-    "profile": "mt3",
+    "profile": "low-profile",
     "build": "mx-plate-pcb",
     "exposure": "framed",
     "split": "unibody",
@@ -501,38 +501,38 @@
    },
    "sure": {
     "ref": 1.0,
-    "language": 1.0,
+    "language": 0.998,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.394,
-    "build": 0.585,
+    "profile": 0.531,
+    "build": 0.527,
     "exposure": 1.0,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#5d515a",
-    "alphaCap": "#232226",
-    "alphaLegend": "#e7e6e7",
-    "modifierCap": "#2e2e31",
-    "accentCap": "#a0674b"
+    "case": "#2c2c2a",
+    "alphaCap": "#1f2221",
+    "alphaLegend": "#e8e8e8",
+    "modifierCap": "#202121",
+    "accentCap": "#a78571"
    },
    "corners": [
     [
-     0.0405,
-     0.3433
+     0.0414,
+     0.3406
     ],
     [
-     0.9269,
-     0.324
+     0.9309,
+     0.3229
     ],
     [
-     0.963,
-     0.7932
+     0.9624,
+     0.7998
     ],
     [
-     0.0355,
-     0.831
+     0.0334,
+     0.8294
     ]
    ],
    "description": {
@@ -542,25 +542,25 @@
      "size": "100",
      "arrangement": "row-stagger",
      "split": "unibody",
-     "height": "standard"
+     "height": "low-profile"
     },
     "layout": {
      "standard": "iso",
      "ref": "qmk:fullsize_iso"
     },
     "keycaps": {
-     "profile": "mt3",
+     "profile": "low-profile",
      "legends": {
-      "language": "sv-SE"
+      "language": "de-DE"
      },
      "colourway": {
       "alpha": {
-       "cap": "#232226",
-       "legend": "#e7e6e7"
+       "cap": "#1f2221",
+       "legend": "#e8e8e8"
       },
       "modifier": {
-       "cap": "#2e2e31",
-       "legend": "#e7e6e7"
+       "cap": "#202121",
+       "legend": "#e8e8e8"
       }
      }
     },
@@ -573,13 +573,13 @@
      }
     },
     "case": {
-     "colour": "#5d515a",
+     "colour": "#2c2c2a",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -590,46 +590,46 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "60",
-    "profile": "low-profile",
-    "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "profile": "oem",
+    "build": "topre",
+    "exposure": "framed",
     "split": "unibody",
-    "model": "none"
+    "model": "hhkb"
    },
    "sure": {
-    "ref": 0.858,
+    "ref": 1.0,
     "language": 1.0,
     "standard": 1.0,
-    "size": 0.957,
-    "profile": 0.691,
+    "size": 1.0,
+    "profile": 1.0,
     "build": 1.0,
     "exposure": 1.0,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#a8aba2",
-    "alphaCap": "#c0afa6",
-    "alphaLegend": "#3a3638",
-    "modifierCap": "#7e6f6e",
-    "accentCap": "#9b794f"
+    "case": "#8e8a84",
+    "alphaCap": "#858875",
+    "alphaLegend": "#383b3b",
+    "modifierCap": "#5a574c",
+    "accentCap": "#849a5e"
    },
    "corners": [
     [
-     0.1174,
-     0.243
+     0.1199,
+     0.2429
     ],
     [
-     0.9083,
-     0.2315
+     0.9071,
+     0.2351
     ],
     [
-     0.943,
-     0.6573
+     0.9419,
+     0.6628
     ],
     [
-     0.08,
-     0.6497
+     0.0824,
+     0.651
     ]
    ],
    "description": {
@@ -639,44 +639,44 @@
      "size": "60",
      "arrangement": "row-stagger",
      "split": "unibody",
-     "height": "low-profile"
+     "height": "standard"
     },
     "layout": {
      "standard": "ansi",
      "ref": "qmk:60_hhkb"
     },
     "keycaps": {
-     "profile": "low-profile",
+     "profile": "oem",
      "legends": {
       "language": "en-US"
      },
      "colourway": {
       "alpha": {
-       "cap": "#c0afa6",
-       "legend": "#3a3638"
+       "cap": "#858875",
+       "legend": "#383b3b"
       },
       "modifier": {
-       "cap": "#7e6f6e",
-       "legend": "#3a3638"
+       "cap": "#5a574c",
+       "legend": "#383b3b"
       }
      }
     },
     "internals": {
-     "mechanism": "cherry-mx",
+     "mechanism": "topre",
      "resolution": {
       "step": "cues",
-      "build": "mx-plate-pcb",
+      "build": "topre",
       "note": "The reader's guess from how the board looks."
      }
     },
     "case": {
-     "colour": "#a8aba2",
-     "keyExposure": "floating"
+     "colour": "#8e8a84",
+     "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -687,46 +687,46 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "tkl",
-    "profile": "xda",
+    "profile": "oem",
     "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "model": "none"
    },
    "sure": {
-    "ref": 1.0,
+    "ref": 0.999,
     "language": 1.0,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.426,
-    "build": 1.0,
+    "profile": 0.991,
+    "build": 0.999,
     "exposure": 1.0,
     "split": 1.0,
-    "model": 1.0
+    "model": 0.959
    },
    "colours": {
-    "case": "#c7cdcb",
-    "alphaCap": "#dcdede",
-    "alphaLegend": "#312f2f",
-    "modifierCap": "#9ea8ae",
-    "accentCap": "#ba1e23"
+    "case": "#b7b3b0",
+    "alphaCap": "#dad7d8",
+    "alphaLegend": "#2b2c2d",
+    "modifierCap": "#b4b6bb",
+    "accentCap": "#ab6c6c"
    },
    "corners": [
     [
-     0.1332,
-     0.427
+     0.1349,
+     0.4265
     ],
     [
-     0.8647,
-     0.4293
+     0.8649,
+     0.4287
     ],
     [
-     0.8813,
-     0.8126
+     0.883,
+     0.8109
     ],
     [
-     0.116,
-     0.8098
+     0.1157,
+     0.811
     ]
    ],
    "description": {
@@ -743,18 +743,18 @@
      "ref": "qmk:tkl_ansi"
     },
     "keycaps": {
-     "profile": "xda",
+     "profile": "oem",
      "legends": {
       "language": "en-US"
      },
      "colourway": {
       "alpha": {
-       "cap": "#dcdede",
-       "legend": "#312f2f"
+       "cap": "#dad7d8",
+       "legend": "#2b2c2d"
       },
       "modifier": {
-       "cap": "#9ea8ae",
-       "legend": "#312f2f"
+       "cap": "#b4b6bb",
+       "legend": "#2b2c2d"
       }
      }
     },
@@ -767,13 +767,13 @@
      }
     },
     "case": {
-     "colour": "#c7cdcb",
-     "keyExposure": "floating"
+     "colour": "#b7b3b0",
+     "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
     }
    }
   }

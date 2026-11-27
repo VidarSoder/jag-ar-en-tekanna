@@ -1,5 +1,5 @@
 // The page's side of the reader's worker (reader-worker.js): started once the page is idle (warm(),
-// which loads the model, 7 MB, at low priority) or on the first photo, so the page loads without
+// which loads the model, 17 MB, at low priority) or on the first photo, so the page loads without
 // it; each photo a promise of what was read and its keyboard/1 description. The worker sits beside
 // this file here and beside the bundle in the built site.
 
