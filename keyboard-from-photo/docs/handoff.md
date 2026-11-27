@@ -131,6 +131,33 @@ the history.
   117 within 0.0002). **all 0.9251, public 0.9098, legends 0.8596, study 0.9481**: three bars met, study 0.0019
   short. This is the current file of record. No spelling split is left that closes study: the arrow-key misses are
   the reader's (crops above).
+- **Where study's gap sits (check 5, 2026-11-27):** 0.0019 x 49 = 0.094 board-points. Study's shortfall from 1.0 by
+  part: legends 1.121, size 0.548, modelIoU 0.548, f1 0.343. One board carries more than the whole gap:
+  varmilo-va87m-green at 0.748 (0.20 below 0.95), the board whose gold reference plane sits below the cap tops
+  (above). **Study without it: 0.9523 (48 boards).** It is not refitted or dropped here: a reference rule for every
+  steep board cannot be made and reviewed by the 28th, so whether study is judged with that board is the owner's
+  call. Next lowest: ergodox-wood 0.827, kinesis 0.834, a private board 0.822, logitech-mx-keys-top 0.877 (size
+  0.716). **The arrow-key ceiling:** every Up/Down/Left/Right legend in study right gives 0.9511, so even a perfect
+  arrow reader barely lands the bar. On those keys k7 reads a triangle where the gold has one 37 times, a chevron on
+  12 of about 70 chevron caps (else an arrow, `.`/`,`, a letter or `<custom>`). No k11 for the 28th.
+- **The 30 public study and Nordic boards built and looked at beside their photos (look-2, 2026-11-27):** scored on
+  the Studio GPU with DESCRIPTIONS (all 30 identical to check 5), built into eval/gold/gallery/look-<id>.glb, opened
+  in look.html. Layouts and key counts look right on 25 of 30. Defects, most boards first:
+  1. *Colours, 9 boards:* varmilo-va87m-green's translucent mint caps teal; ducky-shine-3 yellow caps orange on a
+     beige case (black); keychron-k8-grey-wood all white (its grey modifiers, red Esc and grey case lost);
+     wooting-60he-black-mat and logitech-k835-norwegian (Nordic) built light grey where they are black / dark slate;
+     ducky-one-2-mini-purple's purple case grey and its two blue accent caps lost; ergodox-wood's wood case grey;
+     leopold-fc660c's grey alphas black; tofu65-silver's case beige. The accent rule works where it fired
+     (gmmk-pro honey, keychron-q6 teal and yellow, gmmk-parts blue). The dark-boards-built-light pattern points at
+     the colour sample (lit tops, glare) rather than the reader.
+  2. *Case outline, 6 boards:* ragged back edges (varmilo, raspberry-pi-keyboard-norwegian), a lump at the front
+     (planck-ez-cyan), steelseries-apex-pro's wrist rest traced into the case with bites where they meet, notches or
+     bumps where a knob or screen sits (razer-blackwidow top left, asus-rog-azoth top).
+  3. *Shape:* ergodox-wood's halves built as plain rectangles (no splayed thumb clusters); kinesis-advantage a box
+     (no palm rests; its bowls, thumb clusters and blue home keys are right); gmmk-pro's knob missing.
+  4. atreus-and-anne-pro-2: only the Anne Pro 2 is built (the photo holds two boards; one board per photo by design).
+  Good as they are: cherry-g80, ibm-model-m-uk, realforce-103, filco-105, cooler-master-quickfire, hhkb-pro-2,
+  tofu65-black-white, ducky-one-2-sf, keychron-q6, gmmk-pro, apple-wireless-swedish, swedish-office-grey, kinesis's keys.
 
 **2026-11-25, 06:30 (frame turn at 10 deg; keypads stay in one case; the bodies' shift cleared).**
 - **FRAME_TURN_DEG = 10** (chain.py) and **BODIES_EVEN = 0.5** (free_keys.py), both on. Pilot on 6 boards from the
