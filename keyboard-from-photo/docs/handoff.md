@@ -19,6 +19,20 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-27, 22:00 (r7-t15 is the best small reader we can show; the site reads exactly as PyTorch).**
+- **No r8 tonight, on the numbers.** On the 297 non-laptop gold photos every run scored, r7-t15 matches or beats every
+  teacher (t12-t19) on ref, size, standard, build and corners, and is within 1-2 photos on language and profile.
+  A majority vote of the best teachers (t15, t16, t17, t18, t19-s4000, with or without r7) reads at most +5 photos on
+  language and +2 on ref and loses on build and standard: an ensemble teacher, a seed twin souped with r7, or more
+  steps (the schedule already anneals to zero; the held-out score rose 0.003 over the last 5,000 steps) would land
+  inside the noise (one photo is 0.3 pt). Most of r7's misses are shared by 7-8 of 8 big models (vintage boards:
+  ZX Spectrum and Commodore read ja-JP, IBM Model F de-DE); the answers there are right. Better small readers need
+  better teachers or data, which is days of work.
+- **The browser reads as PyTorch on gold:** all 317 public gold photos through the site's own reader
+  (`app/src/reading/reader-net.js`, WebGPU, served by the launch config `keyboard-part` on port 4890) give the same
+  pick as `training/runs/r7-t15/gold-scores.json` on every head (317/317 each); corners within 0.004 (mean 0.0002).
+  The CPU fallback picks the same on a sample of 8 at about 4.8 s a read in Chrome on the Air.
+
 **2026-11-27, 20:30 (r7-t15 shipped: the site reads with the reader t15 taught).**
 - **r7-t15 passed its gate and is live** on https://tangent-xgm.pages.dev (app/models/reader, 16.9 MB, 296 names). On
   the 322 shared gold photos against r3: ref 0.880 / 0.705, language 0.776 / 0.584, size 0.935 / 0.752, standard

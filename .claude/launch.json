@@ -49,6 +49,21 @@
       "port": 8771
     },
     {
+      "name": "keyboard-part",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4890",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "keyboard-from-photo"
+      ],
+      "port": 4890,
+      "autoPort": false
+    },
+    {
       "name": "seetangent",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
