@@ -70,7 +70,7 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
    always there inside .spec (positioned over the stage), hidden until it applies, so showing it moves nothing. */
 .spec .lang { display: flex; align-items: center; gap: 6px; margin-top: 4px; visibility: hidden; pointer-events: none; }
 .spec.on.lang-on .lang { visibility: visible; pointer-events: auto; }
-.busy .spec .lang { pointer-events: none; }
+.busy .spec .lang, .view:has(.status.on) .spec .lang { pointer-events: none; }   /* .spec is faded out then */
 .spec .lang label { font-size: 12px; color: var(--muted); }
 .spec .lang select { height: 28px; padding: 0 8px; border: 1px solid var(--line, #d9cfc2); border-radius: 999px; font: inherit; font-size: 13px;
   background: var(--surface, #fffaf0); color: var(--ink, #1d1a16); cursor: pointer; }

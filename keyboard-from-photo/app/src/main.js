@@ -308,6 +308,7 @@ async function fromPhoto(file) {
   // The reader reads the photo in a worker (the model is fetched on the first photo), the builder
   // builds what it read; if either fails, the standard keyboard (publishing/make-standard.py).
   const read = readInBrowser(file).catch((err) => { console.warn("reading failed:", err); return null; });
+  const vocab = vocabulary().catch(() => null);           // the reader's names, for the language picker
   await sweep("read", reduced ? 200 : 1400, stale);
   if (stale()) return;
   const reading = await creep("keys", read, stale);
@@ -322,12 +323,15 @@ async function fromPhoto(file) {
     try {
       bytes = (await buildKeyboard(reading.description, await loadKit())).buffer;
       readBuilt = true;
-      shareable = { file, reading: reading.reading, run: reading.run };
-      readNow = { reading: reading.reading, run: reading.run, description: reading.description, vocab: await vocabulary().catch(() => null) };
     } catch (err) {
       console.warn("building the reading failed:", err);
     }
-    if (stale()) return;
+    const names = await vocab;
+    if (stale()) return;                                   // a newer click owns the page now
+    if (readBuilt) {
+      shareable = { file, reading: reading.reading, run: reading.run };
+      readNow = { reading: reading.reading, run: reading.run, description: reading.description, vocab: names };
+    }
   }
   let model;
   try {

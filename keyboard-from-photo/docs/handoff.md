@@ -44,18 +44,23 @@ the history.
     da-DK 4/23. t15 reads them alike (71, 4, 5), and on 40 of r7's 67 Nordic misses r7 picks the same wrong name as
     t15: the student follows its teacher (teach 1.0). 28 of the 67 have the standard read as none, where describe()
     drops the language anyway.
-  - On its own renders (synth512h-0, 3,000): sv-SE 223/257, nb-NO 23/92, da-DK 10/75, de-DE 83/162. It does not tell
-    Ø from Ö or Æ from Ä even where it has every label.
+  - On renders it trained on (synth512h-0, 3,000; all these have a standard, so the language counts): sv-SE
+    223/257, nb-NO 23/92, da-DK 10/75, de-DE 83/162. The misses go to sv-SE: nb 49, da 40, de 63. Its teacher t15
+    reads the same renders right a little more often (sv 232, nb 36, da 22, de 96) and misses the same way (nb 44,
+    da 39, de 53 to sv-SE), so r7 inherits a bias toward sv-SE on ISO boards with extra letters. Why the teacher
+    has it on fully labelled renders is open (legend size at 512 px, the render mix, or both); it is not shown.
   - So no student run can be gated as better (no teacher reads gold Nordic better, and two render pushes failed on
-    2026-11-22), and the input size is not shown to be the cause (t18 at 768 px is no better on gold). The levers
-    are real Nordic labels (11 nb, 23 da of 2,277; the 259 combined-Nordic photos by primary letter, days of
-    labelling) and the key reader's letters (`chain.language_from_letters`).
+    2026-11-22), and the input size is not shown to be the cause (t18 at 768 px is no better on gold). Candidate
+    levers, none tried: real Nordic labels (11 nb, 23 da of 2,277; the 259 combined-Nordic photos by primary letter,
+    days of labelling), finding the renders' sv-SE bias, and the key reader's letters (`chain.language_from_letters`).
 - **The site has a language picker** ("Språk på tangenterna", under the key count): offered whenever a reading with a
   standard layout is on screen (one's own photo or a shared one), never only when the reader is unsure, since wrong
   reads are often sure (19 of the 67 at 0.8 or more; 082 at 0.89). A change builds the same reading again with that
   language; a share sent after it carries it (checked by catching the POST in the page: picked.language sv-SE, nothing
   sent). "Ladda ner beskrivningen" now works for a keyboard built in the page (it fetched nothing before). Its line
-  sits inside `.spec`, positioned over the stage, so it moves nothing.
+  sits inside `.spec`, positioned over the stage, so it moves nothing; it takes no clicks while `.spec` is faded out
+  (the build's narration). A workaround, not a better reader: Spanish and Greek cannot be picked, and "Gör om" reads
+  the photo again and drops the chosen language.
 - **A layout shift fixed:** one's own photo after an example changed the docked photo's box shape while visible
   (0.011 at 820 x 1180). `showPhotoOnStage` now hides the layer for a drawn frame first. Example -> own photo ->
   language change -> example gives no layout shift at 1280 x 900, 820 x 1180 and 375 x 812 (PerformanceObserver;
