@@ -168,6 +168,17 @@ the history.
   dark grey) and ducky-shine-3 (yellow built orange); the read is wrong on keychron-k2/k3 (lit grey read near black)
   and under RGB backlight (atreus); none of the three knows when it is the one to trust. The fix is the teacher's
   colour heads (real colour labels, or a colour confidence), not a rule after them: not for the 28th.
+- **The case edges tried (2026-11-27):** the six ragged boards built the smoothed mask outline, which the gold
+  prefers to the rounded rectangle on 52 of 72 outlines where smooth was chosen (rect's gold gain mostly negative),
+  so the choice is not the fault. A convex hull as a further try (ranked before smooth) was dropped before any run:
+  the hull covers more than the mask, so the mask agrees with it about (1/solidity - 1) less, and the six outlines'
+  solidity is 0.84-0.95 against SIMPLER 0.015: it would switch no ragged board (one outline in 72 is near enough).
+  An opening of the outline at 6-10 mm trims only slivers (0.3-1.6 % of the area). **Pilot CASE_SMOOTH_MM=6** (14
+  boards: the six, five odd or concave cases, three slabs; rule written before it ran, scratch smooth6-pass-rule.txt):
+  outline on gold +0.0002 mean, worst asus-rog-azoth -0.0067, worst e2e -0.0017; planck's front lump gone, but
+  varmilo's back still ragged (the mask runs well behind the keys into the cable and desk), so it fails the rule's
+  look test: no change. What is left is step 1's case mask taking in what touches the board (varmilo's cable and
+  desk, steelseries's wrist rest, raspberry-pi's box, azoth's and planck's bumps): a mask fix, not an outline rule.
   Good as they are: cherry-g80, ibm-model-m-uk, realforce-103, filco-105, cooler-master-quickfire, hhkb-pro-2,
   tofu65-black-white, ducky-one-2-sf, keychron-q6, gmmk-pro, apple-wireless-swedish, swedish-office-grey, kinesis's keys.
 
