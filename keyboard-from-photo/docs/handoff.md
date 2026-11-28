@@ -45,11 +45,22 @@ the history.
   the Studio, piped through ssh) writes `app/models/pass-two/` (aligner 5.3 MB, key reader 9.7 MB, float16; the
   reader's layer format, the aligner's top-down adds as resize-concat plus a 1x1 convolution with an identity
   block), fetched only once a reading names ISO; build.mjs names their weights by content.
+  - **The ratchet's guard:** Å beside Ü or ß names nothing (chain.py and letters.js together): the Microsoft board's
+    Ä read as Å at 0.78 beside Ü and ß at 0.99 had named a German board Swedish. Replayed on every saved gold and
+    new-photo row it changes that board alone. So no board r7 reads right is read wrong by the letters.
+  - **The gate, on the page's own chain** (r7 in JS, describe, build, letters; 4890 tab): all 166 public gold photos
+    with a language answer and all 43 new photos: the page's letters name exactly what Python's (guard applied) name
+    on every one, r7's reading is the same on every one, no errors; letters spoke on 39 of 71 ISO readings. Public
+    gold 149 -> 154 of 166 right (fixed: apple-wireless-keyboard-german, raspberry-pi-keyboard-norwegian,
+    razer-ornata-chroma-top, tastatur-aufrollbar, hama-sl570-6215; broken none); new photos fixed 159 and 174 (both
+    Norwegian), broken none (the Spanish 376 and 388 stay de-DE, as r7 read them: es-ES is out of the vocabulary).
   - Checks: `tests/letters-in-javascript.test.mjs` (both networks as PyTorch; on 7 traced public gold photos the same
     expanded keys, case, fit within 1 px, letter keys and language). In a browser on those 7 photos: the same
-    language, the same number of marks, the same fit share and every read within 0.005 of Python's. On the dev page:
-    new photos 174 (en-GB -> nb-NO), 159 (sv-SE -> nb-NO), 080 (sv-SE kept) and the Hama (sv-SE -> de-DE), as in
-    Python; layout shift 0 through all four.
+    language, the same number of marks, the same fit share and every read within 0.005 of Python's. On the dev page
+    (wide): new photos 174 (en-GB -> nb-NO), 159 (sv-SE -> nb-NO), 080 (sv-SE kept) and the Hama (sv-SE -> de-DE),
+    as in Python; layout shift 0 through all four. Phone and tall were not run live (the pane was hidden, so the page
+    got no animation frames); the only new thing on screen is the status line's text, in a box of fixed size and
+    place (web-shell stage.css: absolute, fixed width and height, no wrap), and the rebuild is the picker's.
   - Time on the Air: about 2.2 s with WebGPU (the aligner 0.3-0.6 s, the fit about 1 s, 6 crops read 0.6 s in JS);
     11.5 s in plain JS. The page waits at most 15 s (LETTERS_WAIT in main.js), then keeps r7's language; a job that
     ran out keeps the worker busy until it ends, so a slow phone without WebGPU waits longer for its next photo.
