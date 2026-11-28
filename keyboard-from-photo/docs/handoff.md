@@ -19,6 +19,33 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-28, 11:00 (what is left for a better small reader; the site polished, Lighthouse CLS 0).**
+- **Where the language reaches the build** (gold, no laptops, the read layout has a standard): r7 reads it right on
+  154 of 171. The 17 misses: German/Nordic among themselves 8 (de read sv 4), ja-JP read en-US 4, the rest one each.
+  The weakest head that reaches the build is profile (179/239, 0.749), not language (184/234 over every photo).
+- **Tried today, none ships (gold, r7, Studio, through timelog):**
+  - a second read of the keyboard cropped to its own corners (+8 % margin): language 186 vs 184 of 234, Nordic 7 vs
+    6 of 13; most gold keyboards already fill the photo;
+  - a read of only the keyboard's right part (where Å Ä Ö Ø Æ Ü are): worse, 176 of 234, Nordic 1 of 13 (the reader
+    never saw a part of a board in training);
+  - the language from the read layout's standard (ANSI -> en-US, JIS -> ja-JP, ISO keeps an ISO language): 1 fixed, 1
+    broken.
+- **On renders the language depends on how big the board is** (synth512h-0, German and Nordic labels, r7): area of
+  the frame under 0.1: 35/88; 0.1-0.2: 102/206; 0.2-0.35: 155/234; over 0.35: 47/58 (t15 alike; en-US 99 % at every
+  size). So for small boards in the renders the letters do not decide the label, and the language loss there teaches
+  a prior. Gold boards are mostly large, and t18 (768 px) is not better on gold, so this is not shown to be what limits
+  gold.
+- **What is left for a better small reader (each is days, none started):** a second pass trained on zoomed crops of the
+  key block (renders at high resolution or the 1024 px key sets), or the key reader made small enough for the browser
+  (its letters gave `chain.language_from_letters`); real Nordic language labels (11 nb, 23 da); no language loss on
+  renders where the board is small; Spanish (and other ISO languages) in the vocabulary, which needs renders with them;
+  profile, the weakest head on the build. Advisor first for any of these.
+- **The site:** "Gör om" keeps the picked language; the key count's line is white at 0.72 on the dark stage (it was the
+  shell's grey, 3.4:1); the shared top bar (web-shell/site/base.css) fits 360 px phones (it ended 2 px from the edge at
+  383; checked at 360 in an iframe on SeeTangent and SeeKopp, which takes it at its next deploy); the about page says
+  how the reader handles language and accents (remade). Lighthouse 12.2.1 on production, the start page and Delade:
+  CLS 0 and performance 1.0 at 1440 x 900, 820 x 1180 and 375 x 812.
+
 **2026-11-27, 23:30 (r7 judged on 43 new public photos; accents reach the build; no more training for language).**
 - **New photos:** 463 public candidates from Commons and Openverse (not in photo_lists or gold), 43 kept as real
   keyboard photos, about 35 different boards (Keychron K6 x4, Corsair K70 x2, Logitech, Apple, Lenovo, vintage, shop
@@ -59,12 +86,12 @@ the history.
   language; a share sent after it carries it (checked by catching the POST in the page: picked.language sv-SE, nothing
   sent). "Ladda ner beskrivningen" now works for a keyboard built in the page (it fetched nothing before). Its line
   sits inside `.spec`, positioned over the stage, so it moves nothing; it takes no clicks while `.spec` is faded out
-  (the build's narration). A workaround, not a better reader: Spanish and Greek cannot be picked, and "Gör om" reads
-  the photo again and drops the chosen language.
+  (the build's narration). A workaround, not a better reader: Spanish and Greek cannot be picked. ("Gör om" keeps
+  the chosen language since 2026-11-28.)
 - **A layout shift fixed:** one's own photo after an example changed the docked photo's box shape while visible
   (0.011 at 820 x 1180). `showPhotoOnStage` now hides the layer for a drawn frame first. Example -> own photo ->
   language change -> example gives no layout shift at 1280 x 900, 820 x 1180 and 375 x 812 (PerformanceObserver;
-  no Lighthouse run).
+  Lighthouse on 2026-11-28: see that entry).
 
 **2026-11-27, 22:00 (r7-t15 is the best small reader we can show; the site reads exactly as PyTorch).**
 - **No r8 tonight, on the numbers.** On the 297 non-laptop gold photos every run scored, r7-t15 matches or beats every
