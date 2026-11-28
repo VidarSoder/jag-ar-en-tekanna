@@ -292,8 +292,8 @@ mv.addEventListener("camera-change", (e) => {
 
 // --- one's own photo: shown and scanned, then told how it is ------------------------------
 
-async function fromPhoto(file) {
-  last = { file };
+async function fromPhoto(file, language = null) {
+  last = { file, language };                               // language: the one the visitor picked, kept by "Gör om"
   const gen = ++generation;
   const stale = () => gen !== generation;
   begin();
@@ -320,13 +320,17 @@ async function fromPhoto(file) {
     traceOnPhoto({ outline: reading.reading.corners, keys: [] });
     progress("build", 0);
     await new Promise(requestAnimationFrame);              // the status shows before the build starts
+    const names = await vocab;
+    if (language && names && reading.description.layout?.standard !== "none" && language !== reading.reading.picked.language) {
+      reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language } };
+      reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
+    }
     try {
       bytes = (await buildKeyboard(reading.description, await loadKit())).buffer;
       readBuilt = true;
     } catch (err) {
       console.warn("building the reading failed:", err);
     }
-    const names = await vocab;
     if (stale()) return;                                   // a newer click owns the page now
     if (readBuilt) {
       shareable = { file, reading: reading.reading, run: reading.run };
@@ -395,6 +399,7 @@ async function relabel(language) {
   await loaded;
   if (stale()) return;
   readNow = { ...r, reading, description };
+  if (last?.file) last.language = language;                // "Gör om" reads the photo again and keeps this language
   if (shareable) shareable = { ...shareable, reading, id: null };   // a share already sent keeps what it was sent with
   current = { ...current, keys: keyCount(model), build: model.build, footprintMm: model.footprintMm, description: descriptionUrl(description) };
   mv.pause();
@@ -543,7 +548,7 @@ const upload = (f) => { if (f) { select(null); run(() => fromPhoto(f)); } };
 $("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) && $("file").click();
 $("again").onclick = () => usable($("again")) && last && run(() => (last.example ? fromExample(last.example)
-  : last.description ? fromDescription(last.description) : fromPhoto(last.file)));
+  : last.description ? fromDescription(last.description) : fromPhoto(last.file, last.language)));
 $("notice-retry").onclick = () => { $("notice").hidden = true; examples[0].focus(); };
 $("rebuild").onclick = () => usable($("rebuild")) && play();
 addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });

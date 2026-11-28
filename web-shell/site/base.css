@@ -127,6 +127,13 @@ a { color: inherit; }
 @media (max-width: 479px) {
   .top .name { display: none; }
 }
+/* Narrow phones (360 px): at 383 px the bar already ends 2 px from the edge, so the gaps and the menu shrink. */
+@media (max-width: 399px) {
+  .top { gap: 8px; }
+  .menu { gap: 11px; padding-right: 0; }
+  .menu a { font-size: 13px; }
+  .sites a { padding: 0 8px 0 7px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

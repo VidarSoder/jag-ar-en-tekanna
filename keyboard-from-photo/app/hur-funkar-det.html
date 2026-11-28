@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="shell/base.css">
 <link rel="stylesheet" href="shell/about.css">
 <link rel="stylesheet" href="src/style.css">
-<script type="application/json" id="numbers" data-made="2026-11-27T18:00:01.000Z">{"gold": 322, "main": 236, "wide": 86, "references": 65, "meanIou": 0.9661, "corpus": 184, "mechanisms": 25, "tokens": 7118037543}</script>
+<script type="application/json" id="numbers" data-made="2026-11-28T10:29:19.000Z">{"gold": 322, "main": 236, "wide": 86, "references": 65, "meanIou": 0.9661, "corpus": 184, "mechanisms": 25, "tokens": 7185298123}</script>
 </head>
 <body class="about">
 <!--shell:top hur-funkar-det-->
@@ -150,21 +150,21 @@
       <div class="stat"><b>47</b><span>fria 3D-modeller att träna på</span></div>
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Läsaren i webbläsaren (r7-t15, 16,9 MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen (t15) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i 89 %, språket i 79 % och storleken i 94 % av fallen. Härnäst ska modellerna som läser varje tangent och trycket på den bli små nog för webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
+    <p>Läsaren i webbläsaren (r7-t15, 16,9 MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen (t15) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i 89 %, språket i 79 % och storleken i 94 % av fallen. Språket är det den oftast tar fel på, mest mellan svenska, norska och danska: när hela tangentbordet ska rymmas i bilden den läser är bokstäverna bara några pixlar höga. Därför kan du välja språket på tangenterna själv, under antalet tangenter. Har tangentbordet en tangent i en stark accentfärg, som en orange Esc, läggs färgen på tangenten längst upp till vänster. Härnäst ska modellerna som läser varje tangent och trycket på den bli små nog för webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
   </section>
 
   <section>
     <h2>Siffrorna</h2>
     <p>Allt arbete med SeeTangent hittills, räknat ur projektets egna loggar.</p>
     <div class="stats">
-      <div class="stat"><b>7 118 037 543</b><span>tokens, varje anrop loggat</span></div>
-      <div class="stat"><b>186,7 h</b><span>arbetstid</span></div>
+      <div class="stat"><b>7 185 298 123</b><span>tokens, varje anrop loggat</span></div>
+      <div class="stat"><b>188,4 h</b><span>arbetstid</span></div>
     </div>
     <table>
       <tr><th>Modell</th><th>Anrop</th><th>Tokens</th></tr>
 <tr><th scope="row">claude-fable-5-2</th><td>75</td><td>13 335 172</td></tr>
 <tr><th scope="row">claude-haiku-5-5</th><td>10</td><td>141 375</td></tr>
-<tr><th scope="row">claude-opus-5-5</th><td>25 858</td><td>6 265 753 293</td></tr>
+<tr><th scope="row">claude-opus-5-5</th><td>26 161</td><td>6 333 013 873</td></tr>
 <tr><th scope="row">claude-sonnet-5-5</th><td>1 195</td><td>309 552 076</td></tr>
 <tr><th scope="row">Claude Opus 5.5 300K High</th><td>13</td><td>287 811 164</td></tr>
 <tr><th scope="row">Claude Opus 5.5 300K Low</th><td>3</td><td>72 341</td></tr>

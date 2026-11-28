@@ -13,6 +13,7 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .stage.has-mug::before { opacity: 1; }
 .has-mug .spec, .has-mug .hint { color: rgb(255 255 255 / 0.72); }
 .has-mug .spec strong { color: #fff; }
+.has-mug .spec span { color: rgb(255 255 255 / 0.72); }   /* the shell's muted grey is 3.4:1 on the black stage */
 
 /* The trace while the photo is read: the keyboard's outline drawn round it, then every key
    fading in from the middle outward (opacity only). */
@@ -74,4 +75,3 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .spec .lang label { font-size: 12px; color: var(--muted); }
 .spec .lang select { height: 28px; padding: 0 8px; border: 1px solid var(--line, #d9cfc2); border-radius: 999px; font: inherit; font-size: 13px;
   background: var(--surface, #fffaf0); color: var(--ink, #1d1a16); cursor: pointer; }
-.has-mug .spec .lang label { color: rgb(255 255 255 / 0.72); }
