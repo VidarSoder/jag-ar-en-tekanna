@@ -38,6 +38,17 @@ export function warm() {
   worker.postMessage({ warm: true, folder: folder() });
 }
 
+// Pass 2's letters on the same photo (reader-worker.js, letters.js). job: { corners, keys, caseMm }. Resolves to
+// { language (or null), letters: [layout legend, read, how sure] per letter key, marks, share, backend, ms }.
+export function lettersInBrowser(file, job) {
+  if (!worker) start();
+  const id = ++nextId;
+  return new Promise((resolve, reject) => {
+    pending.set(id, { resolve, reject });
+    worker.postMessage({ id, file, folder: folder(), letters: job });
+  });
+}
+
 // file: the photo. Resolves to { reading: { picked, sure, colours, corners }, description, run, backend, ms }.
 export function readInBrowser(file) {
   if (!worker) start();

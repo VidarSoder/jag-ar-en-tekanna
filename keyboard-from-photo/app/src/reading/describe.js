@@ -32,6 +32,10 @@ const ACCENT_CHROMA = 125, ACCENT_SATURATION = 0.5, ACCENT_APART = 60;   // of 2
 // whose top-left key is something else or which have none there (Alice, numpads, the 3 x 5 splits, KLE presets).
 const NO_ESC_ACCENT = /^catalog:|alice|numpad|split_3x5|^kle:/;
 
+// The layout library's aliases among the Nordic languages (legends.json; chain.py SAME_LANGUAGE): a language named
+// by the letters (letters.js) is another only if it is another here.
+export const SAME_LANGUAGE = { "fi-FI": "sv-SE", nordic: "sv-SE" };
+
 // picked: the name each head picked; colours: #rrggbb per colour name; vocab: vocab.json's
 // mechanism and refForm (shipped with the model); run: the training run it came from.
 export function describe(picked, colours, vocab, run) {

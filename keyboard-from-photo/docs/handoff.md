@@ -19,6 +19,43 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-28, 14:00 (pass 2's letters fix r7's language; started: pass 2 in the browser for language).**
+- **Measured from r7-t15's own readings** (gold-scores.json: picked, colours, corners; Studio GPU, a1 + k7, through
+  timelog; 168 gold photos with a language answer whose read layout has a standard, the 43 new photos of
+  eval/fresh-photos): pass 2's `lettersSay` replacing r7's language when it names one.
+  - The chain's pass 2 (aligner fit and snap, `lettersSay` from the first lay): gold 151 -> 155 right (fixed 5:
+    apple-wireless-keyboard-german, raspberry-pi-keyboard-norwegian, razer-ornata-chroma-top, tastatur-aufrollbar,
+    hama-sl570-6215; broken 1: microsoft-wired-keyboard-200-5454, Ä read as Å at 0.78). New photos: fixed 2 of the
+    6 wrong (159 and 174, both Norwegian), broken none. Letters spoke on 36 gold photos, every one read ISO by r7.
+  - Without the aligner (the keys where the layout sits in the case straightened through r7's corners): gold fixed 4,
+    broken 0; new photos fixed 1. Fewer Nordic fixes, so the browser port takes the aligner.
+  - Only the keys right of P, L and 0 (layout legend not a letter or digit): the same 6 fixed / 1 broken with the fit
+    (replayed on the final keys' reads), so the browser reads about 8 keys, not all.
+  - Not fixed by letters: ja-JP read en-US (4 gold, 3 new; no letters rule for kana), logitech-k835-norwegian (Æ read
+    as L), silver-multimedia-danish (Æ without Ø), Spanish boards (out of vocabulary; letters say de-DE there).
+  - k7's real crops had the gold pictures taken out (training/keys/README.md, gold-leak.py).
+- **Built: pass 2 for language in the browser** (`app/src/reading/letters.js`, in the reader's worker). Only on
+  readings with an ISO standard and one piece: after the first build, the board is straightened through r7's corners
+  onto the aligner's 1024 x 768 canvas, the aligner (a1) marks cap centres, the layout is fitted and snapped
+  (aligner.py's `_place`, `fit`, `snap`; the FFT correlation summed directly as Gaussians round each mark-key offset),
+  the 6 keys right of P, L and 0 are cut (keycrops.cut) and read by k7's main legend, and `language_from_letters`
+  names the language. If it is another (fi-FI counts as sv-SE), the reading is described and built again in it
+  before it is shown; the progress line says "Läser bokstäverna"; the picker shows the new language and still
+  overrides; "Gör om" with a picked language skips the letters. The networks: `training/keys/export-js.py` (run on
+  the Studio, piped through ssh) writes `app/models/pass-two/` (aligner 5.3 MB, key reader 9.7 MB, float16; the
+  reader's layer format, the aligner's top-down adds as resize-concat plus a 1x1 convolution with an identity
+  block), fetched only once a reading names ISO; build.mjs names their weights by content.
+  - Checks: `tests/letters-in-javascript.test.mjs` (both networks as PyTorch; on 7 traced public gold photos the same
+    expanded keys, case, fit within 1 px, letter keys and language). In a browser on those 7 photos: the same
+    language, the same number of marks, the same fit share and every read within 0.005 of Python's. On the dev page:
+    new photos 174 (en-GB -> nb-NO), 159 (sv-SE -> nb-NO), 080 (sv-SE kept) and the Hama (sv-SE -> de-DE), as in
+    Python; layout shift 0 through all four.
+  - Time on the Air: about 2.2 s with WebGPU (the aligner 0.3-0.6 s, the fit about 1 s, 6 crops read 0.6 s in JS);
+    11.5 s in plain JS. The page waits at most 15 s (LETTERS_WAIT in main.js), then keeps r7's language; a job that
+    ran out keeps the worker busy until it ends, so a slow phone without WebGPU waits longer for its next photo.
+  - Not done: the fit's correlation is the slowest part (4,000-7,000 distinct offsets a scale, 125 scales); the key
+    crops could run on WebGPU too.
+
 **2026-11-28, 11:00 (what is left for a better small reader; the site polished, Lighthouse CLS 0).**
 - **Where the language reaches the build** (gold, no laptops, the read layout has a standard): r7 reads it right on
   154 of 171. The 17 misses: German/Nordic among themselves 8 (de read sv 4), ja-JP read en-US 4, the rest one each.

@@ -4,8 +4,13 @@
 // (at low priority): model.json and model.bin (training/reader/export-js.py), which the built site
 // names by its content (model.json's "weights", publishing/build.mjs). Answers with what it read and the keyboard/1 description of it (describe.js). The photo never
 // leaves the browser.
+//
+// Pass 2's letters (letters.js) on the same photo, when the page asks (a job with `letters`: the reader's corners, the
+// expanded description's keys and the built case's size): their networks (models/pass-two/, export-js.py in
+// training/keys) are fetched only once a reading names an ISO layout, the only kind whose letters name a language.
 
 import { describe } from "./describe.js";
+import { createLetterNets, readLetters } from "./letters.js";
 import { createReader, modelWeights, readPhoto } from "./reader-net.js";
 
 let reader = null;
@@ -20,6 +25,22 @@ const loadReader = (folder, priority = "auto") => (reader ??= (async () => {
   return createReader(graph, modelWeights(graph, bin));
 })().catch((err) => { reader = null; throw err; }));
 
+let letterNets = null;
+const loadLetters = (folder, priority = "auto") => (letterNets ??= (async () => {
+  const base = new URL("../pass-two/", folder);
+  const part = async (name) => {
+    const r = await fetch(new URL(`${name}.json`, base), { priority });
+    if (!r.ok) throw new Error(`${name}.json: ${r.status}`);
+    const graph = await r.json();
+    const b = await fetch(new URL(graph.weights ?? `${name}.bin`, base), { priority });
+    if (!b.ok) throw new Error(`${name}.bin: ${b.status}`);
+    return [graph, modelWeights(graph, await b.arrayBuffer())];
+  };
+  const [aligner, keys] = await Promise.all([part("aligner"), part("keys")]);
+  return createLetterNets(...aligner, ...keys);
+})().catch((err) => { letterNets = null; throw err; }));
+const lettersDue = (reading) => reading.picked.split !== "split";
+
 // The photo's pixels as the reader's Python twin sees them (PIL: no colour management), upright.
 async function pixels(file) {
   const bitmap = await createImageBitmap(file, { colorSpaceConversion: "none", imageOrientation: "from-image" });
@@ -30,9 +51,21 @@ async function pixels(file) {
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-self.onmessage = async ({ data: { id, file, folder, warm } }) => {
+self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
   if (warm) {
     loadReader(folder, "low").catch(() => {});                // the first photo tries again
+    return;
+  }
+  if (letters) {
+    try {
+      const started = performance.now();
+      const [nets, image] = await Promise.all([loadLetters(folder), pixels(file)]);
+      const said = await readLetters(nets, image, letters);
+      self.postMessage({ id, language: said.language, letters: said.letters.map((k) => [k.layoutMain, ...k.read.main]),
+        marks: said.marks, share: said.share, backend: nets.backend, ms: Math.round(performance.now() - started) });
+    } catch (err) {
+      self.postMessage({ id, error: String(err?.message ?? err) });
+    }
     return;
   }
   try {
@@ -40,6 +73,7 @@ self.onmessage = async ({ data: { id, file, folder, warm } }) => {
     const [net, image] = await Promise.all([loadReader(folder), pixels(file)]);
     const reading = await readPhoto(net, image);
     const description = describe(reading.picked, reading.colours, net, net.run);
+    if (description.layout?.standard === "iso" && lettersDue(reading)) loadLetters(folder).catch(() => {});   // ahead of the letters job
     self.postMessage({ id, reading, description, run: net.run, backend: net.backend, ms: Math.round(performance.now() - started) });
   } catch (err) {
     self.postMessage({ id, error: String(err?.message ?? err) });

@@ -14,10 +14,15 @@
 // A keyboard/1 description (what the reader outputs) is built here, in the browser, by the Python
 // builder's twin (building/build-keyboard.js) and shown as the examples are; the examples keep
 // their prebuilt GLBs.
+//
+// On an ISO layout the letters on the keys name the language better than the reader does (it mixes up the German
+// and Nordic ones): after the first build, pass 2 (reading/letters.js, in the reader's worker) reads the keys right
+// of P, L and 0, and where they name another language the reading is built again in it before it is shown.
 
-import { buildKeyboard, loadKit } from "./building/build-keyboard.js";
-import { readInBrowser, warm } from "./reading/reader-client.js";
-import { describe } from "./reading/describe.js";
+import { buildAll, buildKeyboard, loadKit } from "./building/build-keyboard.js";
+import { expand } from "./building/from-description.js";
+import { lettersInBrowser, readInBrowser, warm } from "./reading/reader-client.js";
+import { describe, SAME_LANGUAGE } from "./reading/describe.js";
 import { loadShared, shareKeyboard, shareUrl, takeBack } from "./sharing/share.js";
 
 const $ = (id) => document.getElementById(id);
@@ -36,8 +41,8 @@ const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then
 
 // --- progress -------------------------------------------------------------------------
 
-const LABELS = { read: "Läser fotot", keys: "Hittar tangenterna", build: "Bygger tangentbordet", done: "Klart" };
-const SPANS = { read: [0, 0.35], keys: [0.35, 0.75], build: [0.75, 1], done: [1, 1] };
+const LABELS = { read: "Läser fotot", keys: "Hittar tangenterna", letters: "Läser bokstäverna", build: "Bygger tangentbordet", done: "Klart" };
+const SPANS = { read: [0, 0.35], keys: [0.35, 0.7], letters: [0.7, 0.8], build: [0.8, 1], done: [1, 1] };
 function progress(stageName, fraction) {
   const [a, b] = SPANS[stageName];
   const total = a + (b - a) * Math.min(Math.max(fraction, 0), 1);
@@ -326,7 +331,19 @@ async function fromPhoto(file, language = null) {
       reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
     }
     try {
-      bytes = (await buildKeyboard(reading.description, await loadKit())).buffer;
+      const kit = await loadKit();
+      let made = await buildAll(reading.description, kit);
+      if (!language && names && lettersDue(reading)) {
+        const said = await creep("letters", lettersOf(file, reading, made, kit), stale);
+        if (stale()) return;
+        const same = (l) => SAME_LANGUAGE[l] ?? l;
+        if (said && same(said) !== same(reading.reading.picked.language)) {
+          reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language: said } };
+          reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
+          made = await buildAll(reading.description, kit);
+        }
+      }
+      bytes = made.glb.buffer;
       readBuilt = true;
     } catch (err) {
       console.warn("building the reading failed:", err);
@@ -360,6 +377,21 @@ async function fromPhoto(file, language = null) {
   mv.currentTime = 0;
   reveal();
 }
+// Pass 2's letters, on a reading whose layout is ISO (the only kind whose letters name a language) and not split
+// (pass 2 fits one piece). Resolves to the language they name, or null: none named, a failure, or not within
+// LETTERS_WAIT (a slow phone without WebGPU; the reader's own language stands, and the picker is there).
+const LETTERS_WAIT = 15000;
+const lettersDue = (reading) => reading.description.layout?.standard === "iso" && reading.reading.picked.split !== "split";
+function lettersOf(file, reading, made, kit) {
+  const [full] = expand(reading.description, kit.library);
+  const job = { corners: reading.reading.corners, keys: full.keys, caseMm: [made.built.parts.case.widthMm, made.built.parts.case.depthMm] };
+  const said = lettersInBrowser(file, job).then((r) => {
+    console.info("letters:", r.language, r.letters, `(${r.marks} marks, fit ${r.share.toFixed(3)}; ${r.backend}, ${r.ms} ms)`);
+    return r.language;
+  });
+  return Promise.race([said, wait(LETTERS_WAIT).then(() => null)]).catch((err) => { console.warn("letters failed:", err); return null; });
+}
+
 // The description as a file to download ("Ladda ner beskrivningen"), for a keyboard built here.
 let descriptionBlob = null;
 function descriptionUrl(description) {

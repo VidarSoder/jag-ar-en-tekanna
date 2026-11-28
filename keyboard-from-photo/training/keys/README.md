@@ -180,4 +180,5 @@ matches a true one when its centre lies within half the true cap top's short sid
 | `key-labels.py` | each key's colour (cap, legend, the photo's own average) and sticker labels for a set, as key-labels.jsonl |
 | `finder-cloud.sh` | the finder's full run on a rented vast.ai box with several GPUs: machine check, upload of the sets' 1024 px copies from the Pro and the 5070, batch probe, torchrun, a copy back every 10 minutes, scoring and deleting the box |
 | `shrink-set.py` | a set's copy at 1024 px (photos, scenes, boards) for training and for a rented machine's upload |
+| `export-js.py` | the aligner and the key reader's main legend for the page (app/models/pass-two/, the reader's layer format) and their checks (tests/fixtures/pass-two-*.json: PyTorch's outputs on fixed inputs, pass 2 traced on public gold photos from r7-t15's readings) |
 | `score-references.py` | the key reader on the reference boards' real photos, keys where their hand fit puts them |

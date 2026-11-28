@@ -139,6 +139,19 @@ export async function createReaderGpu(graph, weights) {
   }
 }
 
+// Any other network in the same layer format on the GPU (letters.js: pass 2's aligner): describe(net) lays out its
+// passes with net's tensor, conv, stage, separable, resizeConcat and pool, and returns { input, outputs, last }.
+// Resolves to { run(x) -> the outputs, lost }, or null where WebGPU is missing or fails to start.
+export async function createGpuNet(graph, weights, describe) {
+  try {
+    const device = await gpuDevice();
+    return device ? build(device, graph, weights, describe) : null;
+  } catch (err) {
+    console.warn(`WebGPU unavailable for ${graph.kind ?? "a network"}, using JavaScript`, err);
+    return null;
+  }
+}
+
 function build(device, graph, weights, describe) {
   const STORAGE = GPUBufferUsage.STORAGE;
   const module = device.createShaderModule({ code: SHADERS });
@@ -212,7 +225,7 @@ function build(device, graph, weights, describe) {
   return {
     input: input.h,
     backend: "webgpu",
-    pixels: { c: graph.pixels.cout, h: Math.ceil(input.h / 2), w: Math.ceil(input.w / 2) },
+    pixels: graph.pixels ? { c: graph.pixels.cout, h: Math.ceil(input.h / 2), w: Math.ceil(input.w / 2) } : null,
     last: { c: last.c, h: last.h, w: last.w },
     get lost() { return lost; },
     // x: Float32Array, 3×N×N in 0..1. Resolves to the outputs, each a Float32Array.

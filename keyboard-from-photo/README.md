@@ -73,8 +73,11 @@ keyboard-from-photo/
 │   │                      Font Awesome Free for custom caps, fetched only when used; sources.json, icons.json, licences/)
 │   ├── src/reading/       the reader in the browser: reader-net.js (the network in JS, Pillow's resize, readPhoto),
 │   │                      reader-gpu.js (the same on WebGPU), describe.js (the one describe()), reader-worker.js
-│   │                      and reader-client.js (it runs in a worker, which loads the model once the page is idle)
+│   │                      and reader-client.js (it runs in a worker, which loads the model once the page is idle),
+│   │                      letters.js (pass 2 on ISO readings: aligner, fit, the keys right of P, L and 0 read, the
+│   │                      language their letters name)
 │   ├── models/reader/     the trained reader for the page: model.json, model.bin (training/reader/export-js.py)
+│   ├── models/pass-two/   pass 2's aligner and key reader for letters.js: {aligner,keys}.{json,bin} (training/keys/export-js.py)
 │   ├── src/sharing/       the Dela button's side (share.js: shrink to 384 px, send, take back, load ?delad=) and gallery.js
 │   ├── src/style.css      only what differs from the shared stage: the key trace, the 3D view element
 │   ├── examples/          the 3D gold as examples, on the desk: photo, thumb, model.glb, trace.json (make-examples.py)
@@ -105,7 +108,10 @@ keyboard-from-photo/
 │   ├── builder-in-javascript.test.mjs   the builder still builds each committed model (and the examples on the desk,
 │   │                      the standard keyboard): nodes, animation, positions, extras (`node --test keyboard-from-photo/tests/`)
 │   ├── reader-in-javascript.test.mjs   the reader in JS answers as PyTorch, shrinks as Pillow, describes as recorded
-│   └── fixtures/          the reader's reference outputs and gold readings (training/reader/export-js.py)
+│   ├── letters-in-javascript.test.mjs   pass 2's letters in JS: both networks as PyTorch; on traced gold photos the same
+│   │                      keys, case, fit, letter keys and language as Python
+│   └── fixtures/          the reader's reference outputs and gold readings (training/reader/export-js.py); pass 2's
+│                          (pass-two-*.json, training/keys/export-js.py)
 ├── building/              how everything outside the page calls the builder: cli.mjs (Node, many jobs per process),
 │                          builder.py (the Python client) (own README)
 ├── sharing/               photo sharing, the site's server (_worker.js: Cloudflare KV + a Workers AI keyboard check): sharing/README.md

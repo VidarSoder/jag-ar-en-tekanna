@@ -52,12 +52,16 @@ def hours():
 
 def reader_facts():
     """The reader the site ships (app/models/reader/model.json's run): its size, its teacher and its gold scores
-    (training/runs/<run>/gold-scores.json)."""
+    (training/runs/<run>/gold-scores.json); and pass 2's networks for the letters (app/models/pass-two/: their runs
+    and their size together)."""
     model = json.loads((APP / "models" / "reader" / "model.json").read_text())
     run = model["run"]
     summary = json.loads((PART / "training" / "runs" / run / "gold-scores.json").read_text())["summary"]
     args = json.loads((PART / "training" / "runs" / run / "metrics.json").read_text())["args"]
+    two = APP / "models" / "pass-two"
     return {"run": run, "teacher": args.get("teacher") or "ingen", "mb": (APP / "models" / "reader" / "model.bin").stat().st_size / 1e6,
+            "letters": [json.loads((two / f"{n}.json").read_text())["run"] for n in ("aligner", "keys")],
+            "lettersMb": sum((two / f"{n}.bin").stat().st_size for n in ("aligner", "keys")) / 1e6,
             **{k: summary[k]["mean"] for k in ("ref", "language", "size")}}
 
 
@@ -239,7 +243,7 @@ def about(made):
       {stat(sv(len(models3d["models"])), "fria 3D-modeller att träna på")}
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Läsaren i webbläsaren ({e(reader["run"])}, {sv(reader["mb"], 1)} MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen ({e(reader["teacher"])}) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i {sv(reader["ref"] * 100)} %, språket i {sv(reader["language"] * 100)} % och storleken i {sv(reader["size"] * 100)} % av fallen. När den tar fel på språket är det oftast mellan tyska och de nordiska språken, och spanska känner den inte till alls. Därför kan du välja språket på tangenterna själv, under antalet tangenter. Har tangentbordet en tangent i en stark accentfärg, som en orange Esc, läggs färgen på tangenten längst upp till vänster. Härnäst ska modellerna som läser varje tangent och trycket på den bli små nog för webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
+    <p>Läsaren i webbläsaren ({e(reader["run"])}, {sv(reader["mb"], 1)} MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen ({e(reader["teacher"])}) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i {sv(reader["ref"] * 100)} %, språket i {sv(reader["language"] * 100)} % och storleken i {sv(reader["size"] * 100)} % av fallen. När den tar fel på språket är det oftast mellan tyska och de nordiska språken, och spanska känner den inte till alls. Därför läser två modeller till bokstäverna på tangenterna när layouten är ISO ({e(" och ".join(reader["letters"]))}, {sv(reader["lettersMb"], 1)} MB, som hämtas först då): den ena hittar varje tangent på tangentbordet uträtat, den andra läser tangenterna till höger om P, L och 0, där Å, Ä, Ö, Ø, Æ, Ü och ß sitter. Säger bokstäverna ett annat språk byggs tangentbordet på det. Du kan också välja språket på tangenterna själv, under antalet tangenter. Har tangentbordet en tangent i en stark accentfärg, som en orange Esc, läggs färgen på tangenten längst upp till vänster. Härnäst ska modellen som läser tangenterna läsa varje tangent och trycket på den, direkt i webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
   </section>
 
   <section>

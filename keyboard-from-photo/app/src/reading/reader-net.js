@@ -149,7 +149,7 @@ function softArgmax(t, first) {
   return out;
 }
 
-function conv(t, l, w, b) {
+export function conv(t, l, w, b) {
   const { k, stride: s, pad: p, groups, cout } = l;
   const h = Math.floor((t.h + 2 * p - k) / s) + 1, wd = Math.floor((t.w + 2 * p - k) / s) + 1, n = h * wd;
   const out = new Float32Array(cout * n);
@@ -202,7 +202,7 @@ function conv(t, l, w, b) {
 }
 
 // Squeeze-and-excitation: a per-channel weight from the channel means, applied in place.
-function squeezeExcite(t, l, W) {
+export function squeezeExcite(t, l, W) {
   const n = t.h * t.w, w1 = W(l.w1), b1 = W(l.b1), w2 = W(l.w2), b2 = W(l.b2), data = t.data;
   const mean = new Float32Array(t.c);
   for (let c = 0; c < t.c; c++) { let s = 0; for (let i = c * n, e = i + n; i < e; i++) s += data[i]; mean[c] = s / n; }
@@ -218,7 +218,7 @@ function squeezeExcite(t, l, W) {
 }
 
 // Bilinear resize, the same as PyTorch's interpolate(mode="bilinear", align_corners=False).
-function resize(t, h, w) {
+export function resize(t, h, w) {
   if (t.h === h && t.w === w) return t;
   const out = new Float32Array(t.c * h * w), sy = t.h / h, sx = t.w / w;
   for (let y = 0; y < h; y++) {
@@ -236,7 +236,7 @@ function resize(t, h, w) {
   return { c: t.c, h, w, data: out };
 }
 
-function concat(a, b) {
+export function concat(a, b) {
   const data = new Float32Array(a.data.length + b.data.length);
   data.set(a.data, 0);
   data.set(b.data, a.data.length);

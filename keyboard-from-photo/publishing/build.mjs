@@ -34,18 +34,23 @@ buildSite({
     // (below), so a name never changes what it holds.
     "/models/reader/model.json": "public, max-age=0, must-revalidate",
     "/models/reader/weights/*": "public, max-age=31536000, immutable",
+    // pass 2's two networks for the letters (reading/letters.js), the same way
+    "/models/pass-two/*.json": "public, max-age=0, must-revalidate",
+    "/models/pass-two/weights/*": "public, max-age=31536000, immutable",
     "/about/*": "public, max-age=0, must-revalidate",
     "/standard/*": "public, max-age=0, must-revalidate",
   },
   quietSizes: ["examples/", "standard/", "about/"],
 });
 
-// The reader's weights under a name made from their content (model.json names it, the worker
-// reads that), so the site keeps them for a year and a new model is a new name.
-const reader = join(PART, "dist", "models", "reader");
-const bin = readFileSync(join(reader, "model.bin"));
-const weights = `weights/model-${createHash("sha256").update(bin).digest("hex").slice(0, 12)}.bin`;
-mkdirSync(join(reader, "weights"));
-renameSync(join(reader, "model.bin"), join(reader, weights));
-writeFileSync(join(reader, "model.json"), JSON.stringify({ ...JSON.parse(readFileSync(join(reader, "model.json"), "utf8")), weights }));
-console.log(`reader weights: models/reader/${weights}`);
+// The networks' weights under a name made from their content (each <name>.json names its own, the worker reads
+// that), so the site keeps them for a year and a new model is a new name: the reader's, and pass 2's two.
+for (const [folder, name] of [["reader", "model"], ["pass-two", "aligner"], ["pass-two", "keys"]]) {
+  const at = join(PART, "dist", "models", folder);
+  const bin = readFileSync(join(at, `${name}.bin`));
+  const weights = `weights/${name}-${createHash("sha256").update(bin).digest("hex").slice(0, 12)}.bin`;
+  mkdirSync(join(at, "weights"), { recursive: true });
+  renameSync(join(at, `${name}.bin`), join(at, weights));
+  writeFileSync(join(at, `${name}.json`), JSON.stringify({ ...JSON.parse(readFileSync(join(at, `${name}.json`), "utf8")), weights }));
+  console.log(`${folder} weights: models/${folder}/${weights}`);
+}
