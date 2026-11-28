@@ -2,7 +2,7 @@
 // as reader-net.js (model.json, model.bin) and the same answer, in a fraction of the time. The
 // shaders and the way passes are built are the mug part's (mug-from-photo/app/src/reading/
 // cutout-gpu.js), copied here so each part stays whole: a convolution (any kernel, stride and
-// groups, with its bias and activation), squeeze-and-excitation, a residual add, a bilinear resize
+// groups, with its bias and activation; a 1×1 one 8 output channels a thread), squeeze-and-excitation, a residual add, a bilinear resize
 // joined to the next skip connection, and each channel's mean. Every buffer and pass is made once;
 // a run uploads the photo, sends all passes in one go and reads back the pooled features and the
 // corner maps (the small heads run on the CPU, reader-net.js).
@@ -52,6 +52,24 @@ fn index(id: vec3u) -> u32 { return id.x + id.y * 65535u * 64u; }
     }
   }
   Y[idx] = act(acc, p.k);
+}
+
+// A 1×1 convolution (stride 1, no groups: most of a RepViT's work) for 8 output channels a thread, so each input
+// value is read once for all 8; each output adds the same terms in the same order as conv. a cin, b cout, c pixels,
+// k act, l wOff, m bOff.
+@compute @workgroup_size(64) fn pointwise(@builtin(global_invocation_id) id: vec3u) {
+  let idx = index(id); let groups = (p.b + 7u) / 8u;
+  if (idx >= groups * p.c) { return; }
+  let o0 = (idx / p.c) * 8u; let x = idx % p.c;
+  var acc: array<f32, 8>;
+  for (var j = 0u; j < 8u; j++) { acc[j] = W[p.m + min(o0 + j, p.b - 1u)]; }
+  for (var ci = 0u; ci < p.a; ci++) {
+    let v = A[ci * p.c + x];
+    for (var j = 0u; j < 8u; j++) { acc[j] += W[p.l + min(o0 + j, p.b - 1u) * p.a + ci] * v; }
+  }
+  for (var j = 0u; j < 8u; j++) {
+    if (o0 + j < p.b) { Y[(o0 + j) * p.c + x] = act(acc[j], p.k); }
+  }
 }
 
 // Squeeze-and-excitation, in three passes over a tensor of a channels, b pixels each:
@@ -110,7 +128,8 @@ fn index(id: vec3u) -> u32 { return id.x + id.y * 65535u * 64u; }
 const ACT = { relu: 1, hardswish: 2, gelu: 3 };
 
 let devicePromise = null;
-const gpuDevice = () => (devicePromise ??= (async () => {
+// One device for every network and pass on the page's GPU (the reader's, pass 2's).
+export const gpuDevice = () => (devicePromise ??= (async () => {
   const adapter = await globalThis.navigator?.gpu?.requestAdapter();
   return adapter ? adapter.requestDevice() : null;
 })());
@@ -162,7 +181,7 @@ function build(device, graph, weights, describe) {
       { binding: 4, visibility: GPUShaderStage.COMPUTE, buffer: { type: "storage" } },
     ],
   });
-  const pipelines = Object.fromEntries(["conv", "seMean", "seScale", "seApply", "add", "resizeConcat"].map((entryPoint) => [entryPoint,
+  const pipelines = Object.fromEntries(["conv", "pointwise", "seMean", "seScale", "seApply", "add", "resizeConcat"].map((entryPoint) => [entryPoint,
     device.createComputePipeline({ layout: device.createPipelineLayout({ bindGroupLayouts: [layout] }), compute: { module, entryPoint } })]));
   const buffer = (floats, usage = STORAGE) => device.createBuffer({ size: Math.max(16, floats * 4), usage: usage | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST });
   const W = buffer(weights.length);
@@ -183,7 +202,11 @@ function build(device, graph, weights, describe) {
   const conv = (t, l) => {
     const oh = Math.floor((t.h + 2 * l.pad - l.k) / l.stride) + 1, ow = Math.floor((t.w + 2 * l.pad - l.k) / l.stride) + 1;
     const out = tensor(l.cout, oh, ow);
-    pass("conv", l.cout * oh * ow, [t.c, l.cout, t.h, t.w, oh, ow, l.k, l.stride, l.pad, l.groups, ACT[l.act] ?? 0, l.w[0], l.b[0]], out.buf, t.buf);
+    if (l.k === 1 && l.stride === 1 && l.pad === 0 && l.groups === 1) {
+      pass("pointwise", Math.ceil(l.cout / 8) * oh * ow, [t.c, l.cout, oh * ow, 0, 0, 0, 0, 0, 0, 0, ACT[l.act] ?? 0, l.w[0], l.b[0]], out.buf, t.buf);
+    } else {
+      pass("conv", l.cout * oh * ow, [t.c, l.cout, t.h, t.w, oh, ow, l.k, l.stride, l.pad, l.groups, ACT[l.act] ?? 0, l.w[0], l.b[0]], out.buf, t.buf);
+    }
     return out;
   };
   const squeezeExcite = (t, l) => {

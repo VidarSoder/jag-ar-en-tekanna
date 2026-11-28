@@ -75,7 +75,8 @@ keyboard-from-photo/
 │   │                      reader-gpu.js (the same on WebGPU), describe.js (the one describe()), reader-worker.js
 │   │                      and reader-client.js (it runs in a worker, which loads the model once the page is idle),
 │   │                      letters.js (pass 2 on ISO readings: aligner, fit, the keys right of P, L and 0 read, the
-│   │                      language their letters name)
+│   │                      language their letters name; both networks on WebGPU where it runs), place-gpu.js (the
+│   │                      fit's correlation over its 125 scales on WebGPU)
 │   ├── models/reader/     the trained reader for the page: model.json, model.bin (training/reader/export-js.py)
 │   ├── models/pass-two/   pass 2's aligner and key reader for letters.js: {aligner,keys}.{json,bin} (training/keys/export-js.py)
 │   ├── src/sharing/       the Dela button's side (share.js: shrink to 384 px, send, take back, load ?delad=) and gallery.js

@@ -19,6 +19,32 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-28, 17:00 (pass 2 on the GPU: 2.1 s -> 0.4-0.6 s, the same answers; the reader 4x faster too).**
+- **What moved to WebGPU:** the fit's correlation (`app/src/reading/place-gpu.js`: every mark-key pair counted on
+  each scale's wrapped grid with integer atomics, the Gaussian applied as two separable passes, each block of 256
+  cells' highest value read back; then `letters.js` sums in float64, bit for bit as before (the same products in the
+  same order), only the cells of the blocks within NEAR_TOP = 1e-3 of the top, so the page lands where it did); the
+  key reader's body (6 crops; the main legend's linear layer stays on the CPU); and a 1x1 convolution shader that
+  works out 8 output channels a thread (`reader-gpu.js` pointwise; each output adds the same terms in the same order
+  as conv, so the outputs are bit for bit the same: the reader, the aligner and the key reader each 0 apart on 12
+  random inputs). The half-size copy of a big photo is made only round the keys cut from it (`halved().ensure`), the
+  worker keeps the decoded photo from the reading for its letters job, and the letters' networks run once on nothing
+  when they load (the first photo is as fast as the rest: 442 ms after a reload).
+- **Measured** (the Air, in a worker as on the site, 71 public gold ISO readings): median 2,078 ms -> 562 ms (the
+  aligner 551 -> 169, the fit 816 -> 228, the 6 key reads 661 -> 105); on the built site 330-420 ms a photo, and r7's
+  own reading 572 -> 150 ms on its network. The same marks, fit share, boxes and reads (within 0.001) as before on
+  all 71; the 209-photo gate on the final code (r7 in JS, describe, build, letters): r7 is Python's on every photo
+  and the letters name Python's language (guard applied) on every one. Without WebGPU (the JavaScript path) the
+  answers are the same, about 15 s on the busy Air (the aligner 12.8 s), past LETTERS_WAIT, as before.
+- **Seen on the built site** (Raspberry Pi -> Norwegian, Hama -> German; wide, phone 375 x 812, tall 768 x 1180): no
+  layout shift (a layout-shift observer through the whole flow), the models right (Å Ø Æ on the Norwegian board).
+  Fixed on the way: the build's narration showed the builder's ids for the membrane sheets ("03 · layer:membrane-
+  bottom"); now Undre membran, Distansark, Övre membran, and a part without a Swedish name shows "Del" and is logged.
+- **Where the wait is now, after a photo is read:** the viewer loading the built model, about 2 s even warm: the GLB
+  is 7.2-7.7 MB (5.5 MB of meshes, mostly the PCB rows' traces and pads for the build animation; 486 animation
+  channels; 40 materials). Quantising or trimming that is the next speed step. Pass 2's letter keys are a key off on
+  the Hama (Å's box reads P, Ö's reads L), in Python too; the language is still right there.
+
 **2026-11-28, 14:00 (pass 2's letters fix r7's language; started: pass 2 in the browser for language).**
 - **Measured from r7-t15's own readings** (gold-scores.json: picked, colours, corners; Studio GPU, a1 + k7, through
   timelog; 168 gold photos with a language answer whose read layout has a standard, the 43 new photos of

@@ -41,8 +41,18 @@ const loadLetters = (folder, priority = "auto") => (letterNets ??= (async () => 
 })().catch((err) => { letterNets = null; throw err; }));
 const lettersDue = (reading) => reading.picked.split !== "split";
 
-// The photo's pixels as the reader's Python twin sees them (PIL: no colour management), upright.
+// The photo's pixels as the reader's Python twin sees them (PIL: no colour management), upright. The last photo read
+// is kept for its letters job, so a phone's photo is not decoded twice; the next photo takes its place.
+let kept = null;
+const named = (file) => `${file.name}|${file.size}|${file.lastModified}|${file.type}`;
 async function pixels(file) {
+  if (kept?.name === named(file)) return kept.image;
+  kept = null;
+  const image = await decode(file);
+  kept = { name: named(file), image };
+  return image;
+}
+async function decode(file) {
   const bitmap = await createImageBitmap(file, { colorSpaceConversion: "none", imageOrientation: "from-image" });
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -61,8 +71,9 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
       const started = performance.now();
       const [nets, image] = await Promise.all([loadLetters(folder), pixels(file)]);
       const said = await readLetters(nets, image, letters);
+      kept = null;
       self.postMessage({ id, language: said.language, letters: said.letters.map((k) => [k.layoutMain, ...k.read.main]),
-        marks: said.marks, share: said.share, backend: nets.backend, ms: Math.round(performance.now() - started) });
+        marks: said.marks, share: said.share, backend: nets.backend, times: said.times, ms: Math.round(performance.now() - started) });
     } catch (err) {
       self.postMessage({ id, error: String(err?.message ?? err) });
     }
@@ -74,6 +85,7 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     const reading = await readPhoto(net, image);
     const description = describe(reading.picked, reading.colours, net, net.run);
     if (description.layout?.standard === "iso" && lettersDue(reading)) loadLetters(folder).catch(() => {});   // ahead of the letters job
+    else kept = null;
     self.postMessage({ id, reading, description, run: net.run, backend: net.backend, ms: Math.round(performance.now() - started) });
   } catch (err) {
     self.postMessage({ id, error: String(err?.message ?? err) });

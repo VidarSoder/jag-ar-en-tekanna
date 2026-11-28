@@ -16,10 +16,12 @@
 
 import { pyRound, roundHalfEven } from "../building/python-numbers.js";
 import { concat, conv, resize, squeezeExcite } from "./reader-net.js";
+import { createPlaceGpu } from "./place-gpu.js";
 import { createGpuNet } from "./reader-gpu.js";
 
 export const PITCH_MM = 19.05, GAP_U = 0.35, STRIDE = 4, LONG_SIDE = 1024, CANVAS = [1024, 768];
 const CROP = 96, CROP_MARGIN = 1.25, LETTER_SURE = 0.5;
+const NEAR_TOP = 1e-3;     // scales whose GPU sum is this close to the highest are summed again exactly (place)
 const STRAIGHT_MARGIN = [0.1, 0.35, 0.1, 0.1];                 // room round the case top, as shares of its depth
 export const LETTER_KEYS = [["P", 2], ["L", 3], ["0", 1]];     // the keys right of these, in their rows
 
@@ -83,24 +85,55 @@ export function keysNet(graph, weights) {
   const e = graph.encoder;
   return {
     run: graph.run, legend: graph.legend,
-    forward(rgb) {
+    // The body's channel means (what the GPU gives back too).
+    features(rgb) {
       let t = stage(normalised(graph, rgb, graph.crop, graph.crop), blocksOf(e.s4));
       for (const s of ["s8", "s16", "s32"]) t = stage(t, e[s]);
       const n = t.h * t.w, pooled = new Float32Array(t.c);
       for (let c = 0; c < t.c; c++) { let s = 0; for (let i = c * n; i < (c + 1) * n; i++) s += t.data[i]; pooled[c] = s / n; }
+      return pooled;
+    },
+    head(pooled) {
       const m = graph.main, w = W(m.w), b = W(m.b), out = new Float32Array(m.cout);
       for (let o = 0; o < m.cout; o++) { let s = b[o]; for (let i = 0; i < m.cin; i++) s += w[o * m.cin + i] * pooled[i]; out[o] = s; }
       return out;
     },
+    forward(rgb) { return this.head(this.features(rgb)); },
   };
+}
+
+// The key reader's body on the GPU (the main legend's one linear layer stays on the CPU).
+async function keysGpu(graph, weights) {
+  return createGpuNet(graph, weights, (net) => {
+    const e = graph.encoder, input = net.tensor(3, graph.crop, graph.crop);
+    let t = net.stage(input, blocksOf(e.s4));
+    for (const s of ["s8", "s16", "s32"]) t = net.stage(t, blocksOf(e[s]));
+    return { input, outputs: [net.pool(t)], last: t };
+  });
 }
 
 export async function createLetterNets(alignerGraph, alignerWeights, keysGraph, keysWeights, { gpu = true } = {}) {
   const aligner = alignerNet(alignerGraph, alignerWeights), keys = keysNet(keysGraph, keysWeights);
-  const onGpu = gpu ? await alignerGpu(alignerGraph, alignerWeights) : null;
+  const [onGpu, keysOnGpu, placeOnGpu] = gpu ? await Promise.all([alignerGpu(alignerGraph, alignerWeights), keysGpu(keysGraph, keysWeights), createPlaceGpu()]) : [];
   const [cw, ch] = alignerGraph.canvas;
+  // One run of each on nothing, so the GPU has made its pipelines before the first photo (the worker loads these
+  // while the page builds the first reading).
+  await Promise.all([onGpu?.run(new Float32Array(3 * ch * cw)), keysOnGpu?.run(new Float32Array(3 * keysGraph.crop * keysGraph.crop)),
+    placeOnGpu?.maxima([64, 64], [1], [[0, 0]], [[[0, 0]]])]).catch((err) => console.warn("WebGPU's first run failed", err));
   return {
-    keys, backend: onGpu ? "webgpu" : "javascript",
+    keys, backend: onGpu ? "webgpu" : "javascript", place: placeOnGpu ?? null,
+    // A key's crop (3×96×96 in 0..1) -> its main legend's logits.
+    async read(rgb) {
+      if (keysOnGpu && !keysOnGpu.lost) {
+        try {
+          const [pooled] = await keysOnGpu.run(rgb);
+          return keys.head(pooled);
+        } catch (err) {
+          console.warn("WebGPU failed for the key reader, using JavaScript", err);
+        }
+      }
+      return keys.forward(rgb);
+    },
     async heat(rgb) {
       if (onGpu && !onGpu.lost) {
         const [data] = await onGpu.run(rgb);
@@ -221,19 +254,34 @@ export function perspective(picture, w, h, m, fill = 128) {
   return out;
 }
 
-// Pillow's Image.reduce(2): each 2 × 2 box's mean, rounded (the last row or column of an odd size alone).
+// Pillow's Image.reduce(2): each 2 × 2 box's mean, rounded (the last row or column of an odd size alone). Made a block
+// at a time where a crop needs it (ensure), not for the whole photo: a phone's photo has 12 million pixels.
 export function halved({ width: W, height: H, data, step }) {
   const w = Math.ceil(W / 2), h = Math.ceil(H / 2), out = new Uint8ClampedArray(w * h * 3);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      for (let ch = 0; ch < 3; ch++) {
-        let s = 0, n = 0;
-        for (let yy = 2 * y; yy < Math.min(2 * y + 2, H); yy++) for (let xx = 2 * x; xx < Math.min(2 * x + 2, W); xx++) { s += data[(yy * W + xx) * step + ch]; n++; }
-        out[(y * w + x) * 3 + ch] = Math.floor((s + n / 2) / n);
+  const B = 32, across = Math.ceil(w / B), done = new Uint8Array(across * Math.ceil(h / B));
+  const block = (bx, by) => {
+    for (let y = by * B; y < Math.min(h, (by + 1) * B); y++) {
+      for (let x = bx * B; x < Math.min(w, (bx + 1) * B); x++) {
+        for (let ch = 0; ch < 3; ch++) {
+          let s = 0, n = 0;
+          for (let yy = 2 * y; yy < Math.min(2 * y + 2, H); yy++) for (let xx = 2 * x; xx < Math.min(2 * x + 2, W); xx++) { s += data[(yy * W + xx) * step + ch]; n++; }
+          out[(y * w + x) * 3 + ch] = Math.floor((s + n / 2) / n);
+        }
       }
     }
-  }
-  return { width: w, height: h, data: out, step: 3 };
+  };
+  return {
+    width: w, height: h, data: out, step: 3,
+    // The half-size pixels from (x0, y0) to (x1, y1), each made once.
+    ensure(x0, y0, x1, y1) {
+      const lo = (v, n) => Math.min(Math.max(Math.floor(v / B), 0), n - 1), rows = Math.ceil(h / B);
+      for (let by = lo(y0, rows); by <= lo(y1, rows); by++) {
+        for (let bx = lo(x0, across); bx <= lo(x1, across); bx++) if (!done[by * across + bx]++) block(bx, by);
+      }
+      return this;
+    },
+    whole() { return this.ensure(0, 0, w, h); },
+  };
 }
 
 const planes = (rgb, w, h) => {
@@ -286,28 +334,36 @@ function cells(points, [ny, nx], cell) {
 
 // The FFT correlation of _place, summed directly: each layout cell's distance to each mark cell, as a Gaussian of the
 // same sigma round it (the FFT's blur), on the same wrapped grid; the first highest cell, as numpy's argmax finds it.
-function place(marks, u, pitch, cell = STRIDE) {
+// With gpu (place-gpu.js), the GPU finds each scale's highest value and only the scales near the top are summed here.
+async function place(marks, u, pitch, gpu = null, cell = STRIDE) {
   const span = [0, 1].map((a) => Math.max(...u.map((p) => p[a])) * pitch * 1.2);
   const size = (v) => 2 ** Math.ceil(Math.log2(Math.max(64, v / cell + 8)));
   const shape = [size(Math.max(Math.max(...marks.map((m) => m[1])), span[1]) * 2), size(Math.max(Math.max(...marks.map((m) => m[0])), span[0]) * 2)];
   const [ny, nx] = shape, sigma = 0.15 * pitch / cell, reach = Math.ceil(5 * sigma);
   const kernel = Array.from({ length: 2 * reach + 1 }, (_, i) => Math.exp(-((i - reach) ** 2) / (2 * sigma * sigma)));
   const mc = cells(marks, shape, cell), corr = new Float64Array(ny * nx), count = new Int32Array(ny * nx), at = [];
+  // Each mark-key offset at a scale once, with how many pairs have it (a grid of keys on a grid of marks repeats most).
+  const keyCells = ([sx, sy]) => cells(u.map(([x, y]) => [x * pitch * sx, y * pitch * sy]), shape, cell);
+  const offsets = (scale) => {
+    const uc = keyCells(scale);
+    at.length = 0;
+    for (const [mi, mj] of mc) {
+      for (const [ui, uj] of uc) {
+        const k = ((((mj - uj) % ny) + ny) % ny) * nx + ((((mi - ui) % nx) + nx) % nx);
+        if (!count[k]++) at.push(k);
+      }
+    }
+    const keys = Uint32Array.from(at), n = Float32Array.from(at, (k) => count[k]);
+    for (const k of at) count[k] = 0;
+    return [keys, n];
+  };
   const best = (scales) => {
     let top = -1, found = null;
     for (const [sx, sy] of scales) {
-      const uc = cells(u.map(([x, y]) => [x * pitch * sx, y * pitch * sy]), shape, cell);
+      const [keys, counts] = offsets([sx, sy]);
       corr.fill(0);
-      at.length = 0;
-      for (const [mi, mj] of mc) {                         // each offset once, with how many pairs have it (a grid
-        for (const [ui, uj] of uc) {                       // of keys on a grid of marks repeats most of them)
-          const k = ((((mj - uj) % ny) + ny) % ny) * nx + ((((mi - ui) % nx) + nx) % nx);
-          if (!count[k]++) at.push(k);
-        }
-      }
-      for (const k of at) {
-        const n = count[k], ti = k % nx, tj = (k - ti) / nx, inside = ti - reach >= 0 && ti + reach < nx;
-        count[k] = 0;
+      for (let o = 0; o < keys.length; o++) {
+        const k = keys[o], n = counts[o], ti = k % nx, tj = (k - ti) / nx, inside = ti - reach >= 0 && ti + reach < nx;
         for (let dy = -reach; dy <= reach; dy++) {
           const row = ((((tj + dy) % ny) + ny) % ny) * nx, ky = n * kernel[dy + reach];
           if (inside) for (let dx = -reach, i = row + ti - reach; dx <= reach; dx++, i++) corr[i] += ky * kernel[dx + reach];
@@ -327,19 +383,72 @@ function place(marks, u, pitch, cell = STRIDE) {
     }
     return found;
   };
+  // The float64 sums at the given cells alone (sorted), bit for bit best's: the same products added in the same order.
+  const sumsAt = ([keys, counts], at) => {
+    const sums = new Float64Array(at.length), rows = new Map();
+    at.forEach((c, slot) => { const r = Math.floor(c / nx); if (!rows.has(r)) rows.set(r, []); rows.get(r).push(slot); });
+    for (let o = 0; o < keys.length; o++) {
+      const k = keys[o], n = counts[o], ti = k % nx, tj = (k - ti) / nx;
+      for (const [r, slots] of rows) {
+        let dy = (((r - tj) % ny) + ny) % ny;
+        if (dy > ny / 2) dy -= ny;
+        if (dy < -reach || dy > reach) continue;
+        const ky = n * kernel[dy + reach];
+        for (const slot of slots) {
+          let dx = (((at[slot] % nx - ti) % nx) + nx) % nx;
+          if (dx > nx / 2) dx -= nx;
+          if (dx >= -reach && dx <= reach) sums[slot] += ky * kernel[dx + reach];
+        }
+      }
+    }
+    return sums;
+  };
+  // With the GPU's highest value of each block of 256 cells (place-gpu.js): the scales whose value is near the top
+  // are summed in float64 at the cells of their blocks near their own top, and the first highest is taken as best
+  // takes it. A float32 sum is within far less than NEAR_TOP of the float64 one, so no cell left out could be first.
+  const pick = async (scales) => {
+    if (gpu && !gpu.lost) {
+      try {
+        const blocks = await gpu.maxima(shape, kernel, mc, scales.map(keyCells));
+        const tops = blocks.map((b) => b.reduce((m, v) => (v > m ? v : m), 0)), high = Math.max(...tops);
+        if (high > 0) {
+          let top = -1, found = null;
+          scales.forEach((scale, s) => {
+            if (tops[s] < high * (1 - NEAR_TOP)) return;
+            const at = [];
+            blocks[s].forEach((v, b) => { if (v >= tops[s] * (1 - NEAR_TOP)) for (let c = b * 256; c < (b + 1) * 256; c++) at.push(c); });
+            const sums = sumsAt(offsets(scale), at);
+            let j = 0;
+            for (let c = 1; c < at.length; c++) if (sums[c] > sums[j]) j = c;
+            if (sums[j] > top) {
+              let ty = Math.floor(at[j] / nx), tx = at[j] % nx;
+              ty = ty < ny / 2 ? ty : ty - ny;
+              tx = tx < nx / 2 ? tx : tx - nx;
+              top = sums[j];
+              found = [scale[0], scale[1], tx * cell, ty * cell];
+            }
+          });
+          return found;
+        }
+      } catch (err) {
+        console.warn("WebGPU failed for the fit, using JavaScript", err);
+      }
+    }
+    return best(scales);
+  };
   const coarse = arange(0.8, 1.251, 0.05), fine = arange(-0.025, 0.026, 0.0125);
-  let [sx, sy] = best(coarse.flatMap((a) => coarse.map((b) => [a, b])));
+  let [sx, sy] = await pick(coarse.flatMap((a) => coarse.map((b) => [a, b])));
   let tx, ty;
-  [sx, sy, tx, ty] = best(fine.flatMap((a) => fine.map((b) => [sx + a, sy + b])));
+  [sx, sy, tx, ty] = await pick(fine.flatMap((a) => fine.map((b) => [sx + a, sy + b])));
   return [[pitch * sx, 0, tx], [0, pitch * sy, ty], [0, 0, 1]];
 }
 
-export function fit(marks, centresU, pxPerMm, tolerance = 0.3) {
+export async function fit(marks, centresU, pxPerMm, { tolerance = 0.3, gpu = null } = {}) {
   const pitch = PITCH_MM * pxPerMm;
   if (marks.length < 4) return [null, 0];
   const low = [0, 1].map((a) => Math.min(...centresU.map((p) => p[a])));
   const u = centresU.map(([x, y]) => [x - low[0], y - low[1]]);
-  const start = place(marks, u, pitch);
+  const start = await place(marks, u, pitch, gpu);
   let best = [-1, null];
   for (const dx of [-1, 0, 1]) {
     for (const dy of [-1, 0, 1]) {
@@ -398,8 +507,9 @@ export function cutKey(picture, back, [x0, y0, x1, y1], half) {
   const [a, b] = apply(m, [[0, CROP / 2], [CROP, CROP / 2]]);
   let source = picture;
   if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 2 * CROP) {
-    source = half();
     m = mul([[0.5, 0, 0], [0, 0.5, 0], [0, 0, 1]], m);
+    const q = apply(m, [[0, 0], [CROP, 0], [CROP, CROP], [0, CROP]]), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+    source = half().ensure(Math.min(...xs) - 2, Math.min(...ys) - 2, Math.max(...xs) + 2, Math.max(...ys) + 2);
   }
   return planes(perspective(source, CROP, CROP, m.map((r) => r.map((v) => v / m[2][2]))), CROP, CROP);
 }
@@ -456,25 +566,33 @@ export function languageFromLetters(keys) {
 // photo); keys: the expanded description's keys (from-description.js expand); caseMm: the built case's width and
 // depth. Resolves to { language (or null), letters: per letter key its layout legend and reading, marks, share }.
 export async function readLetters(nets, image, { corners, keys, caseMm }) {
+  const times = {}, clock = (name, t) => { times[name] = Math.round(performance.now() - t); return performance.now(); };
+  let t = performance.now();
   const picture = { width: image.width, height: image.height, data: image.data, step: 4 };
   const cornersPx = corners.map(([x, y]) => [x * image.width, y * image.height]);
   const frame = boardFrame(cornersPx, caseMm);
-  const marks = peaks(await nets.heat(boardCanvas(picture, frame)));
+  const canvas = boardCanvas(picture, frame);
+  t = clock("canvas", t);
+  const marks = peaks(await nets.heat(canvas));
+  t = clock("aligner", t);
   const entries = keyEntries(keys), placed = entries.filter((k) => k.state !== "empty");
-  const [g, share] = fit(marks, placed.map((k) => k.centreU), frame.pxPerMm);
-  if (!g) return { language: null, letters: [], marks: marks.length, share: 0 };
+  const [g, share] = await fit(marks, placed.map((k) => k.centreU), frame.pxPerMm, { gpu: nets.place });
+  t = clock("fit", t);
+  if (!g) return { language: null, letters: [], marks: marks.length, share: 0, times };
   const offsets = snap(g, placed.map((k) => k.centreU), marks, frame.pxPerMm);
   const back = inverse(frame.hu);
   let small = null;
   const half = () => (small ??= halved(picture));
-  const letters = letterKeys(entries).map((k) => {
+  const letters = [];
+  for (const k of letterKeys(entries)) {
     const box = capBox(g, k.u, offsets[placed.indexOf(k)]);
-    const logits = nets.keys.forward(cutKey(picture, back, box, half));
+    const logits = await nets.read(cutKey(picture, back, box, half));
     let best = 0;
     for (let i = 1; i < logits.length; i++) if (logits[i] > logits[best]) best = i;
     let sum = 0;
     for (const v of logits) sum += Math.exp(v - logits[best]);
-    return { ...k, box, read: { main: [nets.keys.legend[best], pyRound(1 / sum, 3)] } };
-  });
-  return { language: languageFromLetters(letters), letters, marks: marks.length, share };
+    letters.push({ ...k, box, read: { main: [nets.keys.legend[best], pyRound(1 / sum, 3)] } });
+  }
+  clock("keys", t);
+  return { language: languageFromLetters(letters), letters, marks: marks.length, share, times };
 }

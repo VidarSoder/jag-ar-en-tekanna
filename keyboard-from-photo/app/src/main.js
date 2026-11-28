@@ -171,8 +171,16 @@ function reveal() {
 // powered on, and a word typed on it. The page narrates it in the status box, part by part, moves
 // the camera three times, slowly (the stack, the assembly, a last settle on the board), and brings
 // the room's light up as the board powers on.
-const PARTS = { case: "Hölje", "layer:pcb": "Kretskort", "layer:plate": "Stålplatta", "layer:membrane": "Membran",
-  "layer:domeweb": "Kupolmatta", "layer:backplate": "Bottenplatta", stabs: "stabilisatorer", keys: "tangenter" };
+// Every part the builder grows (building/internals.js's layers) has its Swedish name; one without a name here is
+// shown as "Del" and named in the console, so the builder's own names never reach the page.
+const PARTS = { case: "Hölje", "layer:pcb": "Kretskort", "layer:plate": "Stålplatta", "layer:membrane-bottom": "Undre membran",
+  "layer:spacer": "Distansark", "layer:membrane-top": "Övre membran", "layer:domeweb": "Kupolmatta", "layer:backplate": "Bottenplatta",
+  stabs: "stabilisatorer", keys: "tangenter" };
+const partName = (part) => {
+  if (PARTS[part]) return PARTS[part];
+  console.warn("a part with no Swedish name:", part);
+  return "Del";
+};
 const SWITCHES = { "mx-plate-pcb": "brytare", "rubber-dome-membrane": "gummikupoler", "scissor-membrane": "saxar" };
 const BEATS = { plan: "Ritar planen", traces: "Kopparbanorna trycks", components: "Dioder, rad för rad", controller: "Styrkrets och USB-C",
   anatomy: "Alla delar", assemble: "Monterar", power: "Ström på", type: "Skriver SEETANGENT", texture: "Fotot läggs på", done: "Klart" };
@@ -226,7 +234,7 @@ function beatLabels(build) {
   return (build?.beats ?? []).map((b) => {
     if (BEATS[b.part]) return { ...b, label: BEATS[b.part] };
     const no = String(++n).padStart(2, "0");
-    const name = b.part === "switches" ? SWITCHES[build.internals] ?? "brytare" : PARTS[b.part] ?? b.part;
+    const name = b.part === "switches" ? SWITCHES[build.internals] ?? "brytare" : partName(b.part);
     return { ...b, label: `${no} · ${b.count ? `${num(b.count)} ${name}` : name}` };
   });
 }
@@ -389,7 +397,7 @@ function lettersOf(file, reading, made, kit) {
   const [full] = expand(reading.description, kit.library);
   const job = { corners: reading.reading.corners, keys: full.keys, caseMm: [made.built.parts.case.widthMm, made.built.parts.case.depthMm] };
   const said = lettersInBrowser(file, job).then((r) => {
-    console.info("letters:", r.language, r.letters, `(${r.marks} marks, fit ${r.share.toFixed(3)}; ${r.backend}, ${r.ms} ms)`);
+    console.info("letters:", r.language, r.letters, `(${r.marks} marks, fit ${r.share.toFixed(3)}; ${r.backend}, ${r.ms} ms: ${JSON.stringify(r.times)})`);
     return r.language;
   });
   return Promise.race([said, wait(LETTERS_WAIT).then(() => null)]).catch((err) => { console.warn("letters failed:", err); return null; });
