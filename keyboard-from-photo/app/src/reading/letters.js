@@ -437,7 +437,7 @@ export function letterKeys(keys) {
 }
 
 // chain.language_from_letters: Ø left of Æ Norwegian, Æ left of Ø Danish; Å with Ä or Ö Swedish; Ü with Ä or Ö (no
-// Å), or ß, German; each letter read at LETTER_SURE or more.
+// Å), or ß, German; each letter read at LETTER_SURE or more. Å beside Ü or ß is a misread cap: nothing.
 export function languageFromLetters(keys) {
   const seen = new Map();
   for (const k of keys) {
@@ -445,6 +445,7 @@ export function languageFromLetters(keys) {
     const up = main?.toUpperCase();
     if (main && p >= LETTER_SURE && ["Å", "Ä", "Ö", "Ø", "Æ", "Ü", "SS"].includes(up) && !seen.has(up)) seen.set(up, k.centreU[0]);
   }
+  if (seen.has("Å") && (seen.has("Ü") || seen.has("SS"))) return null;
   if (seen.has("Ø") && seen.has("Æ")) return seen.get("Ø") < seen.get("Æ") ? "nb-NO" : "da-DK";
   if (!seen.has("Å") && ((seen.has("Ü") && (seen.has("Ä") || seen.has("Ö"))) || seen.has("SS"))) return "de-DE";
   if (seen.has("Å") && (seen.has("Ä") || seen.has("Ö"))) return "sv-SE";

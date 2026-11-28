@@ -323,7 +323,8 @@ async function fromPhoto(file, language = null) {
     console.info("read:", reading.reading, `(${reading.backend}, ${reading.ms} ms)`);   // the names and how sure, for whoever tries it
     frame.classList.add("traced");
     traceOnPhoto({ outline: reading.reading.corners, keys: [] });
-    progress("build", 0);
+    const due = !language && lettersDue(reading);          // the letters' stage covers the first build too
+    progress(due ? "letters" : "build", 0);
     await new Promise(requestAnimationFrame);              // the status shows before the build starts
     const names = await vocab;
     if (language && names && reading.description.layout?.standard !== "none" && language !== reading.reading.picked.language) {
@@ -332,17 +333,19 @@ async function fromPhoto(file, language = null) {
     }
     try {
       const kit = await loadKit();
-      let made = await buildAll(reading.description, kit);
-      if (!language && names && lettersDue(reading)) {
-        const said = await creep("letters", lettersOf(file, reading, made, kit), stale);
+      let made = null;
+      if (due && names) {
+        const said = await creep("letters", buildAll(reading.description, kit).then((m) => { made = m; return lettersOf(file, reading, m, kit); })
+          .catch((err) => { console.warn("building the reading failed:", err); return null; }), stale);
         if (stale()) return;
         const same = (l) => SAME_LANGUAGE[l] ?? l;
-        if (said && same(said) !== same(reading.reading.picked.language)) {
+        if (said && made && same(said) !== same(reading.reading.picked.language)) {
           reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language: said } };
           reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
-          made = await buildAll(reading.description, kit);
+          made = null;                                     // built again in the letters' language
         }
       }
+      made ??= await buildAll(reading.description, kit);
       bytes = made.glb.buffer;
       readBuilt = true;
     } catch (err) {

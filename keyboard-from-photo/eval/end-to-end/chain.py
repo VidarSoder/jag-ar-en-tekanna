@@ -559,12 +559,16 @@ def fit_halves(marks, placed, px_per_mm, split=False):
 
 def language_from_letters(keys):
     """The language the key reader's letters name, or None: Ø left of Æ Norwegian, Æ left of Ø Danish; Å with Ä or Ö
-    Swedish; Ü with Ä or Ö (no Å), or ß, German. Two letters each, so one misread cap (a lone Ü) names nothing."""
+    Swedish; Ü with Ä or Ö (no Å), or ß, German. Two letters each, so one misread cap (a lone Ü) names nothing. Å
+    beside Ü or ß is one misread cap too, and names nothing (2026-11-28: a German board's Ä read as Å at 0.78 beside
+    Ü and ß at 0.99 named it Swedish; the only gold or new photo the guard changes)."""
     seen = {}
     for k in keys:
         main, p = (k.get("read") or {}).get("main") or (None, 0)
         if main and p >= LETTER_SURE and main.upper() in ("Å", "Ä", "Ö", "Ø", "Æ", "Ü", "SS"):
             seen.setdefault(main.upper(), k["centreU"][0])
+    if "Å" in seen and ("Ü" in seen or "SS" in seen):
+        return None
     if "Ø" in seen and "Æ" in seen:
         return "nb-NO" if seen["Ø"] < seen["Æ"] else "da-DK"
     if "Å" not in seen and ("Ü" in seen and ("Ä" in seen or "Ö" in seen) or "SS" in seen):
