@@ -1466,6 +1466,11 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
         }
         if (samples.length < 40 || border.length < 12) return 0;
         const base = [0, 1, 2].map((c) => median(border.map((p) => p[c])));
+        const refCaseHex = refinedCase ?? caseColour;
+        if (refCaseHex && /^#[0-9a-f]{6}$/i.test(refCaseHex)) {
+          const cr = parseRgb01(refCaseHex).map((v) => v * 255);
+          if (Math.hypot(base[0] - cr[0], base[1] - cr[1], base[2] - cr[2]) > 75) return 0;
+        }
         let hi = 0;
         for (const p of samples) if (Math.hypot(p[0] - base[0], p[1] - base[1], p[2] - base[2]) >= 42) hi++;
         return hi / samples.length;

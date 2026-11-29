@@ -1,0 +1,790 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-m0110-top",
+ "name": "Apple M0110 (Macintosh keyboard, 1984)",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 58
+ },
+ "layout": {
+  "standard": "ansi",
+  "enter": "ansi",
+  "leftShift": "ansi",
+  "rightShift": "other",
+  "backspace": "other",
+  "bottomRow": "apple",
+  "functionRow": "none",
+  "arrows": "unknown",
+  "navCluster": "none",
+  "numpad": "none",
+  "pitchMm": {
+   "x": 19.11,
+   "y": 19.11
+  }
+ },
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "`",
+    "shift": "~",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 1.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "1",
+    "shift": "!",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "2",
+    "shift": "@",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "3",
+    "shift": "#",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 4.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "4",
+    "shift": "$",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 5.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "5",
+    "shift": "%",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 6.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "6",
+    "shift": "^",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 7.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "7",
+    "shift": "&",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 8.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "8",
+    "shift": "*",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 9.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "9",
+    "shift": "(",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 10.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "0",
+    "shift": ")",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "-",
+    "shift": "_",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "=",
+    "shift": "+",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 13.0,
+   "y": 0.0,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "Backspace",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 1.0,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "Tab",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "Q"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "W"
+   }
+  },
+  {
+   "x": 3.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "E"
+   }
+  },
+  {
+   "x": 4.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "R"
+   }
+  },
+  {
+   "x": 5.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "T"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "Y"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "U"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "I"
+   }
+  },
+  {
+   "x": 9.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "O"
+   }
+  },
+  {
+   "x": 10.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "P"
+   }
+  },
+  {
+   "x": 11.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "[",
+    "shift": "{",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "]",
+    "shift": "}",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 13.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "\\",
+    "shift": "|",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 2.0,
+   "w": 1.75,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "Caps Lock",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "A"
+   }
+  },
+  {
+   "x": 2.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "S"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "D"
+   }
+  },
+  {
+   "x": 4.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "F"
+   }
+  },
+  {
+   "x": 5.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "G"
+   }
+  },
+  {
+   "x": 6.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "H"
+   }
+  },
+  {
+   "x": 7.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "J"
+   }
+  },
+  {
+   "x": 8.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "K"
+   }
+  },
+  {
+   "x": 9.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "L"
+   }
+  },
+  {
+   "x": 10.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": ";",
+    "shift": ":",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.75,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "'",
+    "shift": "\"",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.75,
+   "y": 2.0,
+   "w": 1.75,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "Return",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 3.0,
+   "w": 2.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Shift",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 2.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Z"
+   }
+  },
+  {
+   "x": 3.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "X"
+   }
+  },
+  {
+   "x": 4.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "C"
+   }
+  },
+  {
+   "x": 5.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "V"
+   }
+  },
+  {
+   "x": 6.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "B"
+   }
+  },
+  {
+   "x": 7.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "N"
+   }
+  },
+  {
+   "x": 8.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "M"
+   }
+  },
+  {
+   "x": 9.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": ",",
+    "shift": "<",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 10.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": ".",
+    "shift": ">",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "/",
+    "shift": "?",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.25,
+   "y": 3.0,
+   "w": 2.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Shift",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.0,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Option",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 4.0,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "⌘",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 3.5,
+   "y": 4.0,
+   "w": 7.5,
+   "h": 1.0,
+   "profileRow": "R4"
+  },
+  {
+   "x": 11.0,
+   "y": 4.0,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Enter",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Option",
+    "layout": "left-top"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "other",
+  "sculpt": "sculpted",
+  "dish": "cylindrical",
+  "material": "unknown",
+  "legends": {
+   "language": "en-US",
+   "os": "mac",
+   "method": "unknown",
+   "placement": "mixed"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#828a5e",
+    "legend": "#1e1e1c"
+   }
+  }
+ },
+ "internals": {
+  "mechanism": "alps-skcm",
+  "resolution": {
+   "step": "description",
+   "build": "mx-plate-pcb",
+   "note": "Assumed, not seen: Apple's boards of the period used Alps-type discrete switches; the builder has no Alps build, so the MX plate and PCB build (alps-skcm's fallbackBuild) is drawn."
+  }
+ },
+ "case": {
+  "material": "plastic",
+  "finish": "textured",
+  "keyExposure": "recessed",
+  "outline": "rounded-rectangle",
+  "sideProfile": "wedge",
+  "colour": "#b8c5a3",
+  "footprintMm": {
+   "width": 338.3,
+   "depth": 137.6
+  },
+  "bezelMm": {
+   "left": 31.57,
+   "top": 16.84,
+   "right": 29.66,
+   "bottom": 25.17
+  },
+  "keySinkMm": 5.0,
+  "cornerRadiusMm": 6.0,
+  "heightMm": {
+   "front": 23.7,
+   "back": 41.2
+  },
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "Apple (embossed)",
+    "atMm": [
+     37.45,
+     31.35
+    ],
+    "sizeMm": [
+     17.65,
+     16.23
+    ]
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "measured",
+  "by": "claude",
+  "ref": "eval/gold/photos/apple-m0110-top.jpg",
+  "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+ },
+ "provenance": {
+  "/keycaps/profile": {
+   "source": "inferred",
+   "confidence": 0.6,
+   "by": "claude",
+   "note": "Apple's own sculpted caps of the 1980s (tall, cylindrical dish, rows sculpted), seen in the photo; no sourced shape, so the builder's OEM-like rows draw them (look only)."
+  },
+  "/keycaps/legends/language": {
+   "source": "seen",
+   "confidence": 0.97,
+   "by": "claude",
+   "note": "US punctuation (@ on 2, \" on ', ~ on `), English modifier names."
+  },
+  "/layout": {
+   "source": "seen",
+   "confidence": 0.95,
+   "by": "claude",
+   "note": "Every key counted on the photo (58) and its width read on zoomed crops against the 1 u pitch."
+  },
+  "/internals": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "by": "claude",
+   "note": "Switches not visible; Alps-type assumed for an Apple board of the period, drawn with the MX build."
+  },
+  "/case/heightMm": {
+   "source": "measured",
+   "confidence": 0.6,
+   "by": "claude",
+   "note": "Fitted to the gold silhouette through the camera (seen from 29 degrees off vertical)."
+  },
+  "/case/footprintMm": {
+   "source": "measured",
+   "confidence": 0.6,
+   "by": "claude",
+   "note": "Width: catalog/boards.json apple-macintosh-keyboard-m0110 (Computer History Museum hand measurements) 336.6 mm, through the key pitch (describe.pitchMm 19.11 mm = 336.6 mm / the case's 17.62 u in this photo's first fit). Depth fitted to the silhouette (seen from 29 degrees off vertical): about 138 mm, less than the museum's 146.1 mm (its records range 146-171 mm); kept at the sourced depth the case overhangs the photo's back edge by about 8 mm, so the photo's depth is used."
+  },
+  "/case/keySinkMm": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "by": "claude",
+   "note": "The keys sit in a recessed well below the border; its depth is not visible from above."
+  },
+  "/layout/pitchMm": {
+   "source": "measured",
+   "confidence": 0.5,
+   "by": "claude",
+   "note": "Sourced case width 336.6 mm / the fitted case width 17.62 u (quarter-inch museum precision: +-3 mm)."
+  },
+  "/case/bezelMm": {
+   "source": "measured",
+   "by": "claude",
+   "note": "The case's outline (gold mask corners) round the fitted key grid."
+  },
+  "/case/decals": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
+  }
+ },
+ "notes": "Read off the photo by Claude, 2026-10-31: the Apple M0110, the original Macintosh keyboard (1984), from straight above and a little in front. 58 keys in five rows, 14.5 u wide: a 1.5 u Backspace, a 1.5 u Tab with a 1 u backslash, 1.75 u Caps Lock and Return, 2.25 u Shifts, and a bottom row of Option 1, the command key 1.5 (⌘), a 7.5 u space bar, Enter 1.5 and Option 1, set in 1 u from each end (the case steps in under the Shifts). No function row, no arrows, no numpad. US legends printed black on olive-grey sculpted caps: shifted signs above the main ones on the number row and punctuation, letters large at the top, modifier names small at the upper left. The Apple logo is embossed in the case at the front left, below the left Shift. Yellowed beige case, a wide flat border round a recessed key well."
+}

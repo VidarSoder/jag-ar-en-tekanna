@@ -37,17 +37,16 @@ spec.loader.exec_module(make_reference)
 sys.path.insert(0, str(PART / "building"))
 from builder import Builder  # noqa: E402   (the one builder; it puts each on the gaming desk, app/scene/setting.glb)
 
-# The examples, in the order the page shows them (Swedish first, then diverse showcases: RGB, split OLED, rotary knob, translucent green).
+# The examples, in the order the page shows them (Nordic first, then photo-exact classics: IBM Model M, Apple M0110, Logitech MX Keys).
 EXAMPLES = [
     "swedish-office-grey",
     "apple-wireless-keyboard-swedish",
     "logitech-k835-norwegian",
     "raspberry-pi-keyboard-norwegian",
     "office-black-100",
-    "corsair-k65-rgb-box",
-    "planck-ez-cyan",
-    "keychron-q6-wrist-rest",
-    "varmilo-va87m-green",
+    "ibm-model-m-uk",
+    "apple-m0110-top",
+    "logitech-mx-keys-top",
 ]
 
 
