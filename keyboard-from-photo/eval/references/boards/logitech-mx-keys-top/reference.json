@@ -1231,11 +1231,14 @@
     "x": 21.1,
     "y": 4.2,
     "w": 1.0,
-    "h": 1.0,
+    "h": 2.0,
     "profileRow": "uniform",
     "legend": {
      "main": "enter",
-     "layout": "small"
+     "extra": [
+      "="
+     ],
+     "layout": "numpad"
     }
    },
    {
@@ -1264,16 +1267,6 @@
       "del"
      ],
      "layout": "numpad"
-    }
-   },
-   {
-    "x": 21.1,
-    "y": 5.2,
-    "w": 1.0,
-    "h": 1.0,
-    "profileRow": "uniform",
-    "legend": {
-     "main": "="
     }
    }
   ],

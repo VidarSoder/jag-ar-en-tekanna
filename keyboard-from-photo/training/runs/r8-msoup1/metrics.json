@@ -1,6 +1,6 @@
 {
   "args": {
-    "name": "r8-ens-soup",
+    "name": "r8-msoup1",
     "backbone": "repvit_m1_1",
     "heads": "keyboard",
     "input": 512,
@@ -473,8 +473,10 @@
   },
   "soup": {
     "weights": {
-      "r7-t15": 0.35,
-      "r8-ens/steps/20000.pt": 0.65
+      "r7-t15": 0.25,
+      "r8-ens/steps/15000.pt": 0.25,
+      "r8-ens/steps/17500.pt": 0.25,
+      "r8-ens/steps/20000.pt": 0.25
     }
   }
 }

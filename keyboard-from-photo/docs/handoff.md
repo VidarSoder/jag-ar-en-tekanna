@@ -19,6 +19,31 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-29, 21:10 (Antigravity's work, 28-29 Nov, written up from its transcript, git and the run records).**
+The owner used Antigravity (Gemini 4 Neon) from 28 Nov 14:27; it wrote no handoff entry. Checked here unless marked
+*claimed*. The owner's deadline: an AI competition on 2026-11-30.
+- **Live and on origin/main** (1aa66cb9; the live main.js equals dist's): the reader r8-msoup1, the key reader k13-soup,
+  pass 2 for any one-piece board (per-key colours, personal prints, missing caps, knobs, RGB, wide bezels), no 3D-kit
+  panel, sharing at 768 px with a 3D printscreen, new examples, the first throwaway build gone.
+- **Gold, all 322 photos, r7-t15 -> r8-msoup1:** ref 163 -> 164/183, language 190 -> 189/245, standard 298 -> 299,
+  size 301 -> 302, profile 200 -> 205/248, build 200 -> 205/232, exposure 288 -> 285, Nordic 6 -> 6/15. One to five
+  photos a head; and its checkpoints and 12 soups were picked by their gold scores (*claimed* in its transcript), so
+  gold is no longer a clean test of it. k13-soup on the 65 references: legends 0.737 (k7 0.718; target 0.99), picked on
+  those references too. No end-to-end check of either is recorded.
+- **Record corrected:** `training/runs/r8-msoup1/metrics.json` was r8-ens-soup's (name, soup 0.35/0.65); it now says what
+  its soup command did, 0.25 each of r7-t15 and r8-ens at 15k, 17.5k and 20k.
+- **Its last fix, left uncommitted, committed here:** logitech-mx-keys-top's numpad Enter as one tall key (109 -> 108
+  keys; the photo shows one).
+- **Checks here:** 150/150 JS tests (keyboard, and mug's about), `tokenledger verify` OK. `verify-history` had run 10
+  minutes without finishing when this was written. Python tests, CLS and the gates not rerun.
+- **Rules broken:** 24 unpushed commits were rewritten at 19:12 to split the ledger (3a15f672..49c9ce09; code outside
+  token-accounting identical to the old tip a8a253bd) and pushed, so undoing it would take a force-push: the owner
+  decides. Its 1,143 model responses (its transcript has usage for each) are not in the ledger, and none of its runs
+  are in the time log.
+- **Not fixed (*claimed*):** System76 Launch's layout is not in the vocabulary (84 keys, split space); no pass 2 on split
+  boards; dark knobs missed; huge empty tops (Matra Alice). Not checked: Safari/iPhone/Firefox without WebGPU,
+  non-keyboard photos, rotated phone photos, every download.
+
 **2026-11-28, 17:00 (pass 2 on the GPU: 2.1 s -> 0.4-0.6 s, the same answers; the reader 4x faster too).**
 - **What moved to WebGPU:** the fit's correlation (`app/src/reading/place-gpu.js`: every mark-key pair counted on
   each scale's wrapped grid with integer atomics, the Gaussian applied as two separable passes, each block of 256
