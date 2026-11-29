@@ -172,6 +172,22 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   assert.deepEqual(personalColours(glare, {}, dark, "#2c2c2e", "#2c2c2e").caps, {});
   assert.deepEqual(Object.keys(personalColours({ ...Object.fromEntries(dark.map((k) => [k.index, grey(50)])), 7: grey(225) }, {}, dark, "#2c2c2e", "#2c2c2e").caps), ["7"]);
 
+  // Three keys whose faces are one strong colour in the photo become caps though the key reader saw them neutral
+  // (orange caps under clear shells); two do not, and nothing changes without faces.
+  const faceOf = (orange) => Object.fromEntries(dark.map((k) => [k.index, k.index < orange ? [0.9, 0.45, 0.1] : [0.2, 0.2, 0.2]]));
+  const evenCaps = Object.fromEntries(dark.map((k) => [k.index, grey(50)]));
+  const under = personalColours(evenCaps, {}, dark, "#323232", "#323232", null, faceOf(3)).caps;
+  assert.deepEqual(Object.keys(under), ["0", "1", "2"]);
+  assert.equal(under[0], "#e6731a");
+  assert.deepEqual(personalColours(evenCaps, {}, dark, "#323232", "#323232", null, faceOf(2)).caps, {});
+
+  // Modifiers the first reading left grey-blue, strong blue to the key reader and in the photo beside white letters.
+  const twoTone = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i < 12 ? "#e8e8ea" : "#108ad4"]));
+  const blueFaces = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i < 12 ? [0.9, 0.9, 0.91] : [0.1, 0.5, 0.8]]));
+  assert.equal(personalColours(twoTone, {}, fakeEntries, "#dee5e8", "#80a7ba", null, blueFaces).refinedMod, "#108ad4");
+  const greyFaces = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, [0.9, 0.9, 0.91]]));
+  assert.equal(personalColours(twoTone, {}, fakeEntries, "#dee5e8", "#80a7ba", null, greyFaces).refinedMod, null);
+
   // Real MX stem sampling on a missing-key crop
   const blueCrop = new Float32Array(3 * 96 * 96);
   for (let i = 0; i < 96 * 96; i++) { blueCrop[i] = 0.14; blueCrop[96 * 96 + i] = 0.46; blueCrop[2 * 96 * 96 + i] = 0.80; }

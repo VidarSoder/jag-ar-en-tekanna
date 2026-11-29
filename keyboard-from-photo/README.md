@@ -5,14 +5,15 @@ principles as [mug-from-photo](../mug-from-photo/README.md): a hand-checked gold
 every change scored against it and kept only when the numbers get better.
 
 The site is **SeeTangent** (SeeKopp's sibling), live at https://tangent-xgm.pages.dev/ (Cloudflare
-Pages project `tangent`, deployed by `.github/workflows/deploy-sites.yml` on every push to main that
-touches it), on the shared shell (`web-shell/`):
+Pages project `tangent`, deployed by hand with the commands below: `.github/workflows/deploy-sites.yml` would do it
+on every push, but the repository has no `CLOUDFLARE_API_TOKEN` secret, so its runs fail), on the shared shell (`web-shell/`):
 SeeKopp's design, header, footer, stage and about page, with its own logo, texts and examples.
 SeeLab (`landing-page/`) links both.
 
 Status: the gold set (photos, checked masks), 3D reference keyboards that build themselves key by
-key, and the site, whose examples are those references. The reading of one's own photos is not
-trained yet; the page says so when given one.
+key, the site, whose examples are those references, and the models that read one's own photos in the
+browser (`app/models/`): the layout, every key's print, the colours and the personal parts. Where the
+work stands: [docs/handoff.md](docs/handoff.md).
 
     python3 keyboard-from-photo/dev-server.py                     # the site locally, port 4818
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-setting.py      # the desk, when it changes
@@ -20,7 +21,7 @@ trained yet; the page says so when given one.
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-standard.py
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-about.py
     node keyboard-from-photo/publishing/build.mjs
-    npx wrangler@3.114.0 pages deploy keyboard-from-photo/dist --project-name tangent --branch main   # by hand; a push does it
+    (cd keyboard-from-photo/publishing && npx wrangler@3.114.0 pages deploy ../dist --project-name tangent --branch main)   # from there: wrangler.toml has the sharing's bindings
 Start with [docs/handoff.md](docs/handoff.md): where the work stands and what comes next. Whoever
 works here updates its "Now" section at the end of every session. The fixed plan (model, judges,
 renders, machines, the loop) is [docs/gameplan.md](docs/gameplan.md). Then

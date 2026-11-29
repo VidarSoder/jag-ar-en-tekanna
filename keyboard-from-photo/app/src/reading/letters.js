@@ -776,7 +776,9 @@ const liftToPass1Lum = (p2, p1) => {
   return [Math.min(1, p2[0] * gain), Math.min(1, p2[1] * gain), Math.min(1, p2[2] * gain)];
 };
 
-export function personalColours(capReads, legendReads, entries, alphaCap, modCap = null, alphaLegend = null) {
+// faces (a key's face in the photo, faceColour): a group's colour is also refined where the key reader and the photo tell
+// one same strong colour, whatever else lies in the group.
+export function personalColours(capReads, legendReads, entries, alphaCap, modCap = null, alphaLegend = null, faces = null) {
   const idx = Object.keys(capReads).map(Number);
   if (idx.length < AC_MIN_KEYS || !alphaCap || !/^#[0-9a-f]{6}$/i.test(alphaCap)) {
     return { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null };
@@ -838,6 +840,23 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     modTarget = parseRgb01(refinedMod);
   }
 
+  if (faces) {
+    const faceOf = (ns) => { const f = ns.map((n) => faces[idx[n]]).filter(Boolean); return f.length >= 4 ? [0, 1, 2].map((ch) => median(f.map((v) => v[ch]))) : null; };
+    const faceA = faceOf(alphaIdxs), faceM = faceOf(modPool);
+    const white = (f) => f && chromaOf(f) < 0.06 && lumOf(f) > 0.5;
+    const told = (p2, f, p1, other) => f && (!keepPastel(p1, p2) || chromaOf(f) - chromaOf(p1) >= 0.25) && chromaOf(p2) >= 0.12 && chromaOf(f) >= 0.12 && hueDist(p2, f) < 20
+      && ((white(other) && chromaOf(f) >= 0.12 && (hueDist(p1, f) >= 25 || chromaOf(p2) - chromaOf(p1) >= 0.10))
+        || (chromaOf(p2) >= 0.30 && chromaOf(f) >= 0.30 && chromaOf(p2) - chromaOf(p1) >= 0.10));
+    if (!refinedAlpha && alphaIdxs.length >= 8 && told(baseAlpha, faceA, alphaTarget, faceM)) {
+      refinedAlpha = hexOf(...baseAlpha);
+      alphaTarget = parseRgb01(refinedAlpha);
+    }
+    if (!refinedMod && modPool.length >= 4 && told(baseMod, faceM, modTarget, faceA)) {
+      refinedMod = hexOf(...baseMod);
+      modTarget = parseRgb01(refinedMod);
+    }
+  }
+
   const shiftA = [0, 1, 2].map((ch) => Math.min(Math.max(alphaTarget[ch] - baseAlpha[ch], -0.20), 0.20));
 
   // Compare each key against its OWN builder-assigned colourway group (alpha vs modifier) so both
@@ -886,8 +905,19 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
         if (near) { group.add(n); left.delete(n); grew = true; }
       }
     }
-    if (group.size >= 2) groups.push([...group].sort((a, b) => a - b));
-    else if (singleStrong.has(seed)) groups.push([seed]);
+    // Colours can chain from one to the next (021's green, brown and tan modifiers): a hue apart from its group's is a
+    // group of its own (a neutral key alone stays with the first).
+    let firstOwn = null;
+    for (let rest = [...group].sort((a, b) => a - b); rest.length;) {
+      const mid = [0, 1, 2].map((ch) => median(rest.map((n) => c[n][ch])));
+      let own = rest.filter((n) => meanAbs3(c[n], mid) <= 0.10 && meanAbs3(chromaVec(c[n]), chromaVec(mid)) <= 0.06);
+      if (!own.length || chromaOf(mid) < 0.06) own = rest;
+      if (own.length >= 2) groups.push(own);
+      else if (group.size >= 2 && firstOwn && chromaOf(c[own[0]]) < 0.12) firstOwn.push(own[0]);
+      else if (group.size >= 2 || singleStrong.has(own[0])) groups.push(own);
+      firstOwn ??= own;
+      rest = rest.filter((n) => !own.includes(n));
+    }
   }
   const caps = {};
   for (const g of groups) {
@@ -921,6 +951,24 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
 
   // The keys in the letters' colour beside the clusters (apart from them, so none is drawn into one).
   for (const n of swaps) if (meanAbs3(c[n], baseAlpha) < 0.72 * meanAbs3(c[n], modRef) && meanAbs3(c[n], baseAlpha) < 0.13 && meanAbs3(alphaTarget, modTarget) >= 0.05) caps[idx[n]] = hexOf(alphaTarget[0], alphaTarget[1], alphaTarget[2]);
+
+  // Strong colours the key reader takes for print (022's orange caps under clear shells): three keys or more whose faces
+  // are one strong colour in a photo whose other letters are neutral.
+  if (faces) {
+    const face = (n) => faces[idx[n]], alphaFaces = alphaIdxs.map(face).filter(Boolean);
+    if (alphaFaces.length >= 12 && chromaOf([0, 1, 2].map((ch) => median(alphaFaces.map((v) => v[ch])))) < 0.06) {
+      const strong = new Set(idx.map((_, n) => n).filter((n) => face(n) && !caps[idx[n]] && chromaOf(face(n)) >= 0.35 && chromaOf(c[n]) < 0.25
+        && meanAbs3(face(n), ALPHA_ROLES.has(roleByIdx.get(idx[n])) ? alphaTarget : modTarget) >= 0.15));
+      while (strong.size) {
+        const group = [strong.values().next().value];
+        strong.delete(group[0]);
+        for (let i = 0; i < group.length; i++) for (const n of [...strong]) if (meanAbs3(face(n), face(group[i])) < 0.05) { group.push(n); strong.delete(n); }
+        if (group.length < 3) continue;
+        const hex = hexOf(...[0, 1, 2].map((ch) => median(group.map((n) => face(n)[ch]))));
+        for (const n of group) caps[idx[n]] = hex;
+      }
+    }
+  }
 
   // Per-key custom legend ink colours + global vivid backlit/chromatic legend colour (e.g. Razer
   // green RGB or coral-red legends on baby-blue keycaps).
@@ -984,6 +1032,25 @@ function sampleBrightLegend(crop) {
     }
   }
   return n >= 16 && n <= total * 0.60 ? [sr / n, sg / n, sb / n] : null;
+}
+
+// The colour of a key's face in the photo, whatever is printed on it: the commonest colour on the middle of the cap's top
+// (a 96x96 key crop), [r, g, b] 0..1.
+function faceColour(crop) {
+  const N = CROP, bins = new Map(), at = [];
+  for (let y = Math.floor(N * 0.18); y < Math.floor(N * 0.70); y++) {
+    for (let x = Math.floor(N * 0.26); x < Math.floor(N * 0.74); x++) {
+      const i = y * N + x, v = [crop[i], crop[N * N + i], crop[2 * N * N + i]];
+      at.push(v);
+      const key = (Math.round(v[0] * 12) << 8) | (Math.round(v[1] * 12) << 4) | Math.round(v[2] * 12);
+      bins.set(key, (bins.get(key) ?? 0) + 1);
+    }
+  }
+  let top = 0, most = 0;
+  for (const [key, n] of bins) if (n > most) { most = n; top = key; }
+  const m = [(top >> 8) / 12, ((top >> 4) & 15) / 12, (top & 15) / 12];
+  const near = at.filter((v) => Math.abs(v[0] - m[0]) + Math.abs(v[1] - m[1]) + Math.abs(v[2] - m[2]) < 0.25);
+  return near.length ? [0, 1, 2].map((c) => near.reduce((t, v) => t + v[c], 0) / near.length) : m;
 }
 
 // The colour a key's own print glows in (a 96x96 key crop, the cap's top): its brightest pixels, white ones too (the
@@ -1362,7 +1429,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
   const priority = (k) => (isoSet.has(k.index) ? 0 : fSet.has(k.index) ? 1 : /^(ESC|ENTER|RETURN|SPACE|BACKSPACE|TAB|UP|DOWN|LEFT|RIGHT|W|A|S|D|DEL|DELETE|INS|HOME|END|PGUP|PGDN)$/i.test(k.layoutMain) ? 2 : 3);
   const targets = (scanAll ? [...placed].sort((a, b) => priority(a) - priority(b)) : placed.filter((k) => isoSet.has(k.index)));
   const keyBudget = performance.now() + 8000;
-  const letters = [], capReads = {}, legendReads = {}, mainReads = {}, fStyles = {}, missing = {}, personal = {}, keyOffsets = {}, backlitByKey = new Map(), litPrint = new Map();
+  const letters = [], capReads = {}, faces = {}, legendReads = {}, mainReads = {}, fStyles = {}, missing = {}, personal = {}, keyOffsets = {}, backlitByKey = new Map(), litPrint = new Map();
   const allBoxes = [];
   placed.forEach((k, pi) => {
     keyOffsets[k.index] = [offsets[pi][0], offsets[pi][1]];
@@ -1390,6 +1457,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     const trustKey = share >= 0.78 || keySnapped[pi];
     if (scanAll && trustKey && res.cap) {
       capReads[k.index] = res.cap;
+      faces[k.index] = faceColour(crop);
       if (k.u[2] < 4.0 && k.u[3] <= 2.25 && lumOf(parseRgb01(res.cap)) < 0.40) {
         const led = sampleBrightLegend(crop);
         if (led) backlitByKey.set(k.index, led);
@@ -1478,7 +1546,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     }
   }
   const colourResult = scanAll
-    ? personalColours(capReads, legendReads, entries, alphaCap, modCap, alphaLegend)
+    ? personalColours(capReads, legendReads, entries, alphaCap, modCap, alphaLegend, faces)
     : { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null, refinedLegend: null, isBacklit: false, baseAlphaHex: null };
   let { caps: accents, legends: legendColours, refinedAlpha, refinedMod, refinedLegend, isBacklit, baseAlphaHex } = colourResult;
   // On low-resolution web photos (12-16 px per key), specular glare can mimic achromatic grey caps;

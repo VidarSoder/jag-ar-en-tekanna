@@ -19,6 +19,16 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 00:35 (colours from the photo's faces; how to deploy).**
+- **Deploy by hand.** `deploy-sites` fails on every run (no `CLOUDFLARE_API_TOKEN` secret; the owner adds it), so a push does
+  not put SeeTangent or SeeLab live. Build in a clean worktree at the commit, then `wrangler pages deploy ../dist` from
+  `publishing/` (its wrangler.toml has the sharing's bindings), and check that the site's `app-version` is the commit.
+  253d283d went live so on 2026-11-29 at 23:58. SeeLab's live page lacks only the phone header's narrow rule.
+- **Colours from the photo's faces** (`letters.js` faceColour, personalColours' faces): [colours.md](colours.md) says which
+  boards it fixed. The references do not move (62 boards offline: 0.8802 within 0.12, mean error 0.0590, before and after).
+- All 373 photos against the run before the logos (71b852d4): 297 descriptions the same, 76 differ, all logos, prints' places, glare, numpads or the
+  colours above; none fails.
+
 **2026-11-30, 00:00 (personal parts and colours, the night before the deadline).**
 - **Logos between and beside the keys** are read (`letters.js` detectGapDecals): HHKB's corner, FILCO, CM Storm, Redragon,
   Tt, Logitech. Ink on an even patch of case, with even case all round it. On 47 boards checked by eye: seven gained theirs;
