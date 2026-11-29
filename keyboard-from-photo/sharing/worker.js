@@ -28,14 +28,18 @@ import { bounded, dayFull, hex, ID, json, jpegSize, newId, overLimit, sameSite, 
 import { checkKeyboard } from "./keyboard-check.js";
 import { base64Bytes, cleanReading, MAX_PHOTO, MAX_SIDE, NAME } from "./share-input.js";
 
-const MAX_BODY = 96 * 1024; // bytes
+const MAX_BODY = 192 * 1024; // bytes
 const PER_HOUR = 6, PER_DAY = 250; // tries per sender, and for the site
-const PAGE = 24, REPORTS_TO_HIDE = 3, LIST_SECONDS = 60;
+const PAGE = 24, REPORTS_TO_HIDE = 3, LIST_SECONDS = 15;
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/api/")) {
+      const delad = url.pathname === "/" && request.method === "GET" ? url.searchParams.get("delad") : null;
+      if (delad && ID.test(delad)) return sharedPage(request, env, ctx, url, delad);
+      return env.ASSETS.fetch(request);
+    }
     try {
       return (await route(request, env, ctx, url)) ?? json({ error: "not found" }, 404);
     } catch (err) {
@@ -45,24 +49,55 @@ export default {
   },
 };
 
+// Rewrite Open Graph / Twitter image tags on /?delad=<id> so pasted links show the shared keyboard photo.
+async function sharedPage(request, env, ctx, url, id) {
+  const [asset, metaRes] = await Promise.all([
+    env.ASSETS.fetch(request),
+    env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer").catch(() => ({ metadata: null })),
+  ]);
+  const meta = metaRes?.metadata;
+  if (!asset.ok || !visible(meta)) return asset;
+  const imgUrl = `${url.origin}/api/delade/${id}/bild`;
+  const pageUrl = `${url.origin}/?delad=${id}`;
+  const html = (await asset.text())
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${pageUrl}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="Delat tangentbord – SeeTangent">`)
+    .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${imgUrl}">`)
+    .replace(/<meta property="og:image:secure_url" content="[^"]*">/, `<meta property="og:image:secure_url" content="${imgUrl}">`)
+    .replace(/<meta property="og:image:width" content="[^"]*">/, `<meta property="og:image:width" content="${meta.w || 768}">`)
+    .replace(/<meta property="og:image:height" content="[^"]*">/, `<meta property="og:image:height" content="${meta.h || 576}">`)
+    .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="Delat tangentbord – SeeTangent">`)
+    .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${imgUrl}">`);
+  const headers = new Headers(asset.headers);
+  headers.delete("content-length");
+  return new Response(html, { status: asset.status, headers });
+}
+
+function bustCache(url, ctx, paths) {
+  const cache = globalThis.caches?.default;
+  if (!cache) return;
+  const work = Promise.all(paths.map((p) => cache.delete(new Request(new URL(p, url.origin).toString(), { method: "GET" })).catch(() => {})));
+  if (ctx?.waitUntil) ctx.waitUntil(work);
+}
+
 async function route(request, env, ctx, url) {
   const path = url.pathname;
   if (path === "/api/delade") {
     if (request.method === "GET") return cached(request, ctx, () => list(env, url.searchParams.get("cursor")));
     if (request.method !== "POST") return json({ error: "method" }, 405, { allow: "GET, POST" });
     if (!safeSameSite(request, url)) return json({ error: "origin" }, 403);
-    return share(request, env);
+    return share(request, env, ctx, url);
   }
   const part = path.match(/^\/api\/delade\/([^/]+)(?:\/(bild|anmal|ta-bort))?$/);
   if (!part || !ID.test(part[1])) return null;
   const [, id, what] = part;
   if (!what || what === "bild") {
     if (request.method !== "GET") return json({ error: "method" }, 405, { allow: "GET" });
-    return what ? cached(request, ctx, () => photo(env, id)) : one(env, id);
+    return what ? cached(request, ctx, () => photo(env, id)) : cached(request, ctx, () => one(env, id));
   }
   if (request.method !== "POST") return json({ error: "method" }, 405, { allow: "POST" });
   if (!safeSameSite(request, url)) return json({ error: "origin" }, 403);
-  return what === "anmal" ? report(request, env, id) : undo(request, env, id);
+  return what === "anmal" ? report(request, env, ctx, url, id) : undo(request, env, ctx, url, id);
 }
 
 // sameSite, with an unreadable Origin (e.g. "null") a refusal rather than an error.
@@ -85,7 +120,7 @@ async function cached(request, ctx, make) {
   return response;
 }
 
-async function share(request, env) {
+async function share(request, env, ctx, url) {
   if (!(request.headers.get("content-type") ?? "").startsWith("application/json")) return json({ error: "json only" }, 415);
   const text = await bounded(request, MAX_BODY);
   if (text === null) return json({ error: "too large" }, 413);
@@ -105,6 +140,7 @@ async function share(request, env) {
   const metadata = { shared, reading, run, w: size[0], h: size[1], score: check.score, reports: 0, token: await sha256(token) };
   if (JSON.stringify(metadata).length > 1000) return json({ error: "not a share" }, 400);
   await env.DELADE.put(`delad/${id}`, bytes, { metadata });
+  bustCache(url, ctx, ["/api/delade"]);
   return json({ id, token });
 }
 
@@ -114,38 +150,40 @@ async function list(env, cursor) {
   const page = await env.DELADE.list({ prefix: "delad/", limit: PAGE, cursor: cursor && cursor.length < 512 ? cursor : undefined });
   const items = page.keys.filter((k) => visible(k.metadata))
     .map((k) => ({ id: k.name.slice(6), shared: k.metadata.shared, w: k.metadata.w, h: k.metadata.h }));
-  return json({ items, cursor: page.list_complete ? null : page.cursor }, 200, { "cache-control": `public, max-age=${LIST_SECONDS}` });
+  return json({ items, cursor: page.list_complete ? null : page.cursor }, 200, { "cache-control": `public, max-age=${LIST_SECONDS}, stale-while-revalidate=60` });
 }
 
 async function one(env, id) {
   const { metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
   if (!visible(metadata)) return json({ error: "not found" }, 404);
   const { shared, reading, run } = metadata;
-  return json({ id, shared, reading, run }, 200, { "cache-control": "public, max-age=60" });
+  return json({ id, shared, reading, run }, 200, { "cache-control": "public, max-age=300, stale-while-revalidate=3600" });
 }
 
 async function photo(env, id) {
   const { value, metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
   if (!value || !visible(metadata)) return json({ error: "not found" }, 404);
-  return new Response(value, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=600", "x-content-type-options": "nosniff" } });
+  return new Response(value, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=3600, stale-while-revalidate=86400", "x-content-type-options": "nosniff" } });
 }
 
 // One report per sender and share (under the hour's salted hash, as the try limit), counted in the
 // share's metadata; at REPORTS_TO_HIDE it leaves the list and its pages (kept for the owner to look at).
-async function report(request, env, id) {
+async function report(request, env, ctx, url, id) {
   const { value, metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
   if (!value || !metadata) return json({ error: "not found" }, 404);
   if (await overLimit(request, env, `anmal/${id}`, 1)) return json({ ok: true });
   const reports = (metadata.reports ?? 0) + 1;
   await env.DELADE.put(`delad/${id}`, value, { metadata: { ...metadata, reports } });
+  if (reports >= REPORTS_TO_HIDE) bustCache(url, ctx, ["/api/delade", `/api/delade/${id}`, `/api/delade/${id}/bild`]);
   return json({ ok: true, hidden: reports >= REPORTS_TO_HIDE });
 }
 
-async function undo(request, env, id) {
+async function undo(request, env, ctx, url, id) {
   const token = request.headers.get("x-token") ?? "";
   if (!TOKEN.test(token)) return json({ error: "token" }, 403);
   const { metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
   if (!metadata || metadata.token !== (await sha256(token))) return json({ error: "token" }, 403);
   await env.DELADE.delete(`delad/${id}`);
+  bustCache(url, ctx, ["/api/delade", `/api/delade/${id}`, `/api/delade/${id}/bild`]);
   return json({ ok: true, deleted: true });
 }

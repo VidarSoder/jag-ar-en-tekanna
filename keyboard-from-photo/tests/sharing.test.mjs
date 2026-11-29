@@ -35,12 +35,16 @@ const post = (path, body, headers = {}) => new Request(SITE + path, { method: "P
   headers: { "content-type": "application/json", origin: SITE, "sec-fetch-site": "same-origin", "cf-connecting-ip": "1.2.3.4", ...headers } });
 const READING = { picked: { ref: "iso-tkl", language: "sv-SE", split: "whole" }, colours: { case: "#112233", alphaCap: "#ffffff" } };
 
-test("a reading keeps only the reader's names and colours", () => {
+test("a reading keeps only the reader's names, colours and optional normalised corners", () => {
   assert.deepEqual(cleanReading({ ...READING, extra: "x" }), READING);
   assert.equal(cleanReading({ picked: { ref: "<b>hi</b>" }, colours: {} }), null);
   assert.equal(cleanReading({ picked: { ref: "iso" }, colours: { case: "red" } }), null);
   assert.equal(cleanReading({ picked: {}, colours: {} }), null);
   assert.deepEqual(cleanReading({ picked: { ref: "iso", note: "free text" }, colours: {} }), { picked: { ref: "iso" }, colours: {} });
+  const corners = [[0.123456, 0.2], [0.9, 0.2], [0.9, 0.8], [0.1, 0.8]];
+  assert.deepEqual(cleanReading({ ...READING, corners }), { ...READING, corners: [[0.1235, 0.2], [0.9, 0.2], [0.9, 0.8], [0.1, 0.8]] });
+  assert.equal(cleanReading({ ...READING, corners: [[0, 0], [1, 1]] }), null);
+  assert.equal(cleanReading({ ...READING, corners: [[5, 0], [1, 0], [1, 1], [0, 1]] }), null);
 });
 
 test("base64 that is not base64 is turned away, not thrown", () => {
@@ -102,6 +106,16 @@ test("not a keyboard, not from the site, not a picture, too many: turned away", 
   assert.deepEqual(statuses.slice(-2), [429, 429]);
 });
 
-test("everything outside /api/ is the static site", async () => {
-  assert.equal(await (await worker.fetch(new Request(`${SITE}/index.html`), fakeEnv())).text(), "static");
+test("everything outside /api/ is the static site, with dynamic OG tags on /?delad=<id>", async () => {
+  const html = '<meta property="og:url" content="https://x/"><meta property="og:title" content="SeeTangent"><meta property="og:image" content="https://x/og.jpg"><meta property="og:image:secure_url" content="https://x/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:title" content="SeeTangent"><meta name="twitter:image" content="https://x/og.jpg">';
+  const env = fakeEnv();
+  env.ASSETS = { fetch: async () => new Response(html, { headers: { "content-type": "text/html" } }) };
+  assert.equal(await (await worker.fetch(new Request(`${SITE}/index.html`), env)).text(), html);
+  const res = await worker.fetch(post("/api/delade", { photo: b64(jpeg(768, 512)), reading: READING, run: "r8-msoup1" }), env);
+  assert.equal(res.status, 200);
+  const { id } = await res.json();
+  const page = await (await worker.fetch(new Request(`${SITE}/?delad=${id}`), env)).text();
+  assert.ok(page.includes(`content="${SITE}/api/delade/${id}/bild"`));
+  assert.ok(page.includes('content="768"'));
+  assert.ok(page.includes('content="512"'));
 });

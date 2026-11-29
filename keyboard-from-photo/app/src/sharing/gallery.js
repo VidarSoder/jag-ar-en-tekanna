@@ -1,34 +1,79 @@
 // Delade (delade.html): the shared keyboards, newest first, in tiles of one size (each photo fitted into
 // its square, so a tile never changes size when its photo arrives); a click opens it on the main page
-// (./?delad=<id>), where it is built. "Anmäl" reports one (three reports hide it, sharing/worker.js).
+// (./?delad=<id>), where it is built. "Anmäl" reports one (three reports hide it, sharing/worker.js);
+// the sharer's own browser sees "Ta bort" instead. Hovering/focusing a tile prefetches its reading and photo.
 // "Visa fler" is the list's last tile, added after the tiles, so nothing already on the page moves.
 
-import { report } from "./share.js";
+import { listShared, mine, report, saveSharedList, takeBack } from "./share.js";
 
 const $ = (id) => document.getElementById(id);
 const when = (iso) => new Date(iso).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" });
 let cursor = null, loading = false;
+const allItems = [];
+const warmed = new Set();
 
-function tile({ id, shared }) {
+function warmTile(id) {
+  if (warmed.has(id)) return;
+  warmed.add(id);
+  fetch(`api/delade/${encodeURIComponent(id)}`).catch(() => {});
+  fetch(`api/delade/${encodeURIComponent(id)}/bild`).catch(() => {});
+}
+
+function tile({ id, shared }, idx) {
   const li = document.createElement("li");
   li.className = "tile";
   const a = Object.assign(document.createElement("a"), { href: `./?delad=${encodeURIComponent(id)}` });
   a.setAttribute("aria-label", `Delat tangentbord, ${when(shared)}. Bygg det i 3D.`);
-  const img = Object.assign(document.createElement("img"), { src: `api/delade/${encodeURIComponent(id)}/bild`, alt: "", loading: "lazy", decoding: "async", width: 384, height: 288 });
+  const img = Object.assign(document.createElement("img"), {
+    src: `api/delade/${encodeURIComponent(id)}/bild`,
+    alt: "",
+    loading: idx < 6 ? "eager" : "lazy",
+    decoding: "async",
+    width: 384,
+    height: 288,
+  });
+  if (idx < 6) img.fetchPriority = "high";
   a.append(img);
+  a.addEventListener("pointerenter", () => warmTile(id), { once: true, passive: true });
+  a.addEventListener("focus", () => warmTile(id), { once: true });
   const foot = document.createElement("div");
   foot.className = "tile-foot";
   const date = Object.assign(document.createElement("span"), { textContent: when(shared) });
-  const flag = Object.assign(document.createElement("button"), { type: "button", className: "tile-report", textContent: "Anmäl" });
-  flag.setAttribute("aria-label", "Anmäl det här fotot");
-  flag.onclick = async () => {
-    if (flag.disabled) return;
-    flag.disabled = true;
-    flag.textContent = (await report(id)) ? "Anmält" : "Gick inte";
+  const own = mine(id);
+  const action = Object.assign(document.createElement("button"), {
+    type: "button",
+    className: "tile-report",
+    textContent: own ? "Ta bort" : "Anmäl",
+  });
+  action.setAttribute("aria-label", own ? "Ta bort ditt delade foto" : "Anmäl det här fotot");
+  action.onclick = async () => {
+    if (action.disabled) return;
+    action.disabled = true;
+    if (own) {
+      action.textContent = "Tar bort …";
+      if (await takeBack(id)) {
+        li.remove();
+        const pos = allItems.findIndex((x) => x.id === id);
+        if (pos >= 0) allItems.splice(pos, 1);
+        saveSharedList(allItems, cursor);
+        updateStatus();
+      } else {
+        action.textContent = "Gick inte";
+      }
+    } else {
+      action.textContent = (await report(id)) ? "Anmält" : "Gick inte";
+    }
   };
-  foot.append(date, flag);
+  foot.append(date, action);
   li.append(a, foot);
   return li;
+}
+
+function updateStatus() {
+  const n = $("tiles").querySelectorAll(".tile").length;
+  $("gallery-status").textContent = n
+    ? `${n.toLocaleString("sv-SE")} ${n === 1 ? "delat" : "delade"} tangentbord${cursor ? " hittills" : ""}`
+    : "Inga delade tangentbord än. Bli först: lägg till ett foto och tryck Dela.";
 }
 
 async function more() {
@@ -36,13 +81,13 @@ async function more() {
   loading = true;
   document.getElementById("more")?.closest("li").remove();
   try {
-    const res = await fetch(`api/delade${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
-    if (!res.ok) throw new Error(`list ${res.status}`);
-    const page = await res.json();
+    const page = await listShared(cursor);
     cursor = page.cursor;
-    $("tiles").append(...page.items.map(tile), ...(cursor ? [moreTile()] : []));
-    const n = $("tiles").querySelectorAll(".tile").length;
-    $("gallery-status").textContent = n ? `${n.toLocaleString("sv-SE")} ${n === 1 ? "delat" : "delade"} tangentbord${cursor ? " hittills" : ""}` : "Inga delade tangentbord än. Bli först: lägg till ett foto och tryck Dela.";
+    const base = allItems.length;
+    allItems.push(...page.items);
+    saveSharedList(allItems, cursor);
+    $("tiles").append(...page.items.map((item, i) => tile(item, base + i)), ...(cursor ? [moreTile()] : []));
+    updateStatus();
   } catch (err) {
     console.warn("gallery:", err);
     $("gallery-status").textContent = "Det gick inte att hämta de delade tangentborden just nu.";

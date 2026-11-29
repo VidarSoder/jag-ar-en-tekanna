@@ -1338,26 +1338,32 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       if (meanAbs3(chromaVec(accRgb), chromaVec(parseRgb01(legHex))) < 0.11) delete accents[idxStr];
     }
   }
-  // Probe empty top-right corner slots (e.g. GMMK Pro 75% above Home, or 100% above numpad)
-  // for off-grid rotary knobs, which model.js builds as 3D knurled encoders via features.controls.
+  // Probe empty top-right & top-left corner slots (e.g. GMMK Pro 75% above Home, Keychron Q-series,
+  // or left-side knob boards) for off-grid rotary knobs, built as 3D knurled encoders via features.controls.
   const controls = [];
+  const probeEncoder = async (cx, cy) => {
+    const encIdx = nets.keys.kindNames.indexOf("encoder");
+    if (encIdx < 0) return 0;
+    const crop = cutKey(picture, back, capBox(g, [cx, cy, 1, 1], [0, 0]), half);
+    const res = await nets.readAll(crop);
+    if (!res.kind) return 0;
+    let m = -Infinity, s = 0;
+    for (const v of res.kind) if (v > m) m = v;
+    for (const v of res.kind) s += Math.exp(v - m);
+    return Math.exp(res.kind[encIdx] - m) / s;
+  };
   if (scanAll && share >= PHOTO_TRUST && !placed.some((k) => k.r)) {
+    const gx0U = Math.min(...placed.map((k) => k.u[0]));
     const gx1U = Math.max(...placed.map((k) => k.u[0] + k.u[2]));
     const topOcc = placed.filter((k) => k.u[1] <= minY + 0.6);
+    const topMinX = topOcc.length ? Math.min(...topOcc.map((k) => k.u[0])) : gx0U;
     const topMaxX = topOcc.length ? Math.max(...topOcc.map((k) => k.u[0] + k.u[2])) : gx1U;
-    const encIdx = nets.keys.kindNames.indexOf("encoder");
-    if (encIdx >= 0 && gx1U - topMaxX >= 0.8) {
+    if (gx1U - topMaxX >= 0.8) {
       const xs = [];
       for (let x = topMaxX; x <= gx1U - 0.8; x += 1.0) xs.push(Math.min(x, gx1U - 1.0));
       let bestKnob = null;
       for (const cx of xs) {
-        const crop = cutKey(picture, back, capBox(g, [cx, minY, 1, 1], [0, 0]), half);
-        const res = await nets.readAll(crop);
-        if (!res.kind) continue;
-        let m = -Infinity, s = 0;
-        for (const v of res.kind) if (v > m) m = v;
-        for (const v of res.kind) s += Math.exp(v - m);
-        const ep = Math.exp(res.kind[encIdx] - m) / s;
+        const ep = await probeEncoder(cx, minY);
         if (ep >= CORNER_ENCODER_SURE && (!bestKnob || ep > bestKnob.p)) {
           bestKnob = { kind: "knob", x: +(cx + 0.5).toFixed(3), y: +(minY + 0.5).toFixed(3), diameterMm: 17.5, p: pyRound(ep, 3) };
         }
@@ -1365,6 +1371,12 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       if (bestKnob) {
         const { p: _, ...ctl } = bestKnob;
         controls.push(ctl);
+      }
+    }
+    if (topMinX - gx0U >= 0.8) {
+      const ep = await probeEncoder(gx0U, minY);
+      if (ep >= CORNER_ENCODER_SURE) {
+        controls.push({ kind: "knob", x: +(gx0U + 0.5).toFixed(3), y: +(minY + 0.5).toFixed(3), diameterMm: 17.5 });
       }
     }
   }
@@ -1408,6 +1420,33 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       extraBezelMm = { left: +nextB.left.toFixed(1), top: +nextB.top.toFixed(1), right: +nextB.right.toFixed(1), bottom: +nextB.bottom.toFixed(1) };
       activeExtentU = [gx0U - nextB.left / PITCH_MM, gy0U - nextB.top / PITCH_MM, gx1U + nextB.right / PITCH_MM, gy1U + nextB.bottom / PITCH_MM];
       activeCaseMm = [(activeExtentU[2] - activeExtentU[0]) * PITCH_MM, (activeExtentU[3] - activeExtentU[1]) * PITCH_MM];
+      // Probe an expanded top forehead for rotary knobs (e.g. dual volume/EQ knobs on top-right bezel),
+      // adjusting extraBezelMm.top so toRef() does not double-count the knob's top overhang.
+      if (scanAll && expandedSides.includes("top") && nextB.top >= 22) {
+        const topU = nextB.top / PITCH_MM;
+        const cy = gy0U - Math.min(topU * 0.55, topU - 0.52);
+        const foundKnobs = [];
+        for (let cx = gx1U - 0.95; cx >= Math.max(gx0U, gx1U - 4.2); cx -= 0.75) {
+          const ep = await probeEncoder(cx, cy - 0.5);
+          if (ep >= ENCODER_SURE) foundKnobs.push({ x: cx + 0.5, y: cy, p: ep });
+        }
+        foundKnobs.sort((a, b) => b.p - a.p);
+        const pickedKnobs = [];
+        for (const cand of foundKnobs) {
+          if (pickedKnobs.length >= 2) break;
+          if (pickedKnobs.every((k) => Math.abs(k.x - cand.x) >= 1.1)) pickedKnobs.push(cand);
+        }
+        if (pickedKnobs.length) {
+          const dMm = 17.5, ry = (dMm / PITCH_MM) / 2;
+          let minKnobTop = gy0U;
+          for (const k of pickedKnobs) {
+            controls.push({ kind: "knob", x: +k.x.toFixed(3), y: +k.y.toFixed(3), diameterMm: dMm });
+            minKnobTop = Math.min(minKnobTop, k.y - ry);
+          }
+          const knobExtraMm = Math.max(0, (gy0U - minKnobTop) * PITCH_MM);
+          extraBezelMm.top = +Math.max(4, nextB.top - knobExtraMm).toFixed(1);
+        }
+      }
       // Check each expanded strip for high-contrast hardware (equalizer bars, clocks, screens, knobs, trackballs).
       const stripContrast = (u0, v0, u1, v1) => {
         const samples = [], border = [];

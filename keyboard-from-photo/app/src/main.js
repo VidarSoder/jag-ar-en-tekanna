@@ -25,7 +25,7 @@ import { applyPassTwo } from "./reading/letters.js";
 import { lettersInBrowser, readInBrowser, warm } from "./reading/reader-client.js";
 import { describe, SAME_LANGUAGE } from "./reading/describe.js";
 import { isKeyboardReading } from "./reading/reader-net.js";
-import { loadShared, shareKeyboard, shareUrl, takeBack } from "./sharing/share.js";
+import { listShared, loadShared, prefetchShared, prepareShare, readSharedList, saveSharedList, shareKeyboard, shareUrl, takeBack } from "./sharing/share.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -39,6 +39,10 @@ let current = null;      // the model on screen: { id, name, keys, build, footpr
 let generation = 0;      // a newer click makes older work stale
 let shareable = null;    // one's own photo, read and built: { file, reading, run }, what "Dela" sends
 let readNow = null;      // the reading on screen (one's own photo or a shared one): { reading, run, vocab }, for the language picker
+let activeSharedId = null;
+const sharedModelCache = new Map();                        // id -> built GLB & metadata for instant Prev/Next switching
+let webgpuOk = null;
+const hasWebGpu = () => (webgpuOk ??= Boolean(navigator.gpu) ? navigator.gpu.requestAdapter().then(Boolean).catch(() => false) : Promise.resolve(false));
 const vocabulary = () => fetch("models/reader/model.json").then((r) => r.json());   // the reader's names (describe()'s vocab)
 const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then((r) => r.json());
 
@@ -405,11 +409,13 @@ async function fromPhoto(file, language = null) {
     }
     try {
       const kit = await loadKit();
-      let made = null, photo = null, camera = null, details = "";
+      let made = null, photo = null, camera = null, details = "", pass2Data = null;
+      const metal = isMetalFinish(reading.description.case?.finish);
       if (due && names) {
-        const pass2 = await creep("letters", buildAll(reading.description, kit, { compact: true }).then((m) => { made = m; return lettersOf(file, reading, m, kit); })
+        const pass2 = await creep("letters", buildAll(reading.description, kit, { compact: true, metal }).then((m) => { made = m; return lettersOf(file, reading, m, kit); })
           .catch((err) => { console.warn("building the reading failed:", err); return null; }), stale);
         if (stale()) return;
+        pass2Data = pass2;
         const same = (l) => SAME_LANGUAGE[l] ?? l;
         let changed = false;
         if (pass2?.language && !language && made && same(pass2.language) !== same(reading.reading.picked.language)) {
@@ -431,12 +437,12 @@ async function fromPhoto(file, language = null) {
         }
         if (changed) made = null;                          // built again with pass 2's language, personal colours, stickers & photo print
       }
-      made ??= await buildAll(reading.description, kit, { compact: true, photo, camera });
+      made ??= await buildAll(reading.description, kit, { compact: true, metal: isMetalFinish(reading.description.case?.finish), photo, camera });
       bytes = made.glb.buffer;
       readBuilt = true;
       if (readBuilt) {
         shareable = { file, reading: reading.reading, run: reading.run };
-        readNow = { reading: reading.reading, run: reading.run, description: reading.description, vocab: names, photo, camera, details };
+        readNow = { reading: reading.reading, run: reading.run, description: reading.description, vocab: names, photo, camera, details, pass2: pass2Data };
       }
     } catch (err) {
       console.warn("building the reading failed:", err);
@@ -519,21 +525,34 @@ async function relabel(language) {
   $("lang-pick").disabled = true;
   stage.classList.add("busy");
   setActions("busy");
+  const kit = await loadKit();
   const reading = { ...r.reading, picked: { ...r.reading.picked, language } };
-  const description = { ...describe(reading.picked, reading.colours, r.vocab, r.run), name: r.description.name };
+  let description = { ...describe(reading.picked, reading.colours, r.vocab, r.run), name: r.description.name };
+  let details = r.details ?? "", photo = r.photo ?? null, camera = r.camera ?? null;
+  if (r.pass2) {
+    const applied = applyPassTwo(description, r.pass2, expand, kit.library);
+    if (applied.changed) {
+      description = applied.description;
+      details = applied.summary;
+      if (applied.needsPhoto && r.pass2.photo && r.pass2.camera) {
+        photo = r.pass2.photo;
+        camera = r.pass2.camera;
+      }
+    }
+  }
   progress("build", 0);
   await new Promise(requestAnimationFrame);
-  const bytes = await buildKeyboard(description, await loadKit(), { compact: true, metal: isMetalFinish(description.case?.finish), photo: r.photo ?? null, camera: r.camera ?? null });
+  const bytes = await buildKeyboard(description, kit, { compact: true, metal: isMetalFinish(description.case?.finish), photo, camera });
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
   const model = showModel(bytes.buffer);
   await loaded;
   if (stale()) return;
-  readNow = { ...r, reading, description };
+  readNow = { ...r, reading, description, details, photo, camera };
   if (last?.file) last.language = language;                // "Gör om" reads the photo again and keeps this language
-  if (shareable) shareable = { ...shareable, reading, id: null };   // a share already sent keeps what it was sent with
+  if (shareable) shareable = { ...shareable, reading, id: null, prepared: null };   // a share already sent keeps what it was sent with
   current = { ...current, keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
-              description: descriptionUrl(description), descObj: description };
+              description: descriptionUrl(description), descObj: description, details, photo, camera };
   mv.pause();
   reveal({ animate: false });
 }
@@ -681,14 +700,20 @@ function setComparing(on) {
 
 // --- wiring -------------------------------------------------------------------------------
 
-const examples = [...document.querySelectorAll(".ex")];
+const dock = stage.querySelector(".dock");
+const examples = [...dock.querySelectorAll(".ex")];
 const select = (button) => examples.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-for (const b of examples) b.onclick = () => { select(b); run(() => fromExample(b.dataset.example)); };
+for (const b of examples) b.onclick = () => {
+  exitSharedMode(true);
+  select(b);
+  run(() => fromExample(b.dataset.example));
+};
 
-const upload = (f) => { if (f) { select(null); run(() => fromPhoto(f)); } };
+const upload = (f) => { if (f) { exitSharedMode(true); select(null); run(() => fromPhoto(f)); } };
 $("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) && $("file").click();
 $("again").onclick = () => usable($("again")) && last && run(() => (last.example ? fromExample(last.example)
+  : last.shared ? fromShared(last.shared, { quick: false })
   : last.description ? fromDescription(last.description) : fromPhoto(last.file, last.language)));
 $("notice-retry").onclick = () => { $("notice").hidden = true; examples[0].focus(); };
 $("rebuild").onclick = () => { if (!usable($("rebuild"))) return; exploded = false; updateExplodeButton(); play(); };
@@ -816,15 +841,18 @@ function run(task) {
 
 // --- sharing (sharing/share.js; the server is keyboard-from-photo/sharing/) ---------------------------
 
-// "Dela": one's own photo, shrunk, and what was read from it go to the gallery (Delade), only when the
-// visitor says yes in the dialog, and only if the server's check sees a keyboard in it. A photo shared
-// once opens on its link the next time instead of being shared twice.
+// "Dela": one's own photo, smart-cropped and shrunk, and what was read from it go to the gallery (Delade),
+// only when the visitor says yes in the dialog, and only if the server's check sees a keyboard in it.
+// Opening the dialog pre-encodes the JPEG in the background so confirming sends immediately.
 const dialog = $("share-dialog");
 const showShareState = (state) => { dialog.dataset.state = state; };
 $("share").onclick = () => {
   if (!usable($("share")) || !shareable) return;
   if (shareable.id) { $("share-link").value = shareUrl(shareable.id); showShareState("done"); }
-  else showShareState("ask");
+  else {
+    shareable.prepared ??= prepareShare(shareable.file, shareable.reading.corners).catch(() => null);
+    showShareState("ask");
+  }
   $("share-copy").textContent = "Kopiera";
   dialog.showModal();
 };
@@ -834,11 +862,14 @@ $("share-yes").onclick = async () => {
   showShareState("sending");
   $("share-yes").textContent = "Delar …";
   let result;
-  try { result = await shareKeyboard({ bitmap: await createImageBitmap(what.file), reading: what.reading, run: what.run }); }
-  catch (err) { console.warn("share failed:", err); result = { error: "failed" }; }
+  try {
+    const prepared = what.prepared ? await what.prepared : null;
+    result = await shareKeyboard({ bitmap: prepared ? null : await createImageBitmap(what.file), prepared, reading: what.reading, run: what.run });
+  } catch (err) { console.warn("share failed:", err); result = { error: "failed" }; }
   $("share-yes").textContent = "Dela";
   if (result.id) {
     what.id = result.id;
+    sharedRecords = null;
     $("share-link").value = shareUrl(result.id);
     showShareState("done");
   } else showShareState(result.error);
@@ -852,24 +883,232 @@ $("share-copy").onclick = async () => {
 };
 $("share-undo").onclick = async () => {
   const id = shareable?.id;
-  if (id && (await takeBack(id))) { shareable.id = null; showShareState("gone"); }
+  if (id && (await takeBack(id))) { shareable.id = null; sharedRecords = null; sharedModelCache.delete(id); showShareState("gone"); }
   else showShareState("failed");
 };
 for (const b of dialog.querySelectorAll("[data-close]")) b.onclick = () => dialog.close();
 
-// A shared keyboard (?delad=<id>, from Delade or a link): its photo and reading fetched, built here as
-// one's own reading is, and shown with the photo docked in the corner.
-async function fromShared(id) {
-  const [shared, net] = await Promise.all([loadShared(id), fetch("models/reader/model.json").then((r) => r.json()).catch(() => null)]);
+// --- shared-records navigator (instant in-place switching across wide, tall & phone screens) ----------
+
+let sharedRecords = null;          // [{ id, shared, w, h }]
+let sharedCursor = null;
+let sharedListPromise = null;
+
+async function ensureSharedRecords(activeId) {
+  if (!sharedRecords) {
+    const cached = readSharedList();
+    if (cached?.items?.length) {
+      sharedRecords = cached.items;
+      sharedCursor = cached.cursor ?? null;
+    }
+  }
+  if (!sharedRecords) {
+    sharedListPromise ??= listShared().then((page) => {
+      sharedRecords = page.items ?? [];
+      sharedCursor = page.cursor ?? null;
+      saveSharedList(sharedRecords, sharedCursor);
+      return sharedRecords;
+    }).catch(() => []).finally(() => { sharedListPromise = null; });
+    await sharedListPromise;
+  }
+  if (activeId && sharedRecords && !sharedRecords.some((r) => r.id === activeId)) {
+    sharedRecords = [{ id: activeId, shared: new Date().toISOString() }, ...sharedRecords];
+  }
+  return sharedRecords ?? [];
+}
+
+async function loadMoreSharedRecords() {
+  if (!sharedCursor || sharedListPromise) return;
+  sharedListPromise = listShared(sharedCursor).then((page) => {
+    sharedRecords = [...(sharedRecords ?? []), ...(page.items ?? [])];
+    sharedCursor = page.cursor ?? null;
+    saveSharedList(sharedRecords, sharedCursor);
+    if (activeSharedId) renderSharedDock(activeSharedId);
+  }).catch(() => {}).finally(() => { sharedListPromise = null; });
+  await sharedListPromise;
+}
+
+function exitSharedMode(clearUrl = false) {
+  activeSharedId = null;
+  if (dock.classList.contains("shared-mode")) {
+    dock.classList.remove("shared-mode");
+    dock.setAttribute("aria-label", "Exempelfoton");
+    dock.replaceChildren(...examples);
+  }
+  if (clearUrl && new URLSearchParams(location.search).has("delad")) {
+    const u = new URL(location.href);
+    u.searchParams.delete("delad");
+    history.pushState({}, "", u.pathname + u.search);
+  }
+}
+
+function renderSharedDock(id) {
+  const items = sharedRecords ?? [];
+  const idx = items.findIndex((r) => r.id === id);
+  dock.classList.add("shared-mode");
+  dock.setAttribute("aria-label", "Delade tangentbord");
+  const prev = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", textContent: "‹", disabled: idx <= 0 });
+  prev.setAttribute("aria-label", "Föregående delade tangentbord");
+  prev.onclick = () => { if (idx > 0) run(() => fromShared(items[idx - 1].id, { push: true, quick: true })); };
+  const next = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", textContent: "›", disabled: idx < 0 || (idx >= items.length - 1 && !sharedCursor) });
+  next.setAttribute("aria-label", "Nästa delade tangentbord");
+  next.onclick = async () => {
+    if (idx >= items.length - 2 && sharedCursor) await loadMoreSharedRecords();
+    const list = sharedRecords ?? [];
+    const cur = list.findIndex((r) => r.id === activeSharedId);
+    if (cur >= 0 && cur < list.length - 1) run(() => fromShared(list[cur + 1].id, { push: true, quick: true }));
+  };
+  const strip = document.createElement("div");
+  strip.className = "dock-strip";
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const btn = Object.assign(document.createElement("button"), { type: "button", className: "ex" });
+    btn.setAttribute("aria-pressed", String(item.id === id));
+    btn.setAttribute("aria-label", `Delat tangentbord ${i + 1} av ${items.length}`);
+    const img = Object.assign(document.createElement("img"), { src: `api/delade/${encodeURIComponent(item.id)}/bild`, alt: "", width: 48, height: 48, loading: "lazy", decoding: "async" });
+    btn.append(img);
+    btn.addEventListener("pointerenter", () => prefetchShared(item.id), { once: true, passive: true });
+    btn.onclick = () => { if (item.id !== activeSharedId) run(() => fromShared(item.id, { push: true, quick: true })); };
+    strip.append(btn);
+  }
+  const meta = Object.assign(document.createElement("span"), {
+    className: "dock-meta",
+    textContent: idx >= 0 ? `${idx + 1} / ${items.length}${sharedCursor ? "+" : ""}` : "",
+  });
+  const exit = Object.assign(document.createElement("button"), { type: "button", className: "dock-exit", textContent: "Exempel" });
+  exit.setAttribute("aria-label", "Visa exempeltangentbord");
+  exit.onclick = () => exitSharedMode(true);
+  dock.replaceChildren(prev, strip, next, ...(items.length > 1 ? [meta] : []), exit);
+  requestAnimationFrame(() => strip.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" }));
+  // Prefetch neighbours immediately so Prev/Next feels instantaneous.
+  if (idx > 0) prefetchShared(items[idx - 1].id);
+  if (idx >= 0 && idx < items.length - 1) prefetchShared(items[idx + 1].id);
+  if (idx >= items.length - 3 && sharedCursor) loadMoreSharedRecords();
+}
+
+// Keyboard arrow navigation between shared records (or examples) when not typing or using a select/dialog.
+addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  if (dialog.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName ?? "")) return;
+  const dir = e.key === "ArrowRight" ? 1 : -1;
+  if (activeSharedId && sharedRecords?.length > 1) {
+    const idx = sharedRecords.findIndex((r) => r.id === activeSharedId);
+    const target = idx + dir;
+    if (target >= 0 && target < sharedRecords.length) {
+      e.preventDefault();
+      run(() => fromShared(sharedRecords[target].id, { push: true, quick: true }));
+    }
+  } else if (last?.example) {
+    const idx = examples.findIndex((b) => b.dataset.example === last.example);
+    const target = (idx + dir + examples.length) % examples.length;
+    e.preventDefault();
+    select(examples[target]);
+    run(() => fromExample(examples[target].dataset.example));
+  }
+});
+
+// A shared keyboard (?delad=<id>, from Delade or a link): cached in memory for instant Prev/Next flipping,
+// and when corners + WebGPU are present, runs Pass 2 directly on the shared photo to restore RGB, knobs,
+// novelties, custom accents, wear & expanded bezels without re-running Pass 1.
+async function fromShared(id, { push = false, quick = false } = {}) {
+  last = { shared: id };
+  activeSharedId = id;
+  if (push) history.pushState({ delad: id }, "", `./?delad=${encodeURIComponent(id)}`);
+  const gen = ++generation;
+  const stale = () => gen !== generation;
+  begin();
+  ensureSharedRecords(id).then(() => { if (!stale() && activeSharedId === id) renderSharedDock(id); });
+
+  const cached = sharedModelCache.get(id);
+  if (cached) {
+    const bitmap = await createImageBitmap(cached.blob);
+    if (stale()) { bitmap.close?.(); return; }
+    await showPhotoOnStage(bitmap);
+    if (stale()) return;
+    readNow = { reading: cached.reading, run: cached.run, description: cached.description, vocab: cached.vocab, photo: cached.photo, camera: cached.camera, details: cached.details, pass2: cached.pass2 };
+    const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
+    const model = showModel(cached.bytes);
+    await loaded;
+    if (stale()) return;
+    current = { id: `delad-${id.slice(-6)}`, read: true, name: "Delat tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
+                description: descriptionUrl(cached.description), descObj: cached.description, details: cached.details, photo: cached.photo, camera: cached.camera };
+    mv.pause();
+    mv.currentTime = 0;
+    reveal({ animate: !quick });
+    return;
+  }
+
+  progress("build", 0);
+  const [shared, net, kit, gpu] = await Promise.all([
+    loadShared(id),
+    vocabulary().catch(() => null),
+    loadKit(),
+    hasWebGpu(),
+  ]);
+  if (stale()) { shared?.bitmap?.close?.(); return; }
   const ref = shared?.reading?.picked?.ref;
   if (!shared || !net || !net.refForm?.[ref]) {
     if (shared) console.warn("shared keyboard not buildable here:", ref);
     notice("Det delade tangentbordet finns inte", "Det kan ha tagits bort, eller lästs av en äldre version av appen. Välj ett exempel eller lägg till ett eget foto.");
     return;
   }
-  const description = describe({ ...shared.reading.picked }, shared.reading.colours, net, shared.run ?? net.run);
+  await showPhotoOnStage(shared.bitmap);
+  if (stale()) return;
+
+  const runName = shared.run ?? net.run;
+  let description = describe({ ...shared.reading.picked }, shared.reading.colours, net, runName);
   description.name = "Delat tangentbord";
-  await fromDescription(description, shared.bitmap, { reading: shared.reading, run: shared.run ?? net.run, description, vocab: net });
+  const metal = isMetalFinish(description.case?.finish);
+  let made = null, photo = null, camera = null, details = "", pass2Data = null;
+
+  // Run Pass 2 directly on the shared photo when corners & WebGPU are available (skips Pass 1 completely!).
+  const canPass2 = gpu && Array.isArray(shared.reading.corners) && shared.reading.corners.length === 4 && shared.reading.picked.split !== "split" && shared.blob;
+  if (canPass2) {
+    progress("letters", 0);
+    await new Promise(requestAnimationFrame);
+    const fakeReading = { reading: shared.reading, description, run: runName, backend: "webgpu" };
+    const pass2 = await creep("letters", buildAll(description, kit, { compact: true, metal }).then((m) => { made = m; return lettersOf(shared.blob, fakeReading, m, kit); })
+      .catch((err) => { console.warn("shared pass2 failed:", err); return null; }), stale);
+    if (stale()) return;
+    pass2Data = pass2;
+    if (pass2 && made) {
+      const applied = applyPassTwo(description, pass2, expand, kit.library);
+      if (applied.changed) {
+        description = applied.description;
+        details = applied.summary;
+        if (applied.needsPhoto && pass2.photo && pass2.camera) {
+          photo = pass2.photo;
+          camera = pass2.camera;
+        }
+        made = null;
+      }
+    }
+  }
+  progress("build", 0);
+  made ??= await buildAll(description, kit, { compact: true, metal: isMetalFinish(description.case?.finish), photo, camera });
+  if (stale()) return;
+  const bytes = made.glb.buffer;
+  if (sharedModelCache.size >= 16) sharedModelCache.delete(sharedModelCache.keys().next().value);
+  sharedModelCache.set(id, { blob: shared.blob, reading: shared.reading, run: runName, description, vocab: net, bytes, photo, camera, details, pass2: pass2Data });
+
+  readNow = { reading: shared.reading, run: runName, description, vocab: net, photo, camera, details, pass2: pass2Data };
+  const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
+  const model = showModel(bytes);
+  await loaded;
+  if (stale()) return;
+  current = { id: `delad-${id.slice(-6)}`, read: true, name: "Delat tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
+              description: descriptionUrl(description), descObj: description, details, photo, camera };
+  mv.pause();
+  mv.currentTime = 0;
+  reveal({ animate: !quick });
 }
+
+addEventListener("popstate", () => {
+  const id = new URLSearchParams(location.search).get("delad");
+  if (id) run(() => fromShared(id, { push: false, quick: true }));
+  else exitSharedMode(false);
+});
+
 const sharedId = new URLSearchParams(location.search).get("delad");
-if (sharedId) run(() => fromShared(sharedId));
+if (sharedId) run(() => fromShared(sharedId, { push: false, quick: false }));

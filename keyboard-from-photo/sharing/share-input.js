@@ -2,14 +2,15 @@
 // bytes and MAX_SIDE px, and the reading as only the reader's names and #rrggbb colours. (Apart from
 // worker.js because a Worker's main module may export only its handler.)
 
-export const MAX_PHOTO = 64 * 1024; // bytes (a 384 px JPEG is about 20-40 kB)
-export const MAX_SIDE = 384; // px: the reader's own input, so the photo is as small as it can be and still read
+export const MAX_PHOTO = 128 * 1024; // bytes (a 768 px JPEG is about 35-85 kB)
+export const MAX_SIDE = 768; // px: sharp enough for pass 2 key reading & photo-printed novelties, still tiny
 const PICKED = ["ref", "language", "standard", "size", "split", "profile", "build", "exposure", "model"];
 const COLOURS = ["case", "alphaCap", "alphaLegend", "modifierCap", "accentCap"];
 export const NAME = /^[A-Za-z0-9:_.+-]{1,64}$/;
 const HEX = /^#[0-9a-f]{6}$/;
 
-// The reading as the reader gives it, only its names and colours, each checked.
+// The reading as the reader gives it: names, #rrggbb colours, and optional 4 normalised corners [0..1]
+// so recipients can run pass 2 directly on the shared photo without re-running pass 1.
 export function cleanReading(r) {
   if (!r || typeof r !== "object" || !r.picked || typeof r.picked !== "object" || !r.colours || typeof r.colours !== "object") return null;
   const picked = {}, colours = {};
@@ -25,7 +26,21 @@ export function cleanReading(r) {
     if (typeof v !== "string" || !HEX.test(v)) return null;
     colours[k] = v;
   }
-  return picked.ref ? { picked, colours } : null;
+  if (!picked.ref) return null;
+  const out = { picked, colours };
+  if (r.corners !== undefined) {
+    if (!Array.isArray(r.corners) || r.corners.length !== 4) return null;
+    const corners = [];
+    for (const pt of r.corners) {
+      if (!Array.isArray(pt) || pt.length !== 2) return null;
+      const [x, y] = pt;
+      if (typeof x !== "number" || typeof y !== "number" || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+      if (x < -0.25 || x > 1.25 || y < -0.25 || y > 1.25) return null;
+      corners.push([Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4]);
+    }
+    out.corners = corners;
+  }
+  return out;
 }
 
 export function base64Bytes(text) {

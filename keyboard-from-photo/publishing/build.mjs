@@ -43,6 +43,10 @@ buildSite({
   quietSizes: ["examples/", "standard/", "about/"],
 });
 
+// Route /api/* and / (for dynamic OG previews on /?delad=<id>) through _worker.js, while keeping all static
+// assets (.js, .bin, .glb, .webp, .woff2, other HTML pages) on Cloudflare Pages' direct static edge.
+writeFileSync(join(PART, "dist", "_routes.json"), JSON.stringify({ version: 1, include: ["/api/*", "/"], exclude: [] }) + "\n");
+
 // The networks' weights under a name made from their content (each <name>.json names its own, the worker reads
 // that), so the site keeps them for a year and a new model is a new name: the reader's, and pass 2's two.
 for (const [folder, name] of [["reader", "model"], ["pass-two", "aligner"], ["pass-two", "keys"]]) {

@@ -1,9 +1,10 @@
 # sharing
 
-What SeeTangent keeps of what people choose to share: a keyboard photo, shrunk in the browser to
-at most 384 px (a JPEG of about 25 kB, no metadata), and what the reader read from it (layout
-names and colours). The site's server on Cloudflare Pages; the page side is
-`app/src/sharing/` (the Dela button and dialog, and the gallery page `app/delade.html`).
+What SeeTangent keeps of what people choose to share: a keyboard photo, smart-cropped around the
+keyboard and shrunk in the browser to at most 768 px (a JPEG of about 35–85 kB, no metadata), and
+what the reader read from it (layout names, colours, and normalised corners so recipients run Pass 2
+directly). The site's server on Cloudflare Pages; the page side is `app/src/sharing/` (the Dela
+button and dialog, and the gallery page `app/delade.html`).
 
 A photo becomes public only when Workers AI's image classifier sees a keyboard in it. Nothing a
 visitor types is shown anywhere: a share carries only names from the reader's vocabulary and
