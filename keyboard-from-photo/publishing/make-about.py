@@ -59,7 +59,10 @@ def reader_facts():
     summary = json.loads((PART / "training" / "runs" / run / "gold-scores.json").read_text())["summary"]
     args = json.loads((PART / "training" / "runs" / run / "metrics.json").read_text())["args"]
     two = APP / "models" / "pass-two"
-    return {"run": run, "teacher": args.get("teacher") or "ingen", "mb": (APP / "models" / "reader" / "model.bin").stat().st_size / 1e6,
+    teacher_raw = args.get("teacher") or "ingen"
+    teachers = [t.strip() for t in teacher_raw.split(",") if t.strip()]
+    teacher_sv = (", ".join(teachers[:-1]) + " och " + teachers[-1]) if len(teachers) > 1 else teacher_raw
+    return {"run": run, "teacher": teacher_sv, "mb": (APP / "models" / "reader" / "model.bin").stat().st_size / 1e6,
             "letters": [json.loads((two / f"{n}.json").read_text())["run"] for n in ("aligner", "keys")],
             "lettersMb": sum((two / f"{n}.bin").stat().st_size for n in ("aligner", "keys")) / 1e6,
             **{k: summary[k]["mean"] for k in ("ref", "language", "size")}}
@@ -243,7 +246,7 @@ def about(made):
       {stat(sv(len(models3d["models"])), "fria 3D-modeller att träna på")}
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Läsaren i webbläsaren ({e(reader["run"])}, {sv(reader["mb"], 1)} MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen ({e(reader["teacher"])}) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i {sv(reader["ref"] * 100)} %, språket i {sv(reader["language"] * 100)} % och storleken i {sv(reader["size"] * 100)} % av fallen. Ovanpå den kör två modeller till i steg 2 ({e(" och ".join(reader["letters"]))}, {sv(reader["lettersMb"], 1)} MB): den ena rätar ut tangentbordet och passar in varje enskild tangent, och den andra läser varje tangent för sig – språkspecifika bokstäver som Å, Ä, Ö, Ø, Æ, Ü och ß, egna tangentfärger, regnbågs- och RGB-belysning, vred, klistermärken, specialtangenter, saknade tangenter, slitet tryck och extra breda höljeskanter. Du kan också byta språk på tangenterna själv under antalet tangenter utan att tappa dina detaljer. En ny modell tas i bruk först när den är bättre på våra mätpunkter.</p>
+    <p>Läsaren i webbläsaren ({e(reader["run"])}, {sv(reader["mb"], 1)} MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen ({e(reader["teacher"])}) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i {sv(reader["ref"] * 100)} %, språket i {sv(reader["language"] * 100)} % och storleken i {sv(reader["size"] * 100)} % av fallen. Ovanpå den kör två modeller till i steg 2 ({e(" och ".join(reader["letters"]))}, {sv(reader["lettersMb"], 1)} MB): den ena rätar ut tangentbordet och passar in varje enskild tangent, och den andra läser varje tangent för sig – språkspecifika bokstäver som Å, Ä, Ö, Ø, Æ, Ü och ß, egna tangentfärger, regnbågs- och RGB-belysning, vred, klistermärken, specialtangenter, saknade tangenter, slitet tryck och extra breda höljeskanter. På dina egna foton kan du också byta språk på tangenterna under antalet tangenter utan att tappa dina detaljer, öppna en sprängskiss över alla lager och ladda ner modellen som GLB, STL i millimeter för 3D-skrivare eller JSON. Delade tangentbord visas direkt som två förhandsvisningsbilder sida vid sida, medan 3D- och animationsmotorn laddas i bakgrunden så att du kan bläddra utan fördröjning. En ny modell tas i bruk först när den är bättre på våra mätpunkter.</p>
   </section>
 
   <section>
@@ -289,7 +292,7 @@ def licences(made):
 
   <section id="integritet">
     <h2>Ditt foto</h2>
-    <p>Fotot du väljer läses i din webbläsare och lämnar inte din dator, om du inte själv trycker Dela. Då skickas en beskuren och förminskad kopia (768 pixlar, utan platsuppgifter) och det appen läste av till Delade, där alla kan se dem, efter att vi har kollat att fotot visar ett tangentbord. Du kan ta bort det igen från samma webbläsare. Inget annat sparas och inget spåras. Sidan hämtas från Cloudflare, som för vanliga loggar över besök.</p>
+    <p>Fotot du väljer läses i din webbläsare och lämnar inte din dator, om du inte själv trycker Dela. Då skickas en beskuren och förminskad kopia (768 pixlar, utan platsuppgifter), en förhandsvisningsbild av 3D-modellen och det appen läste av till Delade, där alla kan se dem, efter att vi har kollat att fotot visar ett tangentbord. Du kan ta bort det igen från samma webbläsare. Inget annat sparas och inget spåras. Sidan hämtas från Cloudflare, som för vanliga loggar över besök.</p>
   </section>
 
   <section>

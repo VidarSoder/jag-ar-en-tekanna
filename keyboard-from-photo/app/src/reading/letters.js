@@ -1615,9 +1615,23 @@ export function applyPassTwo(description, passTwo, expandFn, library) {
     }
   }
   if (hasAccents) {
+    const way = next.keycaps?.colourway ?? {};
     for (const [idx, colour] of Object.entries(accents)) {
       const k = next.keys[Number(idx)];
-      if (k) k.colour = { ...(k.colour ?? {}), cap: colour };
+      if (!k) continue;
+      k.colour = { ...(k.colour ?? {}), cap: colour };
+      // Ensure readable legend contrast when a bright accent (e.g. yellow Esc/Enter) sits on a dark board
+      // or a dark accent sits on a light board, unless the key already has an explicit per-key legend colour.
+      if (!legendColours[idx] && /^#[0-9a-f]{6}$/i.test(colour)) {
+        const isAlpha = ALPHA_ROLES.has(k.role ?? "other");
+        const inhLeg = k.colour.legend ?? (isAlpha ? way.alpha?.legend : (way.modifier?.legend ?? way.alpha?.legend));
+        if (inhLeg && /^#[0-9a-f]{6}$/i.test(inhLeg)) {
+          const capLum = lumOf(parseRgb01(colour)), legLum = lumOf(parseRgb01(inhLeg));
+          if (Math.abs(capLum - legLum) < 0.28) {
+            k.colour.legend = capLum >= 0.50 ? "#1e2022" : "#f2f2f0";
+          }
+        }
+      }
     }
   }
   if (hasLegCol) {

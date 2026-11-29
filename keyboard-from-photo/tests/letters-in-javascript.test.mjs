@@ -192,7 +192,7 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   const base = { schema: "keyboard/1", layout: { ref: "qmk:75_iso", standard: "iso" }, keycaps: { profile: "cherry", legends: { language: "sv-SE" }, colourway: { alpha: { cap: "#3a3d42", legend: "#f0f0f0" } } } };
   const cam = { type: "homography", g: [[20, 0, 20], [0, 20, 20], [0, 0, 1]], back: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], extentU: [-0.5, -0.5, 16.5, 6.5], pitchMm: 19.05, imagePx: [400, 200], keyOffsets: {} };
   const { description: patched, changed, needsPhoto, summary } = applyPassTwo(base, {
-    accents: { 0: "#e05a2b" }, legendColours: { 3: "#35d050" },
+    accents: { 0: "#e05a2b", 6: "#e8d820" }, legendColours: { 3: "#35d050" },
     personal: { 4: { kind: "sticker", p: 0.9, photoPrint: "full" }, 5: { kind: "custom", p: 0.85, photoPrint: "full" } },
     mediaIcons: { 1: "☼" }, missing: { 2: "cap-missing" }, stemColour: "#2574c4",
     caseDecals: [{ kind: "sticker", atMm: [25, 120], sizeMm: [14, 10] }],
@@ -202,6 +202,8 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   assert.equal(needsPhoto, true);
   assert.match(summary, /egna färg|klistermärke/);
   assert.equal(patched.keys[0].colour.cap, "#e05a2b");
+  assert.equal(patched.keys[6].colour.cap, "#e8d820");
+  assert.equal(patched.keys[6].colour.legend, "#1e2022", "bright yellow accent on dark board flips white legend to crisp dark");
   assert.equal(patched.keys[0].h, 0.5);
   assert.equal(patched.keys[1].legend.main, "☼");
   assert.equal(patched.keys[1].legend.layout, "fkey");
