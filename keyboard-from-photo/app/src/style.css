@@ -68,7 +68,8 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 /* Shared-records carousel inside .dock (same fixed height -> CLS = 0 across wide, tall & phone). */
 .dock.shared-mode { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px 12px; overflow: visible; }
 .dock-nav { flex: none; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px;
-  background: rgb(255 255 255 / 0.14); color: #fff; font: 600 18px/1 inherit; cursor: pointer; transition: background-color 0.12s, opacity 0.12s; }
+  background: rgb(255 255 255 / 0.14); color: #fff; cursor: pointer; transition: background-color 0.12s, opacity 0.12s; }
+.dock-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .stage:not(.has-mug) .dock-nav { background: color-mix(in srgb, var(--ink, #1d1a16) 9%, transparent); color: var(--ink, #1d1a16); }
 .dock-nav:hover:not(:disabled), .dock-nav:focus-visible:not(:disabled) { background: rgb(255 255 255 / 0.26); }
 .stage:not(.has-mug) .dock-nav:hover:not(:disabled) { background: color-mix(in srgb, var(--ink, #1d1a16) 16%, transparent); }
@@ -84,10 +85,14 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .stage:not(.has-mug) .dock-exit { background: color-mix(in srgb, var(--ink, #1d1a16) 9%, transparent); color: var(--ink, #1d1a16); }
 .dock-exit:hover, .dock-exit:focus-visible { background: rgb(255 255 255 / 0.26); }
 @media (max-width: 639px) {
+  .dock:not(.shared-mode) { display: flex; justify-content: center; gap: 8px; padding: 0 12px 12px; }
+  .dock:not(.shared-mode) .ex { width: 48px; height: 48px; flex: none; }
   .dock.shared-mode { display: flex; gap: 6px; padding: 0 10px 10px; }
   .dock-strip .ex { width: 46px; height: 46px; }
   .dock-nav { width: 32px; height: 32px; }
   .dock-meta { display: none; }
+  .spec { max-width: calc(100% - 32px); }
+  .spec .lang { flex-wrap: wrap; }
 }
 /* On a phone the photo's buttons sit beside the docked photo: "Dela" is its icon alone there. */
 @media (max-width: 480px) {

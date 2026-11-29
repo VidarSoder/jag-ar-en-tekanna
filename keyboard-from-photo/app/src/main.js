@@ -954,10 +954,11 @@ function renderSharedDock(id) {
   const idx = items.findIndex((r) => r.id === id);
   dock.classList.add("shared-mode");
   dock.setAttribute("aria-label", "Delade tangentbord");
-  const prev = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", textContent: "‹", disabled: idx <= 0 });
+  const chevron = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const prev = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", innerHTML: chevron("M15 6l-6 6 6 6"), disabled: idx <= 0 });
   prev.setAttribute("aria-label", "Föregående delade tangentbord");
   prev.onclick = () => { if (idx > 0) run(() => fromShared(items[idx - 1].id, { push: true, quick: true })); };
-  const next = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", textContent: "›", disabled: idx < 0 || (idx >= items.length - 1 && !sharedCursor) });
+  const next = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", innerHTML: chevron("M9 6l6 6-6 6"), disabled: idx < 0 || (idx >= items.length - 1 && !sharedCursor) });
   next.setAttribute("aria-label", "Nästa delade tangentbord");
   next.onclick = async () => {
     if (idx >= items.length - 2 && sharedCursor) await loadMoreSharedRecords();

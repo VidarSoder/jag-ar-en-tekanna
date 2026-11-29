@@ -126,7 +126,7 @@ export async function buildAll(description, kit, { caseFinish = null, photo = nu
     });
   }
   const input = toRef(description, kit.library, { photo, camera });
-  const built = build(input, kit);
+  const built = build(input, { ...kit, cleanSides: compact });
   const atlasPng = await paintAtlas(built.atlas.layout, built.atlas.faces, kit.fonts, kit.extra);
   const skin = built.parts.skinImage;
   const skinPng = skin ? await encodePng(skin.data, skin.width, skin.height) : null;

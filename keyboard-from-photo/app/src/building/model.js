@@ -114,7 +114,7 @@ export function capTop(x0, y0, x1, y1, profile) {
 // One keycap over the slot (x0..x1, y0..y1) in mm, base at baseZ. With `cell` (its place in the
 // legend atlas), the top face maps onto the cell (the back edge at the cell's top) and the sides
 // onto a plain spot of it.
-export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = null) {
+export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = null, cleanSides = false) {
   const { dw, dd, sw, sd } = capSizes(profile);
   const [bx0, bx1] = inset(x0, x1, dw / 2), [by0, by1] = inset(y0, y1, dd / 2);
   const [tx0, tx1] = inset(bx0, bx1, sw / 2), [ty0, ty1] = inset(by0, by1, sd / 2);
@@ -131,6 +131,20 @@ export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = nu
   };
   const top = roundedRect(tx0, ty0, tx1, ty1, 2.0).map(([x, y]) => [x, y, topZ(x, y)]);
   const centre = [(tx0 + tx1) / 2, cy, topZ((tx0 + tx1) / 2, cy)];
+  if (cell && cleanSides) {
+    const [u0, v0, u1, v1] = cell.rect, plain = cell.plain;
+    mesh.uvOf = () => plain;                                // side skirts: solid cap colour, never smeared legends
+    prism(mesh, bottom, top, mat, null);
+    mesh.uvOf = (q) => {
+      const fx = Math.min(Math.max((q[0] - tx0) / (tx1 - tx0), 0), 1);
+      const fy = Math.min(Math.max((ty1 - q[1]) / (ty1 - ty0), 0), 1);
+      return [u0 + fx * (u1 - u0), v0 + fy * (v1 - v0)];
+    };
+    const n = top.length;
+    for (let i = 0; i < n; i++) mesh.tri(centre, top[i], top[(i + 1) % n], mat);
+    mesh.uvOf = null;
+    return;
+  }
   if (cell) {
     const [u0, v0, u1, v1] = cell.rect, plain = cell.plain;
     const topLevel = baseZ + h - dish - Math.abs(ty1 - ty0) * Math.abs(tan(tilt)) - 0.5;
@@ -193,7 +207,7 @@ const MISSING = ["cap-missing", "switch-missing", "empty"];
 // Triangles for the case and every key, and the parts (for the GLB's nodes and the animation).
 // With ref.photo (RGB pixels) and ref.camera (fitted to it), decals take their pixels from the
 // photo and special caps its print (photo-print.js).
-export function build(ref, { profiles, internals }) {
+export function build(ref, { profiles, internals, cleanSides = false }) {
   const kb = ref.keyboard;
   const pitch = ref.pitchMm ?? 19.05;
   const c = ref.case;                                       // in u: left, back (top of photo), right, front
@@ -216,15 +230,19 @@ export function build(ref, { profiles, internals }) {
   kb.keys.forEach((key, i) => {
     const state = key.state ?? "complete";
     const [cap, legendColour] = keyColours(kb, key);
-    keyRects(key).forEach(([x, y, w, h], j) => {
+    const rects = keyRects(key);
+    // On an ISO Enter (1.25×2u vertical stem overlapped at top by a 1.5×1u top bar), place the legend on the
+    // unobstructed wide top bar (j=1) so the top cap never slices across the "Enter" text.
+    const legendPart = rects.length === 2 && rects[0][3] > 1.5 && rects[1][2] > rects[0][2] && Math.abs(rects[1][1] - rects[0][1]) < 0.01 ? 1 : 0;
+    rects.forEach(([x, y, w, h], j) => {
       const [ax, ay] = toMm(x, y + h);
       const [bx, by] = toMm(x + w, y);
       if (j === 0) slots.set(i, [key, ax, ay, bx, by, state]);
       if (MISSING.includes(state)) return;                  // no cap on it: the board as it is
       const [tx0, ty0, tx1, ty1] = key.artisan ? artisanTop(ax, ay, bx, by, profile, key.artisan.shape) : capTop(ax, ay, bx, by, profileOf(key));
       const draw = drawing[String(i)] ?? {};
-      faces.push({ wMm: tx1 - tx0, hMm: ty1 - ty0, capRgb: rgb(cap), legend: j === 0 ? key.legend : null,
-        style: draw.style ?? "center", worn: draw.worn, colour: rgb(legendColour), marks: j === 0 ? key.marks : null });
+      faces.push({ wMm: tx1 - tx0, hMm: ty1 - ty0, capRgb: rgb(cap), legend: j === legendPart ? key.legend : null,
+        style: draw.style ?? "center", worn: draw.worn, colour: rgb(legendColour), marks: j === legendPart ? key.marks : null });
       caps.push([i, key, ax, ay, bx, by]);
       if (!capOf.has(i)) capOf.set(i, cap);
     });
@@ -408,7 +426,7 @@ export function build(ref, { profiles, internals }) {
       artisan(mesh, ax, ay, bx, by, base, profile, key.artisan, "keys", cells[n]);
     } else {
       const own = profileOf(key);
-      keycap(mesh, ax, ay, bx, by, base, own, rowOf(key, own), "keys", cells[n]);
+      keycap(mesh, ax, ay, bx, by, base, own, rowOf(key, own), "keys", cells[n], cleanSides);
     }
     mesh.xform = null;
     const [sx0, sy0, sx1, sy1] = seated(i, ax, ay, bx, by);

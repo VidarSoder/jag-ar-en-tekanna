@@ -144,11 +144,14 @@ function runs(line, fonts) {
 const runWidth = (font, text, size) => [...text].reduce((w, ch) => w + font.width(font.glyph(ch.codePointAt(0)), size), 0);
 
 // Text on the surface: "\n" breaks lines; anchor as PIL's ("mm", "lm", "rm": left, middle or
-// right; middle of the line's height), each run placed by its own font's metrics.
-export function text(s, fonts, [x, y], value, size, fill, anchor) {
+// right; middle of the line's height), each run placed by its own font's metrics. When `clip`
+// ([cx0, cy0, cx1, cy1]) is given, glyphs are clipped to that cell so no pixel can spill into PAD.
+export function text(s, fonts, [x, y], value, size, fill, anchor, clip = null) {
   const lines = String(value ?? "").split("\n");
   const lh = size * 1.05;
   if (anchor[1] === "m") y -= (lines.length - 1) * lh / 2;
+  const target = clip ? surface(Math.max(1, clip[2] - clip[0]), Math.max(1, clip[3] - clip[1])) : s;
+  const ox = clip ? clip[0] : 0, oy = clip ? clip[1] : 0;
   lines.forEach((line, i) => {
     const parts = runs(line, fonts);
     const width = parts.reduce((w, [f, t]) => w + runWidth(fonts[f], t, size), 0);
@@ -157,12 +160,49 @@ export function text(s, fonts, [x, y], value, size, fill, anchor) {
       const font = fonts[f], base = y + i * lh + font.middle * size;   // the anchor is the run's middle
       for (const ch of t) {
         const g = font.glyph(ch.codePointAt(0));
-        const path = font.path(g, size, cx, base);
-        if (path.length) s.fill(path, [...fill, 255]);
+        const path = font.path(g, size, cx - ox, base - oy);
+        if (path.length) target.fill(path, [...fill, 255]);
         cx += font.width(g, size);
       }
     }
   });
+  if (clip) {
+    const cw = target.width, ch = target.height;
+    for (let py = 0; py < ch; py++) {
+      const sy = oy + py;
+      if (sy < 0 || sy >= s.height) continue;
+      for (let px = 0; px < cw; px++) {
+        const sx = ox + px;
+        if (sx < 0 || sx >= s.width) continue;
+        const ti = (py * cw + px) * 4;
+        const a = target.data[ti + 3];
+        if (!a) continue;
+        const si = (sy * s.width + sx) * 4;
+        const k = a / 255, da = s.data[si + 3] / 255, oa = k + da * (1 - k);
+        if (oa <= 0) continue;
+        s.data[si] = Math.round((target.data[ti] * k + s.data[si] * da * (1 - k)) / oa);
+        s.data[si + 1] = Math.round((target.data[ti + 1] * k + s.data[si + 1] * da * (1 - k)) / oa);
+        s.data[si + 2] = Math.round((target.data[ti + 2] * k + s.data[si + 2] * da * (1 - k)) / oa);
+        s.data[si + 3] = Math.round(oa * 255);
+      }
+    }
+  }
+}
+
+// Shrinks `size` when `value` (possibly multi-line) exceeds `maxW` or `maxH`, keeping legends crisp and inside the cap.
+function fitSize(fonts, value, size, maxW, maxH = Infinity) {
+  const lines = String(value ?? "").split("\n");
+  if (!lines.length || !lines.some(Boolean)) return size;
+  let widest = 0;
+  for (const line of lines) {
+    const w = runs(line, fonts).reduce((acc, [f, t]) => acc + runWidth(fonts[f], t, size), 0);
+    if (w > widest) widest = w;
+  }
+  let s = size;
+  if (widest > maxW && maxW > 0) s = Math.min(s, Math.trunc(size * maxW / widest));
+  const totalH = lines.length * s * 1.05;
+  if (totalH > maxH && maxH > 0) s = Math.min(s, Math.trunc(s * maxH / totalH));
+  return Math.max(6, s);
 }
 
 // box: [x0, y0, x1, y1] px of the cap's top face in the atlas.
@@ -177,47 +217,52 @@ function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn
   const big = pyRound(0.42 * u), mid = pyRound(0.30 * u), small = pyRound(0.21 * u);
   const cx = (x0 + x1) / 2;
   const extra = legend.extra ?? [];
-  const put = (xy, value, size, anchor, fill = colour) => text(s, fonts, xy, value, size, fill, anchor);
-  if (style === "center") put([cx, y0 + 0.40 * h], main, big, "mm");
-  else if (style === "small") put([cx, y0 + 0.45 * h], main, small, "mm");
+  const clip = [x0 + 2, y0 + 2, x1 - 2, y1 - 2];
+  const put = (xy, value, size, anchor, fill = colour, maxW = 0.82 * w, maxH = 0.78 * h) => {
+    if (!value) return;
+    const fitted = fitSize(fonts, value, size, maxW, maxH);
+    text(s, fonts, xy, value, fitted, fill, anchor, clip);
+  };
+  if (style === "center") put([cx, y0 + 0.44 * h], main, big, "mm", colour, 0.80 * w, 0.72 * h);
+  else if (style === "small") put([cx, y0 + 0.48 * h], main, small, "mm", colour, 0.82 * w, 0.76 * h);
   else if (style === "stack") {
-    put([cx, y0 + 0.28 * h], legend.shift ?? "", mid, "mm");
-    put([cx, y0 + 0.70 * h], main, mid, "mm");
+    put([cx, y0 + 0.28 * h], legend.shift ?? "", mid, "mm", colour, 0.80 * w, 0.36 * h);
+    put([cx, y0 + 0.70 * h], main, mid, "mm", colour, 0.80 * w, 0.36 * h);
   } else if (style === "numpad") {
-    put([cx, y0 + 0.32 * h], main, big, "mm");
-    for (const e of extra.slice(0, 1)) put([cx, y0 + 0.76 * h], e, small, "mm");
-  } else if (style === "left") put([x0 + 0.12 * u, y0 + 0.45 * h], main, big, "lm");
-  else if (style === "left-small") put([x0 + 0.12 * u, y0 + 0.5 * h], main, small, "lm");
+    put([cx, y0 + 0.32 * h], main, big, "mm", colour, 0.80 * w, 0.42 * h);
+    for (const e of extra.slice(0, 1)) put([cx, y0 + 0.75 * h], e, small, "mm", colour, 0.82 * w, 0.30 * h);
+  } else if (style === "left") put([x0 + 0.14 * u, y0 + 0.48 * h], main, big, "lm", colour, Math.max(0.6 * w, w - 0.28 * u), 0.72 * h);
+  else if (style === "left-small") put([x0 + 0.14 * u, y0 + 0.50 * h], main, small, "lm", colour, Math.max(0.6 * w, w - 0.28 * u), 0.72 * h);
   else if (style === "nordic") {
-    put([x0 + 0.14 * u, y0 + 0.30 * h], legend.shift ?? "", mid, "lm");
-    put([x0 + 0.14 * u, y0 + 0.68 * h], main, mid, "lm");
-    put([x1 - 0.14 * u, y0 + 0.68 * h], legend.altgr ?? "", mid, "rm");
+    put([x0 + 0.14 * u, y0 + 0.30 * h], legend.shift ?? "", mid, "lm", colour, 0.72 * w, 0.36 * h);
+    put([x0 + 0.14 * u, y0 + 0.68 * h], main, mid, "lm", colour, legend.altgr ? 0.44 * w : 0.72 * w, 0.36 * h);
+    put([x1 - 0.14 * u, y0 + 0.68 * h], legend.altgr ?? "", mid, "rm", colour, 0.44 * w, 0.36 * h);
   } else if (style === "fkey") {
-    put([cx, y0 + 0.30 * h], main, small, "mm");
-    for (const e of extra.slice(0, 1)) put([cx, y0 + 0.66 * h], e, small, "mm");
+    put([cx, y0 + 0.30 * h], main, small, "mm", colour, 0.80 * w, 0.34 * h);
+    for (const e of extra.slice(0, 1)) put([cx, y0 + 0.68 * h], e, small, "mm", colour, 0.80 * w, 0.34 * h);
   } else if (style === "corners") {
-    put([x0 + 0.16 * u, y0 + 0.32 * h], main, mid, "lm");
-    if (extra.length > 0) put([x0 + 0.52 * u, y0 + 0.32 * h], extra[0], mid, "lm");
-    if (extra.length > 1) put([x0 + 0.16 * u, y0 + 0.70 * h], extra[1], mid, "lm");
+    put([x0 + 0.14 * u, y0 + 0.31 * h], main, mid, "lm", colour, 0.40 * w, 0.36 * h);
+    if (extra.length > 0) put([x1 - 0.14 * u, y0 + 0.31 * h], extra[0], mid, "rm", colour, 0.40 * w, 0.36 * h);
+    if (extra.length > 1) put([x0 + 0.14 * u, y0 + 0.70 * h], extra[1], mid, "lm", colour, 0.44 * w, 0.36 * h);
   } else if (style === "letter-altgr") {
-    put([cx, y0 + 0.40 * h], main, big, "mm");
-    for (const e of extra.slice(0, 1)) put([x1 - 0.14 * u, y0 + 0.74 * h], e, small, "rm");
+    put([cx, y0 + 0.40 * h], main, big, "mm", colour, 0.76 * w, 0.52 * h);
+    for (const e of extra.slice(0, 1)) put([x1 - 0.14 * u, y0 + 0.74 * h], e, small, "rm", colour, 0.44 * w, 0.30 * h);
   } else if (style === "letter-kana") {
-    put([x0 + 0.16 * u, y0 + 0.32 * h], main, mid, "lm");
-    put([x1 - 0.14 * u, y0 + 0.70 * h], legend.altgr ?? "", mid, "rm");
+    put([x0 + 0.15 * u, y0 + 0.32 * h], main, mid, "lm", colour, 0.46 * w, 0.38 * h);
+    put([x1 - 0.14 * u, y0 + 0.70 * h], legend.altgr ?? "", mid, "rm", colour, 0.46 * w, 0.38 * h);
   } else if (style === "left-top") {
-    put([x0 + 0.12 * u, y0 + 0.30 * h], main, small, "lm");
-    for (const e of extra.slice(0, 1)) put([x0 + 0.12 * u, y0 + 0.30 * h + 1.15 * small], e, small, "lm");
+    put([x0 + 0.12 * u, y0 + 0.30 * h], main, small, "lm", colour, Math.max(0.6 * w, w - 0.24 * u), 0.34 * h);
+    for (const e of extra.slice(0, 1)) put([x0 + 0.12 * u, y0 + 0.30 * h + 1.15 * small], e, small, "lm", colour, Math.max(0.6 * w, w - 0.24 * u), 0.34 * h);
   } else if (style === "letter-numpad" || style === "nordic-numpad") {
     if (style === "letter-numpad") {
-      put([x0 + 0.16 * u, y0 + 0.42 * h], main, big, "lm");
-      if (extra.length > 1) put([x1 - 0.14 * u, y0 + 0.74 * h], extra[1], small, "rm");
+      put([x0 + 0.15 * u, y0 + 0.42 * h], main, big, "lm", colour, 0.52 * w, 0.52 * h);
+      if (extra.length > 1) put([x1 - 0.14 * u, y0 + 0.74 * h], extra[1], small, "rm", colour, 0.40 * w, 0.28 * h);
     } else {
-      put([x0 + 0.14 * u, y0 + 0.30 * h], legend.shift ?? "", mid, "lm");
-      put([x0 + 0.14 * u, y0 + 0.68 * h], main, mid, "lm");
-      put([x1 - 0.14 * u, y0 + 0.68 * h], legend.altgr ?? "", mid, "rm");
+      put([x0 + 0.14 * u, y0 + 0.30 * h], legend.shift ?? "", mid, "lm", colour, 0.44 * w, 0.34 * h);
+      put([x0 + 0.14 * u, y0 + 0.68 * h], main, mid, "lm", colour, legend.altgr ? 0.44 * w : 0.72 * w, 0.34 * h);
+      put([x1 - 0.14 * u, y0 + 0.68 * h], legend.altgr ?? "", mid, "rm", colour, 0.44 * w, 0.34 * h);
     }
-    if (extra.length) put([x1 - 0.14 * u, y0 + 0.22 * h], extra[0], small, "rm", colour.map((c) => Math.trunc(c * 0.72)));
+    if (extra.length) put([x1 - 0.14 * u, y0 + 0.22 * h], extra[0], small, "rm", colour.map((c) => Math.trunc(c * 0.72)), 0.36 * w, 0.26 * h);
   } else if (style === "logo") {                            // a maker's mark; "raspberry": the Pi's berry
     if (extra.includes("raspberry")) {
       const bx = (x0 + x1) / 2, by = y0 + 0.52 * h, r = 0.075 * u;
@@ -229,17 +274,17 @@ function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn
       circle(bx + 0.2 * r, by - 2.4 * r, bx + 2.1 * r, by - 1.2 * r);
     }
   } else if (style === "fkey-apple") {
-    put([cx, y0 + 0.40 * h], main, mid, "mm");
-    for (const e of extra.slice(0, 1)) put([x1 - 0.12 * u, y0 + 0.78 * h], e, pyRound(0.16 * u), "rm");
-  } else if (style === "left-bottom") put([x0 + 0.14 * u, y0 + 0.72 * h], main, small, "lm");
-  else if (style === "right-bottom") put([x1 - 0.14 * u, y0 + 0.72 * h], main, small, "rm");
+    put([cx, y0 + 0.40 * h], main, mid, "mm", colour, 0.76 * w, 0.42 * h);
+    for (const e of extra.slice(0, 1)) put([x1 - 0.12 * u, y0 + 0.78 * h], e, pyRound(0.16 * u), "rm", colour, 0.44 * w, 0.24 * h);
+  } else if (style === "left-bottom") put([x0 + 0.14 * u, y0 + 0.72 * h], main, small, "lm", colour, Math.max(0.6 * w, w - 0.28 * u), 0.36 * h);
+  else if (style === "right-bottom") put([x1 - 0.14 * u, y0 + 0.72 * h], main, small, "rm", colour, Math.max(0.6 * w, w - 0.28 * u), 0.36 * h);
   else if (style === "apple-mod") {
-    for (const e of extra.slice(0, 1)) put([x1 - 0.14 * u, y0 + 0.28 * h], e, small, "rm");
+    for (const e of extra.slice(0, 1)) put([x1 - 0.14 * u, y0 + 0.28 * h], e, small, "rm", colour, 0.44 * w, 0.30 * h);
     const right = String(legend.side ?? "").includes("Right");
-    put([right ? x1 - 0.14 * u : x0 + 0.14 * u, y0 + 0.74 * h], main, small, right ? "rm" : "lm");
+    put([right ? x1 - 0.14 * u : x0 + 0.14 * u, y0 + 0.74 * h], main, small, right ? "rm" : "lm", colour, Math.max(0.6 * w, w - 0.28 * u), 0.34 * h);
   } else if (style === "tab") {
-    put([x0 + 0.12 * u, y0 + 0.55 * h], main, small, "lm");
-    extra.slice(0, 2).forEach((e, i) => put([x1 - 0.25 * u, y0 + (0.3 + 0.4 * i) * h], e, small, "mm"));
+    put([x0 + 0.12 * u, y0 + 0.52 * h], main, small, "lm", colour, Math.max(0.42 * w, w - 0.54 * u), 0.60 * h);
+    extra.slice(0, 2).forEach((e, i) => put([x1 - 0.22 * u, y0 + (0.32 + 0.36 * i) * h], e, small, "mm", colour, 0.32 * u, 0.30 * h));
   }
 }
 
