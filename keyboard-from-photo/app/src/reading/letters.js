@@ -765,6 +765,16 @@ const hueDist = (a, b) => {
 // captured the hue and Pass 2's key-crop average would crush its brightness into a darker/oversaturated tint.
 const keepPastel = (pass1, pass2) => chromaOf(pass1) >= 0.12 && lumOf(pass1) >= 0.58
   && lumOf(pass2) <= lumOf(pass1) + 0.02 && hueDist(pass1, pass2) < 50;
+// When Pass 2 supplies a richer hue for a washed-out light/pastel Pass-1 colourway, lift Pass 2's
+// slightly shadow-darkened key-crop average back toward Pass 1's true brightness (e.g. cherry-blossom
+// pink, NASA coral-orange, baby-blue) without touching dark boards (lum < 0.48).
+const liftToPass1Lum = (p2, p1) => {
+  const l1 = lumOf(p1), l2 = lumOf(p2);
+  if (l1 < 0.48 || l1 <= l2 + 0.08 || l2 < 0.05) return p2;
+  const target = l2 + 0.60 * (l1 - l2);
+  const gain = Math.min(1.55, target / l2);
+  return [Math.min(1, p2[0] * gain), Math.min(1, p2[1] * gain), Math.min(1, p2[2] * gain)];
+};
 
 export function personalColours(capReads, legendReads, entries, alphaCap, modCap = null, alphaLegend = null) {
   const idx = Object.keys(capReads).map(Number);
@@ -804,38 +814,46 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   if (alphaIdxs.length >= 8 && chromaOf(baseAlpha) >= 0.12 && !keepPastel(alphaTarget, baseAlpha)
       && (chromaOf(alphaTarget) < 0.08 || meanAbs3(baseAlpha, alphaTarget) >= 0.14
         || (chromaOf(baseAlpha) >= 0.22 && chromaOf(baseAlpha) - chromaOf(alphaTarget) >= 0.10))) {
-    refinedAlpha = hexOf(baseAlpha[0], baseAlpha[1], baseAlpha[2]);
+    const lifted = liftToPass1Lum(baseAlpha, alphaTarget);
+    refinedAlpha = hexOf(lifted[0], lifted[1], lifted[2]);
     alphaTarget = parseRgb01(refinedAlpha);
   }
   if (modPool.length >= 4 && modSpread < 0.13 && !keepPastel(modTarget, baseMod)
       && ((chromaOf(baseMod) >= 0.12 && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
           || (chromaOf(baseMod) >= 0.22 && chromaOf(baseMod) - chromaOf(modTarget) >= 0.10)))
         || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18))) {
-    refinedMod = hexOf(baseMod[0], baseMod[1], baseMod[2]);
+    const lifted = liftToPass1Lum(baseMod, modTarget);
+    refinedMod = hexOf(lifted[0], lifted[1], lifted[2]);
     modTarget = parseRgb01(refinedMod);
   }
 
   const shiftA = [0, 1, 2].map((ch) => Math.min(Math.max(alphaTarget[ch] - baseAlpha[ch], -0.20), 0.20));
 
   // Compare each key against its OWN builder-assigned colourway group (alpha vs modifier) so both
-  // custom accent keys AND role-swapped keys (teal F1-F4/Spacebar on Miami, cream numpad on Carbon,
-  // white Spacebar/F-row/arrows on multicolour boards, two-tone Model M F-row) land cleanly.
+  // custom/swapped single accent keys AND role-swapped keys (white Spacebar on pink-mod boards,
+  // teal F1-F4/Spacebar on Miami, cream numpad on Carbon, multicolour modifier patchworks) land cleanly.
+  const multiMod = modSpread >= 0.13;
+  const modRef = multiMod ? modTarget : baseMod;
+  const modRefCh = chromaVec(modRef);
   const twoToneGap = meanAbs3(baseAlpha, baseMod);
   const clusterCand = [], singleStrong = new Set();
   for (let n = 0; n < idx.length; n++) {
     const ki = idx[n], role = roleByIdx.get(ki), isAlpha = ALPHA_ROLES.has(role);
     const rgb = c[n], ch = chromaOf(rgb);
-    const ownBase = isAlpha ? baseAlpha : baseMod;
-    const ownBaseCh = isAlpha ? baseAlphaCh : baseModCh;
+    const ownBase = isAlpha ? baseAlpha : modRef;
+    const ownBaseCh = isAlpha ? baseAlphaCh : modRefCh;
     const dOwn = meanAbs3(rgb, ownBase);
     const dAlpha = meanAbs3(rgb, baseAlpha);
     const dCh = meanAbs3(chromaVec(rgb), ownBaseCh);
     const isVivid = ch >= 0.14 && ((dOwn >= 0.12 && dCh >= 0.05) || (ch >= 0.22 && dCh >= 0.085 && dOwn >= 0.095));
+    // Single bright pastel swapped caps (e.g. pink Spacebar on grey HHKB, mint/lilac/baby-blue cap
+    // on white/beige boards) have high brightness (r+g+b > 2) which compresses normalized chromaVec dCh.
+    const isPastelSwap = ch >= 0.16 && (ch - chromaOf(ownBase)) >= 0.11 && dOwn >= 0.13;
     const isTwoToneSwap = !isAlpha && role !== "modifier" && twoToneGap >= 0.09
       && dAlpha < 0.09 && dOwn >= 0.085 && dAlpha <= dOwn * 0.65;
-    const isStrongContrast = (ch >= 0.10 && dCh >= 0.045) ? dOwn >= 0.24 : dOwn >= 0.34;
-    if (isVivid || isTwoToneSwap || ((ch >= 0.09 && dCh >= 0.045) ? dOwn >= 0.17 : dOwn >= 0.25)) clusterCand.push(n);
-    if ((ch >= 0.17 && dOwn >= 0.15 && dCh >= 0.065) || (ch >= 0.24 && dCh >= 0.095 && dOwn >= 0.10) || isStrongContrast) singleStrong.add(n);
+    const isStrongContrast = (ch >= 0.10 && dCh >= 0.045) ? dOwn >= 0.24 : dOwn >= 0.30;
+    if (isVivid || isPastelSwap || isTwoToneSwap || ((ch >= 0.09 && dCh >= 0.045) ? dOwn >= 0.17 : dOwn >= 0.25)) clusterCand.push(n);
+    if ((ch >= 0.17 && dOwn >= 0.15 && dCh >= 0.065) || (ch >= 0.24 && dCh >= 0.095 && dOwn >= 0.10) || isPastelSwap || isTwoToneSwap || isStrongContrast) singleStrong.add(n);
   }
   const left = new Set(clusterCand), groups = [];
   while (left.size) {
