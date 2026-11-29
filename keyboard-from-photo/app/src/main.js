@@ -157,7 +157,7 @@ function showModel(bytes) {
            footprintMm: a.footprintMm };
 }
 
-function reveal({ animate = true } = {}) {
+function reveal({ animate = true, reframe = false } = {}) {
   if (!comparing) place({ docked: true });                 // the photo shrinks into the corner slot
   frame.disabled = false;
   stage.classList.remove("busy");
@@ -172,6 +172,13 @@ function reveal({ animate = true } = {}) {
     mv.exposure = 1;
     const end = current?.build?.durationS ?? mv.duration ?? 0;
     seekModel(exploded ? anatomyTime(current?.build, end) : end);
+    if (reframe && current) {
+      userMoved = false;
+      const target = view(exploded ? "stack" : "rest", current);
+      mv.cameraOrbit = target.orbit;
+      mv.cameraTarget = target.target;
+      mv.jumpCameraToGoal();
+    }
     progressDone();
   }
   $("speed").textContent = num(current.keys);
@@ -1035,7 +1042,7 @@ async function fromShared(id, { push = false, quick = false } = {}) {
                 description: descriptionUrl(cached.description), descObj: cached.description, details: cached.details, photo: cached.photo, camera: cached.camera };
     mv.pause();
     mv.currentTime = 0;
-    reveal({ animate: !quick });
+    reveal({ animate: !quick, reframe: quick });
     return;
   }
 
