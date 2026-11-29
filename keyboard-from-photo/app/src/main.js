@@ -1108,7 +1108,7 @@ async function fromShared(id, { push = false, quick = false } = {}) {
               description: descriptionUrl(description), descObj: description, details, photo, camera };
   mv.pause();
   mv.currentTime = 0;
-  reveal({ animate: !quick });
+  reveal({ animate: !quick, reframe: quick });
 }
 
 addEventListener("popstate", () => {
