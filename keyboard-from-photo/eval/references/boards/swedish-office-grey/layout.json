@@ -1,51 +1,50 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: a light grey full-size office board with Swedish ISO legends (§ ½, Å, Ö, Ä, € on E, < > | beside a short left Shift), sleep, wake and power keys where PrtSc/ScrLk/Pause usually are, the nav block one row lower (Print Screen/Scroll Lock/Pause on the number row's level, then Insert/Home/Page Up, Delete/End/Page Down, the arrows), three LEDs on the right, a raised strip behind the F-keys, a curved space bar. Photographed from about 35 degrees up.",
+ "about": "Read off the photo by Claude, 2026-10-29: a light grey full-size office board with Swedish ISO legends (§ ½, Å, Ö, Ä, € on E, < > | beside a short left Shift), sleep, wake and power keys where PrtSc/ScrLk/Pause usually are, the nav block one row lower (Print Screen/Scroll Lock/Pause on the number row's level, then Insert/Home/Page Up, Delete/End/Page Down, the arrows), three LEDs on the right, a raised strip behind the F-keys, a curved space bar. Photographed from about 35 degrees up. Redone 2026-11-29: key tops' centres marked by eye (anchors: the outline's straightening put the left columns 0.3 u off), Esc 1.25 u, the F-groups 0.375 u apart; the Enter is one cap, so keys.json holds it as its 1.25 x 2 u stem with the top left nub over it (keys.py writes it as two stacked parts, which the builder draws as two caps: put it back after running keys.py, or the Enter splits).",
  "blocks": {
   "esc": [
    0,
    0.1
   ],
   "f1": [
-   2,
+   2.25,
    0.1
   ],
   "f5": [
-   6.5,
-   0.1
+   6.625,
+   0.09
   ],
   "f9": [
    11,
-   0.1
+   0.08
   ],
   "fnav": [
-   15.25,
-   0
+   15.33,
+   0.08
   ],
   "main": [
    0,
    0
   ],
   "nav": [
-   15.25,
+   15.33,
    0
   ],
   "pad": [
    18.5,
-   0
+   -0.02
   ]
  },
  "guess": [
   76,
   45,
-  28,
-  0.86
+  28
  ],
  "yScaleRange": 0.3,
  "rows": [
   [
    "esc",
    0,
-   "Esc:1"
+   "Esc:1.25"
   ],
   [
    "f1",
@@ -146,62 +145,62 @@
  "legends": {
   "Esc": {
    "main": "Esc",
-   "style": "small"
+   "style": "left-small"
   },
   "F1": {
    "main": "F1",
-   "style": "small"
+   "style": "left-small"
   },
   "F2": {
    "main": "F2",
-   "style": "small"
+   "style": "left-small"
   },
   "F3": {
    "main": "F3",
-   "style": "small"
+   "style": "left-small"
   },
   "F4": {
    "main": "F4",
-   "style": "small"
+   "style": "left-small"
   },
   "F5": {
    "main": "F5",
-   "style": "small"
+   "style": "left-small"
   },
   "F6": {
    "main": "F6",
-   "style": "small"
+   "style": "left-small"
   },
   "F7": {
    "main": "F7",
-   "style": "small"
+   "style": "left-small"
   },
   "F8": {
    "main": "F8",
-   "style": "small"
+   "style": "left-small"
   },
   "F9": {
    "main": "F9",
-   "style": "small"
+   "style": "left-small"
   },
   "F10": {
    "main": "F10",
-   "style": "small"
+   "style": "left-small"
   },
   "F11": {
    "main": "F11",
-   "style": "small"
+   "style": "left-small"
   },
   "F12": {
    "main": "F12",
-   "style": "small"
+   "style": "left-small"
   },
   "Sleep": {
    "main": "☾",
    "style": "center"
   },
   "Wake": {
-   "main": "☀",
+   "main": "☼",
    "style": "center"
   },
   "Power": {
@@ -282,27 +281,21 @@
    "style": "nordic"
   },
   "Backspace": {
-   "main": "⟵",
+   "main": "←",
    "style": "left"
   },
   "Tab": {
-   "main": "",
-   "extra": [
-    "⇤",
-    "⇥"
-   ],
-   "style": "tab"
+   "main": "⇤\n⇥",
+   "style": "left"
   },
   "E": {
    "main": "E",
-   "extra": [
-    "€"
-   ],
-   "style": "letter-altgr"
+   "altgr": "€",
+   "style": "letter-kana"
   },
   "Å": {
    "main": "Å",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "¨": {
    "shift": "^",
@@ -320,11 +313,11 @@
   },
   "Ö": {
    "main": "Ö",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "Ä": {
    "main": "Ä",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "'": {
    "shift": "*",
@@ -338,7 +331,7 @@
   "<": {
    "shift": ">",
    "main": "<",
-   "altgr": "|",
+   "altgr": "¦",
    "style": "nordic"
   },
   ",": {
@@ -366,7 +359,7 @@
   },
   "Win": {
    "main": "⊞",
-   "style": "center"
+   "style": "left"
   },
   "Alt": {
    "main": "Alt",
@@ -374,55 +367,55 @@
   },
   "AltGr": {
    "main": "Alt Gr",
-   "style": "small"
+   "style": "left-small"
   },
   "Right Win": {
    "main": "⊞",
-   "style": "center"
+   "style": "left"
   },
   "Menu": {
    "main": "▤",
-   "style": "center"
+   "style": "left"
   },
   "Right Ctrl": {
    "main": "Ctrl",
-   "style": "small"
+   "style": "left-small"
   },
   "Print Screen": {
    "main": "Print\nScreen",
-   "style": "small"
+   "style": "left-small"
   },
   "Scroll Lock": {
    "main": "Scroll\nLock",
-   "style": "small"
+   "style": "left-small"
   },
   "Pause": {
    "main": "Pause",
-   "style": "small"
+   "style": "left-small"
   },
   "Insert": {
    "main": "Insert",
-   "style": "small"
+   "style": "left-small"
   },
   "Home": {
    "main": "Home",
-   "style": "small"
+   "style": "left-small"
   },
   "Page Up": {
    "main": "Page\nUp",
-   "style": "small"
+   "style": "left-small"
   },
   "Delete": {
    "main": "Delete",
-   "style": "small"
+   "style": "left-small"
   },
   "End": {
    "main": "End",
-   "style": "small"
+   "style": "left-small"
   },
   "Page Down": {
    "main": "Page\nDown",
-   "style": "small"
+   "style": "left-small"
   },
   "Up": {
    "main": "↑",
@@ -442,7 +435,7 @@
   },
   "Num Lock": {
    "main": "Num\nLock",
-   "style": "small"
+   "style": "left-small"
   },
   "Pad /": {
    "main": "/",
@@ -494,7 +487,7 @@
   },
   "Pad 5": {
    "main": "5",
-   "style": "center"
+   "style": "numpad"
   },
   "Pad 6": {
    "main": "6",
@@ -527,9 +520,10 @@
   "Pad 0": {
    "main": "0",
    "extra": [
+    "",
     "Ins"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad .": {
    "main": ".",
@@ -540,113 +534,124 @@
   },
   "Q": {
    "main": "Q",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "W": {
    "main": "W",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "R": {
    "main": "R",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "T": {
    "main": "T",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "Y": {
    "main": "Y",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "U": {
    "main": "U",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "I": {
    "main": "I",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "O": {
    "main": "O",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "P": {
    "main": "P",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "A": {
    "main": "A",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "S": {
    "main": "S",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "D": {
    "main": "D",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "F": {
    "main": "F",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "G": {
    "main": "G",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "H": {
    "main": "H",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "J": {
    "main": "J",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "K": {
    "main": "K",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "L": {
    "main": "L",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "Z": {
    "main": "Z",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "X": {
    "main": "X",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "C": {
    "main": "C",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "V": {
    "main": "V",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "B": {
    "main": "B",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "N": {
    "main": "N",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "M": {
    "main": "M",
-   "style": "center"
+   "style": "letter-numpad"
   }
  },
  "worn": {},
  "legendColour": "#3a3a3a",
  "describe": {
-  "colours": {"case": "#d6d4cc", "cap": "#dddbd4", "legend": "#3a3a3a"},
-  "internals": {"mechanism": "rubber-dome-membrane", "resolution": {"step": "cues", "build": "rubber-dome-membrane", "note": "An office board with full-height caps in a frame: rubber domes over a membrane (assumed, not seen)."}},
+  "colours": {
+   "case": "#d6d4cc",
+   "cap": "#dddbd4",
+   "legend": "#3a3a3a"
+  },
+  "internals": {
+   "mechanism": "rubber-dome-membrane",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "An office board with full-height caps in a frame: rubber domes over a membrane (assumed, not seen)."
+   }
+  },
   "name": "Office keyboard, 100 %, Swedish",
-  "frontHeightMm": 20.0,
-  "backHeightMm": 30.0,
+  "frontHeightMm": 10.0,
+  "backHeightMm": 28.0,
   "cornerRadiusMm": 8.0,
   "keySinkMm": 2.0,
   "form": {
@@ -688,8 +693,8 @@
    "sideProfile": "wedge",
    "cornerRadiusMm": 8.0,
    "heightMm": {
-    "front": 20.0,
-    "back": 30.0
+    "front": 10.0,
+    "back": 28.0
    }
   },
   "provenance": {
@@ -703,7 +708,7 @@
     "source": "assumed",
     "confidence": 0.4,
     "by": "claude",
-    "note": "The front edge shows in the photo but no scale for it yet."
+    "note": "Read by eye, not fitted (the silhouette trades height against depth and gave a 45-54 mm back): the front edge shows as a thin lip under the bottom row; the back is assumed."
    },
    "/keycaps/legends/language": {
     "source": "seen",
@@ -711,7 +716,399 @@
     "by": "claude",
     "note": "Å, Ö, Ä, § ½, ¤: Swedish."
    }
-  }
+  },
+  "fitHeights": false,
+  "decals": [
+   {
+    "kind": "light",
+    "text": "LED, back",
+    "photoBoxPx": [
+     1747,
+     458,
+     1761,
+     470
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "LED, middle",
+    "photoBoxPx": [
+     1751,
+     477,
+     1765,
+     489
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "LED, front",
+    "photoBoxPx": [
+     1756,
+     498,
+     1770,
+     510
+    ]
+   }
+  ]
  },
- "perspective": true
+ "perspective": false,
+ "boardU": [
+  22.7,
+  7.2
+ ],
+ "hold": true,
+ "anchors": [
+  {
+   "u": [
+    0.625,
+    0.607
+   ],
+   "px": [
+    234.6,
+    407.7
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    2.746,
+    0.607
+   ],
+   "px": [
+    380.8,
+    415
+   ],
+   "key": "F1"
+  },
+  {
+   "u": [
+    5.746,
+    0.607
+   ],
+   "px": [
+    581.5,
+    421.9
+   ],
+   "key": "F4"
+  },
+  {
+   "u": [
+    2.0,
+    3.0
+   ],
+   "px": [
+    285.8,
+    541.2
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    2.25,
+    4.0
+   ],
+   "px": [
+    282.3,
+    600.8
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    2.75,
+    5.0
+   ],
+   "px": [
+    298.5,
+    661.5
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    0.625,
+    6.0
+   ],
+   "px": [
+    124.2,
+    712.7
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    3.125,
+    6.0
+   ],
+   "px": [
+    305.4,
+    724.2
+   ],
+   "key": "Alt"
+  },
+  {
+   "u": [
+    0.875,
+    4.0
+   ],
+   "px": [
+    185,
+    591.5
+   ],
+   "key": "Caps Lock"
+  },
+  {
+   "u": [
+    0.75,
+    3.0
+   ],
+   "px": [
+    197.7,
+    535.4
+   ],
+   "key": "Tab"
+  },
+  {
+   "u": [
+    0.5,
+    2.0
+   ],
+   "px": [
+    200.4,
+    480
+   ],
+   "key": "§"
+  },
+  {
+   "u": [
+    0.625,
+    5.0
+   ],
+   "px": [
+    145.8,
+    651.2
+   ],
+   "key": "Shift"
+  },
+  {
+   "u": [
+    14.503,
+    0.553
+   ],
+   "px": [
+    1194.6,
+    450.8
+   ],
+   "key": "F12"
+  },
+  {
+   "u": [
+    12.0,
+    3.0
+   ],
+   "px": [
+    1009.2,
+    575
+   ],
+   "key": "Å"
+  },
+  {
+   "u": [
+    12.25,
+    4.0
+   ],
+   "px": [
+    1024.6,
+    637.7
+   ],
+   "key": "Ä"
+  },
+  {
+   "u": [
+    11.75,
+    5.0
+   ],
+   "px": [
+    983,
+    698.5
+   ],
+   "key": "-"
+  },
+  {
+   "u": [
+    14.375,
+    6.0
+   ],
+   "px": [
+    1186.5,
+    775
+   ],
+   "key": "Right Ctrl"
+  },
+  {
+   "u": [
+    10.625,
+    6.0
+   ],
+   "px": [
+    887.3,
+    760.4
+   ],
+   "key": "AltGr"
+  },
+  {
+   "u": [
+    14.0,
+    2.0
+   ],
+   "px": [
+    1158.8,
+    524.6
+   ],
+   "key": "Backspace"
+  },
+  {
+   "u": [
+    13.625,
+    5.0
+   ],
+   "px": [
+    1129.2,
+    706.2
+   ],
+   "key": "Right Shift"
+  },
+  {
+   "u": [
+    8.25,
+    4.0
+   ],
+   "px": [
+    721.5,
+    621.2
+   ],
+   "key": "J"
+  },
+  {
+   "u": [
+    5.5,
+    2.0
+   ],
+   "px": [
+    545.4,
+    496.9
+   ],
+   "key": "5"
+  },
+  {
+   "u": [
+    17.82,
+    0.583
+   ],
+   "px": [
+    1428.8,
+    464.6
+   ],
+   "key": "Power"
+  },
+  {
+   "u": [
+    15.82,
+    0.583
+   ],
+   "px": [
+    1291.2,
+    456.2
+   ],
+   "key": "Sleep"
+  },
+  {
+   "u": [
+    22.012,
+    1.966
+   ],
+   "px": [
+    1749.6,
+    560.4
+   ],
+   "key": "Pad -"
+  },
+  {
+   "u": [
+    19.012,
+    2.966
+   ],
+   "px": [
+    1539.6,
+    605
+   ],
+   "key": "Pad 7"
+  },
+  {
+   "u": [
+    21.012,
+    4.966
+   ],
+   "px": [
+    1711.5,
+    735
+   ],
+   "key": "Pad 3"
+  },
+  {
+   "u": [
+    21.012,
+    5.966
+   ],
+   "px": [
+    1720.8,
+    800.8
+   ],
+   "key": "Pad ."
+  },
+  {
+   "u": [
+    15.83,
+    6.001
+   ],
+   "px": [
+    1303,
+    782.3
+   ],
+   "key": "Left"
+  },
+  {
+   "u": [
+    17.83,
+    6.001
+   ],
+   "px": [
+    1461.5,
+    790.4
+   ],
+   "key": "Right"
+  },
+  {
+   "u": [
+    15.83,
+    4.001
+   ],
+   "px": [
+    1298.5,
+    651.5
+   ],
+   "key": "Delete"
+  },
+  {
+   "u": [
+    16.83,
+    5.001
+   ],
+   "px": [
+    1377.3,
+    720
+   ],
+   "key": "Up"
+  }
+ ]
 }

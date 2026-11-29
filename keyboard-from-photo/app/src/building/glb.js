@@ -571,38 +571,3 @@ function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60, compa
   track(fx.plan, "scale", ts, ts.map((t) => { const p = assembly.planShare(t, folded); return p > 0 ? [p, 1.0, p] : [0.0, 0.0, 0.0]; }), "VEC3");
   return { name: "build", samplers, channels };
 }
-
-// Binary STL export in exact millimetres (Z-up, standard for 3D slicers and CAD). By default keeps the
-// case, keys and rotary controls so slicers receive a clean 1:1 mm solid without internal PCB pads.
-export function toStl(built, { keep = ["case", "key:", "knob"] } = {}) {
-  const { p, g, count } = built.mesh;
-  const keepTri = keep ? (i) => keep.some((pre) => g[i].startsWith(pre)) : () => true;
-  let n = 0;
-  for (let i = 0; i < count; i++) if (keepTri(i)) n++;
-  const buf = new ArrayBuffer(84 + n * 50);
-  const bytes = new Uint8Array(buf);
-  const header = "SeeTangent 3D-tangentbord (mm)";
-  for (let i = 0; i < header.length; i++) bytes[i] = header.charCodeAt(i);
-  const dv = new DataView(buf);
-  dv.setUint32(80, n, true);
-  let off = 84;
-  for (let i = 0; i < count; i++) {
-    if (!keepTri(i)) continue;
-    const o = i * 9;
-    const ax = p[o], ay = p[o + 1], az = p[o + 2];
-    const bx = p[o + 3], by = p[o + 4], bz = p[o + 5];
-    const cx = p[o + 6], cy = p[o + 7], cz = p[o + 8];
-    const ux = bx - ax, uy = by - ay, uz = bz - az;
-    const vx = cx - ax, vy = cy - ay, vz = cz - az;
-    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-    const len = Math.hypot(nx, ny, nz) || 1;
-    nx /= len; ny /= len; nz /= len;
-    dv.setFloat32(off, nx, true); dv.setFloat32(off + 4, ny, true); dv.setFloat32(off + 8, nz, true);
-    dv.setFloat32(off + 12, ax, true); dv.setFloat32(off + 16, ay, true); dv.setFloat32(off + 20, az, true);
-    dv.setFloat32(off + 24, bx, true); dv.setFloat32(off + 28, by, true); dv.setFloat32(off + 32, bz, true);
-    dv.setFloat32(off + 36, cx, true); dv.setFloat32(off + 40, cy, true); dv.setFloat32(off + 44, cz, true);
-    dv.setUint16(off + 48, 0, true);
-    off += 50;
-  }
-  return bytes;
-}

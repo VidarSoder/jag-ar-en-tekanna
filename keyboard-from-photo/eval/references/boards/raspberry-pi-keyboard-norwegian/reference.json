@@ -24,140 +24,143 @@
   },
   "keys": [
    {
-    "x": 0.12,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 0.0,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "Esc",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 1.138,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 1.036,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F1",
      "extra": [
+      "",
       "F11"
      ],
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 2.156,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 2.071,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F2",
      "extra": [
+      "",
       "F12"
      ],
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 3.174,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 3.107,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F3",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 4.191,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 4.143,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F4",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 5.209,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 5.179,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F5",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 6.227,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 6.214,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F6",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 7.245,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 7.25,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F7",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 8.263,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 8.286,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F8",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 9.281,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 9.321,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F9",
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 10.299,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 10.357,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "F10",
      "extra": [
+      "",
       "ScrLk"
      ],
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 11.316,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 11.393,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "Num Lock",
@@ -165,38 +168,40 @@
     }
    },
    {
-    "x": 12.334,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 12.429,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "PrtScn",
      "extra": [
+      "",
       "SysRq"
      ],
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
-    "x": 13.352,
-    "y": 0.38,
-    "w": 1.0178571428571428,
-    "h": 0.5,
+    "x": 13.464,
+    "y": 0.343,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
      "main": "Delete",
      "extra": [
+      "",
       "Ins"
      ],
-     "layout": "left-top"
+     "layout": "corners"
     }
    },
    {
     "x": 0.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "|",
@@ -206,9 +211,9 @@
    },
    {
     "x": 1.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "1",
@@ -218,9 +223,9 @@
    },
    {
     "x": 2.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "2",
@@ -231,9 +236,9 @@
    },
    {
     "x": 3.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "3",
@@ -244,9 +249,9 @@
    },
    {
     "x": 4.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "4",
@@ -257,9 +262,9 @@
    },
    {
     "x": 5.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "5",
@@ -269,9 +274,9 @@
    },
    {
     "x": 6.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "6",
@@ -281,9 +286,9 @@
    },
    {
     "x": 7.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "7",
@@ -297,9 +302,9 @@
    },
    {
     "x": 8.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "8",
@@ -313,9 +318,9 @@
    },
    {
     "x": 9.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "9",
@@ -329,9 +334,9 @@
    },
    {
     "x": 10.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "0",
@@ -345,9 +350,9 @@
    },
    {
     "x": 11.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "+",
@@ -357,9 +362,9 @@
    },
    {
     "x": 12.0,
-    "y": 1.0,
+    "y": 0.967,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "\\",
@@ -370,9 +375,9 @@
    },
    {
     "x": 13.0,
-    "y": 1.0,
-    "w": 1.25,
-    "h": 1.0,
+    "y": 0.967,
+    "w": 1.5,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "Backspace",
@@ -384,9 +389,9 @@
    },
    {
     "x": 0.0,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.5,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "Tab",
@@ -398,73 +403,79 @@
    },
    {
     "x": 1.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "Q"
+     "main": "Q",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 2.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "W"
+     "main": "W",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 3.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "E",
      "extra": [
+      "",
       "€"
      ],
-     "layout": "letter-altgr"
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 4.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "R"
+     "main": "R",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 5.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "T"
+     "main": "T",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 6.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "Y"
+     "main": "Y",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 7.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "U",
@@ -476,9 +487,9 @@
    },
    {
     "x": 8.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "I",
@@ -490,9 +501,9 @@
    },
    {
     "x": 9.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "O",
@@ -504,9 +515,9 @@
    },
    {
     "x": 10.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "P",
@@ -518,19 +529,20 @@
    },
    {
     "x": 11.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "Å"
+     "main": "Å",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 12.5,
-    "y": 2.0,
+    "y": 1.934,
     "w": 0.75,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "¨",
@@ -540,10 +552,10 @@
     }
    },
    {
-    "x": 13.25,
-    "y": 2.0,
+    "x": 13.5,
+    "y": 1.934,
     "w": 1.0,
-    "h": 1.0,
+    "h": 1.934,
     "profileRow": "uniform",
     "legend": {
      "main": "Enter",
@@ -552,16 +564,16 @@
      ],
      "layout": "left-top"
     },
-    "x2": 0.25,
-    "y2": 1.0,
-    "w2": 0.75,
-    "h2": 1.0
+    "x2": -0.25,
+    "y2": 0.0,
+    "w2": 1.25,
+    "h2": 0.967
    },
    {
     "x": 0.0,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.75,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "Caps\nLock",
@@ -570,69 +582,75 @@
    },
    {
     "x": 1.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "A"
+     "main": "A",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 2.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "S"
+     "main": "S",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 3.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "D"
+     "main": "D",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 4.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "F"
+     "main": "F",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 5.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "G"
+     "main": "G",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 6.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "H"
+     "main": "H",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 7.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "J",
@@ -644,9 +662,9 @@
    },
    {
     "x": 8.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "K",
@@ -658,9 +676,9 @@
    },
    {
     "x": 9.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "L",
@@ -672,9 +690,9 @@
    },
    {
     "x": 10.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "Ø",
@@ -686,19 +704,20 @@
    },
    {
     "x": 11.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "Æ"
+     "main": "Æ",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 12.75,
-    "y": 3.0,
+    "y": 2.901,
     "w": 0.75,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "'",
@@ -708,9 +727,9 @@
    },
    {
     "x": 0.0,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.25,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "Shift",
@@ -722,9 +741,9 @@
    },
    {
     "x": 1.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "<",
@@ -734,69 +753,75 @@
    },
    {
     "x": 2.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "Z"
+     "main": "Z",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 3.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "X"
+     "main": "X",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 4.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "C"
+     "main": "C",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 5.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "V"
+     "main": "V",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 6.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "B"
+     "main": "B",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 7.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
-     "main": "N"
+     "main": "N",
+     "layout": "letter-numpad"
     }
    },
    {
     "x": 8.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "M",
@@ -809,9 +834,9 @@
    },
    {
     "x": 9.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": ",",
@@ -821,9 +846,9 @@
    },
    {
     "x": 10.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": ".",
@@ -836,9 +861,9 @@
    },
    {
     "x": 11.25,
-    "y": 4.0,
+    "y": 3.868,
     "w": 1.0,
-    "h": 1.0,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "-",
@@ -851,9 +876,9 @@
    },
    {
     "x": 12.25,
-    "y": 4.0,
-    "w": 2.0,
-    "h": 1.0,
+    "y": 3.868,
+    "w": 2.25,
+    "h": 0.967,
     "profileRow": "uniform",
     "legend": {
      "main": "Shift",
@@ -865,9 +890,9 @@
    },
    {
     "x": 0.0,
-    "y": 5.0,
+    "y": 4.835,
     "w": 1.0,
-    "h": 1.0,
+    "h": 1.112,
     "profileRow": "uniform",
     "legend": {
      "main": "Ctrl",
@@ -876,9 +901,9 @@
    },
    {
     "x": 1.0,
-    "y": 5.0,
+    "y": 4.835,
     "w": 1.0,
-    "h": 1.0,
+    "h": 1.112,
     "profileRow": "uniform",
     "legend": {
      "main": "Fn",
@@ -887,9 +912,9 @@
    },
    {
     "x": 2.0,
-    "y": 5.0,
+    "y": 4.835,
     "w": 1.0,
-    "h": 1.0,
+    "h": 1.112,
     "profileRow": "uniform",
     "legend": {
      "extra": [
@@ -900,9 +925,9 @@
    },
    {
     "x": 3.0,
-    "y": 5.0,
+    "y": 4.835,
     "w": 1.25,
-    "h": 1.0,
+    "h": 1.112,
     "profileRow": "uniform",
     "legend": {
      "main": "Alt",
@@ -911,16 +936,16 @@
    },
    {
     "x": 4.25,
-    "y": 5.0,
-    "w": 4.75,
-    "h": 1.0,
+    "y": 4.835,
+    "w": 4.875,
+    "h": 1.112,
     "profileRow": "uniform"
    },
    {
-    "x": 9.0,
-    "y": 5.0,
+    "x": 9.125,
+    "y": 4.835,
     "w": 1.25,
-    "h": 1.0,
+    "h": 1.112,
     "profileRow": "uniform",
     "legend": {
      "main": "Alt",
@@ -928,10 +953,10 @@
     }
    },
    {
-    "x": 10.25,
-    "y": 5.0,
+    "x": 10.375,
+    "y": 4.835,
     "w": 1.0,
-    "h": 1.0,
+    "h": 1.112,
     "profileRow": "uniform",
     "legend": {
      "main": "Ctrl",
@@ -939,47 +964,46 @@
     }
    },
    {
-    "x": 12.41,
-    "y": 5.04,
-    "w": 1.0,
-    "h": 0.5,
+    "x": 12.429,
+    "y": 4.835,
+    "w": 1.03571,
+    "h": 0.556,
     "profileRow": "uniform",
     "legend": {
-     "main": "↑ PgUp",
-     "layout": "small"
+     "main": "↑ PgUp"
     }
    },
    {
-    "x": 11.41,
-    "y": 5.54,
-    "w": 1.0,
-    "h": 0.5,
+    "x": 11.393,
+    "y": 5.328,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
-     "main": "← Home",
-     "layout": "small"
+     "main": "← Home"
+    },
+    "colour": {
+     "cap": "#383b40"
     }
    },
    {
-    "x": 12.41,
-    "y": 5.54,
-    "w": 1.0,
-    "h": 0.5,
+    "x": 12.429,
+    "y": 5.391,
+    "w": 1.03571,
+    "h": 0.556,
     "profileRow": "uniform",
     "legend": {
-     "main": "↓ PgDn",
-     "layout": "small"
+     "main": "↓ PgDn"
     }
    },
    {
-    "x": 13.41,
-    "y": 5.54,
-    "w": 1.0,
-    "h": 0.5,
+    "x": 13.464,
+    "y": 5.328,
+    "w": 1.03571,
+    "h": 0.619,
     "profileRow": "uniform",
     "legend": {
-     "main": "→ End",
-     "layout": "small"
+     "main": "→ End"
     }
    }
   ],
@@ -996,25 +1020,25 @@
    },
    "colourway": {
     "alpha": {
-     "cap": "#29292c",
+     "cap": "#383b40",
      "legend": "#f2f2f2"
     }
    },
    "profileGeometry": {
     "basis": "approximation",
-    "note": "Low uniform caps with a shallow dish (K835, Raspberry Pi style), drawn by eye.",
-    "dishDepthMm": 0.4,
+    "note": "Flat chiclet caps in a frame (Apple style), drawn by eye.",
+    "dishDepthMm": 0.0,
     "bottomMm": {
-     "w": 18.0,
-     "d": 18.0
+     "w": 15.6,
+     "d": 15.6
     },
     "topMm": {
-     "w": 14.8,
-     "d": 14.4
+     "w": 15.2,
+     "d": 15.2
     },
     "rows": {
      "uniform": {
-      "heightMm": 7.0,
+      "heightMm": 2.2,
       "topTiltDeg": 0
      }
     }
@@ -1039,18 +1063,32 @@
     "front": 16.0,
     "back": 22.0
    },
-   "colour": "#232325",
+   "colour": "#222122",
    "footprintMm": {
-    "width": 286.0,
-    "depth": 124.7
+    "width": 286.1,
+    "depth": 120.7
    },
    "bezelMm": {
-    "left": 4.63,
-    "top": 9.51,
-    "right": 6.9,
-    "bottom": 7.35
+    "left": 4.6,
+    "top": 8.9,
+    "right": 5.3,
+    "bottom": 5.0
    },
-   "keySinkMm": -0.5
+   "keySinkMm": 1.0,
+   "decals": [
+    {
+     "kind": "light",
+     "text": "Num Lock, Caps Lock, Scroll Lock",
+     "atMm": [
+      252.82,
+      116.56
+     ],
+     "sizeMm": [
+      22.42,
+      7.94
+     ]
+    }
+   ]
   },
   "provenanceDefault": {
    "source": "measured",
@@ -1060,10 +1098,10 @@
   },
   "provenance": {
    "/keycaps/profile": {
-    "source": "assumed",
-    "confidence": 0.4,
+    "source": "seen",
+    "confidence": 0.7,
     "by": "claude",
-    "note": "Low flat membrane caps; drawn with the builder's low uniform shape."
+    "note": "Flat island caps 15.3 mm wide with 3.8 mm between them, measured in the photo; their height is the builder's chiclet (assumed)."
    },
    "/case/heightMm": {
     "source": "assumed",
@@ -1077,6 +1115,11 @@
     "by": "claude",
     "note": "Å, Ø and Æ on their own keys, § top left: Norwegian."
    },
+   "/keys/76/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
    "/case/colour": {
     "source": "seen",
     "by": "claude",
@@ -1088,74 +1131,84 @@
     "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
    },
    "/case/bezelMm": {
-    "source": "measured",
+    "source": "seen",
     "by": "claude",
-    "note": "The case's outline (gold mask corners) round the fitted key grid."
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "The fitted key grid plus the border read by eye (layout.json describe.bezelMm)."
    },
    "/case/keySinkMm": {
     "source": "inferred",
     "by": "claude",
     "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
    }
   },
-  "notes": "Read off the photo by Claude, 2026-10-29: the official Raspberry Pi keyboard with Norwegian legends: a compact 14.25 u layout, a half-height top row (Esc, F1-F10 with F11, F12 and ScrLk on Fn, Num Lock, PrtScn, Delete/Ins), a narrow Enter (1 u above, 0.75 u below), a numpad overlay printed small at the top right of 7-0, U-P, J-Ø, M and . -, a Raspberry Pi key, half-height arrows tucked into the bottom row (Home and End on Fn), three LEDs top right. Tab 1.5 u and Caps Lock 1.75 u, with narrow 0.75 u keys for ^ ¨ ~ and * ' beside the Enter, so the Nordic rows fit in 14.25 u."
+  "notes": "Read off the photo by Claude, 2026-10-29, measured again 2026-11-29 (every cap's edges found in the photo and taken through the keys' plane): the official Raspberry Pi keyboard with Norwegian legends: a compact 14.5 u layout of flat island caps (0.8 u wide, 0.2 u apart) set in a black frame, a low top row of 14 keys over the same 14.5 u (Esc, F1-F10 with F11, F12 and ScrLk on Fn, Num Lock, PrtScn/SysRq, Delete/Ins), a narrow Enter (1.25 u above, 1 u below), Backspace 1.5 u, Right Shift 2.25 u, a 4.875 u space bar on a bottom row 1.15 u deep, a numpad overlay printed small at the top right of 7-0, U-P, J-Ø, M and . -, a Raspberry Pi key, low arrows at the bottom right (Home, End, PgUp, PgDn on Fn), three lock lights under their marks top right. Tab 1.5 u and Caps Lock 1.75 u, with 0.75 u keys for ^ ¨ ~ and * ' beside the Enter. Enter is one L-shaped cap: after keys.py, its entry in keys.json is written as a tall stem with the wide bar on it (x2 -0.25, y2 0), since the two stacked halves keys.py writes are built as two caps. The rows are 0.967 u apart: the board is seen from straight above, and its outline's proportions (0.427) and the caps' (51 x 49 px) give the rows' pitch."
  },
  "pitchMm": 19.05,
  "case": {
   "extentU": [
-   -0.24304461942257216,
-   -0.11921259842519683,
-   14.772204724409448,
-   6.4258267716535435
+   -0.24146981627296585,
+   -0.12419160104986876,
+   14.778215223097114,
+   6.20946719160105
   ],
   "frontHeightMm": 16.0,
   "backHeightMm": 22.0,
   "cornerRadiusMm": 8.0,
-  "keySinkMm": -0.5
+  "keySinkMm": 1.0
  },
  "legendColour": "#f2f2f2",
  "legendDrawing": {
   "0": {
-   "style": "left-top"
+   "style": "corners"
   },
   "1": {
-   "style": "left-top"
+   "style": "corners"
   },
   "2": {
-   "style": "left-top"
+   "style": "corners"
   },
   "3": {
-   "style": "left-top"
+   "style": "corners"
   },
   "4": {
-   "style": "left-top"
+   "style": "corners"
   },
   "5": {
-   "style": "left-top"
+   "style": "corners"
   },
   "6": {
-   "style": "left-top"
+   "style": "corners"
   },
   "7": {
-   "style": "left-top"
+   "style": "corners"
   },
   "8": {
-   "style": "left-top"
+   "style": "corners"
   },
   "9": {
-   "style": "left-top"
+   "style": "corners"
   },
   "10": {
-   "style": "left-top"
+   "style": "corners"
   },
   "11": {
    "style": "left-top"
   },
   "12": {
-   "style": "left-top"
+   "style": "corners"
   },
   "13": {
-   "style": "left-top"
+   "style": "corners"
   },
   "14": {
    "style": "nordic"
@@ -1203,22 +1256,22 @@
    "style": "left-top"
   },
   "29": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "30": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "31": {
-   "style": "letter-altgr"
+   "style": "letter-numpad"
   },
   "32": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "33": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "34": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "35": {
    "style": "letter-numpad"
@@ -1233,7 +1286,7 @@
    "style": "letter-numpad"
   },
   "39": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "40": {
    "style": "nordic"
@@ -1245,22 +1298,22 @@
    "style": "left-top"
   },
   "43": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "44": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "45": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "46": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "47": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "48": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "49": {
    "style": "letter-numpad"
@@ -1275,7 +1328,7 @@
    "style": "letter-numpad"
   },
   "53": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "54": {
    "style": "nordic"
@@ -1287,22 +1340,22 @@
    "style": "nordic"
   },
   "57": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "58": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "59": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "60": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "61": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "62": {
-   "style": "center"
+   "style": "letter-numpad"
   },
   "63": {
    "style": "letter-numpad"
@@ -1341,41 +1394,41 @@
    "style": "left-top"
   },
   "75": {
-   "style": "small"
+   "style": "center"
   },
   "76": {
-   "style": "small"
+   "style": "center"
   },
   "77": {
-   "style": "small"
+   "style": "center"
   },
   "78": {
-   "style": "small"
+   "style": "center"
   }
  },
  "keysFrom": "keys",
- "cameraTiltDeg": 11.2,
+ "cameraTiltDeg": 6.4,
  "camera": {
-  "focalPx": 13824.0,
+  "focalPx": 1221.77,
   "rotvec": [
-   0.180817,
-   -0.074038,
-   0.012247
+   -0.105752,
+   -0.034252,
+   0.009386
   ],
   "translationMm": [
-   -194.232,
-   123.518,
-   4187.179
+   -192.427,
+   128.51,
+   378.747
   ],
-  "k1": 0.6,
+  "k1": 0.00135,
   "imagePx": [
    1920,
    1080
   ],
   "positionMm": [
-   -119.6,
-   875.5,
-   4099.3
+   178.1,
+   89.2,
+   396.6
   ]
  }
 }

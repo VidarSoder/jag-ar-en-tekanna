@@ -19,6 +19,35 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-29, 22:45 (the misses fixed the evening before the deadline; on the web only, no simulator).**
+- **Eight example boards** re-measured on their photos by one agent each (IoU: Pi 0.931 -> 0.992, IBM UK 0.937 -> 0.988,
+  K835 0.945 -> 0.981, MX Keys 0.968 -> 0.993, office black 0.946 -> 0.963, M0110 and Swedish office about as before,
+  Apple Swedish 0.949 -> 0.950; key counts unchanged). The ISO Enters' second rectangle is **hand-patched in
+  `eval/references/boards/*/keys.json`** (x2 -0.25, w2 0.5 to 0.625): rerunning `measuring/keys.py` undoes it.
+- **An ISO Enter is one cap** on the page, in the examples and the STL (`model.js` lShape, keycapL; the references keep
+  the two rectangles: `cleanSides`), and the deck's hole lines inside another hole are not drawn (`shapes.js` holeEdges).
+  The Kinesis' white stripes are gone (turned keys' holes as strips).
+- **Wide decals** (a case strip wider than 170 mm at 12 px/mm) were cut by the atlas and smeared, on 105 of 372 photos:
+  drawn smaller now (`legends.js` facePxPerMm). apple-iic-plus-top and powerbook-180c rebuilt for it.
+- **Cap colours** (`letters.js` personalColours): on 56 references caps within 0.12 of the photo 0.906 -> 0.937, error
+  0.0575 -> 0.0510, no board worse on the share. The modifier row alone names the modifier colour where it is
+  one hue and the nav block another; a pale board's letters are no longer refined to a tint (M0110, Ducky SF, GMMK honey); keys in the letters'
+  colour are judged apart from the clusters (a first version drew them in, and 021 lost its green keys).
+- **RGB legends** take each key's own print (`sampleLitPrint`), not its neighbourhood's glow.
+- **Split boards** get pass 2 (`split-letters.js`): each half laid by itself, only cap colours and missing caps, and only
+  where nearly every key and mark agree. Right on custom-split-ortho-white (two orange caps); corne, Kinesis 360 and
+  foldables stay as pass 1 reads them (too few keys agree).
+- **The page:** the status text is never cut off; after a file that can't be opened "Nytt foto" works and the old scene
+  is gone; 360 px wide fits; the about page's tables fit a phone; a cut-out PNG is read on white, not black; the STL's
+  parts are closed solids (0 open edges on four boards checked; it was 1,440 to 3,580); "Bara tangentbordet" is a static GLB.
+- **Passed (web agent):** no WebGPU (7.5 to 11 s, no pass 2), Firefox 154, EXIF, 24 and 48 MP, WebP, CMYK, 64 px, mugs,
+  races, all 24 downloads, CLS 0. **Not tested:** Safari, real phones, Firefox with WebGPU, slow networks.
+- **Known failing:** `tests/test_descriptions_build.py` compares bytes and fails on 98 of 117 committed reference models
+  (112 at 1aa66cb9, before this work); the JS builder tests, which compare geometry, pass (161).
+- **Still wrong:** Q6's dark knob, System76 Launch's layout, old computers with huge empty tops, Keychron K8/K2, HHKB and
+  Macintosh Plus cap colours (noisy reads), Ducky Shine 3's yellow, GMMK's missing caps (built as blue caps), JIS two-tone
+  swaps, Apex's OLED and roller, a few false dirt and stain prints. In examples: legend sizes, homing bars, stepped Caps Lock.
+
 **2026-11-29, 21:10 (Antigravity's work, 28-29 Nov, written up from its transcript, git and the run records).**
 The owner used Antigravity (Gemini 4 Neon) from 28 Nov 14:27; it wrote no handoff entry. Checked here unless marked
 *claimed*. The owner's deadline: an AI competition on 2026-11-30.

@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: an ANSI board with an ISO-shaped Enter (backslash on the home row beside it, left Shift 2.25 u), the F-row directly above the number row, a two-row nav block (Insert/Home/PgUp, Delete/End/PgDn) with the maker's logo below it and the arrows under that, and a standard numpad. Many legends are worn off. Bottom row from the seams in the straightened photo: Ctrl 1.5, Win 1.25, Alt 1.25, a 5.75 u space bar, then 1.25 x 3 and Ctrl 1.5. The F-row (Esc, F1-F12, PrtSc/ScrLk/Pause) is shorter than the other keys: 0.75 u tall.",
+ "about": "Read off the photo by Claude, 2026-10-29: an ANSI board with an ISO-shaped Enter (backslash on the home row beside it, left Shift 2.25 u), the F-row directly above the number row, a two-row nav block (Insert/Home/PgUp, Delete/End/PgDn) with the maker's logo below it and the arrows under that, and a standard numpad. Many legends are worn off. Bottom row from the seams in the straightened photo: Ctrl 1.5, Win 1.25, Alt 1.25, a 5.75 u space bar, then 1.25 x 3 and Ctrl 1.5. The F-row (Esc, F1-F12, PrtSc/ScrLk/Pause) is shorter than the other keys: 0.75 u tall. 2026-11-29: the Enter is one cap, so keys.json holds it as its 1.25 x 2 u stem with the top left nub over it (keys.py writes two stacked parts, which the builder draws as two caps: put it back after running keys.py).",
  "blocks": {
   "f": [
    0,
@@ -114,9 +114,44 @@
   ]
  ],
  "describe": {
-  "decals": [{"kind": "logo", "text": "zebronics", "photoBoxPx": [1292, 410, 1484, 466]}],
-  "colours": {"case": "#1f2124", "cap": "#35393d", "legend": "#e4e6e8", "accents": {"#c46868": "#c4413a"}},
-  "internals": {"mechanism": "rubber-dome-membrane", "resolution": {"step": "cues", "build": "rubber-dome-membrane", "note": "A budget office board with full-height caps in a raised frame: the usual rubber domes over a membrane (assumed, not seen)."}},
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "zebronics",
+    "photoBoxPx": [
+     1322,
+     421,
+     1490,
+     462
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "Num Lock, Caps Lock, Scroll Lock",
+    "photoBoxPx": [
+     1590,
+     174,
+     1788,
+     200
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#2a2e32",
+   "cap": "#343a40",
+   "legend": "#e4e6e8",
+   "accents": {
+    "#c46868": "#cb4a4c"
+   }
+  },
+  "internals": {
+   "mechanism": "rubber-dome-membrane",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "A budget office board with full-height caps in a raised frame: the usual rubber domes over a membrane (assumed, not seen)."
+   }
+  },
   "name": "Budget office keyboard, 100 % (zebronics), worn legends, red accent keys",
   "frontHeightMm": 18.0,
   "backHeightMm": 26.0,
@@ -195,24 +230,30 @@
     "by": "claude",
     "note": "The straightened outline in key units times 19.05 mm, assuming the standard key pitch."
    }
+  },
+  "bezelMm": {
+   "left": 4.5,
+   "top": 6.9,
+   "right": 4.5,
+   "bottom": 6.8
   }
  },
  "legends": {
   "Esc": {
    "main": "Esc",
-   "style": "small"
+   "style": "center"
   },
   "PrtSc": {
    "main": "PrtScr\nSysRq",
-   "style": "small"
+   "style": "center"
   },
   "ScrLk": {
    "main": "Scroll\nLock",
-   "style": "small"
+   "style": "center"
   },
   "Pause": {
    "main": "Pause\nBreak",
-   "style": "small"
+   "style": "center"
   },
   "`": {
    "shift": "~",
@@ -303,7 +344,7 @@
   },
   "Enter": {
    "main": "Enter ↵",
-   "style": "small"
+   "style": "fkey"
   },
   "Caps Lock": {
    "main": "Caps Lock",
@@ -320,12 +361,12 @@
    "style": "stack"
   },
   "\\": {
-   "shift": "|",
+   "shift": "¦",
    "main": "\\",
    "style": "stack"
   },
   "Shift": {
-   "main": "⇧ Shif",
+   "main": "⇧ Shift",
    "style": "left-small"
   },
   ",": {
@@ -425,11 +466,11 @@
   },
   "Pad +": {
    "main": "+",
-   "style": "center"
+   "style": "numpad"
   },
   "Pad Enter": {
    "main": "Enter",
-   "style": "small"
+   "style": "fkey"
   },
   "Pad 7": {
    "main": "7",
@@ -461,7 +502,7 @@
   },
   "Pad 5": {
    "main": "5",
-   "style": "center"
+   "style": "numpad"
   },
   "Pad 6": {
    "main": "6",
@@ -494,9 +535,10 @@
   "Pad 0": {
    "main": "0",
    "extra": [
+    "",
     "Ins"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad .": {
    "main": ".",
@@ -507,155 +549,155 @@
   },
   "Q": {
    "main": "Q",
-   "style": "center"
+   "style": "numpad"
   },
   "W": {
    "main": "W",
-   "style": "center"
+   "style": "numpad"
   },
   "E": {
    "main": "E",
-   "style": "center"
+   "style": "numpad"
   },
   "R": {
    "main": "R",
-   "style": "center"
+   "style": "numpad"
   },
   "T": {
    "main": "T",
-   "style": "center"
+   "style": "numpad"
   },
   "Y": {
    "main": "Y",
-   "style": "center"
+   "style": "numpad"
   },
   "U": {
    "main": "U",
-   "style": "center"
+   "style": "numpad"
   },
   "I": {
    "main": "I",
-   "style": "center"
+   "style": "numpad"
   },
   "O": {
    "main": "O",
-   "style": "center"
+   "style": "numpad"
   },
   "P": {
    "main": "P",
-   "style": "center"
+   "style": "numpad"
   },
   "A": {
    "main": "A",
-   "style": "center"
+   "style": "numpad"
   },
   "S": {
    "main": "S",
-   "style": "center"
+   "style": "numpad"
   },
   "D": {
    "main": "D",
-   "style": "center"
+   "style": "numpad"
   },
   "F": {
    "main": "F",
-   "style": "center"
+   "style": "numpad"
   },
   "G": {
    "main": "G",
-   "style": "center"
+   "style": "numpad"
   },
   "H": {
    "main": "H",
-   "style": "center"
+   "style": "numpad"
   },
   "J": {
    "main": "J",
-   "style": "center"
+   "style": "numpad"
   },
   "K": {
    "main": "K",
-   "style": "center"
+   "style": "numpad"
   },
   "L": {
    "main": "L",
-   "style": "center"
+   "style": "numpad"
   },
   "Z": {
    "main": "Z",
-   "style": "center"
+   "style": "numpad"
   },
   "X": {
    "main": "X",
-   "style": "center"
+   "style": "numpad"
   },
   "C": {
    "main": "C",
-   "style": "center"
+   "style": "numpad"
   },
   "V": {
    "main": "V",
-   "style": "center"
+   "style": "numpad"
   },
   "B": {
    "main": "B",
-   "style": "center"
+   "style": "numpad"
   },
   "N": {
    "main": "N",
-   "style": "center"
+   "style": "numpad"
   },
   "M": {
    "main": "M",
-   "style": "center"
+   "style": "numpad"
   },
   "F1": {
    "main": "F1",
-   "style": "small"
+   "style": "center"
   },
   "F2": {
    "main": "F2",
-   "style": "small"
+   "style": "center"
   },
   "F3": {
    "main": "F3",
-   "style": "small"
+   "style": "center"
   },
   "F4": {
    "main": "F4",
-   "style": "small"
+   "style": "center"
   },
   "F5": {
    "main": "F5",
-   "style": "small"
+   "style": "center"
   },
   "F6": {
    "main": "F6",
-   "style": "small"
+   "style": "center"
   },
   "F7": {
    "main": "F7",
-   "style": "small"
+   "style": "center"
   },
   "F8": {
    "main": "F8",
-   "style": "small"
+   "style": "center"
   },
   "F9": {
    "main": "F9",
-   "style": "small"
+   "style": "center"
   },
   "F10": {
    "main": "F10",
-   "style": "small"
+   "style": "center"
   },
   "F11": {
    "main": "F11",
-   "style": "small"
+   "style": "center"
   },
   "F12": {
    "main": "F12",
-   "style": "small"
+   "style": "center"
   }
  },
  "worn": {
@@ -667,7 +709,9 @@
   "Ctrl": "all",
   "Down": "all",
   "Pad 1": "main",
-  "_note": "Worn off in the photo (seen): drawn blank, as the board looks; the key's legend stays in the description."
+  "_note": "Worn off in the photo (seen): drawn blank or as the photo shows what is left of it (the builder's photo print); the key's legend stays in the description.",
+  "Shift": "main",
+  "Backspace": "main"
  },
  "legendColour": "#e4e6e8"
 }

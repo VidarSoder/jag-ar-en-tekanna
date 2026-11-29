@@ -15,7 +15,7 @@ scores, and asks this for every build.
 build() options: desk (on the gaming desk), keep (part-name prefixes: a static GLB of only those),
 finish and metal (the case), photo (a PIL image) and camera (viewing/camera.py's JSON) for decals
 and special caps from the photo, mesh (the triangles, in mm, z up, three corners each, for the
-silhouette renderer) and parts. A build the builder refuses raises BuilderError with its message.
+silhouette renderer), clean_sides (the caps' sides in their plain colour) and parts. A build the builder refuses raises BuilderError with its message.
 For many builds at once (the synthetic photos), Builder.pool(n) runs n processes side by side.
 """
 
@@ -90,11 +90,11 @@ class Builder:
         self.call({"op": "merge", "glbPath": str(src), "glb": str(dst)})
         return dst.read_bytes()
 
-    def build(self, description, desk=False, keep=None, finish=None, metal=False, photo=None, camera=None, mesh=False, parts=False):
+    def build(self, description, desk=False, keep=None, finish=None, metal=False, photo=None, camera=None, mesh=False, parts=False, clean_sides=False):
         n = self.jobs + 1
         glb, mesh_file, atlas = self.tmp / f"{n}.glb", self.tmp / f"{n}.mesh", self.tmp / f"{n}.png"
         job = {"op": "build", "description": description, "glb": str(glb), "desk": desk, "keep": keep, "finish": finish, "metal": metal,
-               "parts": parts}
+               "parts": parts, "cleanSides": clean_sides}
         if photo is not None:
             rgb = self.tmp / f"{n}.rgb"
             np.asarray(photo.convert("RGB"), np.uint8).tofile(rgb)

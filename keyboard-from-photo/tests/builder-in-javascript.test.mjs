@@ -116,13 +116,13 @@ for (const id of ids) {
 for (const id of examples) {
   test(`${id}: on the desk, as the example`, async () => {
     const kb = json(join(BOARDS, id, "reference.json")).keyboard;
-    compare(await buildKeyboard(kb, desk), readFileSync(join(PART, "app", "examples", id, "model.glb")));
+    compare(await buildKeyboard(kb, desk, { cleanSides: true }), readFileSync(join(PART, "app", "examples", id, "model.glb")));
   });
 }
 
 test("the standard keyboard, from its description (a layout reference and two patches)", async () => {
   const kb = json(join(PART, "description", "standard", "standard-keyboard.json"));
-  compare(await buildKeyboard(kb, desk, { caseFinish: "matte" }), readFileSync(join(PART, "app", "standard", "model.glb")));   // as make-standard.py
+  compare(await buildKeyboard(kb, desk, { caseFinish: "matte", cleanSides: true }), readFileSync(join(PART, "app", "standard", "model.glb")));   // as make-standard.py
 });
 
 test("the page's tables and layouts are description/'s own", () => {

@@ -7,7 +7,9 @@
 //
 //   node --test keyboard-from-photo/tests/personal-things.test.mjs
 
-import { strips } from "../app/src/building/shapes.js";
+import { capTop, keycapL, lShape } from "../app/src/building/model.js";
+import { facePxPerMm, layoutAtlas, PAD, PX_PER_MM } from "../app/src/building/legends.js";
+import { holeEdges, Mesh, strips } from "../app/src/building/shapes.js";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -84,4 +86,54 @@ test("a turned key's hole in the case lies inside its turned outline", () => {
     }
     assert.ok(area > 0.9 * 18 * 36, `${deg} degrees: the hole is ${area.toFixed(0)} of ${18 * 36} mm2`);
   }
+});
+
+test("an ISO Enter's two rectangles are one L, another pair of rectangles is not", () => {
+  const stem = [0, 0, 24, 38], bar = [-5, 19, 24, 38];
+  assert.deepEqual(lShape(stem, bar), { stem, bar, back: true, left: true });
+  assert.deepEqual(lShape(bar, stem), { stem, bar, back: true, left: true });
+  assert.equal(lShape(stem, [-5, 10, 24, 28]), null);        // in the middle of the stem
+  assert.equal(lShape(stem, [-5, 19, 29, 38]), null);        // out on both sides: a T
+  assert.equal(lShape(stem, [30, 19, 50, 38]), null);        // apart from it
+});
+
+test("an ISO Enter's one cap is closed and faces up, on either part's legend and mirrored", () => {
+  const profile = tables.profiles.profiles?.cherry ?? tables.profiles.cherry;
+  for (const fx of [1, -1]) for (const fy of [1, -1]) for (const onBar of [true, false]) for (const nub of [4.76, 10]) {
+    const flip = ([x0, y0, x1, y1]) => [Math.min(fx * x0, fx * x1), Math.min(fy * y0, fy * y1), Math.max(fx * x0, fx * x1), Math.max(fy * y0, fy * y1)];
+    const shape = lShape(flip([0, 0, 24, 38]), flip([-nub, 19, 24, 38])), mesh = new Mesh();
+    keycapL(mesh, shape, 0, profile, { heightMm: 9, topTiltDeg: 4 }, "keys", { rect: [0, 0, 1, 1], plain: [0, 0] }, onBar);
+    const edges = new Map();
+    let up = 0, down = 0;
+    for (let t = 0; t < mesh.m.length; t++) {
+      const c = [0, 1, 2].map((k) => mesh.p.slice(9 * t + 3 * k, 9 * t + 3 * k + 3));
+      const area = ((c[1][0] - c[0][0]) * (c[2][1] - c[0][1]) - (c[2][0] - c[0][0]) * (c[1][1] - c[0][1])) / 2;
+      if (c.every((p) => p[2] > 5)) { if (area < -1e-9) down++; else up += area; }
+      if (Math.abs(area) < 1e-9 && c.every((p) => p[2] > 5)) continue;
+      c.forEach((p, k) => {
+        const e = [p, c[(k + 1) % 3]].map((q) => q.map((v) => Math.round(v * 1e4)).join(",")).sort().join(" ");
+        edges.set(e, (edges.get(e) ?? 0) + 1);
+      });
+    }
+    const top = capTop(...shape.stem, profile), bar = capTop(...shape.bar, profile);
+    const own = (r) => (r[2] - r[0]) * (r[3] - r[1]), both = own([Math.max(top[0], bar[0]), Math.max(top[1], bar[1]), Math.min(top[2], bar[2]), Math.min(top[3], bar[3])]);
+    assert.equal(down, 0);
+    assert.ok(Math.abs(up - (own(top) + own(bar) - both)) < 6, `${fx} ${fy} ${onBar} ${nub}: ${up} mm2`);   // but for the round corners
+    const lone = [...edges].filter(([e, n]) => n === 1 && e.split(" ").some((q) => +q.split(",")[2] > 50000)).length;
+    assert.ok(lone <= 12, `${fx} ${fy} ${onBar} ${nub}: ${lone} open edges round the top`);   // where a cut meets the rim, and no inner ones
+  }
+});
+
+test("hole lines inside another hole are not drawn", () => {
+  const segs = [[[0, 0, 1], [10, 0, 1]], [[4, -5, 1], [4, 5, 1]]];
+  assert.deepEqual(holeEdges(segs, [[2, -2, 6, 2]]), [[[0, 0, 1], [2, 0, 1]], [[6, 0, 1], [10, 0, 1]], [[4, -5, 1], [4, -2, 1]], [[4, 2, 1], [4, 5, 1]]]);
+  assert.deepEqual(holeEdges(segs.slice(0, 1), [[0, 0, 10, 5]]), segs.slice(0, 1));   // a hole's own edge stays
+});
+
+test("a decal wider than the atlas is drawn smaller, not cut", () => {
+  const faces = [{ wMm: 400, hMm: 20, decal: {} }, { wMm: 12, hMm: 12 }];
+  const { side, sizes, places } = layoutAtlas(faces);
+  sizes.forEach(([w, h], i) => assert.ok(places[i][0] + w + PAD <= side && places[i][1] + h + PAD <= side));
+  assert.ok(facePxPerMm(400, 20) < PX_PER_MM && facePxPerMm(100, 20) === PX_PER_MM);
+  assert.deepEqual(sizes[1], [144, 144]);
 });

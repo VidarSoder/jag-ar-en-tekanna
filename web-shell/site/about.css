@@ -260,3 +260,9 @@ body.about > .foot { max-width: var(--page); margin: 0 auto; }
   .rail[data-part="2"] { --dot: #3d8a6c; }
   .rail[data-part="3"] { --dot: #b9822a; }
 }
+/* Narrow phones: a table's four columns fit (the one row wider than the screen was cut off). */
+@media (max-width: 479px) {
+  .doc table { font-size: 12.5px; }
+  .doc th, .doc td { padding: 9px 7px; overflow-wrap: anywhere; }
+  .doc tr:first-child th { font-size: 10.5px; letter-spacing: 0; overflow-wrap: normal; hyphens: auto; }
+}

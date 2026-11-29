@@ -11,6 +11,7 @@
 //     "glb": "out.glb",                 the GLB (optional)
 //     "desk": true,                     on the gaming desk (app/scene/setting.glb)
 //     "keep": ["case", "key:"],         a static GLB of only these parts (no outlines, no animation)
+//     "cleanSides": true,               the caps' sides in their plain colour (the examples, the standard keyboard)
 //     "finish": "matte", "metal": false,  the case's finish (default: the description's), metallic shell
 //     "photo": { "rgb": "photo.rgb", "width": W, "height": H }, "camera": {...},   decals and
 //                                       special caps from the photo (RGB bytes, rows top first)
@@ -92,7 +93,7 @@ async function run(job) {
   const description = job.description ?? json(job.descriptionPath);
   const photo = job.photo ? { width: job.photo.width, height: job.photo.height, data: new Uint8Array(readFileSync(job.photo.rgb)) } : null;
   const { ref, built, atlasPng, glb } = await buildAll(description, kit, { caseFinish: job.finish ?? null, metal: !!job.metal, photo,
-    camera: job.camera ?? null, desk: !!job.desk, keep: job.keep ?? null });
+    camera: job.camera ?? null, desk: !!job.desk, keep: job.keep ?? null, cleanSides: !!job.cleanSides });
   if (job.glb) writeFileSync(job.glb, glb);
   if (job.mesh) writeFileSync(job.mesh, meshFile(built.mesh));
   if (job.atlas) writeFileSync(job.atlas, atlasPng);

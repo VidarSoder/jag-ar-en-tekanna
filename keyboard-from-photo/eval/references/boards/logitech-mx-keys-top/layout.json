@@ -1,129 +1,11 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: Logitech MX Keys, full size, US English with Mac and Windows legends side by side on the modifiers (⌥ opt | start, ⌘ cmd | alt, ⌥ opt | ctrl), graphite, backlit (white legends lit from inside), lowercase names, a raised strip at the back with the logi mark. Black low caps sit in holes in the case's top. The F-row is shorter (about 0.75 u) and runs wider than the main block: a 1.75 u esc, F1-F12 with their icons and a volume-up key, three device keys (1, 2, 3, each with a light), then calculator, screenshot, menu and lock keys. Logitech's own widths, read against the quarter-u ticks: backspace 1.75 u, \\ 1.25 u, Enter 2 u, right Shift 2.5 u, bottom row 1.5/1.25/1.5, a 6.25 u space bar, 1.25/1.5/1.5. The numpad has a two-row +, a one-row enter and an = key below it.",
- "blocks": {
-  "f": [
-   0,
-   0.15
-  ],
-  "main": [
-   0,
-   0
-  ],
-  "nav": [
-   14.95,
-   0
-  ],
-  "arrows": [
-   14.95,
-   0
-  ],
-  "pad": [
-   18.1,
-   0
-  ]
- },
+ "about": "Read off the photo by Claude, 2026-10-29: Logitech MX Keys, full size, US English with Mac and Windows legends side by side on the modifiers (⌥ opt | start, ⌘ cmd | alt; right ⌘ cmd | alt, ⌥ opt | ctrl), graphite, backlit (white legends lit from inside), lowercase names, a raised strip at the back with the logi mark. Black low caps sit in holes in the case's top. The F-row is shorter (about 0.78 u) and runs wider than the main block: a 1.75 u esc, F1-F12 with their icons and a volume-up key, three device keys (1, 2, 3, each with a light), then calculator, screenshot, menu and lock keys. Logitech's own widths, read against the quarter-u ticks: backspace 1.75 u, \\ 1.25 u, Enter 2 u, right Shift 2.5 u, bottom row 1.42/1.34/1.49, a 6.17 u space bar, 1.45/1.45/1.43. The numpad has a two-row + and a two-row enter with = printed at its foot (one key, 108 in all). Placed by 30 key centres marked by eye (the backlit seams are brighter than the caps and misled the seam fit, which sat about 25 px off). The case's outline is read by eye: its raised strip at the back is narrower than the key deck, with large round ends; the strip is near black (#272626) on the photo, which the builder draws in the case's colour. Not drawn: the lights on the three device keys and Caps Lock, and the power switch.",
  "guess": [
   82,
   20,
-  48
+  20
  ],
  "profile": "chiclet",
- "corners": [
-  [
-   61,
-   30
-  ],
-  [
-   1868,
-   30
-  ],
-  [
-   1911,
-   580
-  ],
-  [
-   18,
-   580
-  ]
- ],
- "perspective": true,
- "rows": [
-  [
-   "f",
-   0,
-   "Esc:1.75x0.75 | F1:1x0.75 | F2:1x0.75 | F3:1x0.75 | F4:1x0.75 | F5:1x0.75 | F6:1x0.75 | F7:1x0.75 | F8:1x0.75 | F9:1x0.75 | F10:1x0.75 | F11:1x0.75 | F12:1x0.75 | Vol Up:1x0.75 | _:0.25 | Dev 1:1x0.75 | Dev 2:1x0.75 | Dev 3:1x0.75 | _:0.25 | Calc:1x0.75 | Shot:1x0.75 | Menu:1x0.75 | Lock:1x0.75"
-  ],
-  [
-   "main",
-   1,
-   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:1.75"
-  ],
-  [
-   "main",
-   2,
-   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.25"
-  ],
-  [
-   "main",
-   3,
-   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2"
-  ],
-  [
-   "main",
-   4,
-   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.5"
-  ],
-  [
-   "main",
-   5,
-   "Ctrl:1.5 | Opt:1.25 | Cmd:1.5 | Space:6.25 | Right Cmd:1.25 | Fn:1.5 | Right Opt:1.5"
-  ],
-  [
-   "nav",
-   1,
-   "Insert:1 | Home:1 | Page Up:1"
-  ],
-  [
-   "nav",
-   2,
-   "Delete:1 | End:1 | Page Down:1"
-  ],
-  [
-   "arrows",
-   4,
-   "_:1 | Up:1"
-  ],
-  [
-   "arrows",
-   5,
-   "Left:1 | Down:1 | Right:1"
-  ],
-  [
-   "pad",
-   1,
-   "Clear:1 | Pad /:1 | Pad *:1 | Pad -:1"
-  ],
-  [
-   "pad",
-   2,
-   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
-  ],
-  [
-   "pad",
-   3,
-   "Pad 4:1 | Pad 5:1 | Pad 6:1"
-  ],
-  [
-   "pad",
-   4,
-   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1"
-  ],
-  [
-   "pad",
-   5,
-   "Pad 0:2 | Pad .:1 | Pad =:1"
-  ]
- ],
  "legends": {
   "Esc": {
    "main": "esc",
@@ -161,14 +43,14 @@
    "style": "fkey-apple"
   },
   "F5": {
-   "main": "☑",
+   "main": "🗹",
    "extra": [
     "F5"
    ],
    "style": "fkey-apple"
   },
   "F6": {
-   "main": "◡",
+   "main": "◠",
    "extra": [
     "F6"
    ],
@@ -203,7 +85,7 @@
    "style": "fkey-apple"
   },
   "F11": {
-   "main": "🔈",
+   "main": "🔇",
    "extra": [
     "F11"
    ],
@@ -218,35 +100,38 @@
   },
   "Vol Up": {
    "main": "🔊",
-   "style": "center"
+   "style": "fkey-apple"
   },
   "Dev 1": {
-   "main": "1 ▭",
-   "style": "small"
+   "main": "1 💻",
+   "style": "fkey-apple"
   },
   "Dev 2": {
-   "main": "2 ▭",
-   "style": "small"
+   "main": "2 💻",
+   "style": "fkey-apple"
   },
   "Dev 3": {
-   "main": "3 ▭",
-   "style": "small"
+   "main": "3 💻",
+   "style": "fkey-apple"
   },
   "Calc": {
-   "main": "▦",
-   "style": "small"
+   "main": "🖩",
+   "style": "fkey-apple"
   },
   "Shot": {
    "main": "📷",
-   "style": "small"
+   "style": "fkey-apple"
   },
   "Menu": {
    "main": "▤",
-   "style": "small"
+   "extra": [
+    "🔓"
+   ],
+   "style": "fkey-apple"
   },
   "Lock": {
-   "main": "🔒",
-   "style": "small"
+   "main": "🔓",
+   "style": "fkey-apple"
   },
   "`": {
    "main": "`",
@@ -486,15 +371,15 @@
    "style": "left-small"
   },
   "Opt": {
-   "main": "⌥ opt | start",
+   "main": "⌥  |        \nopt | start",
    "style": "small"
   },
   "Cmd": {
-   "main": "⌘ cmd | alt",
+   "main": "⌘   |   \ncmd | alt",
    "style": "small"
   },
   "Right Cmd": {
-   "main": "⌘ cmd | alt",
+   "main": "⌘   |   \ncmd | alt",
    "style": "small"
   },
   "Fn": {
@@ -502,7 +387,7 @@
    "style": "small"
   },
   "Right Opt": {
-   "main": "⌥ opt | ctrl",
+   "main": "⌥   |      \nopt | ctrl",
    "style": "small"
   },
   "Insert": {
@@ -546,7 +431,7 @@
    "style": "small"
   },
   "Clear": {
-   "main": "clear 🔒",
+   "main": "clear | 🔓",
    "style": "small"
   },
   "Pad /": {
@@ -555,7 +440,7 @@
   },
   "Pad *": {
    "main": "*",
-   "style": "center"
+   "style": "small"
   },
   "Pad -": {
    "main": "–",
@@ -563,11 +448,7 @@
   },
   "Pad +": {
    "main": "+",
-   "style": "center"
-  },
-  "Pad =": {
-   "main": "=",
-   "style": "center"
+   "style": "numpad"
   },
   "Pad 7": {
    "main": "7",
@@ -630,7 +511,7 @@
    "extra": [
     "ins"
    ],
-   "style": "numpad"
+   "style": "left-top"
   },
   "Pad 5": {
    "main": "5",
@@ -645,7 +526,10 @@
   },
   "Pad Enter": {
    "main": "enter",
-   "style": "small"
+   "extra": [
+    "="
+   ],
+   "style": "fkey"
   }
  },
  "worn": {},
@@ -664,9 +548,12 @@
    }
   ],
   "colours": {
-   "case": "#3c3c40",
-   "cap": "#1b1b1d",
-   "legend": "#f2f2f4"
+   "case": "#4a4547",
+   "cap": "#1e1e1e",
+   "legend": "#f2f2f4",
+   "keys": {
+    "Dev 3": "#1e1e1e"
+   }
   },
   "internals": {
    "mechanism": "scissor",
@@ -715,13 +602,291 @@
    "material": "plastic",
    "finish": "matte",
    "keyExposure": "framed",
-   "outline": "rounded-rectangle",
+   "outline": "polygon",
    "sideProfile": "wedge",
    "cornerRadiusMm": 9.0,
    "heightMm": {
     "front": 9.0,
     "back": 18.8
-   }
+   },
+   "outlineMm": [
+    [
+     404.91,
+     -12.17
+    ],
+    [
+     407.15,
+     -11.52
+    ],
+    [
+     408.45,
+     -10.79
+    ],
+    [
+     409.57,
+     -9.91
+    ],
+    [
+     410.65,
+     -8.85
+    ],
+    [
+     411.6,
+     -7.64
+    ],
+    [
+     412.45,
+     -6.38
+    ],
+    [
+     413.14,
+     -4.97
+    ],
+    [
+     413.73,
+     -3.49
+    ],
+    [
+     414.57,
+     -2.36
+    ],
+    [
+     415.76,
+     -1.89
+    ],
+    [
+     417.19,
+     -1.74
+    ],
+    [
+     418.58,
+     -1.37
+    ],
+    [
+     420.19,
+     -0.37
+    ],
+    [
+     421.75,
+     0.96
+    ],
+    [
+     423.11,
+     2.39
+    ],
+    [
+     424.12,
+     3.61
+    ],
+    [
+     424.94,
+     4.91
+    ],
+    [
+     425.65,
+     6.89
+    ],
+    [
+     426.53,
+     53.62
+    ],
+    [
+     426.25,
+     104.31
+    ],
+    [
+     425.84,
+     107.14
+    ],
+    [
+     425.35,
+     109.24
+    ],
+    [
+     424.55,
+     111.07
+    ],
+    [
+     423.51,
+     112.59
+    ],
+    [
+     422.25,
+     113.89
+    ],
+    [
+     420.77,
+     115.02
+    ],
+    [
+     419.19,
+     116.04
+    ],
+    [
+     417.34,
+     116.83
+    ],
+    [
+     414.33,
+     117.57
+    ],
+    [
+     7.99,
+     117.58
+    ],
+    [
+     6.06,
+     117.1
+    ],
+    [
+     4.89,
+     116.57
+    ],
+    [
+     3.81,
+     115.97
+    ],
+    [
+     2.59,
+     115.33
+    ],
+    [
+     1.41,
+     114.6
+    ],
+    [
+     0.26,
+     113.68
+    ],
+    [
+     -1.34,
+     112.09
+    ],
+    [
+     -2.91,
+     110.18
+    ],
+    [
+     -4.2,
+     108.15
+    ],
+    [
+     -5.03,
+     106.37
+    ],
+    [
+     -5.57,
+     104.48
+    ],
+    [
+     -6.01,
+     101.91
+    ],
+    [
+     -5.62,
+     51.69
+    ],
+    [
+     -5.72,
+     9.59
+    ],
+    [
+     -5.4,
+     7.64
+    ],
+    [
+     -5.01,
+     6.23
+    ],
+    [
+     -4.39,
+     4.89
+    ],
+    [
+     -3.3,
+     3.25
+    ],
+    [
+     -1.9,
+     1.71
+    ],
+    [
+     -0.46,
+     0.42
+    ],
+    [
+     0.83,
+     -0.46
+    ],
+    [
+     2.15,
+     -1.13
+    ],
+    [
+     3.42,
+     -1.58
+    ],
+    [
+     4.33,
+     -1.68
+    ],
+    [
+     5.23,
+     -1.69
+    ],
+    [
+     6.0,
+     -1.84
+    ],
+    [
+     6.56,
+     -2.21
+    ],
+    [
+     7.05,
+     -2.71
+    ],
+    [
+     7.55,
+     -3.34
+    ],
+    [
+     8.41,
+     -4.66
+    ],
+    [
+     9.35,
+     -6.31
+    ],
+    [
+     10.34,
+     -7.83
+    ],
+    [
+     11.37,
+     -9.16
+    ],
+    [
+     12.45,
+     -10.42
+    ],
+    [
+     13.67,
+     -11.35
+    ],
+    [
+     14.68,
+     -11.77
+    ],
+    [
+     15.78,
+     -11.95
+    ],
+    [
+     17.65,
+     -12.11
+    ]
+   ]
   },
   "provenance": {
    "/keycaps/profile": {
@@ -753,8 +918,752 @@
     "source": "measured",
     "confidence": 0.7,
     "by": "claude",
-    "note": "The straightened outline in key units times 19.05 mm; the MX Keys S's sourced size is 430.2 x 131.63 mm."
+    "note": "The outline's bounds; the MX Keys S's sourced size is 430.2 x 131.63 mm."
+   },
+   "/case/outlineMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The case's outline read by eye on the photo (describe.outlinePx, photo pixels) and put on the case top through the fitted camera (make-reference.py's body path, run once), in the layout frame."
    }
+  },
+  "outlinePx": [
+   [
+    160,
+    30
+   ],
+   [
+    152.1,
+    30.6
+   ],
+   [
+    147.4,
+    31.3
+   ],
+   [
+    143,
+    33
+   ],
+   [
+    137.6,
+    36.7
+   ],
+   [
+    132.7,
+    41.7
+   ],
+   [
+    128,
+    47
+   ],
+   [
+    123.4,
+    53.1
+   ],
+   [
+    119.0,
+    59.7
+   ],
+   [
+    115,
+    65
+   ],
+   [
+    112.7,
+    67.5
+   ],
+   [
+    110.5,
+    69.5
+   ],
+   [
+    108,
+    71
+   ],
+   [
+    104.7,
+    71.6
+   ],
+   [
+    100.9,
+    71.6
+   ],
+   [
+    97,
+    72
+   ],
+   [
+    91.5,
+    73.8
+   ],
+   [
+    85.7,
+    76.5
+   ],
+   [
+    80,
+    80
+   ],
+   [
+    73.5,
+    85.2
+   ],
+   [
+    67.1,
+    91.4
+   ],
+   [
+    62,
+    98
+   ],
+   [
+    59.0,
+    103.4
+   ],
+   [
+    56.9,
+    109.1
+   ],
+   [
+    55,
+    117
+   ],
+   [
+    43,
+    290
+   ],
+   [
+    26,
+    503
+   ],
+   [
+    27.1,
+    514.1
+   ],
+   [
+    28.9,
+    522.3
+   ],
+   [
+    32,
+    530
+   ],
+   [
+    37.1,
+    538.8
+   ],
+   [
+    43.4,
+    547.1
+   ],
+   [
+    50,
+    554
+   ],
+   [
+    54.8,
+    558.0
+   ],
+   [
+    59.8,
+    561.2
+   ],
+   [
+    65,
+    564
+   ],
+   [
+    69.6,
+    566.6
+   ],
+   [
+    74.6,
+    568.9
+   ],
+   [
+    83,
+    571
+   ],
+   [
+    1860,
+    570
+   ],
+   [
+    1872.8,
+    566.8
+   ],
+   [
+    1880.5,
+    563.4
+   ],
+   [
+    1887,
+    559
+   ],
+   [
+    1893.0,
+    554.1
+   ],
+   [
+    1898.0,
+    548.5
+   ],
+   [
+    1902,
+    542
+   ],
+   [
+    1904.8,
+    534.1
+   ],
+   [
+    1906.2,
+    525.1
+   ],
+   [
+    1907,
+    513
+   ],
+   [
+    1891,
+    300
+   ],
+   [
+    1872,
+    110
+   ],
+   [
+    1868.4,
+    102.1
+   ],
+   [
+    1864.6,
+    96.9
+   ],
+   [
+    1860,
+    92
+   ],
+   [
+    1853.9,
+    86.3
+   ],
+   [
+    1847.0,
+    81.0
+   ],
+   [
+    1840,
+    77
+   ],
+   [
+    1834.1,
+    75.5
+   ],
+   [
+    1828.1,
+    74.9
+   ],
+   [
+    1823,
+    73
+   ],
+   [
+    1819.2,
+    68.5
+   ],
+   [
+    1816.3,
+    62.6
+   ],
+   [
+    1813,
+    57
+   ],
+   [
+    1809.1,
+    52.0
+   ],
+   [
+    1804.8,
+    47.2
+   ],
+   [
+    1800,
+    43
+   ],
+   [
+    1795.1,
+    39.5
+   ],
+   [
+    1789.5,
+    36.6
+   ],
+   [
+    1780,
+    34
+   ]
+  ],
+  "bezelMm": {
+   "left": 6.01,
+   "top": 15.6,
+   "right": 5.91,
+   "bottom": 3.28
   }
- }
+ },
+ "boardU": [
+  22.08,
+  6.0
+ ],
+ "hold": true,
+ "corners": [
+  [
+   61,
+   30
+  ],
+  [
+   1868,
+   30
+  ],
+  [
+   1911,
+   580
+  ],
+  [
+   18,
+   580
+  ]
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1.75x0.78 | F1:1x0.78 | F2:1x0.78 | F3:1x0.78 | F4:1x0.78 | F5:1x0.78 | F6:1x0.78 | F7:1x0.78 | F8:1x0.78 | F9:1x0.78 | F10:1x0.78 | F11:1x0.78 | F12:1x0.78 | Vol Up:1x0.78 | _:0.17 | Dev 1:1x0.78 | Dev 2:1x0.78 | Dev 3:1x0.78 | _:0.16 | Calc:1x0.78 | Shot:1x0.78 | Menu:1x0.78 | Lock:1x0.78"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:1.75"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.25"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.5"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.42 | Opt:1.34 | Cmd:1.49 | Space:6.17 | Right Cmd:1.45 | Fn:1.45 | Right Opt:1.43"
+  ],
+  [
+   "nav",
+   1,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1,
+   "Clear:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "blocks": {
+  "f": [
+   0,
+   0.18
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   14.92,
+   0
+  ],
+  "arrows": [
+   14.92,
+   0
+  ],
+  "pad": [
+   18.08,
+   0
+  ]
+ },
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    1.5
+   ],
+   "px": [
+    109.3,
+    191.0
+   ],
+   "key": "`"
+  },
+  {
+   "u": [
+    6.5,
+    1.5
+   ],
+   "px": [
+    605.0,
+    192.7
+   ],
+   "key": "6"
+  },
+  {
+   "u": [
+    7.5,
+    1.5
+   ],
+   "px": [
+    686.7,
+    194.3
+   ],
+   "key": "7"
+  },
+  {
+   "u": [
+    12.5,
+    1.5
+   ],
+   "px": [
+    1088.3,
+    194.3
+   ],
+   "key": "="
+  },
+  {
+   "u": [
+    15.42,
+    1.5
+   ],
+   "px": [
+    1322.3,
+    194.3
+   ],
+   "key": "Insert"
+  },
+  {
+   "u": [
+    17.42,
+    1.5
+   ],
+   "px": [
+    1485.0,
+    194.3
+   ],
+   "key": "Page Up"
+  },
+  {
+   "u": [
+    18.58,
+    1.5
+   ],
+   "px": [
+    1579.0,
+    194.0
+   ],
+   "key": "Clear"
+  },
+  {
+   "u": [
+    21.58,
+    1.5
+   ],
+   "px": [
+    1822.0,
+    194.0
+   ],
+   "key": "Pad -"
+  },
+  {
+   "u": [
+    2.0,
+    2.5
+   ],
+   "px": [
+    230.3,
+    270.0
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    8.0,
+    2.5
+   ],
+   "px": [
+    725.7,
+    271.7
+   ],
+   "key": "U"
+  },
+  {
+   "u": [
+    12.0,
+    2.5
+   ],
+   "px": [
+    1049.0,
+    271.7
+   ],
+   "key": "["
+  },
+  {
+   "u": [
+    15.42,
+    2.5
+   ],
+   "px": [
+    1324.7,
+    271.7
+   ],
+   "key": "Delete"
+  },
+  {
+   "u": [
+    18.58,
+    2.5
+   ],
+   "px": [
+    1582.7,
+    272.0
+   ],
+   "key": "Pad 7"
+  },
+  {
+   "u": [
+    2.25,
+    3.5
+   ],
+   "px": [
+    245.7,
+    350.3
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    5.25,
+    3.5
+   ],
+   "px": [
+    496.7,
+    350.7
+   ],
+   "key": "F"
+  },
+  {
+   "u": [
+    8.25,
+    3.5
+   ],
+   "px": [
+    744.7,
+    351.0
+   ],
+   "key": "J"
+  },
+  {
+   "u": [
+    12.25,
+    3.5
+   ],
+   "px": [
+    1070.0,
+    351.0
+   ],
+   "key": "'"
+  },
+  {
+   "u": [
+    18.58,
+    3.5
+   ],
+   "px": [
+    1586.7,
+    351.0
+   ],
+   "key": "Pad 4"
+  },
+  {
+   "u": [
+    20.58,
+    3.5
+   ],
+   "px": [
+    1751.7,
+    351.0
+   ],
+   "key": "Pad 6"
+  },
+  {
+   "u": [
+    2.75,
+    4.5
+   ],
+   "px": [
+    283.7,
+    431.7
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    6.75,
+    4.5
+   ],
+   "px": [
+    619.0,
+    431.3
+   ],
+   "key": "B"
+  },
+  {
+   "u": [
+    8.75,
+    4.5
+   ],
+   "px": [
+    785.0,
+    431.3
+   ],
+   "key": "M"
+  },
+  {
+   "u": [
+    11.75,
+    4.5
+   ],
+   "px": [
+    1030.0,
+    431.3
+   ],
+   "key": "/"
+  },
+  {
+   "u": [
+    16.42,
+    4.5
+   ],
+   "px": [
+    1412.3,
+    431.3
+   ],
+   "key": "Up"
+  },
+  {
+   "u": [
+    18.58,
+    4.5
+   ],
+   "px": [
+    1591.7,
+    431.7
+   ],
+   "key": "Pad 1"
+  },
+  {
+   "u": [
+    20.58,
+    4.5
+   ],
+   "px": [
+    1758.7,
+    431.7
+   ],
+   "key": "Pad 3"
+  },
+  {
+   "u": [
+    15.42,
+    5.5
+   ],
+   "px": [
+    1331.7,
+    513.3
+   ],
+   "key": "Left"
+  },
+  {
+   "u": [
+    17.42,
+    5.5
+   ],
+   "px": [
+    1498.7,
+    513.3
+   ],
+   "key": "Right"
+  },
+  {
+   "u": [
+    20.58,
+    5.5
+   ],
+   "px": [
+    1762.7,
+    513.3
+   ],
+   "key": "Pad ."
+  },
+  {
+   "u": [
+    19.08,
+    5.5
+   ],
+   "px": [
+    1639.0,
+    513.3
+   ],
+   "key": "Pad 0"
+  }
+ ]
 }

@@ -21,8 +21,8 @@
 import { bodies, bodyPlaces, controlsOf, keyColours, keyRects, keyTurn } from "./from-description.js";
 import { layoutAtlas } from "./legends.js";
 import { cos, pyRound, radians, sin, tan } from "./python-numbers.js";
-import { camera, decalTexture, photoSkin, skinAtlas } from "./photo-print.js";
-import { ccw, deck, insetRing, Mesh, outlineDeck, prism, roundedRect, strips, walls } from "./shapes.js";
+import { camera, decalTexture, photoSkin, skinAtlas, specialCap } from "./photo-print.js";
+import { ccw, deck, holeEdges, insetRing, Mesh, outlineDeck, prism, roundedRect, strips, walls } from "./shapes.js";
 
 // The case as a tray: outer walls up to the rim (rim(y)), a band across the rim's top, inner
 // walls down to the floor (floor(y)), the floor, and the bottom.
@@ -159,6 +159,102 @@ export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = nu
   mesh.uvOf = null;
 }
 
+// Two rectangles (mm) of one key as an L: the taller as its stem, the other ending level with it at the back or the
+// front and sticking out on one side (an ISO Enter, an old wide-foot Enter). Null when they are not that.
+export function lShape(a, b) {
+  const [stem, bar] = a[3] - a[1] >= b[3] - b[1] ? [a, b] : [b, a];
+  const near = (p, q) => Math.abs(p - q) < 0.4;
+  const back = near(bar[3], stem[3]), front = near(bar[1], stem[1]);
+  const left = stem[0] - bar[0] > 1.5 && bar[2] < stem[2] + 0.4 && bar[2] > stem[0] - 0.4;
+  const right = bar[2] - stem[2] > 1.5 && bar[0] > stem[0] - 0.4 && bar[0] < stem[2] + 0.4;
+  if (back === front || left === right || (stem[3] - stem[1]) - (bar[3] - bar[1]) < 3) return null;
+  return { stem, bar, back, left };
+}
+
+// That L's outline (counter-clockwise from above), its edges moved inward by (ix, iy) mm, its corners round.
+function lRing({ stem, bar, back, left }, ix, iy, r, seg = 4) {
+  const fx = left ? 1 : -1, fy = back ? 1 : -1;              // worked out as an ISO Enter (nub back left), then mirrored
+  const [sx0, sx1] = [fx * (left ? stem[0] : stem[2]) + ix, fx * (left ? stem[2] : stem[0]) - ix];
+  const [sy0, y1] = [fy * (back ? stem[1] : stem[3]) + iy, fy * (back ? stem[3] : stem[1]) - iy];
+  const bx0 = fx * (left ? bar[0] : bar[2]) + ix, by0 = fy * (back ? bar[1] : bar[3]) + iy;
+  const at = [[sx0, sy0], [sx1, sy0], [sx1, y1], [bx0, y1], [bx0, by0], [sx0, by0]];
+  const len = (p, q) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]);
+  const out = [];
+  at.forEach((p, k) => {
+    const prev = at[(k + 5) % 6], next = at[(k + 1) % 6];
+    const d1 = [Math.sign(p[0] - prev[0]), Math.sign(p[1] - prev[1])], d2 = [Math.sign(next[0] - p[0]), Math.sign(next[1] - p[1])];
+    const q = Math.min(k === 5 ? r * 0.4 : r, 0.45 * len(p, prev), 0.45 * len(p, next));
+    for (let i = 0; i <= seg; i++) {
+      const t = radians(90 * i / seg), c = [p[0] + (d2[0] - d1[0]) * q, p[1] + (d2[1] - d1[1]) * q];
+      out.push([fx * (c[0] - d2[0] * q * cos(t) + d1[0] * q * sin(t)), fy * (c[1] - d2[1] * q * cos(t) + d1[1] * q * sin(t))]);
+    }
+  });
+  return fx * fy < 0 ? out.reverse() : out;
+}
+
+// The part of a ring on one side of a line across it (axis 0: x, 1: y; keep the side where sign * (v - at) >= 0).
+function clipped(ring, axis, at, sign) {
+  const out = [];
+  ring.forEach((p, i) => {
+    const q = ring[(i + 1) % ring.length];
+    const [dp, dq] = [p, q].map((v) => (Math.abs(v[axis] - at) < 1e-6 ? 0 : sign * (v[axis] - at)));
+    if (dp >= 0) out.push(dp === 0 ? p.map((v, k) => (k === axis ? at : v)) : p);
+    if ((dp > 0 && dq < 0) || (dp < 0 && dq > 0)) {
+      const t = dp / (dp - dq), m = [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+      m[axis] = at;
+      out.push(m);
+    }
+  });
+  return out;
+}
+
+// One L-shaped keycap (lShape), as keycap: its sides plain, its top in one face, the legend's cell on its stem or
+// (onBar) its bar, the rest plain.
+export function keycapL(mesh, shape, baseZ, profile, row, mat, cell, onBar) {
+  const { dw, dd, sw, sd } = capSizes(profile);
+  const { stem, bar, back, left } = shape;
+  const h = row.heightMm || 9.0, tilt = radians(row.topTiltDeg || 0), dish = profile.dishDepthMm || 0.0;
+  const [ix, iy] = [dw / 2 + sw / 2, dd / 2 + sd / 2];
+  const x0 = Math.min(stem[0], bar[0]) + ix, x1 = Math.max(stem[2], bar[2]) - ix, cy = (stem[1] + stem[3]) / 2;
+  const topZ = (x, y) => {
+    const s = 2 * (x - (x0 + x1) / 2) / (x1 - x0);
+    return baseZ + h - (y - cy) * tan(tilt) - dish * (1 - Math.min(s * s, 1));
+  };
+  const flat = lRing(shape, ix, iy, 2.0);
+  const bottom = lRing(shape, dw / 2, dd / 2, 1.0).map(([x, y]) => [x, y, baseZ]);
+  const face = capTop(...(onBar ? bar : stem), profile);     // where the legend's cell lies
+  const [u0, v0, u1, v1] = cell.rect;
+  const onCell = (q) => [u0 + Math.min(Math.max((q[0] - face[0]) / (face[2] - face[0]), 0), 1) * (u1 - u0),
+    v0 + Math.min(Math.max((face[3] - q[1]) / (face[3] - face[1]), 0), 1) * (v1 - v0)];
+  mesh.uvOf = () => cell.plain;
+  prism(mesh, bottom, flat.map(([x, y]) => [x, y, topZ(x, y)]), mat, null);
+  // Cut beside the legend's face, so the cell lies on it undistorted, and at the inner corner: the fillet there is a
+  // piece of its own (seen whole only from the corner), and all three share the corner.
+  const axis = onBar ? 1 : 0, across = 1 - axis, sign = (onBar ? back : left) ? 1 : -1, beside = (onBar ? left : back) ? 1 : -1;
+  const corner = [left ? stem[0] + ix : stem[2] - ix, back ? bar[1] + iy : bar[3] - iy];
+  const at = corner[axis], rest = clipped(flat, axis, at, -sign), lettered = [];
+  clipped(flat, axis, at, sign).forEach((p, i, ring) => {
+    const q = ring[(i + 1) % ring.length];
+    lettered.push(p);
+    if (p[axis] === at && q[axis] === at && (p[across] - corner[across]) * (q[across] - corner[across]) < -1e-9) lettered.push(corner);
+  });
+  const pieces = [[lettered, onCell, null], [clipped(rest, across, corner[across], beside), () => cell.plain, null],
+    [clipped(rest, across, corner[across], -beside), () => cell.plain, corner]];
+  for (const [piece, uv, from] of pieces) {
+    if (piece.length < 3) continue;
+    mesh.uvOf = uv;
+    const xs = piece.map((p) => p[0]), ys = piece.map((p) => p[1]);
+    const mid = from ?? [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+    const ring = piece.map(([x, y]) => [x, y, topZ(x, y)]);
+    const same = (p) => Math.hypot(p[0] - mid[0], p[1] - mid[1]) < 1e-6;
+    ring.forEach((p, i) => {
+      const q = ring[(i + 1) % ring.length];
+      if (!same(p) && !same(q)) mesh.tri([...mid, topZ(...mid)], p, q, mat);
+    });
+  }
+  mesh.uvOf = null;
+}
+
 // An artisan (keys[].artisan) over the slot (x0..x1, y0..y1) in mm, base at baseZ, on the board
 // profile's footprint: dome (a short base under a resin dome), block (straight sides, a flat top),
 // cylinder (a round column) or gem (a block under a faceted crown with a flat table). Its picture
@@ -226,7 +322,7 @@ export function build(ref, { profiles, internals, cleanSides = false }) {
   const drawing = ref.legendDrawing ?? {};
   // A key's own profile (keys[].profile: a cap from another set) when the table has it, else the board's.
   const profileOf = (key) => (key.profile && Object.hasOwn(profiles, key.profile) && profiles[key.profile].basis !== "unknown" ? profiles[key.profile] : profile);
-  const caps = [], faces = [], slots = new Map(), capOf = new Map();
+  const caps = [], faces = [], slots = new Map(), capOf = new Map(), legendParts = new Map();
   kb.keys.forEach((key, i) => {
     const state = key.state ?? "complete";
     const [cap, legendColour] = keyColours(kb, key);
@@ -234,6 +330,7 @@ export function build(ref, { profiles, internals, cleanSides = false }) {
     // On an ISO Enter (1.25×2u vertical stem overlapped at top by a 1.5×1u top bar), place the legend on the
     // unobstructed wide top bar (j=1) so the top cap never slices across the "Enter" text.
     const legendPart = rects.length === 2 && rects[0][3] > 1.5 && rects[1][2] > rects[0][2] && Math.abs(rects[1][1] - rects[0][1]) < 0.01 ? 1 : 0;
+    legendParts.set(i, legendPart);
     rects.forEach(([x, y, w, h], j) => {
       const [ax, ay] = toMm(x, y + h);
       const [bx, by] = toMm(x + w, y);
@@ -366,7 +463,8 @@ export function build(ref, { profiles, internals, cleanSides = false }) {
         holes.push([Math.max(ax + gw, area[0]), Math.max(ay + gd, area[1]), Math.min(bx - gw, area[2]), Math.min(by - gd, area[3])]);
       }
     }
-    const ink = poly ? outlineDeck(mesh, poly, holes, plane) : deck(mesh, area, holes, plane);
+    const drawn = poly ? outlineDeck(mesh, poly, holes, plane) : deck(mesh, area, holes, plane);
+    const ink = cleanSides ? holeEdges(drawn, holes) : drawn;
     mesh.xform = null;
     holeInk = holeInk.concat(move ? ink.map((s) => s.map(move)) : ink);
     if (places) {
@@ -429,8 +527,13 @@ export function build(ref, { profiles, internals, cleanSides = false }) {
     } else if (key.artisan) {
       artisan(mesh, ax, ay, bx, by, base, profile, key.artisan, "keys", cells[n]);
     } else {
-      const own = profileOf(key);
-      keycap(mesh, ax, ay, bx, by, base, own, rowOf(key, own), "keys", cells[n], cleanSides);
+      const own = profileOf(key), parts = cleanSides && !specialCap(key) ? caps.slice(Math.max(n - 1, 0), n + 2).filter((q) => q[0] === i).map((q) => q.slice(2)) : [];
+      const shape = parts.length === 2 && cells[n] ? lShape(...parts) : null;
+      const first = shape && caps[n - 1]?.[0] !== i;
+      if (first) {                                           // an ISO Enter's two rectangles are one cap
+        const onBar = legendParts.get(i) === 1 ? shape.bar === parts[1] : shape.bar === parts[0];
+        keycapL(mesh, shape, base, own, rowOf(key, own), "keys", cells[n + (legendParts.get(i) ?? 0)], onBar);
+      } else if (!shape) keycap(mesh, ax, ay, bx, by, base, own, rowOf(key, own), "keys", cells[n], cleanSides);
     }
     mesh.xform = null;
     const [sx0, sy0, sx1, sy1] = seated(i, ax, ay, bx, by);

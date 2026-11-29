@@ -30,8 +30,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "Esc",
-     "layout": "small"
+     "main": "Esc"
     }
    },
    {
@@ -41,8 +40,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F1",
-     "layout": "small"
+     "main": "F1"
     }
    },
    {
@@ -52,8 +50,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F2",
-     "layout": "small"
+     "main": "F2"
     }
    },
    {
@@ -63,8 +60,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F3",
-     "layout": "small"
+     "main": "F3"
     }
    },
    {
@@ -74,8 +70,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F4",
-     "layout": "small"
+     "main": "F4"
     }
    },
    {
@@ -85,8 +80,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F5",
-     "layout": "small"
+     "main": "F5"
     }
    },
    {
@@ -96,8 +90,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F6",
-     "layout": "small"
+     "main": "F6"
     }
    },
    {
@@ -107,8 +100,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F7",
-     "layout": "small"
+     "main": "F7"
     }
    },
    {
@@ -118,8 +110,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F8",
-     "layout": "small"
+     "main": "F8"
     }
    },
    {
@@ -129,8 +120,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F9",
-     "layout": "small"
+     "main": "F9"
     }
    },
    {
@@ -140,8 +130,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F10",
-     "layout": "small"
+     "main": "F10"
     }
    },
    {
@@ -151,8 +140,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F11",
-     "layout": "small"
+     "main": "F11"
     }
    },
    {
@@ -162,8 +150,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "F12",
-     "layout": "small"
+     "main": "F12"
     }
    },
    {
@@ -173,8 +160,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "PrtScr\nSysRq",
-     "layout": "small"
+     "main": "PrtScr\nSysRq"
     }
    },
    {
@@ -184,8 +170,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "Scroll\nLock",
-     "layout": "small"
+     "main": "Scroll\nLock"
     }
    },
    {
@@ -195,8 +180,7 @@
     "h": 0.75,
     "profileRow": "R5",
     "legend": {
-     "main": "Pause\nBreak",
-     "layout": "small"
+     "main": "Pause\nBreak"
     }
    },
    {
@@ -363,7 +347,8 @@
     "profileRow": "R1",
     "legend": {
      "main": "⟵",
-     "layout": "left"
+     "layout": "left",
+     "worn": "main"
     }
    },
    {
@@ -388,7 +373,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "Q"
+     "main": "Q",
+     "layout": "numpad"
     }
    },
    {
@@ -398,7 +384,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "W"
+     "main": "W",
+     "layout": "numpad"
     }
    },
    {
@@ -409,6 +396,7 @@
     "profileRow": "R2",
     "legend": {
      "main": "E",
+     "layout": "numpad",
      "worn": "all"
     }
    },
@@ -419,7 +407,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "R"
+     "main": "R",
+     "layout": "numpad"
     }
    },
    {
@@ -429,7 +418,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "T"
+     "main": "T",
+     "layout": "numpad"
     }
    },
    {
@@ -439,7 +429,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "Y"
+     "main": "Y",
+     "layout": "numpad"
     }
    },
    {
@@ -449,7 +440,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "U"
+     "main": "U",
+     "layout": "numpad"
     }
    },
    {
@@ -459,7 +451,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "I"
+     "main": "I",
+     "layout": "numpad"
     }
    },
    {
@@ -469,7 +462,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "O"
+     "main": "O",
+     "layout": "numpad"
     }
    },
    {
@@ -479,7 +473,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "P"
+     "main": "P",
+     "layout": "numpad"
     }
    },
    {
@@ -507,18 +502,18 @@
     }
    },
    {
-    "x": 13.5,
+    "x": 13.75,
     "y": 2.0,
-    "w": 1.5,
-    "h": 1.0,
+    "w": 1.25,
+    "h": 2.0,
     "profileRow": "R2",
     "legend": {
      "main": "Enter ↵",
-     "layout": "small"
+     "layout": "fkey"
     },
-    "x2": 0.25,
-    "y2": 1.0,
-    "w2": 1.25,
+    "x2": -0.25,
+    "y2": 0.0,
+    "w2": 0.625,
     "h2": 1.0
    },
    {
@@ -540,6 +535,7 @@
     "profileRow": "R3",
     "legend": {
      "main": "A",
+     "layout": "numpad",
      "worn": "all"
     }
    },
@@ -551,6 +547,7 @@
     "profileRow": "R3",
     "legend": {
      "main": "S",
+     "layout": "numpad",
      "worn": "all"
     }
    },
@@ -562,6 +559,7 @@
     "profileRow": "R3",
     "legend": {
      "main": "D",
+     "layout": "numpad",
      "worn": "all"
     }
    },
@@ -572,7 +570,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "F"
+     "main": "F",
+     "layout": "numpad"
     }
    },
    {
@@ -582,7 +581,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "G"
+     "main": "G",
+     "layout": "numpad"
     }
    },
    {
@@ -592,7 +592,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "H"
+     "main": "H",
+     "layout": "numpad"
     }
    },
    {
@@ -602,7 +603,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "J"
+     "main": "J",
+     "layout": "numpad"
     }
    },
    {
@@ -612,7 +614,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "K"
+     "main": "K",
+     "layout": "numpad"
     }
    },
    {
@@ -622,7 +625,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "L"
+     "main": "L",
+     "layout": "numpad"
     }
    },
    {
@@ -657,7 +661,7 @@
     "profileRow": "R3",
     "legend": {
      "main": "\\",
-     "shift": "|",
+     "shift": "¦",
      "layout": "stack"
     }
    },
@@ -668,8 +672,9 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "⇧ Shif",
-     "layout": "left-small"
+     "main": "⇧ Shift",
+     "layout": "left-small",
+     "worn": "main"
     }
    },
    {
@@ -679,10 +684,11 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "Z"
+     "main": "Z",
+     "layout": "numpad"
     },
     "colour": {
-     "cap": "#c4413a"
+     "cap": "#cb4a4c"
     }
    },
    {
@@ -692,7 +698,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "X"
+     "main": "X",
+     "layout": "numpad"
     }
    },
    {
@@ -703,6 +710,7 @@
     "profileRow": "R4",
     "legend": {
      "main": "C",
+     "layout": "numpad",
      "worn": "all"
     }
    },
@@ -713,7 +721,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "V"
+     "main": "V",
+     "layout": "numpad"
     }
    },
    {
@@ -723,7 +732,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "B"
+     "main": "B",
+     "layout": "numpad"
     }
    },
    {
@@ -733,7 +743,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "N"
+     "main": "N",
+     "layout": "numpad"
     }
    },
    {
@@ -743,7 +754,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "M"
+     "main": "M",
+     "layout": "numpad"
     }
    },
    {
@@ -949,7 +961,7 @@
      "main": "↑"
     },
     "colour": {
-     "cap": "#c4413a"
+     "cap": "#cb4a4c"
     }
    },
    {
@@ -962,7 +974,7 @@
      "main": "←"
     },
     "colour": {
-     "cap": "#c4413a"
+     "cap": "#cb4a4c"
     }
    },
    {
@@ -972,7 +984,7 @@
     "h": 1.0,
     "profileRow": "R4",
     "colour": {
-     "cap": "#c4413a"
+     "cap": "#cb4a4c"
     },
     "legend": {
      "worn": "all"
@@ -988,7 +1000,7 @@
      "main": "→"
     },
     "colour": {
-     "cap": "#c4413a"
+     "cap": "#cb4a4c"
     }
    },
    {
@@ -1081,7 +1093,8 @@
     "h": 2.0,
     "profileRow": "R2",
     "legend": {
-     "main": "+"
+     "main": "+",
+     "layout": "numpad"
     }
    },
    {
@@ -1105,7 +1118,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "5"
+     "main": "5",
+     "layout": "numpad"
     }
    },
    {
@@ -1173,7 +1187,7 @@
     "profileRow": "R4",
     "legend": {
      "main": "Enter",
-     "layout": "small"
+     "layout": "fkey"
     }
    },
    {
@@ -1185,9 +1199,10 @@
     "legend": {
      "main": "0",
      "extra": [
+      "",
       "Ins"
      ],
-     "layout": "numpad"
+     "layout": "corners"
     }
    },
    {
@@ -1218,7 +1233,7 @@
    },
    "colourway": {
     "alpha": {
-     "cap": "#35393d",
+     "cap": "#343a40",
      "legend": "#e4e6e8"
     }
    }
@@ -1242,16 +1257,16 @@
     "front": 18.0,
     "back": 26.0
    },
-   "colour": "#1f2124",
+   "colour": "#2a2e32",
    "footprintMm": {
-    "width": 430.4,
-    "depth": 122.8
+    "width": 437.2,
+    "depth": 122.9
    },
    "bezelMm": {
-    "left": 0.19,
-    "top": 6.86,
-    "right": 2.02,
-    "bottom": 6.84
+    "left": 4.5,
+    "top": 6.9,
+    "right": 4.5,
+    "bottom": 6.8
    },
    "keySinkMm": 3.0,
    "decals": [
@@ -1259,12 +1274,24 @@
      "kind": "logo",
      "text": "zebronics",
      "atMm": [
-      317.24,
-      55.95
+      326.09,
+      54.89
      ],
      "sizeMm": [
-      45.84,
-      13.8
+      40.17,
+      10.16
+     ]
+    },
+    {
+     "kind": "light",
+     "text": "Num Lock, Caps Lock, Scroll Lock",
+     "atMm": [
+      397.57,
+      116.04
+     ],
+     "sizeMm": [
+      48.17,
+      7.07
      ]
     }
    ]
@@ -1317,9 +1344,9 @@
     "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
    },
    "/case/bezelMm": {
-    "source": "measured",
+    "source": "seen",
     "by": "claude",
-    "note": "The case's outline (gold mask corners) round the fitted key grid."
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
    },
    "/case/keySinkMm": {
     "source": "inferred",
@@ -1332,15 +1359,15 @@
     "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
    }
   },
-  "notes": "Read off the photo by Claude, 2026-10-29: an ANSI board with an ISO-shaped Enter (backslash on the home row beside it, left Shift 2.25 u), the F-row directly above the number row, a two-row nav block (Insert/Home/PgUp, Delete/End/PgDn) with the maker's logo below it and the arrows under that, and a standard numpad. Many legends are worn off. Bottom row from the seams in the straightened photo: Ctrl 1.5, Win 1.25, Alt 1.25, a 5.75 u space bar, then 1.25 x 3 and Ctrl 1.5. The F-row (Esc, F1-F12, PrtSc/ScrLk/Pause) is shorter than the other keys: 0.75 u tall."
+  "notes": "Read off the photo by Claude, 2026-10-29: an ANSI board with an ISO-shaped Enter (backslash on the home row beside it, left Shift 2.25 u), the F-row directly above the number row, a two-row nav block (Insert/Home/PgUp, Delete/End/PgDn) with the maker's logo below it and the arrows under that, and a standard numpad. Many legends are worn off. Bottom row from the seams in the straightened photo: Ctrl 1.5, Win 1.25, Alt 1.25, a 5.75 u space bar, then 1.25 x 3 and Ctrl 1.5. The F-row (Esc, F1-F12, PrtSc/ScrLk/Pause) is shorter than the other keys: 0.75 u tall. 2026-11-29: the Enter is one cap, so keys.json holds it as its 1.25 x 2 u stem with the top left nub over it (keys.py writes two stacked parts, which the builder draws as two caps: put it back after running keys.py)."
  },
  "pitchMm": 19.05,
  "case": {
   "extentU": [
-   -0.009973753280839895,
-   -0.09010498687664042,
-   22.586036745406826,
-   6.359055118110236
+   -0.23622047244094488,
+   -0.09220472440944882,
+   22.716220472440945,
+   6.3569553805774275
   ],
   "frontHeightMm": 18.0,
   "backHeightMm": 26.0,
@@ -1350,52 +1377,52 @@
  "legendColour": "#e4e6e8",
  "legendDrawing": {
   "0": {
-   "style": "small"
+   "style": "center"
   },
   "1": {
-   "style": "small"
+   "style": "center"
   },
   "2": {
-   "style": "small"
+   "style": "center"
   },
   "3": {
-   "style": "small"
+   "style": "center"
   },
   "4": {
-   "style": "small"
+   "style": "center"
   },
   "5": {
-   "style": "small"
+   "style": "center"
   },
   "6": {
-   "style": "small"
+   "style": "center"
   },
   "7": {
-   "style": "small"
+   "style": "center"
   },
   "8": {
-   "style": "small"
+   "style": "center"
   },
   "9": {
-   "style": "small"
+   "style": "center"
   },
   "10": {
-   "style": "small"
+   "style": "center"
   },
   "11": {
-   "style": "small"
+   "style": "center"
   },
   "12": {
-   "style": "small"
+   "style": "center"
   },
   "13": {
-   "style": "small"
+   "style": "center"
   },
   "14": {
-   "style": "small"
+   "style": "center"
   },
   "15": {
-   "style": "small"
+   "style": "center"
   },
   "16": {
    "style": "stack"
@@ -1437,41 +1464,42 @@
    "style": "stack"
   },
   "29": {
-   "style": "left"
+   "style": "left",
+   "worn": "main"
   },
   "30": {
    "style": "tab"
   },
   "31": {
-   "style": "center"
+   "style": "numpad"
   },
   "32": {
-   "style": "center"
+   "style": "numpad"
   },
   "33": {
-   "style": "center",
+   "style": "numpad",
    "worn": "all"
   },
   "34": {
-   "style": "center"
+   "style": "numpad"
   },
   "35": {
-   "style": "center"
+   "style": "numpad"
   },
   "36": {
-   "style": "center"
+   "style": "numpad"
   },
   "37": {
-   "style": "center"
+   "style": "numpad"
   },
   "38": {
-   "style": "center"
+   "style": "numpad"
   },
   "39": {
-   "style": "center"
+   "style": "numpad"
   },
   "40": {
-   "style": "center"
+   "style": "numpad"
   },
   "41": {
    "style": "stack"
@@ -1480,40 +1508,40 @@
    "style": "stack"
   },
   "43": {
-   "style": "small"
+   "style": "fkey"
   },
   "44": {
    "style": "left-small"
   },
   "45": {
-   "style": "center",
+   "style": "numpad",
    "worn": "all"
   },
   "46": {
-   "style": "center",
+   "style": "numpad",
    "worn": "all"
   },
   "47": {
-   "style": "center",
+   "style": "numpad",
    "worn": "all"
   },
   "48": {
-   "style": "center"
+   "style": "numpad"
   },
   "49": {
-   "style": "center"
+   "style": "numpad"
   },
   "50": {
-   "style": "center"
+   "style": "numpad"
   },
   "51": {
-   "style": "center"
+   "style": "numpad"
   },
   "52": {
-   "style": "center"
+   "style": "numpad"
   },
   "53": {
-   "style": "center"
+   "style": "numpad"
   },
   "54": {
    "style": "stack"
@@ -1525,29 +1553,30 @@
    "style": "stack"
   },
   "57": {
-   "style": "left-small"
+   "style": "left-small",
+   "worn": "main"
   },
   "58": {
-   "style": "center"
+   "style": "numpad"
   },
   "59": {
-   "style": "center"
+   "style": "numpad"
   },
   "60": {
-   "style": "center",
+   "style": "numpad",
    "worn": "all"
   },
   "61": {
-   "style": "center"
+   "style": "numpad"
   },
   "62": {
-   "style": "center"
+   "style": "numpad"
   },
   "63": {
-   "style": "center"
+   "style": "numpad"
   },
   "64": {
-   "style": "center"
+   "style": "numpad"
   },
   "65": {
    "style": "stack"
@@ -1639,13 +1668,13 @@
    "style": "numpad"
   },
   "94": {
-   "style": "center"
+   "style": "numpad"
   },
   "95": {
    "style": "numpad"
   },
   "96": {
-   "style": "center"
+   "style": "numpad"
   },
   "97": {
    "style": "numpad"
@@ -1661,38 +1690,38 @@
    "style": "numpad"
   },
   "101": {
-   "style": "small"
+   "style": "fkey"
   },
   "102": {
-   "style": "numpad"
+   "style": "corners"
   },
   "103": {
    "style": "numpad"
   }
  },
  "keysFrom": "keys",
- "cameraTiltDeg": 12.0,
+ "cameraTiltDeg": 10.8,
  "camera": {
-  "focalPx": 1583.69,
+  "focalPx": 1295.97,
   "rotvec": [
-   -0.209842,
-   0.007017,
-   -0.009776
+   -0.18765,
+   0.006355,
+   -0.009978
   ],
   "translationMm": [
-   -215.403,
-   64.402,
-   385.783
+   -219.732,
+   64.088,
+   319.786
   ],
-  "k1": 0.00992,
+  "k1": 0.00319,
   "imagePx": [
    1920,
    860
   ],
   "positionMm": [
-   218.4,
-   -19.3,
-   389.0
+   222.1,
+   1.2,
+   324.5
   ]
  }
 }

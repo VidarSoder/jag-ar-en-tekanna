@@ -25,7 +25,7 @@ SOURCE = PART / "description" / "standard" / "standard-keyboard.json"
 def main():
     kb = json.loads(SOURCE.read_text())
     with Builder() as builder:
-        glb = builder.build(kb, desk=True, finish="matte").glb       # its case drawn matte, as it always was
+        glb = builder.build(kb, desk=True, finish="matte", clean_sides=True).glb       # its case drawn matte, as it always was
         full, origin = builder.expand(kb)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "model.glb").write_bytes(glb)

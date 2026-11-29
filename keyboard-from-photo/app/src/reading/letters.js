@@ -795,7 +795,14 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   const medRgb = (ns) => [0, 1, 2].map((ch) => median(ns.map((n) => c[n][ch])));
   const baseAll = medRgb(idx.map((_, n) => n));
   const baseAlpha = alphaIdxs.length >= 6 ? medRgb(alphaIdxs) : baseAll;
-  const modPool = pureModIdxs.length >= 4 ? pureModIdxs : modIdxs;
+  // The modifier row's own keys when they are one hue and a nav block of another colour (Q6's black Ins..PgDn by teal
+  // modifiers) blurs the two together.
+  const strictIdxs = pureModIdxs.filter((n) => roleByIdx.get(idx[n]) === "modifier");
+  const spreadOf = (ns) => { const m = medRgb(ns); return median(ns.map((n) => meanAbs3(c[n], m))); };
+  const strict = strictIdxs.length >= 6 && pureModIdxs.length > strictIdxs.length && spreadOf(strictIdxs) < Math.min(0.06, 0.7 * spreadOf(pureModIdxs))
+    && chromaOf(medRgb(strictIdxs)) >= 0.10
+    && meanAbs3(medRgb(strictIdxs), medRgb(pureModIdxs)) >= 0.04;
+  const modPool = strict ? strictIdxs : pureModIdxs.length >= 4 ? pureModIdxs : modIdxs;
   const baseMod = modPool.length >= 4 ? medRgb(modPool) : baseAlpha;
   // Measure how cohesive the modifier keys are (median distance to baseMod): a single-colour vivid
   // modifier set (e.g. Keychron Q6 teal, Miami pink) has low spread (< 0.13), whereas a multicolour
@@ -814,7 +821,7 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   const strongDarkMiss = (p2, p1) => lumOf(p2) < 0.28 && lumOf(p1) >= 0.45 && (lumOf(p1) - lumOf(p2)) >= 0.22;
   const strongLightMiss = (p2, p1) => lumOf(p2) >= 0.68 && lumOf(p1) < 0.38 && (lumOf(p2) - lumOf(p1)) >= 0.30;
   if (alphaIdxs.length >= 8 && !keepPastel(alphaTarget, baseAlpha)
-      && ((chromaOf(baseAlpha) >= 0.12 && (chromaOf(alphaTarget) < 0.08 || meanAbs3(baseAlpha, alphaTarget) >= 0.14
+      && ((chromaOf(baseAlpha) >= 0.20 && (chromaOf(alphaTarget) < 0.08 || meanAbs3(baseAlpha, alphaTarget) >= 0.14
             || (chromaOf(baseAlpha) >= 0.22 && chromaOf(baseAlpha) - chromaOf(alphaTarget) >= 0.10)))
         || strongDarkMiss(baseAlpha, alphaTarget) || strongLightMiss(baseAlpha, alphaTarget))) {
     const lifted = liftToPass1Lum(baseAlpha, alphaTarget);
@@ -822,7 +829,7 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     alphaTarget = parseRgb01(refinedAlpha);
   }
   if (modPool.length >= 4 && modSpread < 0.13 && !keepPastel(modTarget, baseMod)
-      && ((chromaOf(baseMod) >= 0.12 && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
+      && ((chromaOf(baseMod) >= 0.12 && (refinedAlpha || meanAbs3(baseModCh, baseAlphaCh) >= 0.06) && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
             || (chromaOf(baseMod) >= 0.22 && chromaOf(baseMod) - chromaOf(modTarget) >= 0.10)))
         || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18)
         || strongDarkMiss(baseMod, modTarget) || strongLightMiss(baseMod, modTarget))) {
@@ -840,7 +847,7 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   const modRef = multiMod ? modTarget : baseMod;
   const modRefCh = chromaVec(modRef);
   const twoToneGap = meanAbs3(baseAlpha, baseMod);
-  const clusterCand = [], singleStrong = new Set();
+  const clusterCand = [], singleStrong = new Set(), swaps = [];
   for (let n = 0; n < idx.length; n++) {
     const ki = idx[n], role = roleByIdx.get(ki), isAlpha = ALPHA_ROLES.has(role);
     const rgb = c[n], ch = chromaOf(rgb);
@@ -855,9 +862,16 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     const isPastelSwap = ch >= 0.16 && (ch - chromaOf(ownBase)) >= 0.11 && dOwn >= 0.13;
     const isTwoToneSwap = !isAlpha && role !== "modifier" && twoToneGap >= 0.09
       && dAlpha < 0.09 && dOwn >= 0.085 && dAlpha <= dOwn * 0.65;
+    const isNearSwap = !isAlpha && role !== "modifier" && twoToneGap >= 0.09
+      && dAlpha < 0.13 && dOwn >= 0.085 && dAlpha <= dOwn * 0.72;
+    // Modifiers with a hue of their own (Q6's teal): a key of another role whose read has the letters' hue
+    // and not theirs is not one of them.
+    const isNotMod = !isAlpha && role !== "modifier" && !multiMod && meanAbs3(baseModCh, baseAlphaCh) >= 0.05 && dOwn >= 0.06
+      && meanAbs3(chromaVec(rgb), baseAlphaCh) < 0.75 * meanAbs3(chromaVec(rgb), baseModCh);
     const isStrongContrast = (ch >= 0.10 && dCh >= 0.045) ? dOwn >= 0.24 : dOwn >= 0.30;
     if (isVivid || isPastelSwap || isTwoToneSwap || ((ch >= 0.09 && dCh >= 0.045) ? dOwn >= 0.17 : dOwn >= 0.25)) clusterCand.push(n);
     if ((ch >= 0.17 && dOwn >= 0.15 && dCh >= 0.065) || (ch >= 0.24 && dCh >= 0.095 && dOwn >= 0.10) || isPastelSwap || isTwoToneSwap || isStrongContrast) singleStrong.add(n);
+    if ((isNearSwap || isNotMod) && clusterCand[clusterCand.length - 1] !== n) swaps.push(n);
   }
   const left = new Set(clusterCand), groups = [];
   while (left.size) {
@@ -895,6 +909,9 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
       caps[ki] = hex;
     }
   }
+
+  // The keys in the letters' colour beside the clusters (apart from them, so none is drawn into one).
+  for (const n of swaps) if (meanAbs3(c[n], baseAlpha) < 0.72 * meanAbs3(c[n], modRef) && meanAbs3(c[n], baseAlpha) < 0.13 && meanAbs3(alphaTarget, modTarget) >= 0.05) caps[idx[n]] = hexOf(alphaTarget[0], alphaTarget[1], alphaTarget[2]);
 
   // Per-key custom legend ink colours + global vivid backlit/chromatic legend colour (e.g. Razer
   // green RGB or coral-red legends on baby-blue keycaps).
@@ -958,6 +975,23 @@ function sampleBrightLegend(crop) {
     }
   }
   return n >= 16 && n <= total * 0.60 ? [sr / n, sg / n, sb / n] : null;
+}
+
+// The colour a key's own print glows in (a 96x96 key crop, the cap's top): its brightest pixels, white ones too (the
+// glow round the cap, sampleBrightLegend, mixes its neighbours' in). Null when nothing on the cap stands out.
+function sampleLitPrint(crop) {
+  const N = CROP, his = [], at = [];
+  for (let y = Math.floor(N / 12); y < Math.floor(N * 7 / 12); y++) {
+    for (let x = Math.floor(N / 6); x < Math.floor(N * 5 / 6); x++) {
+      const i = y * N + x;
+      at.push(i);
+      his.push(Math.max(crop[i], crop[N * N + i], crop[2 * N * N + i]));
+    }
+  }
+  const sorted = [...his].sort((a, b) => a - b), high = sorted[Math.floor(sorted.length * 0.97)];
+  if (high < 0.35 || high - sorted[sorted.length >> 1] < 0.25) return null;
+  const t = Math.max(0.35, high * 0.75), lit = at.filter((_, j) => his[j] >= t);
+  return lit.length >= 12 ? [0, 1, 2].map((c) => lit.reduce((sum, i) => sum + crop[c * N * N + i], 0) / lit.length) : null;
 }
 
 // Visual texture/chroma complexity of a 96x96 key crop's inner 56% cap top (for spotting sculpted
@@ -1228,7 +1262,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
   const priority = (k) => (isoSet.has(k.index) ? 0 : fSet.has(k.index) ? 1 : /^(ESC|ENTER|RETURN|SPACE|BACKSPACE|TAB|UP|DOWN|LEFT|RIGHT|W|A|S|D|DEL|DELETE|INS|HOME|END|PGUP|PGDN)$/i.test(k.layoutMain) ? 2 : 3);
   const targets = (scanAll ? [...placed].sort((a, b) => priority(a) - priority(b)) : placed.filter((k) => isoSet.has(k.index)));
   const keyBudget = performance.now() + 8000;
-  const letters = [], capReads = {}, legendReads = {}, mainReads = {}, fStyles = {}, missing = {}, personal = {}, keyOffsets = {}, backlitByKey = new Map();
+  const letters = [], capReads = {}, legendReads = {}, mainReads = {}, fStyles = {}, missing = {}, personal = {}, keyOffsets = {}, backlitByKey = new Map(), litPrint = new Map();
   const allBoxes = [];
   placed.forEach((k, pi) => {
     keyOffsets[k.index] = [offsets[pi][0], offsets[pi][1]];
@@ -1259,6 +1293,8 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       if (k.u[2] < 4.0 && k.u[3] <= 2.25 && lumOf(parseRgb01(res.cap)) < 0.40) {
         const led = sampleBrightLegend(crop);
         if (led) backlitByKey.set(k.index, led);
+        const own = sampleLitPrint(crop);
+        if (own) litPrint.set(k.index, own);
       }
     }
     if (scanAll && trustKey && res.legendColour) legendReads[k.index] = res.legendColour;
@@ -1375,6 +1411,11 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       isRainbowRgb = true;
       for (const k of placed) {
         if (missing[k.index]) continue;
+        if (litPrint.has(k.index)) {                         // its own print is seen: that, not its neighbourhood's
+          const own = boostLed(litPrint.get(k.index));
+          legendColours[k.index] = hexOf(own[0], own[1], own[2]);
+          continue;
+        }
         const [kx, ky] = k.centreU;
         let sr = 0, sg = 0, sb = 0, sw = 0;
         for (const [, rgb, [lx, ly]] of ledEntries) {

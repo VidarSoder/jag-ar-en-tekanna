@@ -1,6 +1,6 @@
 """SeeTangent's example keyboards, from the 3D gold (eval/references/boards/): for each, the photo
 (WebP, at most 1280 px) and a thumbnail, the reference model on the gaming desk (model.glb: the
-reference merged into app/scene/setting.glb, still building itself) and
+reference's description built on app/scene/setting.glb, its caps' sides plain, still building itself) and
 the trace the page draws while it "reads" the photo (the page takes the build's beats and the
 board's size from the model itself): the outline of the keyboard, every key's four corners (as
 shares of the photo's width and height) and the camera fitted to the photo (where it was taken
@@ -87,14 +87,14 @@ def main():
         side = min(W, H)
         thumb = thumb.crop(((W - side) // 2, (H - side) // 2, (W + side) // 2, (H + side) // 2)).resize((96, 96), Image.LANCZOS)
         thumb.save(d / "thumb.webp", quality=82, method=6)
-        (d / "model.glb").write_bytes(builder.merge((board / "model.glb").read_bytes()))
+        ref = json.loads((board / "reference.json").read_text())
+        (d / "model.glb").write_bytes(builder.build(ref["keyboard"], desk=True, photo=photo, camera=ref["camera"], clean_sides=True).glb)
         ph = make_reference.Photo(fit)
         keys = []
         for k in fit["keys"]:
             x, y, w, h = k["x"], k["y"], k["w"], k["h"]
             q = ph.to_photo([[x, y], [x + w, y], [x + w, y + h], [x, y + h]])
             keys.append([[round(float(px) / W, 4), round(float(py) / H, 4)] for px, py in q])
-        ref = json.loads((board / "reference.json").read_text())
         trace = {"aspect": round(W / H, 5), "outline": outline(Image.open(GOLD / "masks" / f"{id_}.png")), "keys": keys,
                  "camera": ref["camera"]}                     # where the photo was taken from, in the board's frame
         (d / "description.json").write_text(json.dumps(ref["keyboard"], indent=1, ensure_ascii=False) + "\n")

@@ -1,10 +1,10 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, half-height up and down arrows between full-size left and right. Legends on the far keys are read from what shows; the near ones are clear. Redone 2026-10-31: the case outline from the checked corners (answers/), not the box round the anchors (which made the case 323 mm wide), and the battery tube drawn.",
+ "about": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, four half-height arrow keys (left and right in the front half of the row, up over down with only a thin seam between). Legends on the far keys are read from what shows; the near ones are clear. Redone 2026-10-31: the case outline from the checked corners (answers/), not the box round the anchors (which made the case 323 mm wide), and the battery tube drawn. Corrected 2026-11-29: left and right arrows half-height, the half-height caps 0.57-0.585 u slots (their caps show as half a cap deep, so the slots overlap the row behind by the gap), @ on 2, the modifiers' legends where they are printed, the Enter's second sign; the Enter is one cap, so keys.json holds it as its 0.75 x 2 u stem with the 1 u top bar over it (keys.py writes it as two stacked parts, which the builder draws as two caps: put it back after running keys.py).",
  "cornerRotate": 1,
  "blocks": {
   "f": [
    0,
-   0
+   -0.035
   ],
   "main": [
    0,
@@ -12,10 +12,6 @@
   ],
   "arrows": [
    11.5,
-   0
-  ],
-  "arrows2": [
-   12.5,
    0
   ]
  },
@@ -31,7 +27,7 @@
   [
    "f",
    0,
-   "Esc:1.0357142857142858x0.5 | F1:1.0357142857142858x0.5 | F2:1.0357142857142858x0.5 | F3:1.0357142857142858x0.5 | F4:1.0357142857142858x0.5 | F5:1.0357142857142858x0.5 | F6:1.0357142857142858x0.5 | F7:1.0357142857142858x0.5 | F8:1.0357142857142858x0.5 | F9:1.0357142857142858x0.5 | F10:1.0357142857142858x0.5 | F11:1.0357142857142858x0.5 | F12:1.0357142857142858x0.5 | Eject:1.0357142857142858x0.5"
+   "Esc:1.0357142857142858x0.57 | F1:1.0357142857142858x0.57 | F2:1.0357142857142858x0.57 | F3:1.0357142857142858x0.57 | F4:1.0357142857142858x0.57 | F5:1.0357142857142858x0.57 | F6:1.0357142857142858x0.57 | F7:1.0357142857142858x0.57 | F8:1.0357142857142858x0.57 | F9:1.0357142857142858x0.57 | F10:1.0357142857142858x0.57 | F11:1.0357142857142858x0.57 | F12:1.0357142857142858x0.57 | Eject:1.0357142857142858x0.57"
   ],
   [
    "main",
@@ -61,12 +57,12 @@
   [
    "arrows",
    4.5,
-   "Left:1 | Up:1x0.5 | Right:1"
+   "_:1 | Up:1x0.585"
   ],
   [
-   "arrows2",
-   5,
-   "Down:1x0.5"
+   "arrows",
+   4.915,
+   "Left:1x0.585 | Down:1x0.585 | Right:1x0.585"
   ]
  ],
  "legends": {
@@ -82,7 +78,7 @@
    "style": "fkey-apple"
   },
   "F2": {
-   "main": "☀",
+   "main": "☼",
    "extra": [
     "F2"
    ],
@@ -96,7 +92,7 @@
    "style": "fkey-apple"
   },
   "F4": {
-   "main": "▤",
+   "main": "◷",
    "extra": [
     "F4"
    ],
@@ -138,7 +134,7 @@
    "style": "fkey-apple"
   },
   "F10": {
-   "main": "🔇",
+   "main": "🔈",
    "extra": [
     "F10"
    ],
@@ -175,7 +171,8 @@
   "2": {
    "shift": "\"",
    "main": "2",
-   "style": "stack"
+   "altgr": "@",
+   "style": "nordic"
   },
   "3": {
    "shift": "#",
@@ -228,7 +225,7 @@
    "style": "stack"
   },
   "Backspace": {
-   "main": "⟵",
+   "main": "←",
    "style": "right-bottom"
   },
   "Tab": {
@@ -245,8 +242,11 @@
    "style": "stack"
   },
   "Enter": {
-   "main": "↩",
-   "style": "right-bottom"
+   "main": "↵",
+   "extra": [
+    "⌤"
+   ],
+   "style": "numpad"
   },
   "Caps Lock": {
    "main": "⇪",
@@ -299,38 +299,33 @@
   },
   "Ctrl": {
    "main": "ctrl",
-   "extra": [
-    "^"
-   ],
-   "style": "apple-mod"
+   "style": "left-bottom"
   },
   "Alt": {
    "main": "alt",
    "extra": [
+    "",
     "⌥"
    ],
-   "style": "apple-mod"
+   "style": "corners"
   },
   "Cmd": {
    "main": "cmd",
-   "extra": [
-    "⌘"
-   ],
-   "style": "apple-mod"
+   "altgr": "⌘",
+   "style": "nordic"
   },
   "Right Cmd": {
-   "main": "cmd",
-   "extra": [
-    "⌘"
-   ],
-   "style": "apple-mod"
+   "main": "⌘",
+   "altgr": "cmd",
+   "style": "nordic"
   },
   "Right Alt": {
-   "main": "alt",
+   "main": "",
    "extra": [
+    "alt",
     "⌥"
    ],
-   "style": "apple-mod"
+   "style": "letter-numpad"
   },
   "Left": {
    "main": "◀",
@@ -460,7 +455,7 @@
   "colours": {
    "case": "#d9d9d6",
    "cap": "#f1f1ef",
-   "legend": "#5c5c5c"
+   "legend": "#77777a"
   },
   "internals": {
    "mechanism": "scissor",
@@ -474,7 +469,7 @@
   "frontHeightMm": 5.0,
   "backHeightMm": 18.0,
   "cornerRadiusMm": 6.0,
-  "keySinkMm": 0.0,
+  "keySinkMm": 1.0,
   "form": {
    "size": "other",
    "arrangement": "row-stagger",
@@ -489,7 +484,7 @@
    "backspace": "other",
    "bottomRow": "apple",
    "functionRow": "half-height",
-   "arrows": "t-half-height-up-down",
+   "arrows": "inverted-t-half-height",
    "navCluster": "none",
    "numpad": "none"
   },

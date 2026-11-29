@@ -22,6 +22,7 @@
 import { buildAll, buildKeyboard, buildStl, loadKit, planPassTwo } from "./building/build-keyboard.js";
 import { expand } from "./building/from-description.js";
 import { applyPassTwo } from "./reading/letters.js";
+import { applySplit } from "./reading/split-letters.js";
 import { lettersInBrowser, readInBrowser, warm } from "./reading/reader-client.js";
 import { describe, SAME_LANGUAGE } from "./reading/describe.js";
 import { isKeyboardReading } from "./reading/reader-net.js";
@@ -426,10 +427,12 @@ async function fromPhoto(file, language = null) {
   begin();
   let bitmap;
   try { bitmap = await createImageBitmap(file); } catch {
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));   // an earlier message is gone before this one shows
+    if (stale()) return;
     last = null;
     $("status").classList.remove("on");
     notice("Fotot gick inte att öppna", "Den här webbläsaren kan inte öppna bilden. Spara den som JPEG eller PNG och försök igen.");
-    setActions("empty");
+    setActions("failed");                                  // "Nytt foto" only
     return;
   }
   if (stale()) return;
@@ -482,7 +485,7 @@ async function fromPhoto(file, language = null) {
           reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
         }
         if (pass2) {
-          const applied = applyPassTwo(reading.description, pass2, expand, kit.library);
+          const applied = applyLetters(reading.description, pass2, expand, kit.library);
           if (applied.changed) {
             reading.description = applied.description;
             details = applied.summary;
@@ -534,9 +537,12 @@ async function fromPhoto(file, language = null) {
 // Pass 2 on WebGPU for any unibody reading: aligner + key reader for ISO language, per-key personal colours,
 // stickers/novelties/artisans (photo-printed), wear, rotary encoders, missing keycaps, media icons & case decals.
 const LETTERS_WAIT = 18000;
-const lettersDue = (reading) => reading.backend === "webgpu" && reading.reading.picked.split !== "split";
+const lettersDue = (reading) => reading.backend === "webgpu";
+const applyLetters = (description, r, ...how) => (r.split ? applySplit : applyPassTwo)(description, r, ...how);
 function lettersOf(file, reading, plan) {
+  const split = reading.reading.picked.split === "split";    // split boards: per-key cap colours and missing caps only (split-letters.js)
   const job = {
+    ...(split ? { split } : {}),
     corners: reading.reading.corners, keys: plan.keys,
     caseMm: plan.caseMm,
     extentU: plan.extentU ?? null,
@@ -550,7 +556,7 @@ function lettersOf(file, reading, plan) {
     console.info("pass2:", { lang: r.language, accents: Object.keys(r.accents ?? {}).length, legends: Object.keys(r.legendColours ?? {}).length,
       personal: Object.keys(r.personal ?? {}).length, decals: (r.caseDecals ?? []).length, media: Object.keys(r.mediaIcons ?? {}).length,
       missing: Object.keys(r.missing ?? {}).length, halfRow: r.halfRow?.due ?? false, marks: r.marks, share: +r.share.toFixed(3), ms: r.ms, times: r.times });
-    return r;
+    return split ? { ...r, split } : r;
   });
   return Promise.race([said, wait(LETTERS_WAIT).then(() => null)]).catch((err) => { console.warn("pass2 failed:", err); return null; });
 }
@@ -589,7 +595,7 @@ async function relabel(language) {
   let description = { ...describe(reading.picked, reading.colours, r.vocab, r.run), name: r.description.name };
   let details = r.details ?? "", photo = r.photo ?? null, camera = r.camera ?? null;
   if (r.pass2) {
-    const applied = applyPassTwo(description, r.pass2, expand, kit.library);
+    const applied = applyLetters(description, r.pass2, expand, kit.library);
     if (applied.changed) {
       description = applied.description;
       details = applied.summary;
@@ -651,6 +657,7 @@ function begin() {
   updateExplodeButton();
   $("spec").classList.remove("lang-on");
   $("notice").hidden = true;
+  $("stamp").classList.remove("show");
   stage.classList.add("busy");
   stage.classList.remove("has-mug");
   $("spec").classList.remove("on");
@@ -925,7 +932,7 @@ saveMenu.querySelector('[data-format="glb-clean"]').onclick = async (e) => {
   try {
     if (!(await ensureHydratedForSave())) return;
     const desc = await ensureDescription();
-    const bytes = await buildKeyboard(desc, await loadKit(), { desk: false, compact: true, metal: isMetalFinish(desc?.case?.finish), photo: current.photo ?? null, camera: current.camera ?? null });
+    const bytes = await buildKeyboard(desc, await loadKit(), { desk: false, compact: true, keep: desc.keys?.some((k) => /missing/.test(k.state ?? "")) ? [""] : ["case", "key:"], metal: isMetalFinish(desc?.case?.finish), photo: current.photo ?? null, camera: current.camera ?? null });
     const blob = new Blob([bytes], { type: "model/gltf-binary" });
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${current.id}-modell.glb` });
     a.click();
@@ -1210,7 +1217,7 @@ function buildSharedRecord(id, onProgress = null) {
     description.name = "Delat tangentbord";
     let photo = null, camera = null, details = "", pass2Data = null;
 
-    const canPass2 = gpu && Array.isArray(shared.reading.corners) && shared.reading.corners.length === 4 && shared.reading.picked.split !== "split" && shared.blob;
+    const canPass2 = gpu && Array.isArray(shared.reading.corners) && shared.reading.corners.length === 4 && shared.blob;
     if (canPass2) {
       onProgress?.("letters");
       const fakeReading = { reading: shared.reading, description, run: runName, backend: "webgpu" };
@@ -1219,7 +1226,7 @@ function buildSharedRecord(id, onProgress = null) {
         .catch((err) => { console.warn("shared pass2 failed:", err); return null; });
       pass2Data = pass2;
       if (pass2) {
-        const applied = applyPassTwo(description, pass2, expand, kit.library);
+        const applied = applyLetters(description, pass2, expand, kit.library);
         if (applied.changed) {
           description = applied.description;
           details = applied.summary;

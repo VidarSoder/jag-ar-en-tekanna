@@ -36,7 +36,7 @@
     "legend": {
      "main": "`",
      "shift": "~",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -48,7 +48,7 @@
     "legend": {
      "main": "1",
      "shift": "!",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -60,7 +60,7 @@
     "legend": {
      "main": "2",
      "shift": "@",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -72,7 +72,7 @@
     "legend": {
      "main": "3",
      "shift": "#",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -84,7 +84,7 @@
     "legend": {
      "main": "4",
      "shift": "$",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -96,7 +96,7 @@
     "legend": {
      "main": "5",
      "shift": "%",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -108,7 +108,7 @@
     "legend": {
      "main": "6",
      "shift": "^",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -120,7 +120,7 @@
     "legend": {
      "main": "7",
      "shift": "&",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -132,7 +132,7 @@
     "legend": {
      "main": "8",
      "shift": "*",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -144,7 +144,7 @@
     "legend": {
      "main": "9",
      "shift": "(",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -156,7 +156,7 @@
     "legend": {
      "main": "0",
      "shift": ")",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -168,7 +168,7 @@
     "legend": {
      "main": "-",
      "shift": "_",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -180,7 +180,7 @@
     "legend": {
      "main": "=",
      "shift": "+",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -212,7 +212,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "Q"
+     "main": "Q",
+     "layout": "corners"
     }
    },
    {
@@ -222,7 +223,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "W"
+     "main": "W",
+     "layout": "corners"
     }
    },
    {
@@ -232,7 +234,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "E"
+     "main": "E",
+     "layout": "corners"
     }
    },
    {
@@ -242,7 +245,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "R"
+     "main": "R",
+     "layout": "corners"
     }
    },
    {
@@ -252,7 +256,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "T"
+     "main": "T",
+     "layout": "corners"
     }
    },
    {
@@ -262,7 +267,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "Y"
+     "main": "Y",
+     "layout": "corners"
     }
    },
    {
@@ -272,7 +278,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "U"
+     "main": "U",
+     "layout": "corners"
     }
    },
    {
@@ -282,7 +289,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "I"
+     "main": "I",
+     "layout": "corners"
     }
    },
    {
@@ -292,7 +300,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "O"
+     "main": "O",
+     "layout": "corners"
     }
    },
    {
@@ -302,7 +311,8 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "P"
+     "main": "P",
+     "layout": "corners"
     }
    },
    {
@@ -314,7 +324,7 @@
     "legend": {
      "main": "[",
      "shift": "{",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -326,7 +336,7 @@
     "legend": {
      "main": "]",
      "shift": "}",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -338,7 +348,7 @@
     "legend": {
      "main": "\\",
      "shift": "|",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -359,7 +369,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "A"
+     "main": "A",
+     "layout": "corners"
     }
    },
    {
@@ -369,7 +380,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "S"
+     "main": "S",
+     "layout": "corners"
     }
    },
    {
@@ -379,7 +391,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "D"
+     "main": "D",
+     "layout": "corners"
     }
    },
    {
@@ -389,7 +402,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "F"
+     "main": "F",
+     "layout": "corners"
     }
    },
    {
@@ -399,7 +413,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "G"
+     "main": "G",
+     "layout": "corners"
     }
    },
    {
@@ -409,7 +424,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "H"
+     "main": "H",
+     "layout": "corners"
     }
    },
    {
@@ -419,7 +435,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "J"
+     "main": "J",
+     "layout": "corners"
     }
    },
    {
@@ -429,7 +446,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "K"
+     "main": "K",
+     "layout": "corners"
     }
    },
    {
@@ -439,7 +457,8 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "L"
+     "main": "L",
+     "layout": "corners"
     }
    },
    {
@@ -451,7 +470,7 @@
     "legend": {
      "main": ";",
      "shift": ":",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -463,7 +482,7 @@
     "legend": {
      "main": "'",
      "shift": "\"",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -495,7 +514,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "Z"
+     "main": "Z",
+     "layout": "corners"
     }
    },
    {
@@ -505,7 +525,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "X"
+     "main": "X",
+     "layout": "corners"
     }
    },
    {
@@ -515,7 +536,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "C"
+     "main": "C",
+     "layout": "corners"
     }
    },
    {
@@ -525,7 +547,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "V"
+     "main": "V",
+     "layout": "corners"
     }
    },
    {
@@ -535,7 +558,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "B"
+     "main": "B",
+     "layout": "corners"
     }
    },
    {
@@ -545,7 +569,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "N"
+     "main": "N",
+     "layout": "corners"
     }
    },
    {
@@ -555,7 +580,8 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "M"
+     "main": "M",
+     "layout": "corners"
     }
    },
    {
@@ -567,7 +593,7 @@
     "legend": {
      "main": ",",
      "shift": "<",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -579,7 +605,7 @@
     "legend": {
      "main": ".",
      "shift": ">",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -591,7 +617,7 @@
     "legend": {
      "main": "/",
      "shift": "?",
-     "layout": "stack"
+     "layout": "nordic"
     }
    },
    {
@@ -632,7 +658,10 @@
     "y": 4.0,
     "w": 7.5,
     "h": 1.0,
-    "profileRow": "R4"
+    "profileRow": "R4",
+    "colour": {
+     "cap": "#8b8a54"
+    }
    },
    {
     "x": 11.0,
@@ -670,7 +699,7 @@
    },
    "colourway": {
     "alpha": {
-     "cap": "#828a5e",
+     "cap": "#888c62",
      "legend": "#1e1e1c"
     }
    }
@@ -681,6 +710,9 @@
     "step": "description",
     "build": "mx-plate-pcb",
     "note": "Assumed, not seen: Apple's boards of the period used Alps-type discrete switches; the builder has no Alps build, so the MX plate and PCB build (alps-skcm's fallbackBuild) is drawn."
+   },
+   "plate": {
+    "colour": "#1f1f1a"
    }
   },
   "case": {
@@ -689,34 +721,34 @@
    "keyExposure": "recessed",
    "outline": "rounded-rectangle",
    "sideProfile": "wedge",
-   "colour": "#b8c5a3",
+   "colour": "#bbc7a3",
    "footprintMm": {
-    "width": 338.3,
-    "depth": 137.6
+    "width": 338.1,
+    "depth": 136.4
    },
    "bezelMm": {
-    "left": 31.57,
-    "top": 16.84,
-    "right": 29.66,
-    "bottom": 25.17
+    "left": 31.4,
+    "top": 17.29,
+    "right": 29.56,
+    "bottom": 23.58
    },
    "keySinkMm": 5.0,
-   "cornerRadiusMm": 6.0,
+   "cornerRadiusMm": 8.0,
    "heightMm": {
-    "front": 23.7,
-    "back": 41.2
+    "front": 19.3,
+    "back": 48.3
    },
    "decals": [
     {
      "kind": "logo",
      "text": "Apple (embossed)",
      "atMm": [
-      37.45,
-      31.35
+      37.29,
+      30.23
      ],
      "sizeMm": [
-      17.65,
-      16.23
+      17.63,
+      16.2
      ]
     }
    ]
@@ -776,6 +808,21 @@
     "by": "claude",
     "note": "Sourced case width 336.6 mm / the fitted case width 17.62 u (quarter-inch museum precision: +-3 mm)."
    },
+   "/keys/55/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
    "/case/bezelMm": {
     "source": "measured",
     "by": "claude",
@@ -787,61 +834,61 @@
     "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
    }
   },
-  "notes": "Read off the photo by Claude, 2026-10-31: the Apple M0110, the original Macintosh keyboard (1984), from straight above and a little in front. 58 keys in five rows, 14.5 u wide: a 1.5 u Backspace, a 1.5 u Tab with a 1 u backslash, 1.75 u Caps Lock and Return, 2.25 u Shifts, and a bottom row of Option 1, the command key 1.5 (⌘), a 7.5 u space bar, Enter 1.5 and Option 1, set in 1 u from each end (the case steps in under the Shifts). No function row, no arrows, no numpad. US legends printed black on olive-grey sculpted caps: shifted signs above the main ones on the number row and punctuation, letters large at the top, modifier names small at the upper left. The Apple logo is embossed in the case at the front left, below the left Shift. Yellowed beige case, a wide flat border round a recessed key well."
+  "notes": "Read off the photo by Claude, 2026-10-31: the Apple M0110, the original Macintosh keyboard (1984), from straight above and a little in front. 58 keys in five rows, 14.5 u wide: a 1.5 u Backspace, a 1.5 u Tab with a 1 u backslash, 1.75 u Caps Lock and Return, 2.25 u Shifts, and a bottom row of Option 1, the command key 1.5 (⌘), a 7.5 u space bar, Enter 1.5 and Option 1, set in 1 u from each end (the case steps in under the Shifts). No function row, no arrows, no numpad. US legends printed black on olive-grey sculpted caps: shifted signs above the main ones on the number row and punctuation, letters at the upper left, modifier names small at the upper left. The Apple logo is embossed in the case at the front left, below the left Shift. Yellowed beige case, a wide flat border round a recessed key well."
  },
  "pitchMm": 19.11,
  "case": {
   "extentU": [
-   -1.6520146520146521,
-   -0.881214024071167,
-   16.052066980638408,
-   6.3171114599686025
+   -1.6431187859759289,
+   -0.9047619047619048,
+   16.04683411826269,
+   6.233908948194662
   ],
-  "frontHeightMm": 23.7,
-  "backHeightMm": 41.2,
-  "cornerRadiusMm": 6.0,
+  "frontHeightMm": 19.3,
+  "backHeightMm": 48.3,
+  "cornerRadiusMm": 8.0,
   "keySinkMm": 5.0
  },
  "legendColour": "#1e1e1c",
  "legendDrawing": {
   "0": {
-   "style": "stack"
+   "style": "nordic"
   },
   "1": {
-   "style": "stack"
+   "style": "nordic"
   },
   "2": {
-   "style": "stack"
+   "style": "nordic"
   },
   "3": {
-   "style": "stack"
+   "style": "nordic"
   },
   "4": {
-   "style": "stack"
+   "style": "nordic"
   },
   "5": {
-   "style": "stack"
+   "style": "nordic"
   },
   "6": {
-   "style": "stack"
+   "style": "nordic"
   },
   "7": {
-   "style": "stack"
+   "style": "nordic"
   },
   "8": {
-   "style": "stack"
+   "style": "nordic"
   },
   "9": {
-   "style": "stack"
+   "style": "nordic"
   },
   "10": {
-   "style": "stack"
+   "style": "nordic"
   },
   "11": {
-   "style": "stack"
+   "style": "nordic"
   },
   "12": {
-   "style": "stack"
+   "style": "nordic"
   },
   "13": {
    "style": "left-top"
@@ -850,79 +897,79 @@
    "style": "left-top"
   },
   "15": {
-   "style": "center"
+   "style": "corners"
   },
   "16": {
-   "style": "center"
+   "style": "corners"
   },
   "17": {
-   "style": "center"
+   "style": "corners"
   },
   "18": {
-   "style": "center"
+   "style": "corners"
   },
   "19": {
-   "style": "center"
+   "style": "corners"
   },
   "20": {
-   "style": "center"
+   "style": "corners"
   },
   "21": {
-   "style": "center"
+   "style": "corners"
   },
   "22": {
-   "style": "center"
+   "style": "corners"
   },
   "23": {
-   "style": "center"
+   "style": "corners"
   },
   "24": {
-   "style": "center"
+   "style": "corners"
   },
   "25": {
-   "style": "stack"
+   "style": "nordic"
   },
   "26": {
-   "style": "stack"
+   "style": "nordic"
   },
   "27": {
-   "style": "stack"
+   "style": "nordic"
   },
   "28": {
    "style": "left-top"
   },
   "29": {
-   "style": "center"
+   "style": "corners"
   },
   "30": {
-   "style": "center"
+   "style": "corners"
   },
   "31": {
-   "style": "center"
+   "style": "corners"
   },
   "32": {
-   "style": "center"
+   "style": "corners"
   },
   "33": {
-   "style": "center"
+   "style": "corners"
   },
   "34": {
-   "style": "center"
+   "style": "corners"
   },
   "35": {
-   "style": "center"
+   "style": "corners"
   },
   "36": {
-   "style": "center"
+   "style": "corners"
   },
   "37": {
-   "style": "center"
+   "style": "corners"
   },
   "38": {
-   "style": "stack"
+   "style": "nordic"
   },
   "39": {
-   "style": "stack"
+   "style": "nordic"
   },
   "40": {
    "style": "left-top"
@@ -931,34 +978,34 @@
    "style": "left-top"
   },
   "42": {
-   "style": "center"
+   "style": "corners"
   },
   "43": {
-   "style": "center"
+   "style": "corners"
   },
   "44": {
-   "style": "center"
+   "style": "corners"
   },
   "45": {
-   "style": "center"
+   "style": "corners"
   },
   "46": {
-   "style": "center"
+   "style": "corners"
   },
   "47": {
-   "style": "center"
+   "style": "corners"
   },
   "48": {
-   "style": "center"
+   "style": "corners"
   },
   "49": {
-   "style": "stack"
+   "style": "nordic"
   },
   "50": {
-   "style": "stack"
+   "style": "nordic"
   },
   "51": {
-   "style": "stack"
+   "style": "nordic"
   },
   "52": {
    "style": "left-top"
@@ -982,26 +1029,26 @@
  "keysFrom": "keys",
  "cameraTiltDeg": 29.2,
  "camera": {
-  "focalPx": 4601.87,
+  "focalPx": 5270.85,
   "rotvec": [
-   -0.406314,
-   -0.030418,
-   -0.005913
+   -0.532863,
+   -0.03085,
+   -0.007842
   ],
   "translationMm": [
-   -168.099,
-   67.789,
-   870.291
+   -167.698,
+   67.135,
+   988.53
   ],
-  "k1": -0.00971,
+  "k1": -0.00416,
   "imagePx": [
    1920,
    870
   ],
   "positionMm": [
-   141.2,
-   -283.6,
-   830.6
+   136.5,
+   -446.7,
+   889.7
   ]
  }
 }

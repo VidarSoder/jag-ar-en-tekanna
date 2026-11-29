@@ -4,6 +4,11 @@
 /* The 3D view: model-viewer fills the stage like SeeKopp's canvas (shell/stage.css #viewer). */
 model-viewer#viewer { display: block; background: transparent; --poster-color: transparent; --progress-bar-height: 0; }
 model-viewer#viewer::part(default-progress-bar) { display: none; }
+/* A photo that was not read leaves the stage empty: the last scene stays hidden till there is a model. */
+.stage:not(.has-mug) #viewer { opacity: 0; }
+/* The longest status ("Läser detaljer och märken") whole; the verdict on one line. */
+.status { width: 264px; }
+.stamp { white-space: nowrap; }
 .frame img.photo-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Instant 3D printscreen for shared keyboards: sits symmetrically opposite .compare .photo so shared
@@ -118,6 +123,23 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
   .compare:has(.spec.lang-on) .photo { inset: 96px 14px calc(50% + 6px); }
   .compare #viewer { left: 0; width: 100%; top: calc(50% - 2px); height: calc(50% - 8px); }
   .compare .render-shot { inset: calc(50% + 6px) 14px 54px; }
+}
+/* Phones: the status on its own line under the buttons along the top (the photo starts below it), the verdict above
+   the message card. */
+@media (max-width: 639px) {
+  .status { top: 54px; width: min(264px, calc(100% - 24px)); max-width: none; }
+  .photo { inset: 104px 24px calc(14px + var(--card) + 16px); }
+  .stamp { top: 22%; }
+}
+/* The narrowest (360 px): the header's and the photo's buttons tighter, all inside the screen. */
+@media (max-width: 379px) {
+  .menu { gap: 8px; }
+  .menu a { font-size: 12.5px; }
+  .brand { flex: none; }
+  .sites a { padding: 0 7px 0 6px; }
+  .sites a[aria-current] svg { display: none; }
+  .photo-actions { gap: 5px; }
+  .photo-actions .pill:not(#share) svg { display: none; }
 }
 /* On a phone the photo's buttons sit beside the docked photo: "Dela" is its icon alone there. */
 @media (max-width: 480px) {

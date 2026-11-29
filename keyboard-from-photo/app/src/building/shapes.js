@@ -108,6 +108,22 @@ export function deck(mesh, area, holes, top, mat = "deck") {
   return segs;
 }
 
+// A deck's hole lines (deck, outlineDeck) without what runs inside another hole: one key's two rectangles overlap.
+export function holeEdges(segs, holes) {
+  return segs.flatMap(([p, q]) => {
+    const along = Math.abs(q[0] - p[0]) >= Math.abs(q[1] - p[1]) ? 0 : 1, across = 1 - along;
+    if (Math.abs(q[across] - p[across]) > 1e-9) return [[p, q]];
+    let left = [[0, 1]];                                     // the line's shares still drawn
+    for (const h of holes) {
+      if (p[across] <= h[across] + 1e-6 || p[across] >= h[across + 2] - 1e-6) continue;
+      const [a, b] = [h[along], h[along + 2]].map((v) => (v - p[along]) / (q[along] - p[along])).sort((m, n) => m - n);
+      left = left.flatMap(([t0, t1]) => [[t0, Math.min(t1, a)], [Math.max(t0, b), t1]].filter(([m, n]) => n - m > 1e-6));
+    }
+    const at = (t) => (t === 0 ? p : t === 1 ? q : p.map((v, i) => v + t * (q[i] - v)));
+    return left.map(([t0, t1]) => [at(t0), at(t1)]);
+  });
+}
+
 // --- outlines (a split board's halves, read as polygons) ------------------------------------------
 
 // A polygon's signed area (mm^2): positive when counter-clockwise seen from above (x right, y back).

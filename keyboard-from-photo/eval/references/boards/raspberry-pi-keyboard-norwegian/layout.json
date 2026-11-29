@@ -1,119 +1,132 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: the official Raspberry Pi keyboard with Norwegian legends: a compact 14.25 u layout, a half-height top row (Esc, F1-F10 with F11, F12 and ScrLk on Fn, Num Lock, PrtScn, Delete/Ins), a narrow Enter (1 u above, 0.75 u below), a numpad overlay printed small at the top right of 7-0, U-P, J-Ø, M and . -, a Raspberry Pi key, half-height arrows tucked into the bottom row (Home and End on Fn), three LEDs top right. Tab 1.5 u and Caps Lock 1.75 u, with narrow 0.75 u keys for ^ ¨ ~ and * ' beside the Enter, so the Nordic rows fit in 14.25 u.",
+ "about": "Read off the photo by Claude, 2026-10-29, measured again 2026-11-29 (every cap's edges found in the photo and taken through the keys' plane): the official Raspberry Pi keyboard with Norwegian legends: a compact 14.5 u layout of flat island caps (0.8 u wide, 0.2 u apart) set in a black frame, a low top row of 14 keys over the same 14.5 u (Esc, F1-F10 with F11, F12 and ScrLk on Fn, Num Lock, PrtScn/SysRq, Delete/Ins), a narrow Enter (1.25 u above, 1 u below), Backspace 1.5 u, Right Shift 2.25 u, a 4.875 u space bar on a bottom row 1.15 u deep, a numpad overlay printed small at the top right of 7-0, U-P, J-Ø, M and . -, a Raspberry Pi key, low arrows at the bottom right (Home, End, PgUp, PgDn on Fn), three lock lights under their marks top right. Tab 1.5 u and Caps Lock 1.75 u, with 0.75 u keys for ^ ¨ ~ and * ' beside the Enter. Enter is one L-shaped cap: after keys.py, its entry in keys.json is written as a tall stem with the wide bar on it (x2 -0.25, y2 0), since the two stacked halves keys.py writes are built as two caps. The rows are 0.967 u apart: the board is seen from straight above, and its outline's proportions (0.427) and the caps' (51 x 49 px) give the rows' pitch.",
  "blocks": {
   "f": [
    0,
-   0
+   0.343
   ],
   "main": [
    0,
    0
   ],
   "arrows": [
-   11.25,
+   11.3928,
    0
   ]
  },
  "guess": [
-  63.4,
-  6,
-  15
+  63.0,
+  20,
+  20
  ],
  "rows": [
   [
    "f",
    0,
-   "Esc:1.0178571428571428x0.5 | F1:1.0178571428571428x0.5 | F2:1.0178571428571428x0.5 | F3:1.0178571428571428x0.5 | F4:1.0178571428571428x0.5 | F5:1.0178571428571428x0.5 | F6:1.0178571428571428x0.5 | F7:1.0178571428571428x0.5 | F8:1.0178571428571428x0.5 | F9:1.0178571428571428x0.5 | F10:1.0178571428571428x0.5 | Num Lock:1.0178571428571428x0.5 | PrtScn:1.0178571428571428x0.5 | Delete:1.0178571428571428x0.5"
+   "Esc:1.03571x0.619 | F1:1.03571x0.619 | F2:1.03571x0.619 | F3:1.03571x0.619 | F4:1.03571x0.619 | F5:1.03571x0.619 | F6:1.03571x0.619 | F7:1.03571x0.619 | F8:1.03571x0.619 | F9:1.03571x0.619 | F10:1.03571x0.619 | Num Lock:1.03571x0.619 | PrtScn:1.03571x0.619 | Delete:1.03571x0.619"
   ],
   [
    "main",
-   1,
-   "§:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | +:1 | \\:1 | Backspace:1.25"
+   0.967,
+   "§:1x0.967 | 1:1x0.967 | 2:1x0.967 | 3:1x0.967 | 4:1x0.967 | 5:1x0.967 | 6:1x0.967 | 7:1x0.967 | 8:1x0.967 | 9:1x0.967 | 0:1x0.967 | +:1x0.967 | \\:1x0.967 | Backspace:1.5x0.967"
   ],
   [
    "main",
-   2,
-   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | Å:1 | ¨:0.75 | Enter:L1/0.75"
+   1.934,
+   "Tab:1.5x0.967 | Q:1x0.967 | W:1x0.967 | E:1x0.967 | R:1x0.967 | T:1x0.967 | Y:1x0.967 | U:1x0.967 | I:1x0.967 | O:1x0.967 | P:1x0.967 | Å:1x0.967 | ¨:0.75x0.967 | Enter:L1.25/1"
   ],
   [
    "main",
-   3,
-   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ø:1 | Æ:1 | ':0.75"
+   2.901,
+   "Caps Lock:1.75x0.967 | A:1x0.967 | S:1x0.967 | D:1x0.967 | F:1x0.967 | G:1x0.967 | H:1x0.967 | J:1x0.967 | K:1x0.967 | L:1x0.967 | Ø:1x0.967 | Æ:1x0.967 | ':0.75x0.967"
   ],
   [
    "main",
-   4,
-   "Shift:1.25 | <:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2"
+   3.868,
+   "Shift:1.25x0.967 | <:1x0.967 | Z:1x0.967 | X:1x0.967 | C:1x0.967 | V:1x0.967 | B:1x0.967 | N:1x0.967 | M:1x0.967 | ,:1x0.967 | .:1x0.967 | -:1x0.967 | Right Shift:2.25x0.967"
   ],
   [
    "main",
-   5,
-   "Ctrl:1 | Fn:1 | Pi:1 | Alt:1.25 | Space:4.75 | AltGr:1.25 | Right Ctrl:1"
+   4.835,
+   "Ctrl:1x1.112 | Fn:1x1.112 | Pi:1x1.112 | Alt:1.25x1.112 | Space:4.875x1.112 | AltGr:1.25x1.112 | Right Ctrl:1x1.112"
   ],
   [
    "arrows",
-   5,
-   "_:1 | Up:1x0.5"
+   4.835,
+   "_:1.03571 | Up:1.03571x0.556"
   ],
   [
    "arrows",
-   5.5,
-   "Left:1x0.5 | Down:1x0.5 | Right:1x0.5"
+   5.328,
+   "Left:1.03571x0.619"
+  ],
+  [
+   "arrows",
+   5.391,
+   "_:1.03571 | Down:1.03571x0.556"
+  ],
+  [
+   "arrows",
+   5.328,
+   "_:2.07142 | Right:1.03571x0.619"
   ]
  ],
  "legends": {
   "Esc": {
    "main": "Esc",
-   "style": "left-top"
+   "style": "corners"
   },
   "F1": {
    "main": "F1",
    "extra": [
+    "",
     "F11"
    ],
-   "style": "left-top"
+   "style": "corners"
   },
   "F2": {
    "main": "F2",
    "extra": [
+    "",
     "F12"
    ],
-   "style": "left-top"
+   "style": "corners"
   },
   "F3": {
    "main": "F3",
-   "style": "left-top"
+   "style": "corners"
   },
   "F4": {
    "main": "F4",
-   "style": "left-top"
+   "style": "corners"
   },
   "F5": {
    "main": "F5",
-   "style": "left-top"
+   "style": "corners"
   },
   "F6": {
    "main": "F6",
-   "style": "left-top"
+   "style": "corners"
   },
   "F7": {
    "main": "F7",
-   "style": "left-top"
+   "style": "corners"
   },
   "F8": {
    "main": "F8",
-   "style": "left-top"
+   "style": "corners"
   },
   "F9": {
    "main": "F9",
-   "style": "left-top"
+   "style": "corners"
   },
   "F10": {
    "main": "F10",
    "extra": [
+    "",
     "ScrLk"
    ],
-   "style": "left-top"
+   "style": "corners"
   },
   "Num Lock": {
    "main": "Num Lock",
@@ -122,16 +135,18 @@
   "PrtScn": {
    "main": "PrtScn",
    "extra": [
+    "",
     "SysRq"
    ],
-   "style": "left-top"
+   "style": "corners"
   },
   "Delete": {
    "main": "Delete",
    "extra": [
+    "",
     "Ins"
    ],
-   "style": "left-top"
+   "style": "corners"
   },
   "§": {
    "shift": "§",
@@ -235,9 +250,10 @@
   "E": {
    "main": "E",
    "extra": [
+    "",
     "€"
    ],
-   "style": "letter-altgr"
+   "style": "letter-numpad"
   },
   "U": {
    "main": "U",
@@ -269,7 +285,7 @@
   },
   "Å": {
    "main": "Å",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "¨": {
    "shift": "^",
@@ -318,7 +334,7 @@
   },
   "Æ": {
    "main": "Æ",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "'": {
    "shift": "*",
@@ -402,99 +418,113 @@
   },
   "Up": {
    "main": "↑ PgUp",
-   "style": "small"
+   "style": "center"
   },
   "Down": {
    "main": "↓ PgDn",
-   "style": "small"
+   "style": "center"
   },
   "Left": {
    "main": "← Home",
-   "style": "small"
+   "style": "center"
   },
   "Right": {
    "main": "→ End",
-   "style": "small"
+   "style": "center"
   },
   "Q": {
    "main": "Q",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "W": {
    "main": "W",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "R": {
    "main": "R",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "T": {
    "main": "T",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "Y": {
    "main": "Y",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "A": {
    "main": "A",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "S": {
    "main": "S",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "D": {
    "main": "D",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "F": {
    "main": "F",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "G": {
    "main": "G",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "H": {
    "main": "H",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "Z": {
    "main": "Z",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "X": {
    "main": "X",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "C": {
    "main": "C",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "V": {
    "main": "V",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "B": {
    "main": "B",
-   "style": "center"
+   "style": "letter-numpad"
   },
   "N": {
    "main": "N",
-   "style": "center"
+   "style": "letter-numpad"
   }
  },
  "worn": {},
  "legendColour": "#f2f2f2",
  "describe": {
-  "colours": {"case": "#232325", "cap": "#29292c", "legend": "#f2f2f2"},
-  "internals": {"mechanism": "rubber-dome-membrane", "resolution": {"step": "cues", "build": "rubber-dome-membrane", "note": "The Raspberry Pi keyboard is a membrane keyboard with low caps (assumed, not seen)."}},
+  "colours": {
+   "case": "#222122",
+   "cap": "#383b40",
+   "legend": "#f2f2f2",
+   "keys": {
+    "Left": "#383b40"
+   }
+  },
+  "internals": {
+   "mechanism": "rubber-dome-membrane",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "The Raspberry Pi keyboard is a membrane keyboard with low caps (assumed, not seen)."
+   }
+  },
   "name": "Raspberry Pi keyboard, Norwegian",
   "frontHeightMm": 16.0,
   "backHeightMm": 22.0,
   "cornerRadiusMm": 8.0,
-  "keySinkMm": -0.5,
+  "keySinkMm": 1.0,
   "form": {
    "size": "other",
    "arrangement": "row-stagger",
@@ -539,10 +569,10 @@
   },
   "provenance": {
    "/keycaps/profile": {
-    "source": "assumed",
-    "confidence": 0.4,
+    "source": "seen",
+    "confidence": 0.7,
     "by": "claude",
-    "note": "Low flat membrane caps; drawn with the builder's low uniform shape."
+    "note": "Flat island caps 15.3 mm wide with 3.8 mm between them, measured in the photo; their height is the builder's chiclet (assumed)."
    },
    "/case/heightMm": {
     "source": "assumed",
@@ -556,7 +586,233 @@
     "by": "claude",
     "note": "Å, Ø and Æ on their own keys, § top left: Norwegian."
    }
-  }
+  },
+  "bezelMm": {
+   "left": 4.6,
+   "top": 8.9,
+   "right": 5.3,
+   "bottom": 5.0
+  },
+  "decals": [
+   {
+    "kind": "light",
+    "text": "Num Lock, Caps Lock, Scroll Lock",
+    "photoBoxPx": [
+     1124,
+     570,
+     1196,
+     595
+    ]
+   }
+  ],
+  "keepCase": true
  },
- "profile": "low-uniform"
+ "profile": "chiclet",
+ "anchors": [
+  {
+   "u": [
+    0.518,
+    0.6527
+   ],
+   "px": [
+    375.2,
+    611.0
+   ]
+  },
+  {
+   "u": [
+    13.98,
+    0.6527
+   ],
+   "px": [
+    1219.9,
+    618.0
+   ]
+  },
+  {
+   "u": [
+    7.25,
+    0.6527
+   ],
+   "px": [
+    802.0,
+    614.6
+   ]
+  },
+  {
+   "u": [
+    0.5,
+    1.4505
+   ],
+   "px": [
+    371.9,
+    661.3
+   ]
+  },
+  {
+   "u": [
+    3.5,
+    1.4505
+   ],
+   "px": [
+    563.7,
+    662.7
+   ]
+  },
+  {
+   "u": [
+    7.5,
+    1.4505
+   ],
+   "px": [
+    816.7,
+    664.5
+   ]
+  },
+  {
+   "u": [
+    12.5,
+    1.4505
+   ],
+   "px": [
+    1128.6,
+    666.6
+   ]
+  },
+  {
+   "u": [
+    2.0,
+    2.4175
+   ],
+   "px": [
+    465.7,
+    723.2
+   ]
+  },
+  {
+   "u": [
+    6.0,
+    2.4175
+   ],
+   "px": [
+    720.8,
+    724.6
+   ]
+  },
+  {
+   "u": [
+    12.0,
+    2.4175
+   ],
+   "px": [
+    1097.4,
+    726.7
+   ]
+  },
+  {
+   "u": [
+    2.25,
+    3.3845
+   ],
+   "px": [
+    479.5,
+    784.9
+   ]
+  },
+  {
+   "u": [
+    6.25,
+    3.3845
+   ],
+   "px": [
+    735.2,
+    785.9
+   ]
+  },
+  {
+   "u": [
+    12.25,
+    3.3845
+   ],
+   "px": [
+    1112.7,
+    787.4
+   ]
+  },
+  {
+   "u": [
+    1.75,
+    4.3515
+   ],
+   "px": [
+    445.0,
+    846.7
+   ]
+  },
+  {
+   "u": [
+    6.75,
+    4.3515
+   ],
+   "px": [
+    765.6,
+    847.5
+   ]
+  },
+  {
+   "u": [
+    11.75,
+    4.3515
+   ],
+   "px": [
+    1081.2,
+    848.3
+   ]
+  },
+  {
+   "u": [
+    0.5,
+    5.391
+   ],
+   "px": [
+    361.2,
+    913.8
+   ]
+  },
+  {
+   "u": [
+    2.5,
+    5.391
+   ],
+   "px": [
+    491.0,
+    913.9
+   ]
+  },
+  {
+   "u": [
+    10.875,
+    5.391
+   ],
+   "px": [
+    1025.8,
+    914.3
+   ]
+  },
+  {
+   "u": [
+    13.98,
+    5.6376
+   ],
+   "px": [
+    1220.6,
+    930.2
+   ]
+  }
+ ],
+ "hold": true,
+ "boardU": [
+  14.5,
+  6.0
+ ]
 }

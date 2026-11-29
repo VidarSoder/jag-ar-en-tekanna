@@ -44,13 +44,16 @@ import { ellipse, readFont, ring, roundedBox, stroke, surface } from "./raster.j
 
 export const PX_PER_MM = 12;
 export const PAD = 6;                                       // px of plain cap colour round each cell
+const ATLAS_WIDTH = 2048;                                   // px, at first
+// The px per mm a face w x h mm is drawn at: a decal wider than the atlas (a wide case's whole strip) is drawn smaller.
+export const facePxPerMm = (w, h) => Math.min(PX_PER_MM, (ATLAS_WIDTH - 2 * PAD) / Math.max(w, h));
 
 // faces: [{ wMm, hMm, capRgb, legend, style, colour, worn }]. Returns the atlas's side (px), each
 // face's place (px) and, per face, its rect [u0, v0, u1, v1] in 0..1 (v down, as glTF) and a
 // plain spot [u, v] for the cap's sides.
 export function layoutAtlas(faces) {
-  const sizes = faces.map((f) => [pyRound(f.wMm * PX_PER_MM), pyRound(f.hMm * PX_PER_MM)]);
-  let width = 2048, places, height;
+  const sizes = faces.map((f) => [f.wMm, f.hMm].map((v) => pyRound(v * (f.decal ? facePxPerMm(f.wMm, f.hMm) : PX_PER_MM))));
+  let width = ATLAS_WIDTH, places, height;
   for (;;) {                                                // shelf packing; grow the height to fit
     let x = 0, y = 0, rowH = 0;
     places = [];

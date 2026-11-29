@@ -7,11 +7,12 @@
 //
 // Pass 2's letters (letters.js) on the same photo, when the page asks (a job with `letters`: the reader's corners, the
 // expanded description's keys and the built case's size): their networks (models/pass-two/, export-js.py in
-// training/keys) are fetched only once a reading names an ISO layout, the only kind whose letters name a language.
+// training/keys) are fetched once a photo is read on WebGPU. A split board's job (`split`) is split-letters.js'.
 
 import { describe } from "./describe.js";
 import { createLetterNets, readPassTwo } from "./letters.js";
 import { createReader, modelWeights, readPhoto } from "./reader-net.js";
+import { readSplit } from "./split-letters.js";
 
 let reader = null;
 const loadReader = (folder, priority = "auto") => (reader ??= (async () => {
@@ -39,7 +40,6 @@ const loadLetters = (folder, priority = "auto") => (letterNets ??= (async () => 
   const [aligner, keys] = await Promise.all([part("aligner"), part("keys")]);
   return createLetterNets(...aligner, ...keys);
 })().catch((err) => { letterNets = null; throw err; }));
-const lettersDue = (reading) => reading.picked.split !== "split";
 
 // The photo's pixels as the reader's Python twin sees them (PIL: no colour management), upright. The last photo read
 // is kept for its letters job, so a phone's photo is not decoded twice; the next photo takes its place.
@@ -56,6 +56,8 @@ async function decode(file) {
   const bitmap = await createImageBitmap(file, { colorSpaceConversion: "none", imageOrientation: "from-image" });
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.fillStyle = "#fff";                                    // a cut-out's clear pixels are white paper, not black
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0);
   bitmap.close();
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -70,7 +72,7 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     try {
       const started = performance.now();
       const [nets, image] = await Promise.all([loadLetters(folder), pixels(file)]);
-      const said = await readPassTwo(nets, image, letters);
+      const said = await (letters.split ? readSplit : readPassTwo)(nets, image, letters);
       const wantsPhoto = Boolean(said.camera && (Object.values(said.personal ?? {}).some((p) => p.photoPrint) || (said.caseDecals ?? []).length));
       let photo = null;
       const transfer = [];
@@ -97,7 +99,7 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     const [net, image] = await Promise.all([loadReader(folder), pixels(file)]);
     const reading = await readPhoto(net, image);
     const description = describe(reading.picked, reading.colours, net, net.run);
-    if (net.backend === "webgpu" && lettersDue(reading)) loadLetters(folder).catch(() => {});   // ahead of pass 2
+    if (net.backend === "webgpu") loadLetters(folder).catch(() => {});   // ahead of pass 2
     else kept = null;
     self.postMessage({ id, reading, description, run: net.run, backend: net.backend, ms: Math.round(performance.now() - started) });
   } catch (err) {

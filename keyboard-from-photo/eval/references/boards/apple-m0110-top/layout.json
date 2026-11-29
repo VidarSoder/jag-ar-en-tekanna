@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-31: the Apple M0110, the original Macintosh keyboard (1984), from straight above and a little in front. 58 keys in five rows, 14.5 u wide: a 1.5 u Backspace, a 1.5 u Tab with a 1 u backslash, 1.75 u Caps Lock and Return, 2.25 u Shifts, and a bottom row of Option 1, the command key 1.5 (⌘), a 7.5 u space bar, Enter 1.5 and Option 1, set in 1 u from each end (the case steps in under the Shifts). No function row, no arrows, no numpad. US legends printed black on olive-grey sculpted caps: shifted signs above the main ones on the number row and punctuation, letters large at the top, modifier names small at the upper left. The Apple logo is embossed in the case at the front left, below the left Shift. Yellowed beige case, a wide flat border round a recessed key well.",
+ "about": "Read off the photo by Claude, 2026-10-31: the Apple M0110, the original Macintosh keyboard (1984), from straight above and a little in front. 58 keys in five rows, 14.5 u wide: a 1.5 u Backspace, a 1.5 u Tab with a 1 u backslash, 1.75 u Caps Lock and Return, 2.25 u Shifts, and a bottom row of Option 1, the command key 1.5 (⌘), a 7.5 u space bar, Enter 1.5 and Option 1, set in 1 u from each end (the case steps in under the Shifts). No function row, no arrows, no numpad. US legends printed black on olive-grey sculpted caps: shifted signs above the main ones on the number row and punctuation, letters at the upper left, modifier names small at the upper left. The Apple logo is embossed in the case at the front left, below the left Shift. Yellowed beige case, a wide flat border round a recessed key well.",
  "blocks": {
   "main": [
    0,
@@ -44,212 +44,212 @@
  "legends": {
   "`": {
    "main": "`",
-   "style": "stack",
+   "style": "nordic",
    "shift": "~"
   },
   "1": {
    "main": "1",
-   "style": "stack",
+   "style": "nordic",
    "shift": "!"
   },
   "2": {
    "main": "2",
-   "style": "stack",
+   "style": "nordic",
    "shift": "@"
   },
   "3": {
    "main": "3",
-   "style": "stack",
+   "style": "nordic",
    "shift": "#"
   },
   "4": {
    "main": "4",
-   "style": "stack",
+   "style": "nordic",
    "shift": "$"
   },
   "5": {
    "main": "5",
-   "style": "stack",
+   "style": "nordic",
    "shift": "%"
   },
   "6": {
    "main": "6",
-   "style": "stack",
+   "style": "nordic",
    "shift": "^"
   },
   "7": {
    "main": "7",
-   "style": "stack",
+   "style": "nordic",
    "shift": "&"
   },
   "8": {
    "main": "8",
-   "style": "stack",
+   "style": "nordic",
    "shift": "*"
   },
   "9": {
    "main": "9",
-   "style": "stack",
+   "style": "nordic",
    "shift": "("
   },
   "0": {
    "main": "0",
-   "style": "stack",
+   "style": "nordic",
    "shift": ")"
   },
   "-": {
    "main": "-",
-   "style": "stack",
+   "style": "nordic",
    "shift": "_"
   },
   "=": {
    "main": "=",
-   "style": "stack",
+   "style": "nordic",
    "shift": "+"
   },
   "[": {
    "main": "[",
-   "style": "stack",
+   "style": "nordic",
    "shift": "{"
   },
   "]": {
    "main": "]",
-   "style": "stack",
+   "style": "nordic",
    "shift": "}"
   },
   "\\": {
    "main": "\\",
-   "style": "stack",
+   "style": "nordic",
    "shift": "|"
   },
   ";": {
    "main": ";",
-   "style": "stack",
+   "style": "nordic",
    "shift": ":"
   },
   "'": {
    "main": "'",
-   "style": "stack",
+   "style": "nordic",
    "shift": "\""
   },
   ",": {
    "main": ",",
-   "style": "stack",
+   "style": "nordic",
    "shift": "<"
   },
   ".": {
    "main": ".",
-   "style": "stack",
+   "style": "nordic",
    "shift": ">"
   },
   "/": {
    "main": "/",
-   "style": "stack",
+   "style": "nordic",
    "shift": "?"
   },
   "Q": {
    "main": "Q",
-   "style": "center"
+   "style": "corners"
   },
   "W": {
    "main": "W",
-   "style": "center"
+   "style": "corners"
   },
   "E": {
    "main": "E",
-   "style": "center"
+   "style": "corners"
   },
   "R": {
    "main": "R",
-   "style": "center"
+   "style": "corners"
   },
   "T": {
    "main": "T",
-   "style": "center"
+   "style": "corners"
   },
   "Y": {
    "main": "Y",
-   "style": "center"
+   "style": "corners"
   },
   "U": {
    "main": "U",
-   "style": "center"
+   "style": "corners"
   },
   "I": {
    "main": "I",
-   "style": "center"
+   "style": "corners"
   },
   "O": {
    "main": "O",
-   "style": "center"
+   "style": "corners"
   },
   "P": {
    "main": "P",
-   "style": "center"
+   "style": "corners"
   },
   "A": {
    "main": "A",
-   "style": "center"
+   "style": "corners"
   },
   "S": {
    "main": "S",
-   "style": "center"
+   "style": "corners"
   },
   "D": {
    "main": "D",
-   "style": "center"
+   "style": "corners"
   },
   "F": {
    "main": "F",
-   "style": "center"
+   "style": "corners"
   },
   "G": {
    "main": "G",
-   "style": "center"
+   "style": "corners"
   },
   "H": {
    "main": "H",
-   "style": "center"
+   "style": "corners"
   },
   "J": {
    "main": "J",
-   "style": "center"
+   "style": "corners"
   },
   "K": {
    "main": "K",
-   "style": "center"
+   "style": "corners"
   },
   "L": {
    "main": "L",
-   "style": "center"
+   "style": "corners"
   },
   "Z": {
    "main": "Z",
-   "style": "center"
+   "style": "corners"
   },
   "X": {
    "main": "X",
-   "style": "center"
+   "style": "corners"
   },
   "C": {
    "main": "C",
-   "style": "center"
+   "style": "corners"
   },
   "V": {
    "main": "V",
-   "style": "center"
+   "style": "corners"
   },
   "B": {
    "main": "B",
-   "style": "center"
+   "style": "corners"
   },
   "N": {
    "main": "N",
-   "style": "center"
+   "style": "corners"
   },
   "M": {
    "main": "M",
-   "style": "center"
+   "style": "corners"
   },
   "Backspace": {
    "main": "Backspace",
@@ -314,11 +314,14 @@
     "step": "description",
     "build": "mx-plate-pcb",
     "note": "Assumed, not seen: Apple's boards of the period used Alps-type discrete switches; the builder has no Alps build, so the MX plate and PCB build (alps-skcm's fallbackBuild) is drawn."
+   },
+   "plate": {
+    "colour": "#1f1f1a"
    }
   },
   "frontHeightMm": 16.7,
   "backHeightMm": 45.0,
-  "cornerRadiusMm": 6.0,
+  "cornerRadiusMm": 8.0,
   "keySinkMm": 5.0,
   "form": {
    "size": "60",
@@ -407,6 +410,14 @@
     "note": "Sourced case width 336.6 mm / the fitted case width 17.62 u (quarter-inch museum precision: +-3 mm)."
    }
   },
-  "pitchMm": 19.11
+  "pitchMm": 19.11,
+  "colours": {
+   "keys": {
+    "Space": "#8b8a54"
+   },
+   "cap": "#888c62",
+   "legend": "#1e1e1c",
+   "case": "#bbc7a3"
+  }
  }
 }

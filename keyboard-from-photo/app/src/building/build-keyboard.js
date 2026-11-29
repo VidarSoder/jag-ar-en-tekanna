@@ -16,7 +16,8 @@
 // are fetched only for a description that names a font or an icon.
 
 import { toRef } from "./from-description.js";
-import { toGlb, toStl } from "./glb.js";
+import { toGlb } from "./glb.js";
+import { toStl } from "./stl.js";
 import { internalsOf } from "./internals.js";
 import { loadExtra, loadFonts, paintAtlas } from "./legends.js";
 import { mergeSetting } from "./merge-setting.js";
@@ -117,8 +118,10 @@ export async function planPassTwo(description, kit) {
 
 // The same, with what went into it: the builder's input (ref), the build (mesh, atlas, parts) and
 // the atlas as PNG. Options as buildKeyboard's, and: desk (false: never on the desk), metal (the
-// case's shell metallic), keep (part-name prefixes: a static GLB of only those, glb.js toGlb).
-export async function buildAll(description, kit, { caseFinish = null, photo = null, camera = null, desk = true, metal = false, keep = null, compact = false } = {}) {
+// case's shell metallic), keep (part-name prefixes: a static GLB of only those, glb.js toGlb),
+// cleanSides (a cap's sides in its plain colour, never its legend smeared
+// down them, and an ISO Enter as one L-shaped cap).
+export async function buildAll(description, kit, { caseFinish = null, photo = null, camera = null, desk = true, metal = false, keep = null, compact = false, cleanSides = compact } = {}) {
   const ref = description.layout?.ref;
   const own = description.keys?.length && (description.keysMode ?? "complete") === "complete";
   if (!own && ref != null && !Object.hasOwn(kit.library.layouts, ref) && !kit.library.products && kit.fetchProducts) {
@@ -143,7 +146,7 @@ export async function buildAll(description, kit, { caseFinish = null, photo = nu
     });
   }
   const input = toRef(description, kit.library, { photo, camera });
-  const built = build(input, { ...kit, cleanSides: compact });
+  const built = build(input, { ...kit, cleanSides });
   const atlasPng = await paintAtlas(built.atlas.layout, built.atlas.faces, kit.fonts, kit.extra);
   const skin = built.parts.skinImage;
   const skinPng = skin ? await encodePng(skin.data, skin.width, skin.height) : null;
@@ -154,7 +157,7 @@ export async function buildAll(description, kit, { caseFinish = null, photo = nu
 }
 
 // 1:1 mm binary STL for 3D printing / CAD (skips atlas painting and desk merge for speed).
-export async function buildStl(description, kit, options = {}) {
+export async function buildStl(description, kit) {
   const ref = description.layout?.ref;
   const own = description.keys?.length && (description.keysMode ?? "complete") === "complete";
   if (!own && ref != null && !Object.hasOwn(kit.library.layouts, ref) && !kit.library.products && kit.fetchProducts) {
@@ -162,6 +165,6 @@ export async function buildStl(description, kit, options = {}) {
     kit.library.products = products.layouts ?? products;
   }
   const input = toRef(description, kit.library);
-  const built = build(input, kit);
-  return toStl(built, options);
+  const built = build(input, { ...kit, cleanSides: true });
+  return toStl(built);
 }

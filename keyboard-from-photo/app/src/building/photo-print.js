@@ -6,6 +6,7 @@
 // first } (the caller decodes it; building/builder.py with Pillow); the camera is camera.py's JSON
 // (focalPx, rotvec, translationMm, k1, imagePx).
 
+import { facePxPerMm } from "./legends.js";
 import { pyRound } from "./python-numbers.js";
 
 // --- the camera -------------------------------------------------------------------------------
@@ -75,7 +76,6 @@ const norm = (p, q) => Math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2]
 
 // --- decals --------------------------------------------------------------------------------------
 
-const DECAL_PX_PER_MM = 12;
 const CLEAR = [16.0, 48.0];          // a pixel this far (RGB distance) from the case round it: clear .. fully printed
 
 // The decal as RGBA (w, h, data): the photo sampled across its rectangle (its top row the back
@@ -83,7 +83,8 @@ const CLEAR = [16.0, 48.0];          // a pixel this far (RGB distance) from the
 export function decalTexture(photo, cam, plane, decal) {
   const [[cx, cy], [w, h]] = [decal.atMm, decal.sizeMm];
   const a = (decal.rotationDeg ?? 0.0) * (Math.PI / 180);
-  const nw = Math.max(2, pyRound(w * DECAL_PX_PER_MM)), nh = Math.max(2, pyRound(h * DECAL_PX_PER_MM));
+  const k = facePxPerMm(w, h);                             // the size of its cell in the atlas
+  const nw = Math.max(2, pyRound(w * k)), nh = Math.max(2, pyRound(h * k));
   const rgb = [];
   for (let j = 0; j < nh; j++) {
     const ly = h / 2 - (j + 0.5) / nh * h;

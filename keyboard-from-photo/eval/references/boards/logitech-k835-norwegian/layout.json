@@ -1,21 +1,21 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: Logitech K835 TKL with Norwegian ISO legends (combined Nordic caps on the Ø and Æ keys show Ö and Ä too), lowercase modifier names, media icons under the F-keys, two status LEDs and the logi mark where PrtSc/ScrLk/Pause would be, keys standing proud of a grey plate. The F-row is at the standard TKL places (Esc 0, F1 2, F5 6.5, F9 11 u), measured by eye from the keycap edges against the § key, and set by hand: the bright plate round the F-row misleads the seam fit there.",
+ "about": "Read off the photo by Claude, 2026-10-29: Logitech K835 TKL with Norwegian ISO legends (combined Nordic caps on the Ø and Æ keys show Ö and Ä too), lowercase modifier names, media icons under the F-keys, two status LEDs and the logi mark where PrtSc/ScrLk/Pause would be, keys standing proud of a grey plate. The keys' plane is placed by anchors (2026-11-29): the middles of 62 cap tops found in the photo, at the standard TKL places (navigation keys 0.25 u from Enter, F-row 0.125 u up), held, since the seam fit took the caps' dark sides for seams and drew the keys too large for the case. The caps are OEM-like (top about 12.5 x 14 mm on an 18 mm base, read in the photo), standing about 5.5 mm over the plate (dark switch housings show between them). Enter is one L-shaped cap: after keys.py, its entry in keys.json is written as a tall stem with the wide bar on it (x2 -0.25, y2 0), since the two stacked halves keys.py writes are built as two caps.",
  "blocks": {
   "esc": [
    0,
-   -0.1
+   -0.125
   ],
   "f1": [
    2,
-   -0.1
+   -0.125
   ],
   "f5": [
    6.5,
-   -0.1
+   -0.125
   ],
   "f9": [
    11,
-   -0.1
+   -0.125
   ],
   "main": [
    0,
@@ -31,9 +31,9 @@
   ]
  },
  "guess": [
-  85.4,
-  5,
-  3
+  85.0,
+  20,
+  30
  ],
  "rows": [
   [
@@ -134,7 +134,7 @@
   "F4": {
    "main": "F4",
    "extra": [
-    "▦"
+    "🖩"
    ],
    "style": "fkey"
   },
@@ -169,7 +169,7 @@
   "F9": {
    "main": "F9",
    "extra": [
-    "🔇"
+    "🔈×"
    ],
    "style": "fkey"
   },
@@ -195,14 +195,14 @@
    "style": "fkey"
   },
   "§": {
-   "shift": "§ ½",
+   "shift": "§ ½ §",
    "main": "| § ½",
    "style": "nordic"
   },
   "1": {
    "shift": "!",
    "main": "1",
-   "style": "nordic"
+   "style": "stack"
   },
   "2": {
    "shift": "\"",
@@ -225,12 +225,12 @@
   "5": {
    "shift": "%",
    "main": "5",
-   "style": "nordic"
+   "style": "stack"
   },
   "6": {
    "shift": "&",
    "main": "6",
-   "style": "nordic"
+   "style": "stack"
   },
   "7": {
    "shift": "/",
@@ -263,7 +263,7 @@
    "style": "nordic"
   },
   "\\": {
-   "shift": "`",
+   "shift": "`    |",
    "main": "\\",
    "altgr": "´",
    "style": "nordic"
@@ -313,7 +313,7 @@
   "'": {
    "shift": "*",
    "main": "'",
-   "style": "nordic"
+   "style": "stack"
   },
   "Shift": {
    "main": "shift",
@@ -327,21 +327,21 @@
   ",": {
    "shift": ";",
    "main": ",",
-   "style": "nordic"
+   "style": "stack"
   },
   ".": {
    "shift": ":",
    "main": ".",
-   "style": "nordic"
+   "style": "stack"
   },
   "-": {
    "shift": "_",
    "main": "-",
-   "style": "nordic"
+   "style": "stack"
   },
   "Right Shift": {
    "main": "shift",
-   "style": "small"
+   "style": "right-bottom"
   },
   "Ctrl": {
    "main": "ctrl",
@@ -365,7 +365,7 @@
   },
   "Menu": {
    "main": "▤",
-   "style": "center"
+   "style": "small"
   },
   "Right Ctrl": {
    "main": "ctrl",
@@ -406,19 +406,19 @@
   },
   "Up": {
    "main": "▲",
-   "style": "center"
+   "style": "small"
   },
   "Left": {
    "main": "◀",
-   "style": "center"
+   "style": "small"
   },
   "Down": {
    "main": "▼",
-   "style": "center"
+   "style": "small"
   },
   "Right": {
    "main": "▶",
-   "style": "center"
+   "style": "small"
   },
   "Q": {
    "main": "Q",
@@ -534,14 +534,46 @@
  "worn": {},
  "legendColour": "#dcdcdc",
  "describe": {
-  "decals": [{"kind": "logo", "text": "logi", "photoBoxPx": [1588, 218, 1666, 274]}, {"kind": "light", "text": "Caps Lock, Scroll Lock", "photoBoxPx": [1486, 230, 1566, 276]}],
-  "colours": {"case": "#86878c", "cap": "#2f2f33", "legend": "#dcdcdc"},
-  "internals": {"mechanism": "cherry-mx", "resolution": {"step": "cues", "build": "mx-plate-pcb", "note": "The keys float over the plate and the K835 is sold with TTC switches (MX-compatible stems); the plate, PCB and stabilizers are the MX build's typical ones (assumed)."}},
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "logi",
+    "photoBoxPx": [
+     1588,
+     218,
+     1666,
+     274
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "Caps Lock, Scroll Lock",
+    "photoBoxPx": [
+     1486,
+     230,
+     1566,
+     276
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#8f8f99",
+   "cap": "#363639",
+   "legend": "#dcdcdc"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "The keys float over the plate and the K835 is sold with TTC switches (MX-compatible stems); the plate, PCB and stabilizers are the MX build's typical ones (assumed)."
+   }
+  },
   "name": "Logitech K835 TKL, Norwegian",
-  "frontHeightMm": 20.0,
-  "backHeightMm": 24.0,
-  "cornerRadiusMm": 5.0,
-  "keySinkMm": -1.0,
+  "frontHeightMm": 17.0,
+  "backHeightMm": 21.0,
+  "cornerRadiusMm": 7.0,
+  "keySinkMm": -5.5,
   "form": {
    "size": "tkl",
    "arrangement": "row-stagger",
@@ -562,8 +594,8 @@
    "numpad": "none"
   },
   "keycaps": {
-   "profile": "other",
-   "sculpt": "uniform",
+   "profile": "oem",
+   "sculpt": "sculpted",
    "dish": "cylindrical",
    "material": "abs",
    "legends": {
@@ -579,24 +611,24 @@
    "keyExposure": "floating",
    "outline": "rounded-rectangle",
    "sideProfile": "wedge",
-   "cornerRadiusMm": 5.0,
+   "cornerRadiusMm": 7.0,
    "heightMm": {
-    "front": 20.0,
-    "back": 24.0
+    "front": 17.0,
+    "back": 21.0
    }
   },
   "provenance": {
    "/keycaps/profile": {
-    "source": "assumed",
-    "confidence": 0.4,
+    "source": "seen",
+    "confidence": 0.6,
     "by": "claude",
-    "note": "Logitech's own low uniform caps; no published profile, so drawn with the builder's low uniform shape."
+    "note": "Cap tops about 12.5 x 14 mm on 18 mm bases, measured in the photo: OEM-like, not low. The rows' sculpt is OEM's (assumed)."
    },
    "/case/heightMm": {
-    "source": "assumed",
-    "confidence": 0.3,
+    "source": "seen",
+    "confidence": 0.4,
     "by": "claude",
-    "note": "Not visible from above; a slim board."
+    "note": "The front wall shows as about 9 px under the front edge, seen about 7 degrees from in front: about 17 mm. The back's height is assumed."
    },
    "/case/material": {
     "source": "seen",
@@ -610,13 +642,649 @@
     "by": "claude",
     "note": "Ø and Æ on their own keys, Å; the combined caps also print Ö and Ä."
    }
+  },
+  "bezelMm": {
+   "left": 3.4,
+   "top": 1.6,
+   "right": 3.5,
+   "bottom": 6.6
   }
  },
- "profile": "low-uniform",
- "fitAxes": {
-  "esc": "",
-  "f1": "",
-  "f5": "",
-  "f9": ""
- }
+ "anchors": [
+  {
+   "u": [
+    2.0,
+    2.5
+   ],
+   "px": [
+    354.5,
+    403.0
+   ]
+  },
+  {
+   "u": [
+    3.0,
+    2.5
+   ],
+   "px": [
+    438.0,
+    403.0
+   ]
+  },
+  {
+   "u": [
+    4.0,
+    2.5
+   ],
+   "px": [
+    523.0,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    5.0,
+    2.5
+   ],
+   "px": [
+    608.0,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    6.0,
+    2.5
+   ],
+   "px": [
+    694.0,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    7.0,
+    2.5
+   ],
+   "px": [
+    780.0,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    8.0,
+    2.5
+   ],
+   "px": [
+    865.5,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    9.0,
+    2.5
+   ],
+   "px": [
+    951.5,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    10.0,
+    2.5
+   ],
+   "px": [
+    1038.5,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    11.0,
+    2.5
+   ],
+   "px": [
+    1123.5,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    12.0,
+    2.5
+   ],
+   "px": [
+    1210.0,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    13.0,
+    2.5
+   ],
+   "px": [
+    1296.0,
+    402.0
+   ]
+  },
+  {
+   "u": [
+    2.25,
+    3.5
+   ],
+   "px": [
+    373.5,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    3.25,
+    3.5
+   ],
+   "px": [
+    458.0,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    4.25,
+    3.5
+   ],
+   "px": [
+    542.5,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    5.25,
+    3.5
+   ],
+   "px": [
+    628.5,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    6.25,
+    3.5
+   ],
+   "px": [
+    715.0,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    7.25,
+    3.5
+   ],
+   "px": [
+    800.5,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    8.25,
+    3.5
+   ],
+   "px": [
+    887.5,
+    485.0
+   ]
+  },
+  {
+   "u": [
+    9.25,
+    3.5
+   ],
+   "px": [
+    973.5,
+    486.5
+   ]
+  },
+  {
+   "u": [
+    10.25,
+    3.5
+   ],
+   "px": [
+    1060.5,
+    485.5
+   ]
+  },
+  {
+   "u": [
+    11.25,
+    3.5
+   ],
+   "px": [
+    1145.5,
+    485.5
+   ]
+  },
+  {
+   "u": [
+    12.25,
+    3.5
+   ],
+   "px": [
+    1232.0,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    13.25,
+    3.5
+   ],
+   "px": [
+    1317.0,
+    486.0
+   ]
+  },
+  {
+   "u": [
+    1.75,
+    4.5
+   ],
+   "px": [
+    329.0,
+    570.0
+   ]
+  },
+  {
+   "u": [
+    2.75,
+    4.5
+   ],
+   "px": [
+    413.0,
+    570.5
+   ]
+  },
+  {
+   "u": [
+    3.75,
+    4.5
+   ],
+   "px": [
+    498.5,
+    570.0
+   ]
+  },
+  {
+   "u": [
+    4.75,
+    4.5
+   ],
+   "px": [
+    583.5,
+    570.0
+   ]
+  },
+  {
+   "u": [
+    5.75,
+    4.5
+   ],
+   "px": [
+    670.5,
+    570.5
+   ]
+  },
+  {
+   "u": [
+    6.75,
+    4.5
+   ],
+   "px": [
+    756.5,
+    570.5
+   ]
+  },
+  {
+   "u": [
+    7.75,
+    4.5
+   ],
+   "px": [
+    843.5,
+    569.5
+   ]
+  },
+  {
+   "u": [
+    8.75,
+    4.5
+   ],
+   "px": [
+    930.0,
+    570.5
+   ]
+  },
+  {
+   "u": [
+    9.75,
+    4.5
+   ],
+   "px": [
+    1016.0,
+    569.5
+   ]
+  },
+  {
+   "u": [
+    10.75,
+    4.5
+   ],
+   "px": [
+    1103.5,
+    569.5
+   ]
+  },
+  {
+   "u": [
+    11.75,
+    4.5
+   ],
+   "px": [
+    1189.5,
+    569.0
+   ]
+  },
+  {
+   "u": [
+    0.625,
+    5.5
+   ],
+   "px": [
+    229.5,
+    654.5
+   ]
+  },
+  {
+   "u": [
+    1.875,
+    5.5
+   ],
+   "px": [
+    336.0,
+    653.5
+   ]
+  },
+  {
+   "u": [
+    3.125,
+    5.5
+   ],
+   "px": [
+    443.0,
+    653.5
+   ]
+  },
+  {
+   "u": [
+    10.625,
+    5.5
+   ],
+   "px": [
+    1092.5,
+    654.5
+   ]
+  },
+  {
+   "u": [
+    11.875,
+    5.5
+   ],
+   "px": [
+    1201.5,
+    654.5
+   ]
+  },
+  {
+   "u": [
+    13.125,
+    5.5
+   ],
+   "px": [
+    1309.5,
+    654.0
+   ]
+  },
+  {
+   "u": [
+    14.375,
+    5.5
+   ],
+   "px": [
+    1417.0,
+    653.5
+   ]
+  },
+  {
+   "u": [
+    1.5,
+    1.5
+   ],
+   "px": [
+    313.0,
+    318.5
+   ]
+  },
+  {
+   "u": [
+    5.5,
+    1.5
+   ],
+   "px": [
+    651.0,
+    315.0
+   ]
+  },
+  {
+   "u": [
+    14.0,
+    1.5
+   ],
+   "px": [
+    1379.5,
+    317.0
+   ]
+  },
+  {
+   "u": [
+    0.5,
+    0.375
+   ],
+   "px": [
+    235.0,
+    221.5
+   ]
+  },
+  {
+   "u": [
+    2.5,
+    0.375
+   ],
+   "px": [
+    400.5,
+    221.0
+   ]
+  },
+  {
+   "u": [
+    5.5,
+    0.375
+   ],
+   "px": [
+    652.5,
+    219.0
+   ]
+  },
+  {
+   "u": [
+    7.0,
+    0.375
+   ],
+   "px": [
+    782.0,
+    219.0
+   ]
+  },
+  {
+   "u": [
+    8.0,
+    0.375
+   ],
+   "px": [
+    866.5,
+    218.5
+   ]
+  },
+  {
+   "u": [
+    10.0,
+    0.375
+   ],
+   "px": [
+    1041.0,
+    218.5
+   ]
+  },
+  {
+   "u": [
+    14.5,
+    0.375
+   ],
+   "px": [
+    1419.5,
+    220.0
+   ]
+  },
+  {
+   "u": [
+    15.75,
+    1.5
+   ],
+   "px": [
+    1522.5,
+    318.0
+   ]
+  },
+  {
+   "u": [
+    16.75,
+    1.5
+   ],
+   "px": [
+    1605.0,
+    318.0
+   ]
+  },
+  {
+   "u": [
+    17.75,
+    1.5
+   ],
+   "px": [
+    1687.0,
+    320.0
+   ]
+  },
+  {
+   "u": [
+    15.75,
+    2.5
+   ],
+   "px": [
+    1522.5,
+    402.5
+   ]
+  },
+  {
+   "u": [
+    16.75,
+    2.5
+   ],
+   "px": [
+    1605.5,
+    403.5
+   ]
+  },
+  {
+   "u": [
+    17.75,
+    2.5
+   ],
+   "px": [
+    1688.5,
+    403.0
+   ]
+  },
+  {
+   "u": [
+    16.75,
+    4.5
+   ],
+   "px": [
+    1612.0,
+    569.5
+   ]
+  },
+  {
+   "u": [
+    15.75,
+    5.5
+   ],
+   "px": [
+    1531.0,
+    654.0
+   ]
+  },
+  {
+   "u": [
+    16.75,
+    5.5
+   ],
+   "px": [
+    1614.5,
+    654.0
+   ]
+  },
+  {
+   "u": [
+    17.75,
+    5.5
+   ],
+   "px": [
+    1696.5,
+    653.5
+   ]
+  },
+  {
+   "u": [
+    11.5,
+    0.375
+   ],
+   "px": [
+    1166,
+    219
+   ]
+  }
+ ],
+ "hold": true,
+ "boardU": [
+  18.25,
+  6.2
+ ]
 }

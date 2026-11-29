@@ -64,7 +64,8 @@ keyboard-from-photo/
 │   │   ├── legends.js     the legend atlas (19 arrangements, marks, decals, custom glyphs and typefaces, icons,
 │   │   │                  sticker pictures); raster.js paints it, fonts and all
 │   │   ├── photo-print.js decals and special caps' print from the photo, through its fitted camera
-│   │   ├── assembly.js    the build's timing (v5); glb.js the GLB (parts, outlines, animation); merge-setting.js the desk
+│   │   ├── assembly.js    the build's timing (v5); glb.js the GLB (parts, outlines, animation); stl.js the STL (each part a closed
+│   │   │                  solid); merge-setting.js the desk
 │   │   ├── shapes.js      Mesh, rounded rectangles, prisms, the deck
 │   │   ├── python-numbers.js, libm-values.js  the numbers as the builder's first (Python) version made them
 │   │   ├── png-encoding.js    PNG without a canvas
@@ -76,7 +77,8 @@ keyboard-from-photo/
 │   │                      and reader-client.js (it runs in a worker, which loads the model once the page is idle),
 │   │                      letters.js (pass 2 on ISO readings: aligner, fit, the keys right of P, L and 0 read, the
 │   │                      language their letters name; both networks on WebGPU where it runs), place-gpu.js (the
-│   │                      fit's correlation over its 125 scales on WebGPU)
+│   │                      fit's correlation over its 125 scales on WebGPU), split-letters.js (pass 2 on split boards:
+│   │                      each half laid by itself, then its caps' colours and missing caps only)
 │   ├── models/reader/     the trained reader for the page: model.json, model.bin (training/reader/export-js.py)
 │   ├── models/pass-two/   pass 2's aligner and key reader for letters.js: {aligner,keys}.{json,bin} (training/keys/export-js.py)
 │   ├── src/sharing/       the Dela button's side (share.js: shrink to 384 px, send, take back, load ?delad=) and gallery.js
@@ -109,6 +111,7 @@ keyboard-from-photo/
 │   ├── builder-in-javascript.test.mjs   the builder still builds each committed model (and the examples on the desk,
 │   │                      the standard keyboard): nodes, animation, positions, extras (`node --test keyboard-from-photo/tests/`)
 │   ├── reader-in-javascript.test.mjs   the reader in JS answers as PyTorch, shrinks as Pillow, describes as recorded
+│   ├── split-letters.test.mjs   a split board's halves laid on marks, and which caps are coloured
 │   ├── letters-in-javascript.test.mjs   pass 2's letters in JS: both networks as PyTorch; on traced gold photos the same
 │   │                      keys, case, fit, letter keys and language as Python
 │   └── fixtures/          the reader's reference outputs and gold readings (training/reader/export-js.py); pass 2's

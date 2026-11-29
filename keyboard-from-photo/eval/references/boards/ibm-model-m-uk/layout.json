@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: IBM Model M 1391406, UK ISO (£ on 3, \" on 2, @ on ', ~ # beside the ISO Enter, ¬ ` ¦, | \\ beside a short left Shift), straight from above on concrete. The F-row stands well apart, 2 u above the number row's centre line, in groups (Esc, F1-F4, F5-F8, F9-F12, Print Screen/Scroll Lock/Pause) over raised plastic ribs; three lock lights (Num, Caps, Scroll Lock) in a window over the numpad; the IBM badge at the top left. Bottom row Ctrl 1.5, a gap, Alt 1.5, a 7 u space bar, Alt Gr 1.5, a gap, Ctrl 1.5 (no Windows keys). White alphas and F-keys, grey modifiers, nav, arrows and numpad operators; the space bar is whiter than the other white caps. Legends at the upper left of each cap, as IBM prints them.",
+ "about": "Read off the photo by Claude, 2026-10-29: IBM Model M 1391406, UK ISO (£ on 3, \" on 2, @ on ', ~ # beside the ISO Enter, ¬ ` ¦, | \\ beside a short left Shift), straight from above on concrete. The F-row stands well apart, 2 u above the number row's centre line, in groups (Esc, F1-F4, F5-F8, F9-F12, Print Screen/Scroll Lock/Pause) over raised plastic ribs; three lock lights (Num, Caps, Scroll Lock) in a window over the numpad; the IBM badge at the top left. Bottom row Ctrl 1.5, a gap, Alt 1.5, a 7 u space bar, Alt Gr 1.5, a gap, Ctrl 1.5 (no Windows keys). White alphas and F-keys, grey modifiers, nav, arrows and numpad operators; the space bar is whiter than the other white caps. Legends at the upper left of each cap, as IBM prints them. 2026-11-29: the Enter is one cap, so keys.json holds it as its 1.25 x 2 u stem with the top left nub over it (keys.py writes two stacked parts, which the builder draws as two caps: put it back after running keys.py). Read again key by key: | on the ` key and the broken ¦ over \\.",
  "blocks": {
   "esc": [
    0,
@@ -208,7 +208,7 @@
   "`": {
    "main": "`",
    "shift": "¬",
-   "altgr": "¦",
+   "altgr": "|",
    "style": "nordic"
   },
   "1": {
@@ -298,7 +298,7 @@
   },
   "\\": {
    "main": "\\",
-   "shift": "|",
+   "shift": "¦",
    "style": "nordic"
   },
   ",": {
@@ -318,122 +318,120 @@
   },
   "Q": {
    "main": "Q",
-   "style": "left"
+   "style": "letter-kana"
   },
   "W": {
    "main": "W",
-   "style": "left"
+   "style": "letter-kana"
   },
   "E": {
    "main": "E",
-   "style": "left"
+   "style": "letter-kana"
   },
   "R": {
    "main": "R",
-   "style": "left"
+   "style": "letter-kana"
   },
   "T": {
    "main": "T",
-   "style": "left"
+   "style": "letter-kana"
   },
   "Y": {
    "main": "Y",
-   "style": "left"
+   "style": "letter-kana"
   },
   "U": {
    "main": "U",
-   "style": "left"
+   "style": "letter-kana"
   },
   "I": {
    "main": "I",
-   "style": "left"
+   "style": "letter-kana"
   },
   "O": {
    "main": "O",
-   "style": "left"
+   "style": "letter-kana"
   },
   "P": {
    "main": "P",
-   "style": "left"
+   "style": "letter-kana"
   },
   "A": {
    "main": "A",
-   "style": "left"
+   "style": "letter-kana"
   },
   "S": {
    "main": "S",
-   "style": "left"
+   "style": "letter-kana"
   },
   "D": {
    "main": "D",
-   "style": "left"
+   "style": "letter-kana"
   },
   "F": {
    "main": "F",
-   "style": "left"
+   "style": "letter-kana"
   },
   "G": {
    "main": "G",
-   "style": "left"
+   "style": "letter-kana"
   },
   "H": {
    "main": "H",
-   "style": "left"
+   "style": "letter-kana"
   },
   "J": {
    "main": "J",
-   "style": "left"
+   "style": "letter-kana"
   },
   "K": {
    "main": "K",
-   "style": "left"
+   "style": "letter-kana"
   },
   "L": {
    "main": "L",
-   "style": "left"
+   "style": "letter-kana"
   },
   "Z": {
    "main": "Z",
-   "style": "left"
+   "style": "letter-kana"
   },
   "X": {
    "main": "X",
-   "style": "left"
+   "style": "letter-kana"
   },
   "C": {
    "main": "C",
-   "style": "left"
+   "style": "letter-kana"
   },
   "V": {
    "main": "V",
-   "style": "left"
+   "style": "letter-kana"
   },
   "B": {
    "main": "B",
-   "style": "left"
+   "style": "letter-kana"
   },
   "N": {
    "main": "N",
-   "style": "left"
+   "style": "letter-kana"
   },
   "M": {
    "main": "M",
-   "style": "left"
+   "style": "letter-kana"
   },
   "Backspace": {
    "main": "←",
    "style": "left"
   },
   "Tab": {
-   "main": "⇤",
-   "extra": [
-    "⇥"
-   ],
-   "style": "left-top"
+   "shift": "⇤",
+   "main": "⇥",
+   "style": "nordic"
   },
   "Enter": {
    "main": "↵",
-   "style": "left"
+   "style": "letter-kana"
   },
   "Caps Lock": {
    "main": "Caps",
@@ -492,19 +490,19 @@
   },
   "Up": {
    "main": "↑",
-   "style": "left"
+   "style": "left-small"
   },
   "Left": {
    "main": "←",
-   "style": "left"
+   "style": "left-small"
   },
   "Down": {
    "main": "↓",
-   "style": "left"
+   "style": "left-small"
   },
   "Right": {
    "main": "→",
-   "style": "left"
+   "style": "left-small"
   },
   "Num Lock": {
    "main": "Num\nLock",
@@ -512,97 +510,107 @@
   },
   "Pad /": {
    "main": "/",
-   "style": "center"
+   "style": "left"
   },
   "Pad *": {
    "main": "*",
-   "style": "center"
+   "style": "left"
   },
   "Pad -": {
    "main": "–",
-   "style": "center"
+   "style": "left"
   },
   "Pad +": {
    "main": "+",
-   "style": "center"
+   "style": "left"
   },
   "Pad 7": {
    "main": "7",
    "extra": [
+    "",
     "Home"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 8": {
    "main": "8",
    "extra": [
+    "",
     "↑"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 9": {
    "main": "9",
    "extra": [
+    "",
     "PgUp"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 4": {
    "main": "4",
    "extra": [
+    "",
     "←"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 6": {
    "main": "6",
    "extra": [
+    "",
     "→"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 1": {
    "main": "1",
    "extra": [
+    "",
     "End"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 2": {
    "main": "2",
    "extra": [
+    "",
     "↓"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 3": {
    "main": "3",
    "extra": [
+    "",
     "PgDn"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 0": {
    "main": "0",
    "extra": [
+    "",
     "Ins"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad 5": {
    "main": "5",
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad .": {
    "main": ".",
    "extra": [
+    "",
     "Del"
    ],
-   "style": "numpad"
+   "style": "corners"
   },
   "Pad Enter": {
    "main": "Enter",
-   "style": "small"
+   "style": "left-small"
   }
  },
  "worn": {},
@@ -631,9 +639,45 @@
    }
   ],
   "colours": {
-   "case": "#dad8d0",
+   "case": "#e1dfd8",
    "cap": "#e9e7e0",
-   "legend": "#2b2b2b"
+   "legend": "#2b2b2b",
+   "keys": {
+    "Esc": "#c2beb2",
+    "F5": "#c2beb2",
+    "F6": "#c2beb2",
+    "F7": "#c2beb2",
+    "F8": "#c2beb2",
+    "PrtSc": "#c2beb2",
+    "ScrLk": "#c2beb2",
+    "Pause": "#c2beb2",
+    "Backspace": "#c2beb2",
+    "Tab": "#c2beb2",
+    "Caps Lock": "#c2beb2",
+    "Enter": "#c2beb2",
+    "Shift": "#c2beb2",
+    "Right Shift": "#c2beb2",
+    "Ctrl": "#c2beb2",
+    "Alt": "#c2beb2",
+    "Alt Gr": "#c2beb2",
+    "Right Ctrl": "#c2beb2",
+    "Insert": "#c2beb2",
+    "Home": "#c2beb2",
+    "Page Up": "#c2beb2",
+    "Delete": "#c2beb2",
+    "End": "#c2beb2",
+    "Page Down": "#c2beb2",
+    "Up": "#c2beb2",
+    "Left": "#c2beb2",
+    "Down": "#c2beb2",
+    "Right": "#c2beb2",
+    "Num Lock": "#c2beb2",
+    "Pad /": "#c2beb2",
+    "Pad *": "#c2beb2",
+    "Pad -": "#c2beb2",
+    "Pad +": "#c2beb2",
+    "Pad Enter": "#c2beb2"
+   }
   },
   "internals": {
    "mechanism": "ibm-model-m",
@@ -729,6 +773,7 @@
     "by": "claude",
     "note": "The straightened outline in key units times 19.05 mm; the sourced size (1391401) is 487 x 207 mm."
    }
-  }
+  },
+  "cornersInCamera": true
  }
 }
