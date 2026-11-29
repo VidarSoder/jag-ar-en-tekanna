@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="shell/base.css">
 <link rel="stylesheet" href="shell/about.css">
 <link rel="stylesheet" href="src/style.css">
-<script type="application/json" id="numbers" data-made="2026-11-29T16:19:47.000Z">{"gold": 322, "main": 236, "wide": 86, "references": 65, "meanIou": 0.9661, "corpus": 184, "mechanisms": 25, "tokens": 7288655928}</script>
+<script type="application/json" id="numbers" data-made="2026-11-29T16:31:58.000Z">{"gold": 322, "main": 236, "wide": 86, "references": 65, "meanIou": 0.9661, "corpus": 184, "mechanisms": 25, "tokens": 7288655928}</script>
 </head>
 <body class="about">
 <!--shell:top hur-funkar-det-->
@@ -36,7 +36,7 @@
   <section class="hero">
     <p class="kicker">Hur funkar det</p>
     <h1>Från ett foto till ett 3D-tangentbord, tangent för tangent.</h1>
-    <p class="lede">SeeTangent läser varje tangent på fotot, var den sitter, hur bred den är och vad som står på den, och bygger tangentbordet i 3D så som det faktiskt ser ut. Egna foton läses av en första tränad läsare, direkt i din webbläsare: en provläsning som känner igen layouten, språket, färgerna och mekaniken, men ännu inte varje tangent för sig. Exemplen på startsidan är lästa och byggda för hand, och är det facit allt mäts mot.</p>
+    <p class="lede">SeeTangent läser ditt tangentbord direkt i webbläsaren, tangent för tangent: layout, språk, färgschema, enskilda accenttangenter, RGB-belysning, vred och specialtangenter. Exemplen i första delen av raden på startsidan är byggda för hand som facit, och de sista fyra provläses direkt i din webbläsare precis som dina egna foton.</p>
     <div class="stats">
       <div class="stat"><b>322</b><span>tangentbord i guldsetet, fritt licensierade foton</span></div>
       <div class="stat"><b>65</b><span>byggda i 3D från sina foton, tangent för tangent</span></div>
@@ -150,7 +150,7 @@
       <div class="stat"><b>47</b><span>fria 3D-modeller att träna på</span></div>
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Läsaren i webbläsaren (r8-msoup1, 16,9 MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen (t15,t18,t19-s4000) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i 90 %, språket i 78 % och storleken i 94 % av fallen. När den tar fel på språket är det oftast mellan tyska och de nordiska språken, och spanska känner den inte till alls. Därför läser två modeller till bokstäverna på tangenterna när layouten är ISO (a1 och k13-soup, 15,1 MB, som hämtas först då): den ena hittar varje tangent på tangentbordet uträtat, den andra läser tangenterna till höger om P, L och 0, där Å, Ä, Ö, Ø, Æ, Ü och ß sitter. Säger bokstäverna ett annat språk byggs tangentbordet på det. Du kan också välja språket på tangenterna själv, under antalet tangenter. Har tangentbordet en tangent i en stark accentfärg, som en orange Esc, läggs färgen på tangenten längst upp till vänster. Härnäst ska modellen som läser tangenterna läsa varje tangent och trycket på den, direkt i webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
+    <p>Läsaren i webbläsaren (r8-msoup1, 16,9 MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen (t15,t18,t19-s4000) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i 90 %, språket i 78 % och storleken i 94 % av fallen. Ovanpå den kör två modeller till i steg 2 (a1 och k13-soup, 15,1 MB): den ena rätar ut tangentbordet och passar in varje enskild tangent, och den andra läser varje tangent för sig – språkspecifika bokstäver som Å, Ä, Ö, Ø, Æ, Ü och ß, egna tangentfärger, regnbågs- och RGB-belysning, vred, klistermärken, specialtangenter, saknade tangenter, slitet tryck och extra breda höljeskanter. Du kan också byta språk på tangenterna själv under antalet tangenter utan att tappa dina detaljer. En ny modell tas i bruk först när den är bättre på våra mätpunkter.</p>
   </section>
 
   <section>

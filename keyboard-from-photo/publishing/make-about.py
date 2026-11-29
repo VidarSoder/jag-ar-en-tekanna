@@ -193,7 +193,7 @@ def about(made):
   <section class="hero">
     <p class="kicker">Hur funkar det</p>
     <h1>Från ett foto till ett 3D-tangentbord, tangent för tangent.</h1>
-    <p class="lede">SeeTangent läser varje tangent på fotot, var den sitter, hur bred den är och vad som står på den, och bygger tangentbordet i 3D så som det faktiskt ser ut. Egna foton läses av en första tränad läsare, direkt i din webbläsare: en provläsning som känner igen layouten, språket, färgerna och mekaniken, men ännu inte varje tangent för sig. Exemplen på startsidan är lästa och byggda för hand, och är det facit allt mäts mot.</p>
+    <p class="lede">SeeTangent läser ditt tangentbord direkt i webbläsaren, tangent för tangent: layout, språk, färgschema, enskilda accenttangenter, RGB-belysning, vred och specialtangenter. Exemplen i första delen av raden på startsidan är byggda för hand som facit, och de sista fyra provläses direkt i din webbläsare precis som dina egna foton.</p>
     <div class="stats">
       {stat(sv(len(everything)), "tangentbord i guldsetet, fritt licensierade foton")}
       {stat(sv(len(refs)), "byggda i 3D från sina foton, tangent för tangent")}
@@ -243,7 +243,7 @@ def about(made):
       {stat(sv(len(models3d["models"])), "fria 3D-modeller att träna på")}
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Läsaren i webbläsaren ({e(reader["run"])}, {sv(reader["mb"], 1)} MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen ({e(reader["teacher"])}) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i {sv(reader["ref"] * 100)} %, språket i {sv(reader["language"] * 100)} % och storleken i {sv(reader["size"] * 100)} % av fallen. När den tar fel på språket är det oftast mellan tyska och de nordiska språken, och spanska känner den inte till alls. Därför läser två modeller till bokstäverna på tangenterna när layouten är ISO ({e(" och ".join(reader["letters"]))}, {sv(reader["lettersMb"], 1)} MB, som hämtas först då): den ena hittar varje tangent på tangentbordet uträtat, den andra läser tangenterna till höger om P, L och 0, där Å, Ä, Ö, Ø, Æ, Ü och ß sitter. Säger bokstäverna ett annat språk byggs tangentbordet på det. Du kan också välja språket på tangenterna själv, under antalet tangenter. Har tangentbordet en tangent i en stark accentfärg, som en orange Esc, läggs färgen på tangenten längst upp till vänster. Härnäst ska modellen som läser tangenterna läsa varje tangent och trycket på den, direkt i webbläsaren. En modell tas i bruk först när den är bättre på allt.</p>
+    <p>Läsaren i webbläsaren ({e(reader["run"])}, {sv(reader["mb"], 1)} MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen ({e(reader["teacher"])}) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i {sv(reader["ref"] * 100)} %, språket i {sv(reader["language"] * 100)} % och storleken i {sv(reader["size"] * 100)} % av fallen. Ovanpå den kör två modeller till i steg 2 ({e(" och ".join(reader["letters"]))}, {sv(reader["lettersMb"], 1)} MB): den ena rätar ut tangentbordet och passar in varje enskild tangent, och den andra läser varje tangent för sig – språkspecifika bokstäver som Å, Ä, Ö, Ø, Æ, Ü och ß, egna tangentfärger, regnbågs- och RGB-belysning, vred, klistermärken, specialtangenter, saknade tangenter, slitet tryck och extra breda höljeskanter. Du kan också byta språk på tangenterna själv under antalet tangenter utan att tappa dina detaljer. En ny modell tas i bruk först när den är bättre på våra mätpunkter.</p>
   </section>
 
   <section>
@@ -268,6 +268,9 @@ def about(made):
 
 def licences(made):
     examples = json.loads((APP / "examples" / "examples.json").read_text())
+    live_path = APP / "examples" / "live.json"
+    if live_path.exists():
+        examples = examples + json.loads(live_path.read_text())
     rows = "\n".join(
         f'<tr><th scope="row">{e(x["name"])}<small>{e(x["credit"])}</small></th><td>{e(x["license"])}</td><td><a href="{e(x["source"])}" rel="noopener" target="_blank">Källa</a></td></tr>'
         for x in examples)
@@ -286,7 +289,7 @@ def licences(made):
 
   <section id="integritet">
     <h2>Ditt foto</h2>
-    <p>Fotot du väljer läses i din webbläsare och lämnar inte din dator, om du inte själv trycker Dela. Då skickas en förminskad kopia (384 pixlar, utan platsuppgifter) och det appen läste av till Delade, där alla kan se dem, efter att vi har kollat att fotot visar ett tangentbord. Du kan ta bort det igen från samma webbläsare. Inget annat sparas och inget spåras. Sidan hämtas från Cloudflare, som för vanliga loggar över besök.</p>
+    <p>Fotot du väljer läses i din webbläsare och lämnar inte din dator, om du inte själv trycker Dela. Då skickas en beskuren och förminskad kopia (768 pixlar, utan platsuppgifter) och det appen läste av till Delade, där alla kan se dem, efter att vi har kollat att fotot visar ett tangentbord. Du kan ta bort det igen från samma webbläsare. Inget annat sparas och inget spåras. Sidan hämtas från Cloudflare, som för vanliga loggar över besök.</p>
   </section>
 
   <section>

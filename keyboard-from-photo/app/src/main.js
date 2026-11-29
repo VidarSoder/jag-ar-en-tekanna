@@ -710,11 +710,21 @@ function setComparing(on) {
 const dock = stage.querySelector(".dock");
 const examples = [...dock.querySelectorAll(".ex")];
 const select = (button) => examples.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-for (const b of examples) b.onclick = () => {
+async function fromLiveExample(id) {
+  const blob = await fetch(`examples/live/${encodeURIComponent(id)}/photo.webp`).then((r) => {
+    if (!r.ok) throw new Error(`live example ${id}: ${r.status}`);
+    return r.blob();
+  });
+  const file = new File([blob], `${id}.webp`, { type: blob.type || "image/webp" });
+  await fromPhoto(file);
+  if (last) last.liveExample = id;
+}
+function openDockButton(b) {
   exitSharedMode(true);
   select(b);
-  run(() => fromExample(b.dataset.example));
-};
+  run(() => (b.dataset.liveExample ? fromLiveExample(b.dataset.liveExample) : fromExample(b.dataset.example)));
+}
+for (const b of examples) b.onclick = () => openDockButton(b);
 
 const upload = (f) => { if (f) { exitSharedMode(true); select(null); run(() => fromPhoto(f)); } };
 $("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
@@ -1007,12 +1017,13 @@ addEventListener("keydown", (e) => {
       e.preventDefault();
       run(() => fromShared(sharedRecords[target].id, { push: true, quick: true }));
     }
-  } else if (last?.example) {
-    const idx = examples.findIndex((b) => b.dataset.example === last.example);
-    const target = (idx + dir + examples.length) % examples.length;
-    e.preventDefault();
-    select(examples[target]);
-    run(() => fromExample(examples[target].dataset.example));
+  } else if (last?.example || last?.liveExample) {
+    const idx = examples.findIndex((b) => (b.dataset.example && b.dataset.example === last.example) || (b.dataset.liveExample && b.dataset.liveExample === last.liveExample));
+    if (idx >= 0) {
+      const target = (idx + dir + examples.length) % examples.length;
+      e.preventDefault();
+      openDockButton(examples[target]);
+    }
   }
 });
 
