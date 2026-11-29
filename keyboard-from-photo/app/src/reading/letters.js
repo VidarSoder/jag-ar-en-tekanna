@@ -808,20 +808,24 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   let modTarget = modCap && /^#[0-9a-f]{6}$/i.test(modCap) ? parseRgb01(modCap) : alphaTarget;
   let refinedAlpha = null, refinedMod = null;
 
-  // Refine washed-out Pass-1 global colourways when Pass 2's per-key medians clearly show a vivid
-  // custom keycap set (e.g. Miami teal+pink, GMK Red Samurai burgundy+black, taxi-yellow QuickFire),
-  // without darkening already-accurate bright pastel Pass-1 sets.
-  if (alphaIdxs.length >= 8 && chromaOf(baseAlpha) >= 0.12 && !keepPastel(alphaTarget, baseAlpha)
-      && (chromaOf(alphaTarget) < 0.08 || meanAbs3(baseAlpha, alphaTarget) >= 0.14
-        || (chromaOf(baseAlpha) >= 0.22 && chromaOf(baseAlpha) - chromaOf(alphaTarget) >= 0.10))) {
+  // Refine washed-out Pass-1 global colourways when Pass 2's per-key medians clearly show either:
+  // (a) a vivid custom keycap set (e.g. Miami teal+pink, GMK Red Samurai, taxi-yellow), OR
+  // (b) a clear black-vs-grey / light-vs-dark brightness miss (e.g. matte-black caps misread as light grey).
+  const strongDarkMiss = (p2, p1) => lumOf(p2) < 0.28 && lumOf(p1) >= 0.45 && (lumOf(p1) - lumOf(p2)) >= 0.22;
+  const strongLightMiss = (p2, p1) => lumOf(p2) >= 0.68 && lumOf(p1) < 0.38 && (lumOf(p2) - lumOf(p1)) >= 0.30;
+  if (alphaIdxs.length >= 8 && !keepPastel(alphaTarget, baseAlpha)
+      && ((chromaOf(baseAlpha) >= 0.12 && (chromaOf(alphaTarget) < 0.08 || meanAbs3(baseAlpha, alphaTarget) >= 0.14
+            || (chromaOf(baseAlpha) >= 0.22 && chromaOf(baseAlpha) - chromaOf(alphaTarget) >= 0.10)))
+        || strongDarkMiss(baseAlpha, alphaTarget) || strongLightMiss(baseAlpha, alphaTarget))) {
     const lifted = liftToPass1Lum(baseAlpha, alphaTarget);
     refinedAlpha = hexOf(lifted[0], lifted[1], lifted[2]);
     alphaTarget = parseRgb01(refinedAlpha);
   }
   if (modPool.length >= 4 && modSpread < 0.13 && !keepPastel(modTarget, baseMod)
       && ((chromaOf(baseMod) >= 0.12 && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
-          || (chromaOf(baseMod) >= 0.22 && chromaOf(baseMod) - chromaOf(modTarget) >= 0.10)))
-        || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18))) {
+            || (chromaOf(baseMod) >= 0.22 && chromaOf(baseMod) - chromaOf(modTarget) >= 0.10)))
+        || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18)
+        || strongDarkMiss(baseMod, modTarget) || strongLightMiss(baseMod, modTarget))) {
     const lifted = liftToPass1Lum(baseMod, modTarget);
     refinedMod = hexOf(lifted[0], lifted[1], lifted[2]);
     modTarget = parseRgb01(refinedMod);
@@ -1004,13 +1008,13 @@ export function sampleStemColour(crop) {
   return low < 0.48 ? pick : null;
 }
 
-// Refine a washed-out dark pass-1 case colour using true median rim pixels from the straightened photo,
-// only when the rim is genuinely vivid AND distinct from the keycap colours (preventing keycap-wall bleed
-// onto white/silver/gold bezels).
+// Refine a washed-out pass-1 case colour using true median rim pixels from the straightened photo:
+// (a) vivid colourful case rims distinct from the keycap colours, or
+// (b) genuinely matte-black / charcoal case rims that Pass 1 misread as medium/light grey.
 export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseColour, alphaCap = null, modCap = null) {
   if (!flatRgb || !rect || !pxPerMm || !caseColour || !/^#[0-9a-f]{6}$/i.test(caseColour) || !keyBoxes?.length) return null;
   const orig = parseRgb01(caseColour);
-  if (chromaOf(orig) >= 0.12 || lumOf(orig) >= 0.55) return null;   // pass 1 already captured vivid or light case
+  if (chromaOf(orig) >= 0.12) return null;                          // pass 1 already captured a vivid case hue
   const rx0 = rect[0][0], ry0 = rect[0][1], rx1 = rect[2][0], ry1 = rect[2][1];
   const gx0 = Math.min(...keyBoxes.map((b) => b[0])), gy0 = Math.min(...keyBoxes.map((b) => b[1]));
   const gx1 = Math.max(...keyBoxes.map((b) => b[2])), gy1 = Math.max(...keyBoxes.map((b) => b[3]));
@@ -1031,21 +1035,32 @@ export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseCol
       for (let x = kx0; x < kx1; x++) allowed[row + (x - bx0)] = 0;
     }
   }
-  const rs = [], gs = [], bs = [];
+  const rs = [], gs = [], bs = [], lums = [];
   for (let y = 0; y < bh; y++) {
     for (let x = 0; x < bw; x++) {
       if (!allowed[y * bw + x]) continue;
       const p = ((by0 + y) * w + (bx0 + x)) * 3;
       const r = flatRgb[p] / 255, g = flatRgb[p + 1] / 255, b = flatRgb[p + 2] / 255;
-      if (Math.max(r, g, b) < 0.94 && Math.max(r, g, b) > 0.08) { rs.push(r); gs.push(g); bs.push(b); }
+      if (Math.max(r, g, b) < 0.94 && Math.max(r, g, b) > 0.03) {
+        rs.push(r); gs.push(g); bs.push(b);
+        lums.push(0.2126 * r + 0.7152 * g + 0.0722 * b);
+      }
     }
   }
   if (rs.length < 120) return null;
   const med = [median(rs), median(gs), median(bs)];
-  if (chromaOf(med) < 0.16) return null;
-  if (alphaCap && /^#[0-9a-f]{6}$/i.test(alphaCap) && meanAbs3(med, parseRgb01(alphaCap)) < 0.18) return null;
-  if (modCap && /^#[0-9a-f]{6}$/i.test(modCap) && meanAbs3(med, parseRgb01(modCap)) < 0.18) return null;
-  return hexOf(med[0], med[1], med[2]);
+  if (chromaOf(med) >= 0.16 && lumOf(orig) < 0.55) {
+    if (alphaCap && /^#[0-9a-f]{6}$/i.test(alphaCap) && meanAbs3(med, parseRgb01(alphaCap)) < 0.18) return null;
+    if (modCap && /^#[0-9a-f]{6}$/i.test(modCap) && meanAbs3(med, parseRgb01(modCap)) < 0.18) return null;
+    return hexOf(med[0], med[1], med[2]);
+  }
+  // Catch matte-black / dark anodized cases misread as medium/light grey by Pass 1 (requires >= 75%
+  // of rim pixels to be genuinely dark and a >= 6 mm bezel so bright silver rims never darken).
+  if (rs.length >= 200 && maxBezelMm >= 6.0 && lumOf(orig) >= 0.42 && lumOf(med) <= 0.32 && (lumOf(orig) - lumOf(med)) >= 0.28 && chromaOf(med) < 0.10) {
+    lums.sort((a, b) => a - b);
+    if (lums[Math.floor(lums.length * 0.75)] <= 0.38) return hexOf(med[0], med[1], med[2]);
+  }
+  return null;
 }
 
 // Detect high-contrast stickers, logos or badges on the keyboard's case bezel (outside all keys)
@@ -1527,7 +1542,9 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     const expandedSides = [];
     const stripMeta = {};
     for (const side of ["left", "top", "right", "bottom"]) {
-      if (photoBezel[side] >= cur[side] + 14 && photoBezel[side] >= 22 && photoBezel[side] <= 90) {
+      const wideCand = photoBezel[side] >= cur[side] + 14 && photoBezel[side] >= 22 && photoBezel[side] <= 90;
+      const topLogoCand = side === "top" && photoBezel.top >= cur.top + 5 && photoBezel.top >= 12 && photoBezel.top < 22;
+      if (wideCand || topLogoCand) {
         const candMm = Math.min(68, Math.round(photoBezel[side]));
         const pad = 2 / PITCH_MM;
         const [u0, v0, u1, v1] = side === "top"
@@ -1538,6 +1555,8 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
               ? [gx1U + pad, gy0U, gx1U + candMm / PITCH_MM - pad, gy1U]
               : [gx0U - candMm / PITCH_MM + pad, gy0U, gx0U - pad, gy1U];
         const info = inspectStrip(u0, v0, u1, v1);
+        // A moderate 12-22 mm top forehead only expands when it genuinely carries a logo/badge/port bar.
+        if (topLogoCand && (!info.matchesCase || info.contrast < 0.03)) continue;
         // Reject overhang that doesn't match the case colour, and reject huge blank asymmetric
         // left/right wings (e.g. desk/tray/adjacent keyboard) with zero hardware contrast.
         const oppSide = side === "left" ? "right" : side === "right" ? "left" : null;
@@ -1603,7 +1622,8 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
           u0 = activeExtentU[0] + 2 / PITCH_MM; u1 = gx0U - 2 / PITCH_MM;
           v0 = activeExtentU[1] + 3 / PITCH_MM; v1 = activeExtentU[3] - 3 / PITCH_MM;
         }
-        if (inspectStrip(u0, v0, u1, v1).contrast >= 0.05) {
+        const minContrast = (side === "top" && nextB.top < 22) ? 0.03 : 0.05;
+        if (inspectStrip(u0, v0, u1, v1).contrast >= minContrast) {
           wideDecals.push({ kind: "sticker", atMm: [+cxMm.toFixed(2), +cyMm.toFixed(2)], sizeMm: [+wMm.toFixed(2), +hMm.toFixed(2)] });
         }
       }
