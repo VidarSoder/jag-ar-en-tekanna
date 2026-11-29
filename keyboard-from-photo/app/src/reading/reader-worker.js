@@ -10,7 +10,7 @@
 // training/keys) are fetched only once a reading names an ISO layout, the only kind whose letters name a language.
 
 import { describe } from "./describe.js";
-import { createLetterNets, readLetters } from "./letters.js";
+import { createLetterNets, readPassTwo } from "./letters.js";
 import { createReader, modelWeights, readPhoto } from "./reader-net.js";
 
 let reader = null;
@@ -70,10 +70,23 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     try {
       const started = performance.now();
       const [nets, image] = await Promise.all([loadLetters(folder), pixels(file)]);
-      const said = await readLetters(nets, image, letters);
+      const said = await readPassTwo(nets, image, letters);
+      const wantsPhoto = Boolean(said.camera && (Object.values(said.personal ?? {}).some((p) => p.photoPrint) || (said.caseDecals ?? []).length));
+      let photo = null;
+      const transfer = [];
+      if (wantsPhoto) {
+        const n = image.width * image.height, rgb = new Uint8Array(n * 3), src = image.data;
+        for (let i = 0; i < n; i++) { rgb[i * 3] = src[i * 4]; rgb[i * 3 + 1] = src[i * 4 + 1]; rgb[i * 3 + 2] = src[i * 4 + 2]; }
+        photo = { width: image.width, height: image.height, data: rgb };
+        transfer.push(rgb.buffer);
+      }
       kept = null;
       self.postMessage({ id, language: said.language, letters: said.letters.map((k) => [k.layoutMain, ...k.read.main]),
-        marks: said.marks, share: said.share, backend: nets.backend, times: said.times, ms: Math.round(performance.now() - started) });
+        accents: said.accents, legendColours: said.legendColours, refinedAlpha: said.refinedAlpha, refinedMod: said.refinedMod,
+        personal: said.personal, mediaIcons: said.mediaIcons,
+        missing: said.missing, stemColour: said.stemColour, caseColour: said.caseColour, caseDecals: said.caseDecals, halfRow: said.halfRow,
+        camera: said.camera, photo, marks: said.marks, share: said.share, backend: nets.backend, times: said.times,
+        ms: Math.round(performance.now() - started) }, transfer);
     } catch (err) {
       self.postMessage({ id, error: String(err?.message ?? err) });
     }
@@ -84,7 +97,7 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     const [net, image] = await Promise.all([loadReader(folder), pixels(file)]);
     const reading = await readPhoto(net, image);
     const description = describe(reading.picked, reading.colours, net, net.run);
-    if (description.layout?.standard === "iso" && lettersDue(reading)) loadLetters(folder).catch(() => {});   // ahead of the letters job
+    if (net.backend === "webgpu" && lettersDue(reading)) loadLetters(folder).catch(() => {});   // ahead of pass 2
     else kept = null;
     self.postMessage({ id, reading, description, run: net.run, backend: net.backend, ms: Math.round(performance.now() - started) });
   } catch (err) {

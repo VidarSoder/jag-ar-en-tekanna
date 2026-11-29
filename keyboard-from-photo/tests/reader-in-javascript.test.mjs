@@ -14,10 +14,10 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildKeyboard, makeKit } from "../app/src/building/build-keyboard.js";
+import { buildKeyboard, buildStl, makeKit } from "../app/src/building/build-keyboard.js";
 import { readGlb } from "../app/src/building/merge-setting.js";
-import { accentShown, describe } from "../app/src/reading/describe.js";
-import { createReaderNet, modelWeights, pillowBilinear } from "../app/src/reading/reader-net.js";
+import { accentShown, applyKitConfig, describe, kitConfigOf } from "../app/src/reading/describe.js";
+import { createReaderNet, isKeyboardReading, modelWeights, pillowBilinear } from "../app/src/reading/reader-net.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -90,5 +90,98 @@ test("what the reader reads from gold photos builds", async () => {
     // buckling-spring, which readers since r7 can name) is drawn as plate-mounted MX switches for now
     const drawn = ["mx-plate-pcb", "rubber-dome-membrane", "scissor-membrane"].includes(r.picked.build) ? r.picked.build : "mx-plate-pcb";
     assert.equal(gltf.scenes[0].extras.assembly.internals, drawn, r.photo);
+  }
+});
+
+test("non-keyboard readings with collapsed quad or empty mask are rejected", () => {
+  assert.equal(isKeyboardReading({ maskShare: 0.25, quadArea: 0.26 }), true);
+  assert.equal(isKeyboardReading({ maskShare: 0.082, quadArea: 0.0716 }), true);   // smallest gold keyboard
+  assert.equal(isKeyboardReading({ maskShare: 0.10, quadArea: 0.015 }), false);    // glossy mug (collapsed quad)
+  assert.equal(isKeyboardReading({ maskShare: 0.005, quadArea: 0.108 }), false);   // stoneware mug (no mask)
+  assert.equal(isKeyboardReading(null), false);
+});
+
+test("compact browser GLB shares switch meshes, keeps all nodes and animation, and cuts size", async () => {
+  const L = join(PART, "description", "layouts");
+  const kit = await makeKit({ profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
+    layouts: json(join(L, "layouts.json")), legends: json(join(L, "legends.json")), products: json(join(L, "products.json")) });
+  const desc = describe({ ref: "qmk:fullsize_iso", language: "sv-SE", profile: "oem", build: "mx-plate-pcb", split: "unibody", exposure: "inset" },
+    { case: "#2a2c30", alphaCap: "#3a3d42", modifierCap: "#2e3136", alphaLegend: "#f0f0f0", accentCap: "#e05a2b" }, graph, graph.run);
+  const full = await buildKeyboard(desc, kit);
+  const slim = await buildKeyboard(desc, kit, { compact: true });
+  assert.ok(slim.byteLength < full.byteLength * 0.6, `compact GLB (${slim.byteLength}) should be >40% smaller than full (${full.byteLength})`);
+  const [gFull] = readGlb(full), [gSlim] = readGlb(slim);
+  assert.deepEqual(gSlim.nodes.map((n) => n.name), gFull.nodes.map((n) => n.name));
+  assert.deepEqual(gSlim.scenes, gFull.scenes);
+  assert.equal(gSlim.animations[0].channels.length, gFull.animations[0].channels.length);
+  assert.ok(gSlim.meshes.length < gFull.meshes.length - 80, "identical switches should share one mesh");
+});
+
+test("3D kit config edits layout, profile, mechanism, finish, colours and builds standalone GLB", async () => {
+  const L = join(PART, "description", "layouts");
+  const kit = await makeKit({ profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
+    layouts: json(join(L, "layouts.json")), legends: json(join(L, "legends.json")), products: json(join(L, "products.json")) });
+  const base = describe({ ref: "qmk:75_iso", language: "sv-SE", profile: "cherry", build: "mx-plate-pcb", split: "unibody", exposure: "framed" },
+    { case: "#2a2d32", alphaCap: "#f0ede6", alphaLegend: "#1c1c1c", modifierCap: "#c5c8ce", accentCap: "#e05a2b" }, graph, graph.run);
+  const cfg = kitConfigOf(base);
+  assert.equal(cfg.ref, "qmk:75_iso");
+  assert.equal(cfg.language, "sv-SE");
+  assert.equal(cfg.accentOn, true);
+  assert.equal(cfg.accentCap, "#e05a2b");
+
+  const edited = applyKitConfig(base, {
+    ...cfg,
+    ref: "qmk:65_ansi",
+    language: "en-US",
+    profile: "sa",
+    mechanism: "scissor",
+    exposure: "floating",
+    finish: "anodised",
+    caseColour: "#101820",
+    accentOn: false,
+  }, graph.refForm);
+  assert.equal(edited.layout.ref, "qmk:65_ansi");
+  assert.equal(edited.layout.standard, "ansi");
+  assert.equal(edited.keycaps.profile, "sa");
+  assert.equal(edited.internals.resolution.build, "scissor-membrane");
+  assert.equal(edited.case.finish, "anodised");
+  assert.equal(edited.keys, undefined);
+
+  const standalone = await buildKeyboard(edited, kit, { desk: false, compact: true, metal: true });
+  assert.ok(standalone.byteLength > 10000, "standalone edited GLB builds cleanly");
+  const [gltf] = readGlb(standalone);
+  assert.equal(gltf.scenes[0].extras.assembly.internals, "scissor-membrane");
+  assert.ok(gltf.scenes[0].extras.assembly.beats.some((b) => b.part === "anatomy"), "anatomy beat present for exploded view");
+
+  const stl = await buildStl(edited, kit);
+  const triCount = new DataView(stl.buffer, stl.byteOffset, stl.byteLength).getUint32(80, true);
+  assert.ok(triCount > 1000, `binary STL should have >1000 triangles (got ${triCount})`);
+  assert.equal(stl.byteLength, 84 + triCount * 50, "binary STL exact byte length");
+});
+
+test("all 29 SweClockers popular & split 3D kit templates build valid GLB and binary STL", async () => {
+  const L = join(PART, "description", "layouts");
+  const kit = await makeKit({ profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
+    layouts: json(join(L, "layouts.json")), legends: json(join(L, "legends.json")), products: json(join(L, "products.json")) });
+  const refs = [
+    "catalog:keychron-q1-max-iso", "catalog:keychron-q1-max", "catalog:keychron-k2-max-iso",
+    "catalog:keychron-q6-max-iso", "catalog:keychron-q5-max-iso", "catalog:glorious-gmmk-pro-iso",
+    "catalog:glorious-gmmk-pro", "catalog:glorious-gmmk-3-pro-75-iso", "catalog:asus-rog-azoth-iso",
+    "catalog:wooting-80he-iso", "catalog:wooting-two-he-iso", "catalog:logitech-g915-iso",
+    "catalog:logitech-mx-keys-s-iso", "catalog:lofree-flow84", "catalog:nuphy-air75-v2",
+    "catalog:monsgeek-m1", "catalog:meletrix-zoom75", "catalog:wobkey-crush80",
+    "catalog:apple-magic-keyboard-iso", "catalog:ibm-model-m-101", "qmk:60_hhkb",
+    "qmk:alice", "catalog:corne", "catalog:lily58", "catalog:sofle",
+    "kle:preset/ErgoDox", "catalog:zsa-moonlander", "catalog:zsa-voyager", "catalog:kinesis-advantage-360",
+  ];
+  const base = describe({ ref: "qmk:75_iso", language: "sv-SE", profile: "cherry", build: "mx-plate-pcb", split: "unibody", exposure: "framed" },
+    { case: "#2a2d32", alphaCap: "#f0ede6", alphaLegend: "#1c1c1c", modifierCap: "#c5c8ce", accentCap: "#e05a2b" }, graph, graph.run);
+  for (const ref of refs) {
+    const desc = applyKitConfig(base, { ...kitConfigOf(base), ref, finish: "copper", switchStem: "#7a4b2a" }, graph.refForm);
+    const glb = await buildKeyboard(desc, kit, { desk: false, compact: true, metal: true });
+    assert.ok(glb.byteLength > 10000, `${ref} GLB builds`);
+    const stl = await buildStl(desc, kit);
+    const n = new DataView(stl.buffer, stl.byteOffset, stl.byteLength).getUint32(80, true);
+    assert.ok(n > 500 && stl.byteLength === 84 + n * 50, `${ref} binary STL valid (${n} tris)`);
   }
 });

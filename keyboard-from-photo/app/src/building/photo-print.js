@@ -12,7 +12,26 @@ import { pyRound } from "./python-numbers.js";
 
 const TOP_DOWN = [[1, 0, 0], [0, -1, 0], [0, 0, -1]];          // world -> camera, looking straight down
 
+const applyH = (m, x, y) => {
+  const z = m[2][0] * x + m[2][1] * y + m[2][2];
+  return [(m[0][0] * x + m[0][1] * y + m[0][2]) / z, (m[1][0] * x + m[1][1] * y + m[1][2]) / z];
+};
+
 export function camera(json) {
+  if (json?.type === "homography") {
+    const [W, H] = json.imagePx;
+    const { g, back, extentU, pitchMm = 19.05, keyOffsets = {} } = json;
+    const [left, , , front] = extentU;
+    return {
+      W, H, isHomography: true,
+      project([X, Y], keyIdx = null) {
+        const u = left + X / pitchMm, v = front - Y / pitchMm;
+        const [sx, sy] = applyH(g, u, v);
+        const off = keyIdx != null ? keyOffsets[keyIdx] : null;
+        return applyH(back, sx + (off ? off[0] : 0), sy + (off ? off[1] : 0));
+      },
+    };
+  }
   const [rx, ry, rz] = json.rotvec, theta = Math.hypot(rx, ry, rz);
   let R = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   if (theta > 0) {                                               // Rodrigues
@@ -37,8 +56,8 @@ export function camera(json) {
 }
 
 // The photo's colour (bilinear, RGB floats) where the camera sees a point (mm).
-function sample(photo, cam, point) {
-  const [px, py] = cam.project(point);
+function sample(photo, cam, point, keyIdx = null) {
+  const [px, py] = cam.project(point, keyIdx);
   const u = Math.min(Math.max(px - 0.5, 0), photo.width - 1.001), v = Math.min(Math.max(py - 0.5, 0), photo.height - 1.001);
   const u0 = Math.floor(u), v0 = Math.floor(v), fu = u - u0, fv = v - v0, W = photo.width, d = photo.data;
   const at = (x, y, c) => d[(y * W + x) * 3 + c];
@@ -99,10 +118,10 @@ const SKIN_CONTRAST = 1.3;           // a photo's print is softer than the cap's
 const SKIN_MOST_INK = 0.38;          // a cap whose top is more "ink" than this is misread: no skin
 
 // Whether the description calls a cap special (model.py special_cap): marks, a worn legend, a
-// moved, foreign or blank cap, a logo or icon glyphs.
+// moved, foreign or blank cap, a logo, icon glyphs, or a pass-2 photo-printed personal cap.
 export function specialCap(key) {
   const legend = key.legend || {};
-  return Boolean(key.marks?.length || legend.worn || (key.capSwap && Object.keys(key.capSwap).length) || legend.layout === "logo"
+  return Boolean(key.photoPrint || key.marks?.length || legend.worn || (key.capSwap && Object.keys(key.capSwap).length) || legend.layout === "logo"
     || (legend.glyphs ?? []).some((g) => g && typeof g === "object" && g.icon));
 }
 
@@ -135,9 +154,53 @@ function blobs(mask, w, h) {
   return { label, boxes };
 }
 
+// Full-colour photo patch for a personal keycap (sticker, novelty, artisan): samples the real cap top
+// from the user's photo through the key-snapped homography and feathers its outer rim seamlessly onto
+// the 3D keycap's base colour.
+function photoPatchCell(photo, cam, [tx0, ty0, tx1, ty1, [a, b, c]], capHex, keyIdx) {
+  const k = SKIN_PX_PER_MM;
+  const nw = Math.max(4, pyRound((tx1 - tx0) * k)), nh = Math.max(4, pyRound((ty1 - ty0) * k));
+  const cap = [1, 3, 5].map((i) => parseInt(capHex.slice(i, i + 2), 16));
+  const rgb = [], border = [];
+  let inBounds = 0;
+  for (let j = 0; j < nh; j++) {
+    const gy = ty1 - (j + 0.5) / k;
+    for (let i = 0; i < nw; i++) {
+      const gx = tx0 + (i + 0.5) / k;
+      const [px, py] = cam.project([gx, gy, a + b * gx + c * gy], keyIdx);
+      if (px >= 1 && px < photo.width - 1 && py >= 1 && py < photo.height - 1) inBounds++;
+      const p = sample(photo, cam, [gx, gy, a + b * gx + c * gy], keyIdx);
+      rgb.push(p);
+      if (i === 1 || i === nw - 2 || j === 1 || j === nh - 2) border.push(p);
+    }
+  }
+  if (inBounds < 0.85 * nw * nh) return null;
+  // Gentle exposure balance so photo artwork harmonizes with the 3D scene while staying vivid.
+  const bMed = border.length ? medianRgb(border) : cap;
+  const lumOf = (v) => 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  const photoLum = Math.max(lumOf(bMed), 18), capLum = Math.max(lumOf(cap), 18);
+  const gain = 0.5 + 0.5 * Math.min(Math.max(capLum / photoLum, 0.78), 1.32);
+  const mx = Math.max(2, nw * 0.11), my = Math.max(2, nh * 0.11);
+  const smooth = (t) => { const s = Math.min(Math.max(t, 0), 1); return s * s * (3 - 2 * s); };
+  const out = new Uint8Array(nw * nh * 3);
+  for (let j = 0; j < nh; j++) {
+    const ay = smooth(Math.min(j, nh - 1 - j) / my);
+    for (let i = 0; i < nw; i++) {
+      const ax = smooth(Math.min(i, nw - 1 - i) / mx);
+      const alpha = ax * ay;
+      const idx = j * nw + i, p = rgb[idx];
+      for (let ch = 0; ch < 3; ch++) {
+        const v = Math.min(Math.max(p[ch] * gain, 0), 255);
+        out[idx * 3 + ch] = Math.trunc(Math.min(Math.max(cap[ch] * (1 - alpha) + v * alpha, 0), 255));
+      }
+    }
+  }
+  return { width: nw, height: nh, data: out };
+}
+
 // One cap top's skin, straightened from the photo (model.py cap_cell): RGB bytes (nh rows of nw),
 // or null when the photo does not show this cap cleanly.
-function capCell(photo, cam, [tx0, ty0, tx1, ty1, [a, b, c]], capHex, printed, legendHex) {
+function capCell(photo, cam, [tx0, ty0, tx1, ty1, [a, b, c]], capHex, printed, legendHex, keyIdx = null) {
   const k = SKIN_PX_PER_MM;
   const nw = Math.max(4, pyRound((tx1 - tx0) * k)), nh = Math.max(4, pyRound((ty1 - ty0) * k));
   const e = pyRound(SKIN_SEARCH_MM * k);
@@ -147,7 +210,7 @@ function capCell(photo, cam, [tx0, ty0, tx1, ty1, [a, b, c]], capHex, printed, l
     const gy = ty1 - (j + 0.5) / k;
     for (let i = -e; i < nw + e; i++) {
       const gx = tx0 + (i + 0.5) / k;
-      wide.push(sample(photo, cam, [gx, gy, a + b * gx + c * gy]));
+      wide.push(sample(photo, cam, [gx, gy, a + b * gx + c * gy], keyIdx));
     }
   }
   const at = (dx, dy, x, y) => wide[(e + dy + y) * WW + e + dx + x];
@@ -268,7 +331,10 @@ export function photoSkin(mesh, kb, photo, cam, capOf, turned, keyColours) {
     const tx0 = Math.min(...v.map((p) => p[0])), ty0 = Math.min(...v.map((p) => p[1])), tx1 = Math.max(...v.map((p) => p[0])), ty1 = Math.max(...v.map((p) => p[1]));
     const legend = k.legend || {};
     const printed = Object.entries(legend).some(([f, val]) => f !== "layout" && f !== "worn" && typeof val === "string" && val.trim());
-    const cell = capCell(photo, cam, [tx0, ty0, tx1, ty1, planeThrough(v)], capOf.get(key), printed && !legend.worn, keyColours(kb, k)[1]);
+    const box = [tx0, ty0, tx1, ty1, planeThrough(v)];
+    const cell = k.photoPrint === "full"
+      ? photoPatchCell(photo, cam, box, capOf.get(key), key)
+      : capCell(photo, cam, box, capOf.get(key), printed && !legend.worn && k.photoPrint !== "wear", keyColours(kb, k)[1], cam.isHomography ? key : null);
     if (!cell) continue;
     const label = `skin:key:${key}`;
     for (const n of sel) {

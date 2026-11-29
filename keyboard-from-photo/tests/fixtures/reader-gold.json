@@ -1,5 +1,5 @@
 {
- "run": "r7-t15",
+ "run": "r8-ens-soup",
  "readings": [
   {
    "photo": "eval/gold/photos/swedish-office-grey.jpg",
@@ -16,38 +16,38 @@
    },
    "sure": {
     "ref": 1.0,
-    "language": 0.889,
+    "language": 0.949,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.794,
-    "build": 0.708,
+    "profile": 0.856,
+    "build": 0.733,
     "exposure": 1.0,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#cecdcd",
-    "alphaCap": "#dadad8",
-    "alphaLegend": "#2d2c2e",
-    "modifierCap": "#d9dcdc",
-    "accentCap": "#7a697d"
+    "case": "#cfcfce",
+    "alphaCap": "#dcdbda",
+    "alphaLegend": "#2e2e2f",
+    "modifierCap": "#dedfdf",
+    "accentCap": "#6c647f"
    },
    "corners": [
     [
-     0.1032,
-     0.2473
+     0.1034,
+     0.2474
     ],
     [
-     0.9256,
-     0.3024
+     0.9257,
+     0.3019
     ],
     [
-     0.9747,
-     0.6295
+     0.9754,
+     0.6277
     ],
     [
-     0.0166,
-     0.553
+     0.0163,
+     0.5548
     ]
    ],
    "description": {
@@ -70,12 +70,12 @@
      },
      "colourway": {
       "alpha": {
-       "cap": "#dadad8",
-       "legend": "#2d2c2e"
+       "cap": "#dcdbda",
+       "legend": "#2e2e2f"
       },
       "modifier": {
-       "cap": "#d9dcdc",
-       "legend": "#2d2c2e"
+       "cap": "#dedfdf",
+       "legend": "#2e2e2f"
       }
      }
     },
@@ -88,13 +88,13 @@
      }
     },
     "case": {
-     "colour": "#cecdcd",
+     "colour": "#cfcfce",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -112,38 +112,38 @@
     "model": "none"
    },
    "sure": {
-    "ref": 0.967,
-    "language": 0.936,
+    "ref": 0.995,
+    "language": 0.967,
     "standard": 1.0,
     "size": 1.0,
     "profile": 1.0,
     "build": 1.0,
-    "exposure": 0.954,
+    "exposure": 0.845,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#d4d3d4",
-    "alphaCap": "#eae8e9",
-    "alphaLegend": "#3f3f40",
-    "modifierCap": "#eeebed",
-    "accentCap": "#7e5a58"
+    "case": "#cccdce",
+    "alphaCap": "#ebe9eb",
+    "alphaLegend": "#3c3d3f",
+    "modifierCap": "#efedef",
+    "accentCap": "#735d59"
    },
    "corners": [
     [
-     0.4228,
-     0.1506
+     0.4223,
+     0.1507
     ],
     [
-     0.9591,
-     0.5639
+     0.9597,
+     0.5659
     ],
     [
-     0.5219,
-     0.8866
+     0.522,
+     0.8854
     ],
     [
-     0.1523,
+     0.1532,
      0.2705
     ]
    ],
@@ -167,12 +167,12 @@
      },
      "colourway": {
       "alpha": {
-       "cap": "#eae8e9",
-       "legend": "#3f3f40"
+       "cap": "#ebe9eb",
+       "legend": "#3c3d3f"
       },
       "modifier": {
-       "cap": "#eeebed",
-       "legend": "#3f3f40"
+       "cap": "#efedef",
+       "legend": "#3c3d3f"
       }
      }
     },
@@ -185,13 +185,13 @@
      }
     },
     "case": {
-     "colour": "#d4d3d4",
+     "colour": "#cccdce",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -202,7 +202,7 @@
     "language": "da-DK",
     "standard": "iso",
     "size": "tkl",
-    "profile": "sa",
+    "profile": "oem",
     "build": "mx-plate-pcb",
     "exposure": "floating",
     "split": "unibody",
@@ -210,38 +210,38 @@
    },
    "sure": {
     "ref": 1.0,
-    "language": 0.523,
+    "language": 0.504,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.599,
-    "build": 0.987,
-    "exposure": 0.83,
+    "profile": 0.789,
+    "build": 0.996,
+    "exposure": 0.995,
     "split": 1.0,
-    "model": 0.996
+    "model": 0.998
    },
    "colours": {
-    "case": "#a2a1a5",
-    "alphaCap": "#424546",
-    "alphaLegend": "#dddedd",
-    "modifierCap": "#4f4f51",
-    "accentCap": "#9f6879"
+    "case": "#98999b",
+    "alphaCap": "#3b3d40",
+    "alphaLegend": "#e0e0df",
+    "modifierCap": "#47474b",
+    "accentCap": "#9f6b75"
    },
    "corners": [
     [
-     0.1052,
-     0.2091
+     0.1051,
+     0.2088
     ],
     [
-     0.8955,
-     0.2099
+     0.8959,
+     0.2101
     ],
     [
-     0.9076,
-     0.7972
+     0.9082,
+     0.796
     ],
     [
-     0.0896,
-     0.7985
+     0.0898,
+     0.7983
     ]
    ],
    "description": {
@@ -258,18 +258,18 @@
      "ref": "qmk:tkl_iso"
     },
     "keycaps": {
-     "profile": "sa",
+     "profile": "oem",
      "legends": {
       "language": "da-DK"
      },
      "colourway": {
       "alpha": {
-       "cap": "#424546",
-       "legend": "#dddedd"
+       "cap": "#3b3d40",
+       "legend": "#e0e0df"
       },
       "modifier": {
-       "cap": "#4f4f51",
-       "legend": "#dddedd"
+       "cap": "#47474b",
+       "legend": "#e0e0df"
       }
      }
     },
@@ -282,13 +282,13 @@
      }
     },
     "case": {
-     "colour": "#a2a1a5",
+     "colour": "#98999b",
      "keyExposure": "floating"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -306,39 +306,39 @@
     "model": "none"
    },
    "sure": {
-    "ref": 0.938,
-    "language": 0.857,
+    "ref": 0.986,
+    "language": 0.935,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.99,
-    "build": 0.986,
+    "profile": 0.997,
+    "build": 0.997,
     "exposure": 1.0,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#2b2d2e",
-    "alphaCap": "#1e2424",
-    "alphaLegend": "#ebeaea",
-    "modifierCap": "#1e2121",
-    "accentCap": "#7b7175"
+    "case": "#2a2c2b",
+    "alphaCap": "#202526",
+    "alphaLegend": "#eae9e9",
+    "modifierCap": "#1e2021",
+    "accentCap": "#72727e"
    },
    "corners": [
     [
-     0.172,
+     0.1722,
      0.5226
     ],
     [
-     0.6613,
-     0.5296
+     0.6622,
+     0.5304
     ],
     [
-     0.6654,
-     0.8949
+     0.6648,
+     0.896
     ],
     [
-     0.1602,
-     0.8917
+     0.1604,
+     0.8921
     ]
    ],
    "description": {
@@ -361,12 +361,12 @@
      },
      "colourway": {
       "alpha": {
-       "cap": "#1e2424",
-       "legend": "#ebeaea"
+       "cap": "#202526",
+       "legend": "#eae9e9"
       },
       "modifier": {
-       "cap": "#1e2121",
-       "legend": "#ebeaea"
+       "cap": "#1e2021",
+       "legend": "#eae9e9"
       }
      }
     },
@@ -379,13 +379,13 @@
      }
     },
     "case": {
-     "colour": "#2b2d2e",
+     "colour": "#2a2c2b",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -403,39 +403,39 @@
     "model": "none"
    },
    "sure": {
-    "ref": 0.947,
-    "language": 0.905,
-    "standard": 0.894,
+    "ref": 0.841,
+    "language": 0.708,
+    "standard": 0.71,
     "size": 1.0,
-    "profile": 0.645,
-    "build": 0.846,
-    "exposure": 0.995,
+    "profile": 0.737,
+    "build": 0.848,
+    "exposure": 0.999,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#212121",
-    "alphaCap": "#2b3135",
-    "alphaLegend": "#ebeaea",
-    "modifierCap": "#353739",
-    "accentCap": "#de591f"
+    "case": "#1d1e1f",
+    "alphaCap": "#292e31",
+    "alphaLegend": "#edecec",
+    "modifierCap": "#2e2f31",
+    "accentCap": "#d85c23"
    },
    "corners": [
     [
-     0.0275,
-     0.2007
+     0.0276,
+     0.2006
     ],
     [
      0.9663,
-     0.1813
+     0.1811
     ],
     [
      0.9939,
-     0.7698
+     0.7701
     ],
     [
-     0.0082,
-     0.7969
+     0.0076,
+     0.7966
     ]
    ],
    "description": {
@@ -459,7 +459,7 @@
        0.5
       ],
       "colour": {
-       "cap": "#de591f"
+       "cap": "#d85c23"
       }
      }
     ],
@@ -470,12 +470,12 @@
      },
      "colourway": {
       "alpha": {
-       "cap": "#2b3135",
-       "legend": "#ebeaea"
+       "cap": "#292e31",
+       "legend": "#edecec"
       },
       "modifier": {
-       "cap": "#353739",
-       "legend": "#ebeaea"
+       "cap": "#2e2f31",
+       "legend": "#edecec"
       }
      }
     },
@@ -488,13 +488,13 @@
      }
     },
     "case": {
-     "colour": "#212121",
+     "colour": "#1d1e1f",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -513,21 +513,21 @@
    },
    "sure": {
     "ref": 1.0,
-    "language": 0.998,
+    "language": 0.996,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.531,
-    "build": 0.527,
+    "profile": 0.654,
+    "build": 0.634,
     "exposure": 1.0,
     "split": 1.0,
     "model": 1.0
    },
    "colours": {
-    "case": "#2c2c2a",
-    "alphaCap": "#1f2221",
-    "alphaLegend": "#e8e8e8",
-    "modifierCap": "#202121",
-    "accentCap": "#a78571"
+    "case": "#262725",
+    "alphaCap": "#1d1e1f",
+    "alphaLegend": "#e9e9e9",
+    "modifierCap": "#1e1f20",
+    "accentCap": "#958386"
    },
    "corners": [
     [
@@ -535,16 +535,16 @@
      0.3406
     ],
     [
-     0.9309,
-     0.3229
+     0.9308,
+     0.3227
     ],
     [
      0.9624,
-     0.7998
+     0.7993
     ],
     [
-     0.0334,
-     0.8294
+     0.0338,
+     0.8289
     ]
    ],
    "description": {
@@ -567,12 +567,12 @@
      },
      "colourway": {
       "alpha": {
-       "cap": "#1f2221",
-       "legend": "#e8e8e8"
+       "cap": "#1d1e1f",
+       "legend": "#e9e9e9"
       },
       "modifier": {
-       "cap": "#202121",
-       "legend": "#e8e8e8"
+       "cap": "#1e1f20",
+       "legend": "#e9e9e9"
       }
      }
     },
@@ -585,13 +585,13 @@
      }
     },
     "case": {
-     "colour": "#2c2c2a",
+     "colour": "#262725",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -620,28 +620,28 @@
     "model": 1.0
    },
    "colours": {
-    "case": "#8e8a84",
-    "alphaCap": "#858875",
-    "alphaLegend": "#383b3b",
-    "modifierCap": "#5a574c",
-    "accentCap": "#849a5e"
+    "case": "#6a6965",
+    "alphaCap": "#5d6359",
+    "alphaLegend": "#3e4141",
+    "modifierCap": "#444440",
+    "accentCap": "#959a6a"
    },
    "corners": [
     [
-     0.1199,
-     0.2429
+     0.1198,
+     0.2433
     ],
     [
-     0.9071,
-     0.2351
+     0.9076,
+     0.2356
     ],
     [
-     0.9419,
-     0.6628
+     0.942,
+     0.6582
     ],
     [
-     0.0824,
-     0.651
+     0.0827,
+     0.6494
     ]
    ],
    "description": {
@@ -664,12 +664,12 @@
      },
      "colourway": {
       "alpha": {
-       "cap": "#858875",
-       "legend": "#383b3b"
+       "cap": "#5d6359",
+       "legend": "#3e4141"
       },
       "modifier": {
-       "cap": "#5a574c",
-       "legend": "#383b3b"
+       "cap": "#444440",
+       "legend": "#3e4141"
       }
      }
     },
@@ -682,13 +682,13 @@
      }
     },
     "case": {
-     "colour": "#8e8a84",
+     "colour": "#6a6965",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   },
@@ -706,39 +706,39 @@
     "model": "none"
    },
    "sure": {
-    "ref": 0.999,
+    "ref": 1.0,
     "language": 1.0,
     "standard": 1.0,
     "size": 1.0,
-    "profile": 0.991,
+    "profile": 0.999,
     "build": 0.999,
     "exposure": 1.0,
     "split": 1.0,
-    "model": 0.959
+    "model": 0.727
    },
    "colours": {
-    "case": "#b7b3b0",
-    "alphaCap": "#dad7d8",
-    "alphaLegend": "#2b2c2d",
-    "modifierCap": "#b4b6bb",
-    "accentCap": "#ab6c6c"
+    "case": "#c0bbb8",
+    "alphaCap": "#ddd9db",
+    "alphaLegend": "#2c2d2e",
+    "modifierCap": "#bbbcc0",
+    "accentCap": "#a76866"
    },
    "corners": [
     [
-     0.1349,
-     0.4265
+     0.1348,
+     0.4261
     ],
     [
-     0.8649,
-     0.4287
+     0.8652,
+     0.4295
     ],
     [
-     0.883,
-     0.8109
+     0.8832,
+     0.8112
     ],
     [
      0.1157,
-     0.811
+     0.8114
     ]
    ],
    "description": {
@@ -761,12 +761,12 @@
      },
      "colourway": {
       "alpha": {
-       "cap": "#dad7d8",
-       "legend": "#2b2c2d"
+       "cap": "#ddd9db",
+       "legend": "#2c2d2e"
       },
       "modifier": {
-       "cap": "#b4b6bb",
-       "legend": "#2b2c2d"
+       "cap": "#bbbcc0",
+       "legend": "#2c2d2e"
       }
      }
     },
@@ -779,13 +779,13 @@
      }
     },
     "case": {
-     "colour": "#b7b3b0",
+     "colour": "#c0bbb8",
      "keyExposure": "framed"
     },
     "provenanceDefault": {
      "source": "inferred",
      "by": "model",
-     "note": "Read by the reader (training/runs/r7-t15); key positions from the layout library, the rest the builder's defaults."
+     "note": "Read by the reader (training/runs/r8-ens-soup); key positions from the layout library, the rest the builder's defaults."
     }
    }
   }

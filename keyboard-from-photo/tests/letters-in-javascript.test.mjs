@@ -16,7 +16,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildAll, makeKit } from "../app/src/building/build-keyboard.js";
 import { expand } from "../app/src/building/from-description.js";
-import { alignerNet, apply, boardFrame, capBox, cutKey, fit, halved, inverse, keyEntries, keysNet, languageFromLetters, letterKeys, snap } from "../app/src/reading/letters.js";
+import { accentColours, alignerNet, apply, applyPassTwo, boardFrame, capBox, cutKey, detectCaseDecals, fit, halved, inverse, keyEntries, keysNet, languageFromLetters, letterKeys, mediaRowIcons, personalColours, sampleStemColour, snap, topRow } from "../app/src/reading/letters.js";
 import { modelWeights } from "../app/src/reading/reader-net.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -124,4 +124,85 @@ test("on the traced gold photos: the same keys, case, fit, letter keys and langu
     assert.equal(languageFromLetters(read), p.lettersSay, p.photo);
   }
   assert.equal(gpuInFloat32.calls, 2 * gold.photos.length);
+});
+
+test("exported keys model outputs all 6 personal heads and pass-2 magic builds stickers, personal colours, stem colour, decals and photo skin", async () => {
+  const [graph, weights] = load("keys");
+  const net = keysNet(graph, weights);
+  const res = net.heads(net.features(floats(reference.keys.input)));
+  assert.match(res.cap, /^#[0-9a-f]{6}$/);
+  assert.match(res.legendColour, /^#[0-9a-f]{6}$/);
+  assert.equal(res.state.length, 4);
+  assert.equal(res.marks.length, 6);
+  assert.equal(res.worn.length, 2);
+  assert.equal(res.kind.length, 3);
+
+  // Legacy accentColours still works
+  const reads = Object.fromEntries([...Array(12).keys()].map((i) => [i, i < 2 ? "#d83020" : "#3a3d42"]));
+  const acc = accentColours(reads, "#42454a");
+  assert.deepEqual(Object.keys(acc), ["0", "1"]);
+  assert.match(acc[0], /^#[0-9a-f]{6}$/);
+
+  // personalColours detects single Esc accent + high-contrast white swap + custom legend ink (Oblivion style)
+  const fakeEntries = [...Array(20).keys()].map((i) => ({ index: i, role: i < 12 ? "alpha" : "modifier" }));
+  const capMap = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i === 0 ? "#e03020" : i === 1 ? "#f2f2f2" : "#222428"]));
+  const legMap = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i === 12 ? "#35d050" : "#e8e8e8"]));
+  const pc = personalColours(capMap, legMap, fakeEntries, "#222428", "#26282c");
+  assert.ok(pc.caps[0], "single red Esc accent detected");
+  assert.ok(pc.caps[1], "high-contrast white cap on black board detected");
+  assert.equal(pc.caps[2], undefined, "normal alpha cap untouched");
+  assert.ok(pc.legends[12], "vivid green modifier legend colour detected");
+
+  // Real MX stem sampling on a missing-key crop
+  const blueCrop = new Float32Array(3 * 96 * 96);
+  for (let i = 0; i < 96 * 96; i++) { blueCrop[i] = 0.14; blueCrop[96 * 96 + i] = 0.46; blueCrop[2 * 96 * 96 + i] = 0.80; }
+  assert.equal(sampleStemColour(blueCrop), "#2574c4");
+
+  // Case bezel sticker detection
+  const flatW = 200, flatH = 100, flat = new Uint8ClampedArray(flatW * flatH * 3);
+  for (let i = 0; i < flatW * flatH; i++) { flat[i * 3] = 35; flat[i * 3 + 1] = 35; flat[i * 3 + 2] = 38; }
+  for (let y = 10; y < 22; y++) for (let x = 20; x < 44; x++) { const p = (y * flatW + x) * 3; flat[p] = 240; flat[p + 1] = 200; flat[p + 2] = 40; }
+  const decals = detectCaseDecals(flat, flatW, flatH, [[0, 0], [flatW, 0], [flatW, flatH], [0, flatH]], 1.0, [200, 100], [[10, 35, 190, 90]]);
+  assert.equal(decals.length, 1);
+  assert.equal(decals[0].kind, "sticker");
+
+  // Media row icons (port of media_row.py)
+  const entries = [1, 2, 3].map((n, i) => ({ index: i, layoutMain: `F${n}` }));
+  const media = mediaRowIcons(entries, { 0: { "☼": 0.25 }, 1: { "☀": 0.30 }, 2: {} });
+  assert.equal(media[0], "☼");
+  assert.equal(media[1], "☀");
+  assert.equal(media[2], "⧉");
+
+  // applyPassTwo + homography photoCamera + full-colour photoPatch skinning build a real textured GLB
+  const L = join(PART, "description", "layouts");
+  const kit = await makeKit({ profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
+    layouts: json(join(L, "layouts.json")), legends: json(join(L, "legends.json")), products: json(join(L, "products.json")) });
+  const base = { schema: "keyboard/1", layout: { ref: "qmk:75_iso", standard: "iso" }, keycaps: { profile: "cherry", legends: { language: "sv-SE" }, colourway: { alpha: { cap: "#3a3d42", legend: "#f0f0f0" } } } };
+  const cam = { type: "homography", g: [[20, 0, 20], [0, 20, 20], [0, 0, 1]], back: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], extentU: [-0.5, -0.5, 16.5, 6.5], pitchMm: 19.05, imagePx: [400, 200], keyOffsets: {} };
+  const { description: patched, changed, needsPhoto, summary } = applyPassTwo(base, {
+    accents: { 0: "#e05a2b" }, legendColours: { 3: "#35d050" },
+    personal: { 4: { kind: "sticker", p: 0.9, photoPrint: "full" }, 5: { kind: "custom", p: 0.85, photoPrint: "full" } },
+    mediaIcons: { 1: "☼" }, missing: { 2: "cap-missing" }, stemColour: "#2574c4",
+    caseDecals: [{ kind: "sticker", atMm: [25, 120], sizeMm: [14, 10] }],
+    halfRow: { y: 0, due: true }, camera: cam,
+  }, expand, kit.library);
+  assert.equal(changed, true);
+  assert.equal(needsPhoto, true);
+  assert.match(summary, /egna färg|klistermärke/);
+  assert.equal(patched.keys[0].colour.cap, "#e05a2b");
+  assert.equal(patched.keys[0].h, 0.5);
+  assert.equal(patched.keys[1].legend.main, "☼");
+  assert.equal(patched.keys[1].legend.layout, "fkey");
+  assert.equal(patched.keys[2].state, "cap-missing");
+  assert.equal(patched.switches.stemColour, "#2574c4");
+  assert.equal(patched.keys[3].colour.legend, "#35d050");
+  assert.equal(patched.keys[4].photoPrint, "full");
+  assert.equal(patched.case.decals.length, 1);
+
+  // Build real GLB with homography photoCamera and synthetic photo -> skinImage + photo material exist!
+  const synPhoto = { width: 400, height: 200, data: new Uint8Array(400 * 200 * 3).fill(180) };
+  const built = await buildAll(patched, kit, { desk: false, compact: true, photo: synPhoto, camera: cam });
+  assert.ok(built.built.parts.skins.length >= 2, "full-colour photo skin created for sticker + custom cap");
+  assert.ok(built.built.parts.skinImage, "skin atlas generated");
+  assert.ok(built.glb.byteLength > 20000);
 });

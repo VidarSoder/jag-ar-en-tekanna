@@ -16,7 +16,7 @@
 // are fetched only for a description that names a font or an icon.
 
 import { toRef } from "./from-description.js";
-import { toGlb } from "./glb.js";
+import { toGlb, toStl } from "./glb.js";
 import { internalsOf } from "./internals.js";
 import { loadExtra, loadFonts, paintAtlas } from "./legends.js";
 import { mergeSetting } from "./merge-setting.js";
@@ -58,10 +58,18 @@ export async function makeKit({ profiles, mechanisms, layouts, legends, products
 // The page's kit, fetched once, relative to the page (app/ and the built site alike).
 let pageKit = null;
 export function loadKit(base = "") {
-  const get = (path) => fetch(`${base}${path}`).then((r) => {
-    if (!r.ok) throw new Error(`${path}: ${r.status}`);
-    return r;
-  });
+  const get = async (path) => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const r = await fetch(`${base}${path}`);
+        if (!r.ok) throw new Error(`${path}: ${r.status}`);
+        return r;
+      } catch (err) {
+        if (attempt === 1) throw err;
+        await new Promise((res) => setTimeout(res, 150));
+      }
+    }
+  };
   pageKit ??= (async () => {
     const data = "src/building/data/";
     const [profiles, mechanisms, layouts, legends, setting, ...fonts] = await Promise.all([
@@ -93,7 +101,7 @@ export async function buildKeyboard(description, kit, options = {}) {
 // The same, with what went into it: the builder's input (ref), the build (mesh, atlas, parts) and
 // the atlas as PNG. Options as buildKeyboard's, and: desk (false: never on the desk), metal (the
 // case's shell metallic), keep (part-name prefixes: a static GLB of only those, glb.js toGlb).
-export async function buildAll(description, kit, { caseFinish = null, photo = null, camera = null, desk = true, metal = false, keep = null } = {}) {
+export async function buildAll(description, kit, { caseFinish = null, photo = null, camera = null, desk = true, metal = false, keep = null, compact = false } = {}) {
   const ref = description.layout?.ref;
   const own = description.keys?.length && (description.keysMode ?? "complete") === "complete";
   if (!own && ref != null && !Object.hasOwn(kit.library.layouts, ref) && !kit.library.products && kit.fetchProducts) {
@@ -123,7 +131,20 @@ export async function buildAll(description, kit, { caseFinish = null, photo = nu
   const skin = built.parts.skinImage;
   const skinPng = skin ? await encodePng(skin.data, skin.width, skin.height) : null;
   const c = description.case ?? {};
-  let glb = toGlb(built, { caseColour: c.colour ?? "#808080", caseFinish: caseFinish ?? c.finish ?? "matte", metal, atlasPng, skinPng, keep });
+  let glb = toGlb(built, { caseColour: c.colour ?? "#808080", caseFinish: caseFinish ?? c.finish ?? "matte", metal, atlasPng, skinPng, keep, compact });
   if (kit.setting && desk && !keep) glb = await mergeSetting(glb, kit.setting, kit.fonts);
   return { ref: input, built, atlasPng, glb };
+}
+
+// 1:1 mm binary STL for 3D printing / CAD (skips atlas painting and desk merge for speed).
+export async function buildStl(description, kit, options = {}) {
+  const ref = description.layout?.ref;
+  const own = description.keys?.length && (description.keysMode ?? "complete") === "complete";
+  if (!own && ref != null && !Object.hasOwn(kit.library.layouts, ref) && !kit.library.products && kit.fetchProducts) {
+    const products = await kit.fetchProducts();
+    kit.library.products = products.layouts ?? products;
+  }
+  const input = toRef(description, kit.library);
+  const built = build(input, kit);
+  return toStl(built, options);
 }

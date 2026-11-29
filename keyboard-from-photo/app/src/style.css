@@ -73,5 +73,15 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .spec.on.lang-on .lang { visibility: visible; pointer-events: auto; }
 .busy .spec .lang, .view:has(.status.on) .spec .lang { pointer-events: none; }   /* .spec is faded out then */
 .spec .lang label { font-size: 12px; color: var(--muted); }
+.has-mug .spec .lang label { color: rgb(255 255 255 / 0.72); }
 .spec .lang select { height: 28px; padding: 0 8px; border: 1px solid var(--line, #d9cfc2); border-radius: 999px; font: inherit; font-size: 13px;
   background: var(--surface, #fffaf0); color: var(--ink, #1d1a16); cursor: pointer; }
+
+/* Exploded view (#explode): positioned over .view so nothing ever shifts layout (CLS = 0). */
+.pill.round.explode-btn { right: calc(14px + var(--save-w) + 8px + 40px); }
+.pill.round[aria-pressed="true"] { background: var(--ink, #1d1a16); color: var(--surface, #fffaf0); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 4px 14px rgb(0 0 0 / 0.3); }
+
+@media (max-width: 639px) {
+  .pill.round.explode-btn { top: auto; bottom: 56px; right: 14px; }
+  .pill.round.explode-btn[data-tip]::after { top: auto; bottom: calc(100% + 8px); transform: translateY(3px); }
+}

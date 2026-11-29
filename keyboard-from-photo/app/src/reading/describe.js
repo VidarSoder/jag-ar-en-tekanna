@@ -61,3 +61,132 @@ export function describe(picked, colours, vocab, run) {
       note: `Read by the reader (training/runs/${run}); key positions from the layout library, the rest the builder's defaults.` },
   };
 }
+
+// --- interactive 3D modeling kit config (reading <-> editing a keyboard/1 description) --------
+
+const normalizeHex = (value, fallback) => {
+  if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value.trim())) return value.trim().toLowerCase();
+  if (typeof value === "string" && /^#[0-9a-f]{3}$/i.test(value.trim())) {
+    const [, r, g, b] = value.trim().toLowerCase();
+    return `#${r}${r}${g}${g}${b}${b}`;
+  }
+  return fallback;
+};
+
+const KIT_FORMS = {
+  "qmk:fullsize_iso": { size: "100", standard: "iso" }, "qmk:fullsize_ansi": { size: "100", standard: "ansi" },
+  "qmk:96_iso": { size: "other", standard: "iso" }, "qmk:96_ansi": { size: "other", standard: "ansi" },
+  "qmk:tkl_iso": { size: "tkl", standard: "iso" }, "qmk:tkl_ansi": { size: "tkl", standard: "ansi" },
+  "qmk:75_iso": { size: "75", standard: "iso" }, "qmk:75_ansi": { size: "75", standard: "ansi" },
+  "qmk:65_iso": { size: "65", standard: "iso" }, "qmk:65_ansi": { size: "65", standard: "ansi" },
+  "qmk:60_iso": { size: "60", standard: "iso" }, "qmk:60_ansi": { size: "60", standard: "ansi" },
+  "qmk:60_hhkb": { size: "60", standard: "ansi" }, "qmk:ortho_4x12": { size: "40", standard: "none" },
+  "qmk:alice": { size: "other", standard: "none" },
+  "catalog:corne": { size: "other", standard: "none", split: true },
+  "catalog:lily58": { size: "other", standard: "none", split: true },
+  "catalog:sofle": { size: "other", standard: "none", split: true },
+  "kle:preset/ErgoDox": { size: "other", standard: "none", split: true },
+  "catalog:zsa-moonlander": { size: "other", standard: "none", split: true },
+  "catalog:zsa-voyager": { size: "other", standard: "none", split: true },
+  "catalog:kinesis-advantage-360": { size: "other", standard: "none", split: true },
+};
+const SPLIT_REFS = /split|corne|lily58|sofle|ergodox|moonlander|voyager|kinesis-advantage-360/i;
+const BUILD_FOR_MECH = { "cherry-mx": "mx-plate-pcb", "rubber-dome-membrane": "rubber-dome-membrane", scissor: "scissor-membrane" };
+const MECH_FOR_BUILD = { "mx-plate-pcb": "cherry-mx", "rubber-dome-membrane": "rubber-dome-membrane", "scissor-membrane": "scissor" };
+
+export function kitConfigOf(desc) {
+  const cw = desc?.keycaps?.colourway ?? {};
+  const alpha = cw.alpha ?? {};
+  const mod = cw.modifier ?? alpha;
+  const patchAccent = (desc?.keysMode === "patch" ? desc?.keys : [])?.find(
+    (k) => Array.isArray(k.at) && k.at[0] === 0.5 && k.at[1] === 0.5 && k.colour?.cap,
+  );
+  const escKey = (desc?.keys ?? []).find((k) => (k.id === "esc" || k.legend?.main === "Esc") && k.colour?.cap);
+  const accentRaw = patchAccent?.colour?.cap ?? escKey?.colour?.cap ?? cw.accent?.cap ?? null;
+  const build = desc?.internals?.resolution?.build;
+  const rawMech = MECH_FOR_BUILD[build] ?? desc?.internals?.mechanism ?? "cherry-mx";
+  const mechanism = BUILD_FOR_MECH[rawMech] ? rawMech : "cherry-mx";
+  return {
+    ref: desc?.layout?.ref ?? "qmk:tkl_iso",
+    language: desc?.keycaps?.legends?.language ?? "sv-SE",
+    profile: desc?.keycaps?.profile ?? "cherry",
+    mechanism,
+    switchStem: normalizeHex(desc?.switches?.stemColour, "#c42630"),
+    exposure: desc?.case?.keyExposure === "floating" ? "floating" : "framed",
+    finish: desc?.case?.finish ?? "matte",
+    caseColour: normalizeHex(desc?.case?.colour, "#2b2d30"),
+    alphaCap: normalizeHex(alpha.cap, "#e6e2d8"),
+    modifierCap: normalizeHex(mod.cap, "#c8c4ba"),
+    alphaLegend: normalizeHex(alpha.legend, "#1d1a16"),
+    accentOn: Boolean(accentRaw && /^#[0-9a-f]{3,6}$/i.test(accentRaw)),
+    accentCap: normalizeHex(accentRaw, "#e05a2b"),
+  };
+}
+
+export function applyKitConfig(baseDesc, config, refForm = {}) {
+  const next = JSON.parse(JSON.stringify(baseDesc ?? { schema: "keyboard/1", name: "Anpassat tangentbord" }));
+  const prevRef = next.layout?.ref ?? null;
+  const prevLang = next.keycaps?.legends?.language ?? null;
+  const ref = config.ref || prevRef || "qmk:tkl_iso";
+  const formInfo = refForm[ref] ?? KIT_FORMS[ref] ?? { size: next.form?.size ?? "other", standard: next.layout?.standard ?? "none" };
+  const structureChanged = ref !== prevRef || config.language !== prevLang;
+
+  next.form = {
+    ...(next.form ?? {}),
+    size: formInfo.size,
+    arrangement: ref.includes("ortho") ? "ortholinear" : formInfo.standard !== "none" ? "row-stagger" : (next.form?.arrangement ?? "unknown"),
+    height: ["low-profile", "chiclet"].includes(config.profile) ? "low-profile" : "standard",
+  };
+  if (ref !== prevRef) {
+    next.form.split = (formInfo.split || SPLIT_REFS.test(ref)) ? "split" : "unibody";
+    if (next.form.split === "split") next.split = next.split ?? {};
+    else delete next.split;
+    delete next.bodies;
+    delete next.features;
+  }
+  next.layout = { ...(next.layout ?? {}), ref, standard: formInfo.standard };
+
+  const usePatch = structureChanged || !next.keys?.length || next.keysMode === "patch";
+  if (usePatch) {
+    if (config.accentOn && !NO_ESC_ACCENT.test(ref)) {
+      next.keysMode = "patch";
+      next.keys = [{ at: [0.5, 0.5], colour: { cap: config.accentCap } }];
+    } else {
+      delete next.keysMode;
+      delete next.keys;
+    }
+  } else if (Array.isArray(next.keys)) {
+    const esc = next.keys.find((k) => k.id === "esc" || k.legend?.main === "Esc" || (k.x <= 0.6 && k.y <= 0.6));
+    if (esc) {
+      if (config.accentOn) esc.colour = { ...(esc.colour ?? {}), cap: config.accentCap };
+      else if (esc.colour) {
+        delete esc.colour.cap;
+        if (!Object.keys(esc.colour).length) delete esc.colour;
+      }
+    }
+  }
+
+  next.keycaps = {
+    ...(next.keycaps ?? {}),
+    profile: config.profile,
+    legends: { ...(next.keycaps?.legends ?? {}), language: formInfo.standard !== "none" ? config.language : "en-US" },
+    colourway: {
+      alpha: { cap: config.alphaCap, legend: config.alphaLegend },
+      modifier: { cap: config.modifierCap, legend: config.alphaLegend },
+    },
+  };
+  const build = BUILD_FOR_MECH[config.mechanism] ?? "mx-plate-pcb";
+  next.internals = {
+    ...(next.internals ?? {}),
+    mechanism: config.mechanism,
+    resolution: { step: "manual", build, note: "Chosen in the in-browser 3D kit." },
+  };
+  if (config.switchStem) next.switches = { ...(next.switches ?? {}), stemColour: config.switchStem };
+  next.case = {
+    ...(next.case ?? {}),
+    colour: config.caseColour,
+    keyExposure: config.exposure,
+    finish: config.finish,
+  };
+  return next;
+}

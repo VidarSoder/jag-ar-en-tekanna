@@ -16,7 +16,7 @@ import * as assembly from "./assembly.js";
 import { cos, npMean, pyRound, radians, roundHalfEven } from "./python-numbers.js";
 import { roundedRect } from "./shapes.js";
 
-const FINISH = { matte: 0.75, satin: 0.5, glossy: 0.2, anodised: 0.45 };
+const FINISH = { matte: 0.75, satin: 0.5, glossy: 0.2, anodised: 0.45, "brushed-metal": 0.38, copper: 0.30 };
 
 // What the inside is made of (colour, metallic, roughness, opacity).
 export const INTERNALS = { knob: ["#b4b8be", 1.0, 0.32, 1.0], "knob-mark": ["#f2f2f2", 0.0, 0.5, 1.0],   // an aluminium knob, its pointer
@@ -90,7 +90,7 @@ class Writer {
   }
 
   // The triangles `sel` (indices) of the mesh, relative to origin, as one primitive.
-  primitive(mesh, sel, material, textured, origin = [0, 0, 0]) {
+  primitive(mesh, sel, material, textured, origin = [0, 0, 0], compact = false) {
     const P = mesh.p, n = sel.length;
     const pos = new Float32Array(n * 9), nrm = new Float32Array(n * 9);
     const uv = textured ? new Float32Array(n * 6) : null;
@@ -111,6 +111,7 @@ class Writer {
     });
     const attributes = { POSITION: this.accessor(pos, "VEC3", 3, 34962, true), NORMAL: this.accessor(nrm, "VEC3", 3, 34962) };
     if (uv) attributes.TEXCOORD_0 = this.accessor(uv, "VEC2", 2, 34962);
+    if (compact) return { attributes, material };
     const idx = new Uint32Array(n * 3).map((_, i) => i);
     return { attributes, indices: this.accessor(idx, "SCALAR", 1, 34963), material };
   }
@@ -188,7 +189,7 @@ function plan(parts, z = 0.35) {
 // The built keyboard (model.js build) -> GLB bytes. With `keep` (part-name prefixes, e.g. "case",
 // "key:"), a static GLB of only those parts: one node, a primitive per material, no outlines and no
 // animation (what the synthetic photos are rendered from: training/synth).
-export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", metal = false, atlasPng = null, skinPng = null, keep = null } = {}) {
+export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", metal = false, atlasPng = null, skinPng = null, keep = null, compact = false } = {}) {
   const { mesh, parts: builtParts } = built;
   const w = new Writer();
   const mats = mesh.m;
@@ -256,16 +257,34 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     return materials.findIndex((m) => m.name === name);
   };
   const textures = ["keys", "decal", "photo"];
+  const sharedMeshes = new Map();
+  const meshSig = (sel, pivot) => {
+    const P = mesh.p;
+    const out = [sel.length];
+    for (const t of sel) {
+      out.push(mats[t]);
+      for (let k = 0; k < 9; k++) out.push(Math.round((P[9 * t + k] - pivot[k % 3]) * 100));
+    }
+    return out.join(",");
+  };
   const part = (label, sel, pivot, extras = null, parent = null) => {
-    const own = [...new Set(sel.map((t) => mats[t]))].sort(byName);
-    const prims = own.map((n) => w.primitive(mesh, sel.filter((t) => mats[t] === n), names.indexOf(n), textures.includes(n) && texturedOk, pivot));
-    let segs = featureEdges(mesh.p, sel.filter((t) => mats[t] !== "deck" && mats[t] !== "decal"));   // the deck's outline: its holes
-    const extra = (parts.ink ?? {})[label];
-    if (extra?.length) segs = segs.concat(extra);
-    for (const [matName, wires] of parts.lines?.get(label) ?? []) prims.push(w.lines(wires, pivot, lineMat(matName)));   // traces, printed circuits
-    if (segs.length && sel.length) prims.push(w.lines(segs, pivot, lum(label, sel) < 0.03 ? ink["ink-light"] : ink["ink-dark"]));
-    meshes.push({ name: label.replaceAll(":", "-"), primitives: prims });
-    const node = { name: label.replaceAll(":", "-"), mesh: meshes.length - 1, translation: toGl(pivot) };
+    const shareable = compact && (label.startsWith("switch:") || label.startsWith("stab:"))
+      && !((parts.ink ?? {})[label]?.length) && !((parts.lines?.get(label))?.length);
+    const sig = shareable ? meshSig(sel, pivot) : null;
+    let meshIdx = sig !== null ? sharedMeshes.get(sig) : undefined;
+    if (meshIdx === undefined) {
+      const own = [...new Set(sel.map((t) => mats[t]))].sort(byName);
+      const prims = own.map((n) => w.primitive(mesh, sel.filter((t) => mats[t] === n), names.indexOf(n), textures.includes(n) && texturedOk, pivot, compact));
+      let segs = featureEdges(mesh.p, sel.filter((t) => mats[t] !== "deck" && mats[t] !== "decal"));   // the deck's outline: its holes
+      const extra = (parts.ink ?? {})[label];
+      if (extra?.length) segs = segs.concat(extra);
+      for (const [matName, wires] of parts.lines?.get(label) ?? []) prims.push(w.lines(wires, pivot, lineMat(matName)));   // traces, printed circuits
+      if (segs.length && sel.length) prims.push(w.lines(segs, pivot, lum(label, sel) < 0.03 ? ink["ink-light"] : ink["ink-dark"]));
+      meshes.push({ name: label.replaceAll(":", "-"), primitives: prims });
+      meshIdx = meshes.length - 1;
+      if (sig !== null) sharedMeshes.set(sig, meshIdx);
+    }
+    const node = { name: label.replaceAll(":", "-"), mesh: meshIdx, translation: toGl(pivot) };
     if (extras) node.extras = extras;
     nodes.push(node);
     if (parent === null) children.push(nodes.length - 1);
@@ -339,7 +358,7 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     durationS: pyRound(S.duration, 3) } } }];
   gltf.nodes = nodes;
   gltf.meshes = meshes;
-  gltf.animations = [animation(w, nodes, parts, S, fx, at, typed)];
+  gltf.animations = [animation(w, nodes, parts, S, fx, at, typed, 30, 60, compact)];
   return finish(gltf, w, texturedOk ? atlasPng : null, skinPng);
 }
 
@@ -439,9 +458,22 @@ const sortedTimes = (ts, end) => [...new Set(ts.filter((t) => t != null))].filte
 
 // The "build" animation: sampled keyframes (linear), dense where something drops, for the case,
 // every layer, switch, stabilizer and key, the plan and the contact frames.
-function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60) {
+function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60, compact = false) {
   const samplers = [], channels = [];
+  const sameVec = (a, b) => a.every((v, k) => v === b[k]);
   const track = (node, path, ts, values, kind) => {
+    if (compact && ts.length > 2) {
+      const kt = [ts[0]], kv = [values[0]];
+      for (let i = 1; i < ts.length - 1; i++) {
+        if (sameVec(values[i - 1], values[i]) && sameVec(values[i], values[i + 1])) continue;
+        kt.push(ts[i]);
+        kv.push(values[i]);
+      }
+      kt.push(ts[ts.length - 1]);
+      kv.push(values[values.length - 1]);
+      ts = kt;
+      values = kv;
+    }
     const width = values[0].length;
     samplers.push({ input: w.accessor(new Float32Array(ts), "SCALAR", 1, null, true),
       output: w.accessor(new Float32Array(values.flat()), kind, width), interpolation: "LINEAR" });
@@ -538,4 +570,39 @@ function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60) {
   ts = sortedTimes([0.0, end, ...span(...assembly.PLAN), ...span(folded, folded + 0.3)], end);   // a board that types nothing ends sooner
   track(fx.plan, "scale", ts, ts.map((t) => { const p = assembly.planShare(t, folded); return p > 0 ? [p, 1.0, p] : [0.0, 0.0, 0.0]; }), "VEC3");
   return { name: "build", samplers, channels };
+}
+
+// Binary STL export in exact millimetres (Z-up, standard for 3D slicers and CAD). By default keeps the
+// case, keys and rotary controls so slicers receive a clean 1:1 mm solid without internal PCB pads.
+export function toStl(built, { keep = ["case", "key:", "knob"] } = {}) {
+  const { p, g, count } = built.mesh;
+  const keepTri = keep ? (i) => keep.some((pre) => g[i].startsWith(pre)) : () => true;
+  let n = 0;
+  for (let i = 0; i < count; i++) if (keepTri(i)) n++;
+  const buf = new ArrayBuffer(84 + n * 50);
+  const bytes = new Uint8Array(buf);
+  const header = "SeeTangent 3D-tangentbord (mm)";
+  for (let i = 0; i < header.length; i++) bytes[i] = header.charCodeAt(i);
+  const dv = new DataView(buf);
+  dv.setUint32(80, n, true);
+  let off = 84;
+  for (let i = 0; i < count; i++) {
+    if (!keepTri(i)) continue;
+    const o = i * 9;
+    const ax = p[o], ay = p[o + 1], az = p[o + 2];
+    const bx = p[o + 3], by = p[o + 4], bz = p[o + 5];
+    const cx = p[o + 6], cy = p[o + 7], cz = p[o + 8];
+    const ux = bx - ax, uy = by - ay, uz = bz - az;
+    const vx = cx - ax, vy = cy - ay, vz = cz - az;
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nx /= len; ny /= len; nz /= len;
+    dv.setFloat32(off, nx, true); dv.setFloat32(off + 4, ny, true); dv.setFloat32(off + 8, nz, true);
+    dv.setFloat32(off + 12, ax, true); dv.setFloat32(off + 16, ay, true); dv.setFloat32(off + 20, az, true);
+    dv.setFloat32(off + 24, bx, true); dv.setFloat32(off + 28, by, true); dv.setFloat32(off + 32, bz, true);
+    dv.setFloat32(off + 36, cx, true); dv.setFloat32(off + 40, cy, true); dv.setFloat32(off + 44, cz, true);
+    dv.setUint16(off + 48, 0, true);
+    off += 50;
+  }
+  return bytes;
 }

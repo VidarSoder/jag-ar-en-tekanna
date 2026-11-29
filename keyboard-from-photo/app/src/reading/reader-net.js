@@ -74,7 +74,7 @@ export function createReaderNet(graph, weights) {
       const names = Object.fromEntries(Object.entries(graph.names).map(([k, head]) => [k, linear(g, head)]));
       const raw = linear(g, graph.colours);
       const colours = graph.colourNames.map((_, k) => [0, 1, 2].map((ch) => 1 / (1 + Math.exp(-raw[k * 3 + ch]))));
-      return { names, colours, corners: softArgmax(pix, 1) };
+      return { names, colours, corners: softArgmax(pix, 1), mask: pix };
     },
     forward(rgb, h, w) {
       return this.heads(...this.features(rgb, h, w));
@@ -320,6 +320,41 @@ export function letterbox(N, image) {
 
 const hexOf = (c) => `#${c.map((v) => pyRound(v * 255).toString(16).padStart(2, "0")).join("")}`;
 
+// Whether a reading actually found a keyboard in the photo: real keyboards across all 322 gold photos have
+// corner quad area >= 0.071 and >= 8% confident mask coverage, whereas non-keyboard photos collapse either
+// the mask or the four-corner quad. Conservative thresholds avoid rejecting real keyboards.
+const MIN_MASK_SHARE = 0.025, MIN_QUAD_AREA = 0.055;
+export function isKeyboardReading(reading) {
+  if (!reading) return false;
+  if (reading.maskShare == null || reading.quadArea == null) return true;
+  return reading.maskShare >= MIN_MASK_SHARE && reading.quadArea >= MIN_QUAD_AREA;
+}
+
+function maskCoverage(pix, N, nw, nh, ox, oy) {
+  if (!pix?.data) return null;
+  const sx = pix.w / N, sy = pix.h / N;
+  const x0 = Math.max(0, Math.floor(ox * sx)), x1 = Math.min(pix.w, Math.ceil((ox + nw) * sx));
+  const y0 = Math.max(0, Math.floor(oy * sy)), y1 = Math.min(pix.h, Math.ceil((oy + nh) * sy));
+  let hit = 0, total = 0;
+  for (let y = y0; y < y1; y++) {
+    const row = y * pix.w;
+    for (let x = x0; x < x1; x++) {
+      if (1 / (1 + Math.exp(-pix.data[row + x])) > 0.8) hit++;
+      total++;
+    }
+  }
+  return total ? pyRound(hit / total, 4) : 0;
+}
+
+function polygonArea(pts) {
+  let s = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+    s += ax * by - bx * ay;
+  }
+  return pyRound(Math.abs(s) / 2, 4);
+}
+
 // The reader's outputs for one photo (RGBA pixels): the names it picks and how sure it is of each,
 // the colours (#rrggbb) and the case top's corners (shares of the photo's width and height).
 export async function readPhoto(net, image) {
@@ -337,5 +372,7 @@ export async function readPhoto(net, image) {
   }
   const colours = Object.fromEntries(net.colourNames.map((name, k) => [name, hexOf(out.colours[k])]));
   const corners = out.corners.map(([cx, cy]) => [pyRound((cx * N - ox) / nw, 4), pyRound((cy * N - oy) / nh, 4)]);
-  return { picked, sure, colours, corners };
+  const maskShare = maskCoverage(out.mask, N, nw, nh, ox, oy);
+  const quadArea = polygonArea(corners);
+  return { picked, sure, colours, corners, maskShare, quadArea };
 }

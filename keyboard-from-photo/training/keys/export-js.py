@@ -46,6 +46,8 @@ FIXTURES = PART / "tests" / "fixtures"
 if "--out" in sys.argv:
     OUT = FIXTURES = Path(sys.argv[sys.argv.index("--out") + 1])
 ALIGNER, KEYS, READER = "a1", "k7", "r7-t15"
+if "--keys-run" in sys.argv:
+    KEYS = sys.argv[sys.argv.index("--keys-run") + 1]
 # Public gold photos r7 reads as ISO: letters that fix r7 (the Raspberry Pi, the Hama, the Ornata), that agree with
 # it (the Cherry, the Swedish Apple), the one they break (the Microsoft), and one where they name nothing (the K835).
 GOLD_PHOTOS = ["raspberry-pi-keyboard-norwegian", "hama-sl570-6215", "razer-ornata-chroma-top", "cherry-g80-german",
@@ -94,7 +96,15 @@ def export_keys(net, w):
     return {"format": "pass-two/1", "kind": "keys", "run": KEYS, "dtype": "float16",
             "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(), "crop": 96,
             "encoder": repvit_body(net.body, w), "main": linear(net.legends["main"], w),
-            "legend": chain.KEY_VOCAB["legend"]}
+            "colours": [linear(net.colours[0], w), linear(net.colours[2], w)],
+            "state": linear(net.classes["state"], w),
+            "marks": linear(net.marks, w),
+            "worn": linear(net.classes["worn"], w),
+            "kindHead": linear(net.classes["kind"], w),
+            "legend": chain.KEY_VOCAB["legend"],
+            "stateNames": chain.KEY_VOCAB["state"],
+            "marksNames": chain.KEY_VOCAB["marks"],
+            "kindNames": chain.KEY_VOCAB["kind"]}
 
 
 def write(name, graph, w):

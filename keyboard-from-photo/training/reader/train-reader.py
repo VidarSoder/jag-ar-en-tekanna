@@ -256,6 +256,54 @@ def teaching(out, taught, temperature=2.0):
     return {"teachMask": mask, "teachCorner": 5 * corner, "teachName": name, "teachColour": 3 * colour}
 
 
+class TeacherEnsemble(torch.nn.Module):
+    """Combines comma-separated teacher runs into one soft-target teacher, resizing inputs to each teacher's
+    native resolution and using per-head weights when specialised teachers (t15, t18, t19-s4000) are paired."""
+
+    def __init__(self, spec, device):
+        super().__init__()
+        self.names = [s.strip() for s in spec.split(",") if s.strip()]
+        self.models = torch.nn.ModuleList([load_run(RUNS / n, map_location=device).to(device).eval() for n in self.names])
+        for p in self.parameters():
+            p.requires_grad_(False)
+        self.head_weights = {}
+        if set(self.names) == {"t15", "t18", "t19-s4000"}:
+            pick = lambda a, b, c: [{"t15": a, "t18": b, "t19-s4000": c}[n] for n in self.names]
+            self.head_weights = {
+                "colours": pick(0.15, 0.50, 0.35),
+                "corners": pick(0.50, 0.15, 0.35),
+                "language": pick(0.25, 0.50, 0.25),
+                "profile": pick(0.25, 0.50, 0.25),
+                "exposure": pick(0.25, 0.50, 0.25),
+                "split": pick(0.25, 0.50, 0.25),
+            }
+
+    @torch.no_grad()
+    def forward(self, x):
+        outs = []
+        for m in self.models:
+            xi = x if x.shape[-1] == m.input else F.interpolate(x, (m.input, m.input), mode="bilinear", align_corners=False)
+            o = m(xi)
+            mask = o["mask"]
+            if mask.shape[-2:] != x.shape[-2:]:
+                mask = F.interpolate(mask, x.shape[-2:], mode="bilinear", align_corners=False)
+            outs.append({
+                "mask": torch.sigmoid(mask.float()),
+                "corners": o["corners"].float(),
+                "colours": o["colours"].float(),
+                "names": {k: v.float() for k, v in o["names"].items()},
+            })
+        eq = [1.0 / len(outs)] * len(outs)
+        blend = lambda key, vals: sum(w * v for w, v in zip(self.head_weights.get(key, eq), vals))
+        mask_p = blend("mask", [o["mask"] for o in outs]).clamp(1e-6, 1 - 1e-6)
+        return {
+            "mask": torch.logit(mask_p),
+            "corners": blend("corners", [o["corners"] for o in outs]),
+            "colours": blend("colours", [o["colours"] for o in outs]),
+            "names": {k: blend(k, [o["names"][k] for o in outs]) for k in VOCAB},
+        }
+
+
 REAL_HEADS = ("ref", "language", "standard", "size", "profile", "build")   # the real hold-out's heads, pooled into its score
 
 
@@ -612,10 +660,13 @@ def main():
     if a.channels_last:
         net = net.to(memory_format=torch.channels_last)
     teacher = None
-    if a.teacher:                                            # the teacher's answers on every training photo (distillation)
-        teacher = load_run(RUNS / a.teacher, map_location=device).to(device).eval()
-        for t in teacher.parameters():
-            t.requires_grad_(False)
+    if a.teacher:                                            # one teacher or a comma-separated ensemble (distillation)
+        if "," in a.teacher:
+            teacher = TeacherEnsemble(a.teacher, device)
+        else:
+            teacher = load_run(RUNS / a.teacher, map_location=device).to(device).eval()
+            for t in teacher.parameters():
+                t.requires_grad_(False)
         if lead:
             print(f"taught by {a.teacher} (weight {a.teach})", flush=True)
     lr = a.lr * (LR_SCALES[a.lr_scale](world) if ddp else 1.0)

@@ -125,13 +125,13 @@ def joined(batch):
     return tuple(torch.cat(parts) for parts in zip(*batch))
 
 
-def losses(out, legends, classes, marks, colours, weights):
+def losses(out, legends, classes, marks, colours, weights, marks_weight=2.0, colour_weight=3.0):
     legend = sum(F.cross_entropy(out["legends"][k], legends[:, j], ignore_index=-1) for j, k in enumerate(LEGENDS) if (legends[:, j] >= 0).any())
     cls = sum(F.cross_entropy(out["classes"][k], classes[:, j], ignore_index=-1) for j, k in enumerate(CLASSES) if (classes[:, j] >= 0).any())
     mark = (F.binary_cross_entropy_with_logits(out["marks"], marks, reduction="none").sum(-1) * weights[:, 0]).sum() / weights[:, 0].sum().clamp(min=1)
     cap = ((out["cap"] - colours[:, :3]).abs().sum(-1) * weights[:, 1]).sum() / weights[:, 1].sum().clamp(min=1)
     ink = ((out["legendColour"] - colours[:, 3:]).abs().sum(-1) * weights[:, 2]).sum() / weights[:, 2].sum().clamp(min=1)
-    return {"legend": legend, "class": cls, "marks": 2 * mark, "colour": 3 * (cap + ink)}
+    return {"legend": legend, "class": cls, "marks": marks_weight * mark, "colour": colour_weight * (cap + ink)}
 
 
 @torch.no_grad()
@@ -186,6 +186,9 @@ def main():
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt, if there is one")
     ap.add_argument("--init", help="start from this run's model.pt (e.g. k3): its heads keep what they learned, the legends added to "
                                    "vocab.json since start fresh (KeyNet.load)")
+    ap.add_argument("--marks-weight", type=float, default=2.0)
+    ap.add_argument("--colour-weight", type=float, default=3.0)
+    ap.add_argument("--personal-score", action="store_true", help="include marksRecall & wornAcc in best checkpoint selection")
     ap.add_argument("--share", action="append", default=[], metavar="FOLDER=FRACTION",
                     help="draw this --keys set's photos this fraction of the time, whatever the other sets' sizes (e.g. the real photos the "
                          "chain labelled, training/real/pseudo-labels.py); a shared set is trained on only, not held out")
@@ -254,7 +257,7 @@ def main():
             with torch.autocast(device if device in ("cuda", "mps") else "cpu", dtype=torch.bfloat16, enabled=a.amp and device in ("cuda", "mps")):
                 out = net(x)
             out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
-            parts = losses(out, legends, classes, marks, colours, weights)
+            parts = losses(out, legends, classes, marks, colours, weights, a.marks_weight, a.colour_weight)
             loss = sum(parts.values())
             opt.zero_grad(set_to_none=True)
             loss.backward()
@@ -269,6 +272,8 @@ def main():
             if step % a.every == 0 or step == a.steps:
                 held_score = score_held(net, held_loader, device)
                 score = held_score["mainAcc"] + held_score["shiftAcc"] + held_score["stateAcc"] + held_score["notCompleteRecall"] - 2 * held_score["capColourErr"]
+                if a.personal_score:
+                    score += 0.5 * held_score.get("marksRecall", 0) + 0.5 * held_score.get("wornAcc", 0) - held_score.get("legendColourErr", 0)
                 metrics["history"].append({"step": step, **held_score, "score": round(score, 4), "minutes": round((time.time() - started) / 60, 1)})
                 print(json.dumps(metrics["history"][-1]), flush=True)
                 if score > best:

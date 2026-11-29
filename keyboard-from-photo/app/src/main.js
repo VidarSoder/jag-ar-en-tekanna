@@ -19,10 +19,12 @@
 // and Nordic ones): after the first build, pass 2 (reading/letters.js, in the reader's worker) reads the keys right
 // of P, L and 0, and where they name another language the reading is built again in it before it is shown.
 
-import { buildAll, buildKeyboard, loadKit } from "./building/build-keyboard.js";
+import { buildAll, buildKeyboard, buildStl, loadKit } from "./building/build-keyboard.js";
 import { expand } from "./building/from-description.js";
+import { applyPassTwo } from "./reading/letters.js";
 import { lettersInBrowser, readInBrowser, warm } from "./reading/reader-client.js";
 import { describe, SAME_LANGUAGE } from "./reading/describe.js";
+import { isKeyboardReading } from "./reading/reader-net.js";
 import { loadShared, shareKeyboard, shareUrl, takeBack } from "./sharing/share.js";
 
 const $ = (id) => document.getElementById(id);
@@ -31,8 +33,9 @@ const num = (v) => v.toLocaleString("sv-SE");
 const stage = $("stage"), viewEl = stage.querySelector(".view"), frame = $("frame"), mv = $("viewer");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let comparing = false;   // the photo beside the model, rather than docked in the corner
+let exploded = false;    // paused at the anatomy beat so the visitor can inspect every internal layer
 let last = null;         // what was shown last, for "Gör om": { example }, { file } or { description }
-let current = null;      // the example on screen: { id, name, keys }
+let current = null;      // the model on screen: { id, name, keys, build, footprintMm, description, descObj, baseDesc, tuned }
 let generation = 0;      // a newer click makes older work stale
 let shareable = null;    // one's own photo, read and built: { file, reading, run }, what "Dela" sends
 let readNow = null;      // the reading on screen (one's own photo or a shared one): { reading, run, vocab }, for the language picker
@@ -41,7 +44,7 @@ const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then
 
 // --- progress -------------------------------------------------------------------------
 
-const LABELS = { read: "Läser fotot", keys: "Hittar tangenterna", letters: "Läser bokstäverna", build: "Bygger tangentbordet", done: "Klart" };
+const LABELS = { read: "Läser fotot", keys: "Hittar tangenterna", letters: "Läser detaljer och märken", build: "Bygger tangentbordet", done: "Klart" };
 const SPANS = { read: [0, 0.35], keys: [0.35, 0.7], letters: [0.7, 0.8], build: [0.8, 1], done: [1, 1] };
 function progress(stageName, fraction) {
   const [a, b] = SPANS[stageName];
@@ -116,7 +119,7 @@ async function fromDescription(description, photo = null, reading = null) {
   if (stale()) return;
   progress("build", 0);
   await new Promise(requestAnimationFrame);                // the status shows before the work starts
-  const bytes = await buildKeyboard(description, await loadKit());
+  const bytes = await buildKeyboard(description, await loadKit(), { compact: true });
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
   const model = showModel(bytes.buffer);
@@ -124,7 +127,7 @@ async function fromDescription(description, photo = null, reading = null) {
   if (stale()) return;
   const id = String(description.id ?? "tangentbord").replace(/[^\w-]+/g, "-");
   current = { id, name: description.name ?? "", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
-              description: descriptionUrl(description) };
+              description: descriptionUrl(description), descObj: description, baseDesc: JSON.parse(JSON.stringify(description)), tuned: false };
   mv.pause();
   mv.currentTime = 0;
   reveal();
@@ -150,20 +153,68 @@ function showModel(bytes) {
            footprintMm: a.footprintMm };
 }
 
-function reveal() {
+function reveal({ animate = true } = {}) {
   if (!comparing) place({ docked: true });                 // the photo shrinks into the corner slot
   frame.disabled = false;
   stage.classList.remove("busy");
   stage.classList.add("has-mug");
   $("stamp").classList.remove("show");
-  play();
+  if (animate) {
+    exploded = false;
+    updateExplodeButton();
+    play();
+  } else {
+    playing++;
+    mv.exposure = 1;
+    const end = current?.build?.durationS ?? mv.duration ?? 0;
+    seekModel(exploded ? anatomyTime(current?.build, end) : end);
+    progressDone();
+  }
   $("speed").textContent = num(current.keys);
   $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto gick inte att läsa"
-    : current.read ? "tangenter, lästa från ditt foto (provläsning)" : "tangenter, var och en på sin plats";
+    : current.read ? (current.details ? `tangenter · ${current.details}` : "tangenter, lästa från ditt foto")
+    : "tangenter, var och en på sin plats";
   showLanguage();
   $("spec").classList.add("on");
   setActions("ready");
   window.ready = true;                                     // for capturing the page when it is done
+}
+
+const anatomyTime = (build, end) => {
+  const beat = (build?.beats ?? []).find((b) => b.part === "anatomy");
+  return beat ? Math.min(beat.at + 0.45, end) : end * 0.4;
+};
+
+function updateExplodeButton() {
+  const btn = $("explode");
+  btn.setAttribute("aria-pressed", String(exploded));
+  btn.setAttribute("aria-label", exploded ? "Sätt ihop tangentbordet" : "Visa sprängskiss");
+  if (usable(btn)) btn.dataset.tip = exploded ? "Sätt ihop tangentbordet" : "Visa sprängskiss (alla lager)";
+}
+
+function seekModel(t) {
+  const d = mv.duration || current?.build?.durationS || t;
+  const clamped = Math.max(0, Math.min(t, d > 0.01 ? d - 0.005 : d));
+  mv.timeScale = 1;
+  mv.play();
+  mv.currentTime = clamped;
+  mv.pause();
+}
+
+function setExploded(on) {
+  if (!current) return;
+  exploded = on;
+  playing++;
+  $("status").classList.remove("on");
+  const end = current.build?.durationS ?? mv.duration ?? 0;
+  seekModel(on ? anatomyTime(current.build, end) : end);
+  mv.exposure = 1;
+  const target = view(on ? "stack" : "rest", current);
+  mv.interpolationDecay = 320;
+  mv.cameraOrbit = target.orbit;
+  mv.cameraTarget = target.target;
+  setTimeout(() => { mv.interpolationDecay = 50; }, 1200);
+  updateExplodeButton();
 }
 
 // The keyboard builds itself (the model's "build" animation, building/assembly.js): its plan drawn on the
@@ -252,10 +303,11 @@ function play() {
     mv.cameraTarget = v.target;
   };
   mv.pause();
+  mv.timeScale = 1;
   mv.currentTime = 0;
   userMoved = false;
   if (reduced || !beats.length) {                           // no motion: the board as it stands
-    mv.currentTime = end;
+    seekModel(end);
     mv.exposure = 1;
     aim("rest");
     mv.jumpCameraToGoal();
@@ -312,7 +364,10 @@ async function fromPhoto(file, language = null) {
   begin();
   let bitmap;
   try { bitmap = await createImageBitmap(file); } catch {
+    last = null;
+    $("status").classList.remove("on");
     notice("Fotot gick inte att öppna", "Den här webbläsaren kan inte öppna bilden. Spara den som JPEG eller PNG och försök igen.");
+    setActions("empty");
     return;
   }
   if (stale()) return;
@@ -329,9 +384,18 @@ async function fromPhoto(file, language = null) {
   let bytes = null, readBuilt = false;
   if (reading) {
     console.info("read:", reading.reading, `(${reading.backend}, ${reading.ms} ms)`);   // the names and how sure, for whoever tries it
+    if (!isKeyboardReading(reading.reading)) {
+      frame.classList.add("traced");
+      $("status").classList.remove("on");
+      stamp(false);
+      notice("Det ser inte ut som ett tangentbord", "Fotot ser inte ut att visa ett tangentbord. Prova ett tydligare foto ovanifrån, eller välj ett av exemplen nedanför.");
+      setActions("ready-photo");
+      return;
+    }
     frame.classList.add("traced");
     traceOnPhoto({ outline: reading.reading.corners, keys: [] });
-    const due = !language && lettersDue(reading);          // the letters' stage covers the first build too
+    stamp(true);
+    const due = lettersDue(reading);                       // pass 2: language, per-key accents, media row, half row, missing caps
     progress(due ? "letters" : "build", 0);
     await new Promise(requestAnimationFrame);              // the status shows before the build starts
     const names = await vocab;
@@ -341,29 +405,43 @@ async function fromPhoto(file, language = null) {
     }
     try {
       const kit = await loadKit();
-      let made = null;
+      let made = null, photo = null, camera = null, details = "";
       if (due && names) {
-        const said = await creep("letters", buildAll(reading.description, kit).then((m) => { made = m; return lettersOf(file, reading, m, kit); })
+        const pass2 = await creep("letters", buildAll(reading.description, kit, { compact: true }).then((m) => { made = m; return lettersOf(file, reading, m, kit); })
           .catch((err) => { console.warn("building the reading failed:", err); return null; }), stale);
         if (stale()) return;
         const same = (l) => SAME_LANGUAGE[l] ?? l;
-        if (said && made && same(said) !== same(reading.reading.picked.language)) {
-          reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language: said } };
+        let changed = false;
+        if (pass2?.language && !language && made && same(pass2.language) !== same(reading.reading.picked.language)) {
+          reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language: pass2.language } };
           reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
-          made = null;                                     // built again in the letters' language
+          changed = true;
         }
+        if (pass2 && made) {
+          const applied = applyPassTwo(reading.description, pass2, expand, kit.library);
+          if (applied.changed) {
+            reading.description = applied.description;
+            details = applied.summary;
+            if (applied.needsPhoto && pass2.photo && pass2.camera) {
+              photo = pass2.photo;
+              camera = pass2.camera;
+            }
+            changed = true;
+          }
+        }
+        if (changed) made = null;                          // built again with pass 2's language, personal colours, stickers & photo print
       }
-      made ??= await buildAll(reading.description, kit);
+      made ??= await buildAll(reading.description, kit, { compact: true, photo, camera });
       bytes = made.glb.buffer;
       readBuilt = true;
+      if (readBuilt) {
+        shareable = { file, reading: reading.reading, run: reading.run };
+        readNow = { reading: reading.reading, run: reading.run, description: reading.description, vocab: names, photo, camera, details };
+      }
     } catch (err) {
       console.warn("building the reading failed:", err);
     }
     if (stale()) return;                                   // a newer click owns the page now
-    if (readBuilt) {
-      shareable = { file, reading: reading.reading, run: reading.run };
-      readNow = { reading: reading.reading, run: reading.run, description: reading.description, vocab: names };
-    }
   }
   let model;
   try {
@@ -381,26 +459,35 @@ async function fromPhoto(file, language = null) {
   if (stale()) return;
   current = readBuilt
     ? { id: "mitt-tangentbord", read: true, name: "Ditt tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
-        description: descriptionUrl(readNow.description) }
+        description: descriptionUrl(readNow.description), descObj: readNow.description, details: readNow.details || "", photo: readNow.photo, camera: readNow.camera }
     : { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
-        footprintMm: model.footprintMm, description: "standard/description.json" };
+        footprintMm: model.footprintMm, description: "standard/description.json", descObj: null, details: "" };
   mv.pause();
   mv.currentTime = 0;
   reveal();
 }
-// Pass 2's letters, on a reading whose layout is ISO (the only kind whose letters name a language) and not split
-// (pass 2 fits one piece). Resolves to the language they name, or null: none named, a failure, or not within
-// LETTERS_WAIT (a slow phone without WebGPU; the reader's own language stands, and the picker is there).
-const LETTERS_WAIT = 15000;
-const lettersDue = (reading) => reading.description.layout?.standard === "iso" && reading.reading.picked.split !== "split";
+// Pass 2 on WebGPU for any unibody reading: aligner + key reader for ISO language, per-key personal colours,
+// stickers/novelties/artisans (photo-printed), wear, rotary encoders, missing keycaps, media icons & case decals.
+const LETTERS_WAIT = 18000;
+const lettersDue = (reading) => reading.backend === "webgpu" && reading.reading.picked.split !== "split";
 function lettersOf(file, reading, made, kit) {
   const [full] = expand(reading.description, kit.library);
-  const job = { corners: reading.reading.corners, keys: full.keys, caseMm: [made.built.parts.case.widthMm, made.built.parts.case.depthMm] };
+  const job = {
+    corners: reading.reading.corners, keys: full.keys,
+    caseMm: [made.built.parts.case.widthMm, made.built.parts.case.depthMm],
+    extentU: made.ref?.case?.extentU ?? null,
+    caseColour: reading.reading.colours?.case ?? null,
+    alphaCap: reading.reading.colours?.alphaCap ?? null,
+    modCap: reading.reading.colours?.modifierCap ?? null,
+    iso: reading.description.layout?.standard === "iso",
+  };
   const said = lettersInBrowser(file, job).then((r) => {
-    console.info("letters:", r.language, r.letters, `(${r.marks} marks, fit ${r.share.toFixed(3)}; ${r.backend}, ${r.ms} ms: ${JSON.stringify(r.times)})`);
-    return r.language;
+    console.info("pass2:", { lang: r.language, accents: Object.keys(r.accents ?? {}).length, legends: Object.keys(r.legendColours ?? {}).length,
+      personal: Object.keys(r.personal ?? {}).length, decals: (r.caseDecals ?? []).length, media: Object.keys(r.mediaIcons ?? {}).length,
+      missing: Object.keys(r.missing ?? {}).length, halfRow: r.halfRow?.due ?? false, marks: r.marks, share: +r.share.toFixed(3), ms: r.ms, times: r.times });
+    return r;
   });
-  return Promise.race([said, wait(LETTERS_WAIT).then(() => null)]).catch((err) => { console.warn("letters failed:", err); return null; });
+  return Promise.race([said, wait(LETTERS_WAIT).then(() => null)]).catch((err) => { console.warn("pass2 failed:", err); return null; });
 }
 
 // The description as a file to download ("Ladda ner beskrivningen"), for a keyboard built here.
@@ -422,6 +509,7 @@ function showLanguage() {
   $("spec").classList.toggle("lang-on", on);
 }
 $("lang-pick").onchange = (e) => run(() => relabel(e.target.value));
+const isMetalFinish = (finish) => ["anodised", "brushed", "brushed-metal", "copper"].includes(finish);
 async function relabel(language) {
   const r = readNow;
   if (!r || language === r.reading.picked.language) return;
@@ -435,7 +523,7 @@ async function relabel(language) {
   const description = { ...describe(reading.picked, reading.colours, r.vocab, r.run), name: r.description.name };
   progress("build", 0);
   await new Promise(requestAnimationFrame);
-  const bytes = await buildKeyboard(description, await loadKit());
+  const bytes = await buildKeyboard(description, await loadKit(), { compact: true, metal: isMetalFinish(description.case?.finish), photo: r.photo ?? null, camera: r.camera ?? null });
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
   const model = showModel(bytes.buffer);
@@ -444,10 +532,18 @@ async function relabel(language) {
   readNow = { ...r, reading, description };
   if (last?.file) last.language = language;                // "Gör om" reads the photo again and keeps this language
   if (shareable) shareable = { ...shareable, reading, id: null };   // a share already sent keeps what it was sent with
-  current = { ...current, keys: keyCount(model), build: model.build, footprintMm: model.footprintMm, description: descriptionUrl(description) };
+  current = { ...current, keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
+              description: descriptionUrl(description), descObj: description };
   mv.pause();
-  mv.currentTime = 0;
-  reveal();
+  reveal({ animate: false });
+}
+
+async function ensureDescription() {
+  if (!current) return null;
+  if (!current.descObj && current.description) {
+    current.descObj = await fetch(current.description).then((r) => r.json());
+  }
+  return current.descObj;
 }
 const STANDARD_KEYS = 88;                                  // description/standard/standard-keyboard.json: a TKL ISO
 
@@ -470,6 +566,8 @@ function begin() {
   playing++;                                               // a build still narrating stops
   shareable = null;
   readNow = null;
+  exploded = false;
+  updateExplodeButton();
   $("spec").classList.remove("lang-on");
   $("notice").hidden = true;
   stage.classList.add("busy");
@@ -593,10 +691,15 @@ for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) 
 $("again").onclick = () => usable($("again")) && last && run(() => (last.example ? fromExample(last.example)
   : last.description ? fromDescription(last.description) : fromPhoto(last.file, last.language)));
 $("notice-retry").onclick = () => { $("notice").hidden = true; examples[0].focus(); };
-$("rebuild").onclick = () => usable($("rebuild")) && play();
+$("rebuild").onclick = () => { if (!usable($("rebuild"))) return; exploded = false; updateExplodeButton(); play(); };
+$("explode").onclick = () => usable($("explode")) && setExploded(!exploded);
 addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });
 addEventListener("dragleave", () => document.body.classList.remove("dragging"));
 addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dragging"); upload(e.dataTransfer.files[0]); });
+addEventListener("paste", (e) => {
+  const file = [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith("image/"));
+  if (file) upload(file);
+});
 frame.onclick = () => setComparing(!comparing);
 
 // The buttons are always there; when one can't be used it says why.
@@ -605,6 +708,7 @@ const TIPS = {
   pick: { on: "Välj ett nytt foto", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, tangentbordet byggs" },
   save: { on: "Ladda ner 3D-modellen", empty: "Det finns inget tangentbord att ladda ner än", busy: "Vänta, tangentbordet byggs" },
   rebuild: { on: "Bygg tangentbordet igen", empty: "Det finns inget tangentbord än", busy: "Vänta, tangentbordet byggs" },
+  explode: { on: "Visa sprängskiss (alla lager)", empty: "Det finns inget tangentbord än", busy: "Vänta, tangentbordet byggs" },
   share: { on: "Dela fotot och tangentbordet med andra", empty: "Lägg till ett eget foto först, så kan du dela det", busy: "Vänta, tangentbordet byggs" },
 };
 const usable = (el) => el.getAttribute("aria-disabled") !== "true";
@@ -614,7 +718,9 @@ function setActions(state) {
   set(document.querySelector(".pill.pick"), "pick", state !== "busy" && state !== "empty");
   set($("save"), "save", state === "ready");
   set($("rebuild"), "rebuild", state === "ready");
+  set($("explode"), "explode", state === "ready");
   set($("share"), "share", state === "ready" && Boolean(shareable));
+  if (state === "ready" && exploded) updateExplodeButton();
 }
 setActions("empty");
 
@@ -644,6 +750,42 @@ saveMenu.querySelector('[data-format="json"]').onclick = async (e) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
+saveMenu.querySelector('[data-format="glb-clean"]').onclick = async (e) => {
+  openSaveMenu(false);
+  e.currentTarget.blur();
+  if (!current) return;
+  const saveBtn = $("save");
+  saveBtn.setAttribute("aria-busy", "true");
+  try {
+    const desc = await ensureDescription();
+    const bytes = await buildKeyboard(desc, await loadKit(), { desk: false, compact: true, metal: isMetalFinish(desc?.case?.finish), photo: current.photo ?? null, camera: current.camera ?? null });
+    const blob = new Blob([bytes], { type: "model/gltf-binary" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${current.id}-modell.glb` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } finally {
+    saveBtn.removeAttribute("aria-busy");
+  }
+};
+
+saveMenu.querySelector('[data-format="stl"]').onclick = async (e) => {
+  openSaveMenu(false);
+  e.currentTarget.blur();
+  if (!current) return;
+  const saveBtn = $("save");
+  saveBtn.setAttribute("aria-busy", "true");
+  try {
+    const desc = await ensureDescription();
+    const bytes = await buildStl(desc, await loadKit());
+    const blob = new Blob([bytes], { type: "model/stl" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${current.id}.stl` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } finally {
+    saveBtn.removeAttribute("aria-busy");
+  }
+};
+
 saveMenu.querySelector('[data-format="glb"]').onclick = async (e) => {
   openSaveMenu(false);
   e.currentTarget.blur();
@@ -653,8 +795,10 @@ saveMenu.querySelector('[data-format="glb"]').onclick = async (e) => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-addEventListener("pointerdown", (e) => !saveMenu.contains(e.target) && openSaveMenu(false));
-addEventListener("keydown", (e) => e.key === "Escape" && openSaveMenu(false));
+addEventListener("pointerdown", (e) => {
+  if (!saveMenu.contains(e.target)) openSaveMenu(false);
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape") openSaveMenu(false); });
 
 // The reader's model (17 MB) loads in the background once the page has drawn and gone quiet, so
 // the first photo is read at once; reader-client.js leaves it for the first photo on a slow

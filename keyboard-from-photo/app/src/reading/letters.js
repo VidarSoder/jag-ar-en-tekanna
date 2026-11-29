@@ -79,12 +79,37 @@ async function alignerGpu(graph, weights) {
   });
 }
 
-// The key reader's main legend: 3×96×96 in 0..1 (a key's crop) -> the legend's logits.
+const linear = (layer, weights, x) => {
+  const w = weights.subarray(layer.w[0], layer.w[0] + layer.w[1]);
+  const b = weights.subarray(layer.b[0], layer.b[0] + layer.b[1]);
+  const out = new Float32Array(layer.cout);
+  for (let o = 0; o < layer.cout; o++) {
+    let s = b[o];
+    for (let i = 0; i < layer.cin; i++) s += w[o * layer.cin + i] * x[i];
+    out[o] = s;
+  }
+  return out;
+};
+const sigmoid = (v) => 1 / (1 + Math.exp(-v));
+const hexOf = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(Math.min(Math.max(v, 0), 1) * 255).toString(16).padStart(2, "0")).join("");
+const softmaxTop = (logits, names) => {
+  let best = 0;
+  for (let i = 1; i < logits.length; i++) if (logits[i] > logits[best]) best = i;
+  let sum = 0;
+  for (const v of logits) sum += Math.exp(v - logits[best]);
+  return [names[best], pyRound(1 / sum, 3), best, sum];
+};
+
+// The key reader: 3×96×96 in 0..1 (a key's crop) -> main legend logits, cap/legend RGB colours, state,
+// marks (sticker, stain, dirt, scratch, shine, discoloration), worn, and kind (key, encoder, button).
 export function keysNet(graph, weights) {
-  const { W, stage } = stages(weights);
+  const { stage } = stages(weights);
   const e = graph.encoder;
   return {
     run: graph.run, legend: graph.legend,
+    stateNames: graph.stateNames ?? ["complete", "cap-missing", "switch-missing", "empty"],
+    marksNames: graph.marksNames ?? ["scratch", "stain", "discoloration", "dirt", "sticker", "shine"],
+    kindNames: graph.kindNames ?? ["key", "encoder", "button"],
     // The body's channel means (what the GPU gives back too).
     features(rgb) {
       let t = stage(normalised(graph, rgb, graph.crop, graph.crop), blocksOf(e.s4));
@@ -93,10 +118,22 @@ export function keysNet(graph, weights) {
       for (let c = 0; c < t.c; c++) { let s = 0; for (let i = c * n; i < (c + 1) * n; i++) s += t.data[i]; pooled[c] = s / n; }
       return pooled;
     },
-    head(pooled) {
-      const m = graph.main, w = W(m.w), b = W(m.b), out = new Float32Array(m.cout);
-      for (let o = 0; o < m.cout; o++) { let s = b[o]; for (let i = 0; i < m.cin; i++) s += w[o * m.cin + i] * pooled[i]; out[o] = s; }
-      return out;
+    head(pooled) { return linear(graph.main, weights, pooled); },
+    heads(pooled) {
+      const main = linear(graph.main, weights, pooled);
+      let cap = null, legendColour = null;
+      if (graph.colours?.length === 2) {
+        const h = linear(graph.colours[0], weights, pooled);
+        for (let i = 0; i < h.length; i++) if (h[i] < 0) h[i] = 0;
+        const c = linear(graph.colours[1], weights, h);
+        cap = hexOf(sigmoid(c[0]), sigmoid(c[1]), sigmoid(c[2]));
+        legendColour = hexOf(sigmoid(c[3]), sigmoid(c[4]), sigmoid(c[5]));
+      }
+      const state = graph.state ? linear(graph.state, weights, pooled) : null;
+      const marks = graph.marks ? Float32Array.from(linear(graph.marks, weights, pooled), sigmoid) : null;
+      const worn = graph.worn ? linear(graph.worn, weights, pooled) : null;
+      const kind = graph.kindHead ? linear(graph.kindHead, weights, pooled) : null;
+      return { main, cap, legendColour, state, marks, worn, kind };
     },
     forward(rgb) { return this.head(this.features(rgb)); },
   };
@@ -123,16 +160,17 @@ export async function createLetterNets(alignerGraph, alignerWeights, keysGraph, 
   return {
     keys, backend: onGpu ? "webgpu" : "javascript", place: placeOnGpu ?? null,
     // A key's crop (3×96×96 in 0..1) -> its main legend's logits.
-    async read(rgb) {
+    async read(rgb) { return (await this.readAll(rgb)).main; },
+    async readAll(rgb) {
       if (keysOnGpu && !keysOnGpu.lost) {
         try {
           const [pooled] = await keysOnGpu.run(rgb);
-          return keys.head(pooled);
+          return keys.heads(pooled);
         } catch (err) {
           console.warn("WebGPU failed for the key reader, using JavaScript", err);
         }
       }
-      return keys.forward(rgb);
+      return keys.heads(keys.features(rgb));
     },
     async heat(rgb) {
       if (onGpu && !onGpu.lost) {
@@ -291,12 +329,13 @@ const planes = (rgb, w, h) => {
 };
 
 // The board straightened onto the aligner's canvas (1024 × 768, grey past the straightened board), as 3×H×W floats.
-export function boardCanvas(picture, frame) {
+export function boardCanvas(picture, frame, returnFlat = false) {
   const [w, h] = frame.size, back = inverse(frame.hu), m = back.map((r) => r.map((v) => v / back[2][2]));
   const flat = perspective(picture, w, h, m);
   const [cw, ch] = CANVAS, rgb = new Uint8ClampedArray(cw * ch * 3).fill(128);
   for (let y = 0; y < Math.min(h, ch); y++) rgb.set(flat.subarray(y * w * 3, y * w * 3 + Math.min(w, cw) * 3), y * cw * 3);
-  return planes(rgb, cw, ch);
+  const tensor = planes(rgb, cw, ch);
+  return returnFlat ? { tensor, flat, w, h } : tensor;
 }
 
 // aligner.peaks on sigmoid(heat): the cells that are their 5 × 5 neighbourhood's highest and above 0.3, in row order.
@@ -531,7 +570,7 @@ export function turnedCentre(k) {
 
 // An expanded description's keys as chain.key_entries has them (what pass 2 needs of them).
 export const keyEntries = (keys) => keys.map((k, index) => ({ index, u: [k.x ?? 0, k.y ?? 0, k.w ?? 1, k.h ?? 1], centreU: turnedCentre(k),
-  r: k.r ?? 0, layoutMain: k.legend?.main ?? "", state: k.state ?? "complete" }));
+  r: k.r ?? 0, layoutMain: k.legend?.main ?? "", role: k.role ?? "other", state: k.state ?? "complete" }));
 
 // The keys right of P, L and 0 in their rows (LETTER_KEYS).
 export function letterKeys(keys) {
@@ -595,4 +634,684 @@ export async function readLetters(nets, image, { corners, keys, caseMm }) {
   }
   clock("keys", t);
   return { language: languageFromLetters(letters), letters, marks: marks.length, share, times };
+}
+
+// --- full pass 2 in the browser: accents, media row icons, half-height top row, missing caps ---
+
+const HALF_ROW_KEYS = 6, HALF_ROW_REACH = 0.5, HALF_ROW_FOUND = 0.6, HALF_ROW_DEPTH = 5.5, HALF_ROW_SHIFT = 0.115;
+export function topRow(g, placed, marks, pitch) {
+  const ys = [...new Set(placed.map((k) => +k.u[1].toFixed(3)))].sort((a, b) => a - b);
+  if (ys.length < 3 || !marks.length) return null;
+  const y0 = ys[0];
+  if (Math.max(...placed.map((k) => k.u[1] + k.u[3])) - y0 < HALF_ROW_DEPTH) return null;
+  const flat = placed.filter((k) => !k.r);
+  const top = flat.filter((k) => +k.u[1].toFixed(3) === y0);
+  const below = flat.filter((k) => Math.abs(k.u[1] - (y0 + 1)) < 1e-3 && k.u[3] === 1);
+  if (top.length < HALF_ROW_KEYS || below.length < HALF_ROW_KEYS || top.some((k) => k.u[3] !== 1)) return null;
+  const offsets = (keys) => {
+    const c = keys.map((k) => k.centreU), q = apply(g, c);
+    const downA = apply(g, c.map(([x, y]) => [x, y + 0.5])), downB = apply(g, c.map(([x, y]) => [x, y - 0.5]));
+    const [j, d] = nearest(q, marks);
+    const dy = [];
+    for (let i = 0; i < keys.length; i++) {
+      if (d[i] >= HALF_ROW_REACH * pitch) continue;
+      const dx = downA[i][0] - downB[i][0], dyy = downA[i][1] - downB[i][1], denom = dx * dx + dyy * dyy;
+      if (denom > 1e-9) dy.push(((marks[j[i]][0] - q[i][0]) * dx + (marks[j[i]][1] - q[i][1]) * dyy) / denom);
+    }
+    return [dy, dy.length / keys.length];
+  };
+  const [dt, found] = offsets(top), [db] = offsets(below);
+  if (!dt.length || !db.length) return null;
+  const shift = +(median(dt) - median(db)).toFixed(3);
+  return { y: y0, keys: top.length, found: +found.toFixed(3), shift, due: found >= HALF_ROW_FOUND && shift >= HALF_ROW_SHIFT };
+}
+
+// Port of eval/end-to-end/accent_colours.py: multi-key accent cap groups from per-key read RGB.
+const AC_CHROMA = 0.15, AC_FAR = 0.15, AC_HUE = 0.06, AC_NEAR = 0.10, AC_MIN_KEYS = 8, AC_MAX_SHARE = 0.4;
+const parseRgb01 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+export function accentColours(reads, alphaCap) {
+  const idx = Object.keys(reads).map(Number);
+  if (idx.length < AC_MIN_KEYS || !alphaCap || !/^#[0-9a-f]{6}$/i.test(alphaCap)) return {};
+  const c = idx.map((i) => parseRgb01(reads[i]));
+  const base = [0, 1, 2].map((ch) => median(c.map((v) => v[ch])));
+  const chromaVec = (v) => { const s = Math.max(v[0] + v[1] + v[2], 1e-6); return [v[0] / s, v[1] / s, v[2] / s]; };
+  const baseCh = chromaVec(base);
+  const meanAbs = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2])) / 3;
+  const cand = [];
+  for (let n = 0; n < idx.length; n++) {
+    const ch = Math.max(...c[n]) - Math.min(...c[n]);
+    if (ch >= AC_CHROMA && meanAbs(c[n], base) >= AC_FAR && meanAbs(chromaVec(c[n]), baseCh) >= AC_HUE) cand.push(n);
+  }
+  const left = new Set(cand), groups = [];
+  while (left.size) {
+    const seed = left.values().next().value;
+    left.delete(seed);
+    const group = new Set([seed]);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const n of [...left]) {
+        let near = false;
+        for (const g of group) if (meanAbs(c[n], c[g]) < AC_NEAR) { near = true; break; }
+        if (near) { group.add(n); left.delete(n); grew = true; }
+      }
+    }
+    if (group.size >= 2) groups.push([...group].sort((a, b) => a - b));
+  }
+  if (groups.reduce((s, g) => s + g.length, 0) > AC_MAX_SHARE * idx.length) return {};
+  const alpha = parseRgb01(alphaCap), shift = [alpha[0] - base[0], alpha[1] - base[1], alpha[2] - base[2]];
+  const out = {};
+  for (const g of groups) {
+    const colour = hexOf(median(g.map((n) => c[n][0])) + shift[0], median(g.map((n) => c[n][1])) + shift[1], median(g.map((n) => c[n][2])) + shift[2]);
+    for (const n of g) out[idx[n]] = colour;
+  }
+  return out;
+}
+
+// Port of eval/end-to-end/media_row.py: Apple / Keychron / Logitech media icons on F1-F12.
+const MEDIA_ICONS = ["☼", "☀", "⧉", "▦", "◡", "◠", "⏪", "⏯", "⏩", "🔇", "🔈", "🔉", "🔊", "▭", "◷", "▷", "◁", "⏏"];
+const MEDIA_STANDARD = { 1: "☼", 2: "☀", 3: "⧉", 4: "▦", 5: "◡", 6: "◠", 7: "⏪", 8: "⏯", 9: "⏩", 10: "🔇", 11: "🔉", 12: "🔊" };
+const MEDIA_ICON_P = 0.1, MEDIA_MIN_KEYS = 2, MEDIA_PRIOR = 0.1;
+export function mediaRowIcons(entries, styles) {
+  const fkeys = new Map();
+  for (const k of entries) {
+    const m = /^F([1-9]|1[0-2])$/.exec(k.layoutMain);
+    if (m) fkeys.set(k.index, Number(m[1]));
+  }
+  let shown = 0;
+  for (const k of entries) {
+    if (!fkeys.has(k.index) && !MEDIA_ICONS.includes(k.layoutMain)) continue;
+    const st = styles[k.index];
+    if (st && Math.max(0, ...MEDIA_ICONS.map((ic) => st[ic] ?? 0)) >= MEDIA_ICON_P) shown++;
+  }
+  if (shown < MEDIA_MIN_KEYS) return {};
+  const out = {};
+  for (const [i, n] of fkeys) {
+    const st = styles[i] ?? {};
+    let best = MEDIA_ICONS[0], high = -1;
+    for (const ic of MEDIA_ICONS) {
+      const score = (st[ic] ?? 0) + (MEDIA_STANDARD[n] === ic ? MEDIA_PRIOR : 0);
+      if (score > high) { high = score; best = ic; }
+    }
+    out[i] = best;
+  }
+  return out;
+}
+
+// Per-key personal colours + base colourway refinement: uses k-soup3's per-key lighting-corrected
+// cap RGBs to refine muted Pass-1 alpha/modifier colourways (e.g. Miami teal+pink, Red Samurai
+// burgundy+black), detects single custom/accent caps, role-swapped clusters (e.g. teal F1-F4 &
+// Spacebar on Miami, cream numpad digits on Carbon), AND custom per-key legend ink colours.
+const ALPHA_ROLES = new Set(["alpha", "digit", "punctuation"]);
+const PURE_MOD_ROLES = new Set(["modifier", "nav"]);
+const chromaOf = (v) => Math.max(v[0], v[1], v[2]) - Math.min(v[0], v[1], v[2]);
+const satOf = (v) => { const hi = Math.max(v[0], v[1], v[2]); return hi > 1e-4 ? (hi - Math.min(v[0], v[1], v[2])) / hi : 0; };
+const lumOf = (v) => 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+const chromaVec = (v) => { const s = Math.max(v[0] + v[1] + v[2], 1e-6); return [v[0] / s, v[1] / s, v[2] / s]; };
+const meanAbs3 = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2])) / 3;
+
+export function personalColours(capReads, legendReads, entries, alphaCap, modCap = null) {
+  const idx = Object.keys(capReads).map(Number);
+  if (idx.length < AC_MIN_KEYS || !alphaCap || !/^#[0-9a-f]{6}$/i.test(alphaCap)) {
+    return { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null };
+  }
+  const roleByIdx = new Map(entries.map((k) => [k.index, k.role ?? "other"]));
+  const c = idx.map((i) => parseRgb01(capReads[i]));
+  const alphaIdxs = [], pureModIdxs = [], modIdxs = [];
+  idx.forEach((ki, n) => {
+    const r = roleByIdx.get(ki);
+    if (ALPHA_ROLES.has(r)) alphaIdxs.push(n);
+    else {
+      modIdxs.push(n);
+      if (PURE_MOD_ROLES.has(r)) pureModIdxs.push(n);
+    }
+  });
+  const medRgb = (ns) => [0, 1, 2].map((ch) => median(ns.map((n) => c[n][ch])));
+  const baseAll = medRgb(idx.map((_, n) => n));
+  const baseAlpha = alphaIdxs.length >= 6 ? medRgb(alphaIdxs) : baseAll;
+  const baseMod = pureModIdxs.length >= 4 ? medRgb(pureModIdxs) : modIdxs.length >= 4 ? medRgb(modIdxs) : baseAlpha;
+  const baseAlphaCh = chromaVec(baseAlpha), baseModCh = chromaVec(baseMod);
+
+  let alphaTarget = parseRgb01(alphaCap);
+  let modTarget = modCap && /^#[0-9a-f]{6}$/i.test(modCap) ? parseRgb01(modCap) : alphaTarget;
+  let refinedAlpha = null, refinedMod = null;
+
+  // Refine washed-out Pass-1 global colourways when Pass 2's per-key medians clearly show a vivid
+  // custom keycap set (e.g. Miami teal+pink, GMK Red Samurai burgundy+black).
+  if (alphaIdxs.length >= 8 && chromaOf(baseAlpha) >= 0.12
+      && (chromaOf(alphaTarget) < 0.08 || meanAbs3(baseAlpha, alphaTarget) >= 0.14)) {
+    refinedAlpha = hexOf(baseAlpha[0], baseAlpha[1], baseAlpha[2]);
+    alphaTarget = parseRgb01(refinedAlpha);
+  }
+  if ((pureModIdxs.length >= 4 || modIdxs.length >= 4)
+      && ((chromaOf(baseMod) >= 0.12 && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14))
+        || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18))) {
+    refinedMod = hexOf(baseMod[0], baseMod[1], baseMod[2]);
+    modTarget = parseRgb01(refinedMod);
+  }
+
+  const shiftA = [0, 1, 2].map((ch) => Math.min(Math.max(alphaTarget[ch] - baseAlpha[ch], -0.20), 0.20));
+  const shiftM = [0, 1, 2].map((ch) => Math.min(Math.max(modTarget[ch] - baseMod[ch], -0.20), 0.20));
+
+  // Compare each key against its OWN builder-assigned colourway group (alpha vs modifier) so both
+  // custom accent keys AND role-swapped keys (teal F1-F4/Spacebar on Miami, cream numpad on Carbon)
+  // land on their true colour cleanly.
+  const clusterCand = [], singleStrong = new Set();
+  for (let n = 0; n < idx.length; n++) {
+    const ki = idx[n], isAlpha = ALPHA_ROLES.has(roleByIdx.get(ki));
+    const rgb = c[n], ch = chromaOf(rgb);
+    const ownBase = isAlpha ? baseAlpha : baseMod;
+    const ownBaseCh = isAlpha ? baseAlphaCh : baseModCh;
+    const dOwn = meanAbs3(rgb, ownBase);
+    const dCh = meanAbs3(chromaVec(rgb), ownBaseCh);
+    const isVivid = ch >= 0.14 && ((dOwn >= 0.12 && dCh >= 0.05) || (ch >= 0.22 && dCh >= 0.085 && dOwn >= 0.095));
+    const isStrongContrast = dOwn >= 0.22;
+    if (isVivid || dOwn >= 0.17) clusterCand.push(n);
+    if ((ch >= 0.17 && dOwn >= 0.15 && dCh >= 0.065) || (ch >= 0.24 && dCh >= 0.095 && dOwn >= 0.10) || isStrongContrast) singleStrong.add(n);
+  }
+  const left = new Set(clusterCand), groups = [];
+  while (left.size) {
+    const seed = left.values().next().value;
+    left.delete(seed);
+    const group = new Set([seed]);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const n of [...left]) {
+        let near = false;
+        for (const g of group) if (meanAbs3(c[n], c[g]) < 0.095) { near = true; break; }
+        if (near) { group.add(n); left.delete(n); grew = true; }
+      }
+    }
+    if (group.size >= 2) groups.push([...group].sort((a, b) => a - b));
+    else if (singleStrong.has(seed)) groups.push([seed]);
+  }
+  const caps = {};
+  for (const g of groups) {
+    const rawMed = [0, 1, 2].map((ch) => median(g.map((n) => c[n][ch])));
+    // If a cluster matches the other base colour closely (e.g. teal F1-F4 matching alphaTarget teal),
+    // snap straight to that exact colour for a cohesive keyset look!
+    const nearAlpha = meanAbs3(rawMed, baseAlpha) < 0.08;
+    const nearMod = meanAbs3(rawMed, baseMod) < 0.08;
+    for (const n of g) {
+      const ki = idx[n], isAlpha = ALPHA_ROLES.has(roleByIdx.get(ki));
+      const ownTarget = isAlpha ? alphaTarget : modTarget;
+      const shift = isAlpha ? shiftA : shiftM;
+      const sCap = chromaOf(rawMed) >= 0.20 ? shift.map((v) => Math.min(Math.max(v, -0.08), 0.08)) : shift;
+      const hex = (!isAlpha && nearAlpha) ? hexOf(alphaTarget[0], alphaTarget[1], alphaTarget[2])
+        : (isAlpha && nearMod) ? hexOf(modTarget[0], modTarget[1], modTarget[2])
+        : hexOf(rawMed[0] + sCap[0], rawMed[1] + sCap[1], rawMed[2] + sCap[2]);
+      if (meanAbs3(parseRgb01(hex), ownTarget) < 0.09) continue;
+      caps[ki] = hex;
+    }
+  }
+
+  // Per-key custom legend ink colours (e.g. colourful modifier legends on dark caps).
+  const legends = {};
+  const legIdx = Object.keys(legendReads ?? {}).map(Number);
+  if (legIdx.length >= AC_MIN_KEYS) {
+    const lc = legIdx.map((i) => parseRgb01(legendReads[i]));
+    const baseLeg = [0, 1, 2].map((ch) => median(lc.map((v) => v[ch])));
+    const baseLegCh = chromaVec(baseLeg);
+    for (let n = 0; n < legIdx.length; n++) {
+      const ki = legIdx[n], rgb = lc[n];
+      const ch = chromaOf(rgb);
+      if (ch < 0.22) continue;
+      if (meanAbs3(rgb, baseLeg) < 0.20 || meanAbs3(chromaVec(rgb), baseLegCh) < 0.075) continue;
+      const capRgb = caps[ki] ? parseRgb01(caps[ki]) : (ALPHA_ROLES.has(roleByIdx.get(ki)) ? alphaTarget : modTarget);
+      if (Math.abs(lumOf(rgb) - lumOf(capRgb)) < 0.12 && chromaOf(rgb) < 0.35) continue;
+      legends[ki] = hexOf(rgb[0], rgb[1], rgb[2]);
+    }
+  }
+  return { caps, legends, refinedAlpha, refinedMod };
+}
+
+// Visual texture/chroma complexity of a 96x96 key crop's inner 56% cap top (for spotting sculpted
+// 3D artisans like Darth Vader, crystal resin, or cat caps when the legend classifier is unsure).
+function cropComplexity(crop, boardBaseChroma = 0) {
+  const N = CROP, p0 = Math.floor(N * 0.22), p1 = Math.ceil(N * 0.78);
+  let sr = 0, sg = 0, sb = 0, n = 0, chSum = 0;
+  for (let y = p0; y < p1; y += 2) {
+    for (let x = p0; x < p1; x += 2) {
+      const i = y * N + x, r = crop[i], g = crop[N * N + i], b = crop[2 * N * N + i];
+      sr += r; sg += g; sb += b; chSum += Math.max(r, g, b) - Math.min(r, g, b); n++;
+    }
+  }
+  const mr = sr / n, mg = sg / n, mb = sb / n;
+  let v = 0;
+  for (let y = p0; y < p1; y += 2) {
+    for (let x = p0; x < p1; x += 2) {
+      const i = y * N + x;
+      const dr = crop[i] - mr, dg = crop[N * N + i] - mg, db = crop[2 * N * N + i] - mb;
+      v += (dr * dr + dg * dg + db * db) / 3;
+    }
+  }
+  return { rgbStd: Math.sqrt(v / n), chJump: chSum / n - boardBaseChroma };
+}
+
+// Sample real MX switch stem colour from the middle of a missing-keycap crop (3×96×96 floats in 0..1).
+const MX_STEMS = [
+  ["#c42630", [0.77, 0.15, 0.19]], ["#2574c4", [0.15, 0.45, 0.77]], ["#7a4b2a", [0.48, 0.29, 0.16]],
+  ["#e0b828", [0.88, 0.72, 0.16]], ["#28964b", [0.16, 0.59, 0.29]], ["#9a48c8", [0.60, 0.28, 0.78]],
+  ["#1c1d20", [0.11, 0.11, 0.13]],
+];
+export function sampleStemColour(crop) {
+  const N = CROP, x0 = Math.floor(N * 0.32), x1 = Math.ceil(N * 0.68), bestPx = [];
+  for (let y = x0; y < x1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const i = y * N + x, r = crop[i], g = crop[N * N + i], b = crop[2 * N * N + i];
+      const ch = Math.max(r, g, b) - Math.min(r, g, b);
+      if (ch >= 0.18) bestPx.push([r, g, b]);
+    }
+  }
+  if (bestPx.length < 18) return null;
+  const med = [0, 1, 2].map((ch) => median(bestPx.map((p) => p[ch])));
+  let pick = MX_STEMS[0][0], low = Infinity;
+  for (const [hex, ref] of MX_STEMS) {
+    const d = Math.hypot(med[0] - ref[0], med[1] - ref[1], med[2] - ref[2]);
+    if (d < low) { low = d; pick = hex; }
+  }
+  return low < 0.48 ? pick : null;
+}
+
+// Refine a washed-out dark pass-1 case colour using true median rim pixels from the straightened photo,
+// only when the rim is genuinely vivid AND distinct from the keycap colours (preventing keycap-wall bleed
+// onto white/silver/gold bezels).
+export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseColour, alphaCap = null, modCap = null) {
+  if (!flatRgb || !rect || !pxPerMm || !caseColour || !/^#[0-9a-f]{6}$/i.test(caseColour) || !keyBoxes?.length) return null;
+  const orig = parseRgb01(caseColour);
+  if (chromaOf(orig) >= 0.12 || lumOf(orig) >= 0.55) return null;   // pass 1 already captured vivid or light case
+  const rx0 = rect[0][0], ry0 = rect[0][1], rx1 = rect[2][0], ry1 = rect[2][1];
+  const gx0 = Math.min(...keyBoxes.map((b) => b[0])), gy0 = Math.min(...keyBoxes.map((b) => b[1]));
+  const gx1 = Math.max(...keyBoxes.map((b) => b[2])), gy1 = Math.max(...keyBoxes.map((b) => b[3]));
+  const maxBezelMm = Math.max(gx0 - rx0, rx1 - gx1, gy0 - ry0, ry1 - gy1) / pxPerMm;
+  if (maxBezelMm < 4.5) return null;                                // razor-thin bezel: too close to keycap skirts
+  const pad = Math.max(1, Math.round(0.6 * pxPerMm));
+  const bx0 = Math.max(0, Math.ceil(rx0 + pad)), by0 = Math.max(0, Math.ceil(ry0 + pad));
+  const bx1 = Math.min(w, Math.floor(rx1 - pad)), by1 = Math.min(h, Math.floor(ry1 - pad));
+  const bw = bx1 - bx0, bh = by1 - by0;
+  if (bw < 20 || bh < 12) return null;
+  const keyPad = 2.8 * pxPerMm;                                     // mask full keycap skirt (cap top + ~2.4 mm walls)
+  const allowed = new Uint8Array(bw * bh).fill(1);
+  for (const [x0, y0, x1, y1] of keyBoxes) {
+    const kx0 = Math.max(bx0, Math.floor(x0 - keyPad)), ky0 = Math.max(by0, Math.floor(y0 - keyPad));
+    const kx1 = Math.min(bx1, Math.ceil(x1 + keyPad)), ky1 = Math.min(by1, Math.ceil(y1 + keyPad));
+    for (let y = ky0; y < ky1; y++) {
+      const row = (y - by0) * bw;
+      for (let x = kx0; x < kx1; x++) allowed[row + (x - bx0)] = 0;
+    }
+  }
+  const rs = [], gs = [], bs = [];
+  for (let y = 0; y < bh; y++) {
+    for (let x = 0; x < bw; x++) {
+      if (!allowed[y * bw + x]) continue;
+      const p = ((by0 + y) * w + (bx0 + x)) * 3;
+      const r = flatRgb[p] / 255, g = flatRgb[p + 1] / 255, b = flatRgb[p + 2] / 255;
+      if (Math.max(r, g, b) < 0.94 && Math.max(r, g, b) > 0.08) { rs.push(r); gs.push(g); bs.push(b); }
+    }
+  }
+  if (rs.length < 120) return null;
+  const med = [median(rs), median(gs), median(bs)];
+  if (chromaOf(med) < 0.16) return null;
+  if (alphaCap && /^#[0-9a-f]{6}$/i.test(alphaCap) && meanAbs3(med, parseRgb01(alphaCap)) < 0.18) return null;
+  if (modCap && /^#[0-9a-f]{6}$/i.test(modCap) && meanAbs3(med, parseRgb01(modCap)) < 0.18) return null;
+  return hexOf(med[0], med[1], med[2]);
+}
+
+// Detect high-contrast stickers, logos or badges on the keyboard's case bezel (outside all keys)
+// from the straightened board RGB, returning case.decals rectangles in mm. Only scans bezel strips
+// at least 9 mm deep so slim-bezel frames never false-trigger on rim shadows or glare.
+export function detectCaseDecals(flatRgb, w, h, rect, pxPerMm, caseMm, keyBoxes) {
+  if (!flatRgb || !rect || !pxPerMm || !caseMm || !keyBoxes?.length) return [];
+  const rx0 = rect[0][0], ry0 = rect[0][1], rx1 = rect[2][0], ry1 = rect[2][1];
+  const rimPad = Math.max(3, Math.round(3.0 * pxPerMm));
+  const bx0 = Math.max(0, Math.ceil(rx0 + rimPad)), by0 = Math.max(0, Math.ceil(ry0 + rimPad));
+  const bx1 = Math.min(w, Math.floor(rx1 - rimPad)), by1 = Math.min(h, Math.floor(ry1 - rimPad));
+  if (bx1 - bx0 < 20 || by1 - by0 < 12) return [];
+
+  // Require at least one bezel border >= 9 mm outside the key grid.
+  const gx0 = Math.min(...keyBoxes.map((b) => b[0])), gy0 = Math.min(...keyBoxes.map((b) => b[1]));
+  const gx1 = Math.max(...keyBoxes.map((b) => b[2])), gy1 = Math.max(...keyBoxes.map((b) => b[3]));
+  const topMm = (gy0 - ry0) / pxPerMm, botMm = (ry1 - gy1) / pxPerMm;
+  const leftMm = (gx0 - rx0) / pxPerMm, rightMm = (rx1 - gx1) / pxPerMm;
+  if (Math.max(topMm, botMm, leftMm, rightMm) < 9.0) return [];
+
+  // Mask out all keycap footprints (+3 mm margin) and any thin bezel strip < 9 mm.
+  const keyPad = 3.0 * pxPerMm;
+  const bw = bx1 - bx0, bh = by1 - by0;
+  const allowed = new Uint8Array(bw * bh);
+  for (let y = 0; y < bh; y++) {
+    const py = by0 + y;
+    const inTop = topMm >= 9.0 && py < gy0 - keyPad;
+    const inBot = botMm >= 9.0 && py > gy1 + keyPad;
+    for (let x = 0; x < bw; x++) {
+      const px = bx0 + x;
+      const inLeft = leftMm >= 9.0 && px < gx0 - keyPad;
+      const inRight = rightMm >= 9.0 && px > gx1 + keyPad;
+      if (inTop || inBot || inLeft || inRight) allowed[y * bw + x] = 1;
+    }
+  }
+  const rs = [], gs = [], bs = [];
+  for (let y = 0; y < bh; y += 2) {
+    for (let x = 0; x < bw; x += 2) {
+      if (!allowed[y * bw + x]) continue;
+      const p = ((by0 + y) * w + (bx0 + x)) * 3;
+      rs.push(flatRgb[p]); gs.push(flatRgb[p + 1]); bs.push(flatRgb[p + 2]);
+    }
+  }
+  if (rs.length < 80) return [];
+  const base = [median(rs), median(gs), median(bs)];
+  const diff = new Uint8Array(bw * bh), dists = new Float32Array(bw * bh);
+  for (let y = 0; y < bh; y++) {
+    for (let x = 0; x < bw; x++) {
+      const i = y * bw + x;
+      if (!allowed[i]) continue;
+      const p = ((by0 + y) * w + (bx0 + x)) * 3;
+      const d = Math.hypot(flatRgb[p] - base[0], flatRgb[p + 1] - base[1], flatRgb[p + 2] - base[2]);
+      dists[i] = d;
+      if (d >= 56) diff[i] = 1;
+    }
+  }
+  // Connected components on the bezel mask.
+  const seen = new Uint8Array(bw * bh), decals = [];
+  const pxPerMm2 = pxPerMm * pxPerMm;
+  for (let i = 0; i < bw * bh; i++) {
+    if (!diff[i] || seen[i]) continue;
+    const stack = [i];
+    seen[i] = 1;
+    let x0 = bw, y0 = bh, x1 = 0, y1 = 0, count = 0, sumD = 0, touchesRim = false;
+    while (stack.length) {
+      const p = stack.pop(), y = Math.floor(p / bw), x = p % bw;
+      if (x <= 1 || x >= bw - 2 || y <= 1 || y >= bh - 2) touchesRim = true;
+      if (x < x0) x0 = x; if (x > x1) x1 = x;
+      if (y < y0) y0 = y; if (y > y1) y1 = y;
+      count++;
+      sumD += dists[p];
+      for (const q of [p - 1, p + 1, p - bw, p + bw]) {
+        if (q < 0 || q >= bw * bh || seen[q] || !diff[q]) continue;
+        const qx = q % bw;
+        if (Math.abs(qx - x) > 1) continue;
+        seen[q] = 1;
+        stack.push(q);
+      }
+    }
+    if (touchesRim) continue;
+    const areaMm2 = count / pxPerMm2;
+    const wMm = (x1 - x0 + 1) / pxPerMm + 2.0, hMm = (y1 - y0 + 1) / pxPerMm + 2.0;
+    const meanD = sumD / count;
+    if (areaMm2 < 20 || areaMm2 > 750 || wMm < 6 || hMm < 5 || wMm > 52 || hMm > 28 || meanD < 70) continue;
+    const cxMm = +(((bx0 + (x0 + x1) / 2) - rx0) / pxPerMm).toFixed(2);
+    const cyMm = +(caseMm[1] - ((by0 + (y0 + y1) / 2) - ry0) / pxPerMm).toFixed(2);
+    decals.push({ kind: "sticker", atMm: [cxMm, cyMm], sizeMm: [+wMm.toFixed(2), +hMm.toFixed(2)], score: meanD * Math.sqrt(areaMm2) });
+  }
+  return decals.sort((a, b) => b.score - a.score).slice(0, 3).map(({ score: _, ...d }) => d);
+}
+
+// Full browser pass 2: aligner + fit + snap + per-key reads -> language, personal per-key cap & legend
+// colours, stickers/novelties/artisans (photo-printed), wear/marks, rotary encoders, missing keycaps
+// (+ real MX switch stem colour), media row icons, half-height top row, vivid case hue & case decals.
+const MISSING_SURE = 0.80, FIT_TRUST = 0.45, PHOTO_TRUST = 0.55;
+const STICKER_SURE = 0.68, CUSTOM_SURE = 0.62, WORN_SURE = 0.86, MARK_SURE = 0.68, ENCODER_SURE = 0.80, MAX_WORN_KEYS = 8;
+const ARTISAN_SLOTS = /^(ESC|PRTSC|SCRLK|PAUSE|INS|DEL|DELETE|HOME|END|PGUP|PGDN|F13)$/i;
+export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU = null, caseColour = null, alphaCap = null, modCap = null, iso = false }) {
+  const times = {}, clock = (name, t) => { times[name] = Math.round(performance.now() - t); return performance.now(); };
+  let t = performance.now();
+  const picture = { width: image.width, height: image.height, data: image.data, step: 4 };
+  const cornersPx = corners.map(([x, y]) => [x * image.width, y * image.height]);
+  const frame = boardFrame(cornersPx, caseMm);
+  const { tensor: canvas, flat, w: flatW, h: flatH } = boardCanvas(picture, frame, true);
+  t = clock("canvas", t);
+  const marks = peaks(await nets.heat(canvas));
+  t = clock("aligner", t);
+  const entries = keyEntries(keys), placed = entries.filter((k) => k.state !== "empty");
+  const [g, share] = await fit(marks, placed.map((k) => k.centreU), frame.pxPerMm, { gpu: nets.place });
+  t = clock("fit", t);
+  if (!g) return { language: null, letters: [], accents: {}, legendColours: {}, personal: {}, mediaIcons: {}, missing: {}, stemColour: null, caseColour: null, caseDecals: [], halfRow: null, camera: null, marks: marks.length, share: 0, times };
+  const offsets = snap(g, placed.map((k) => k.centreU), marks, frame.pxPerMm);
+  const halfRow = share >= FIT_TRUST ? topRow(g, placed, marks, PITCH_MM * frame.pxPerMm) : null;
+  const back = inverse(frame.hu);
+  let small = null;
+  const half = () => (small ??= halved(picture));
+  const isoSet = new Set(iso ? letterKeys(entries).map((k) => k.index) : []);
+  const fSet = new Set(entries.filter((k) => /^F([1-9]|1[0-2])$/.test(k.layoutMain) || MEDIA_ICONS.includes(k.layoutMain)).map((k) => k.index));
+  const iconIdx = MEDIA_ICONS.map((ic) => [ic, nets.keys.legend.indexOf(ic)]).filter(([, idx]) => idx >= 0);
+  // Estimate 1u key size in original photo pixels; distant wide-room shots (< 16 px per key) are too
+  // blurry for reliable per-key colour/wear/sticker extraction.
+  const midBox = placed.length ? capBox(g, placed[Math.floor(placed.length / 2)].u, offsets[Math.floor(placed.length / 2)]) : null;
+  const keyPxInPhoto = midBox ? (() => {
+    const q = apply(back, [[midBox[0], midBox[1]], [midBox[2], midBox[1]], [midBox[2], midBox[3]], [midBox[0], midBox[3]]]);
+    return Math.min(Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]));
+  })() : 0;
+  const scanAll = nets.backend === "webgpu" && share >= FIT_TRUST && placed.length <= 125 && keyPxInPhoto >= 16;
+  const priority = (k) => (isoSet.has(k.index) ? 0 : fSet.has(k.index) ? 1 : /^(ESC|ENTER|RETURN|SPACE|BACKSPACE|TAB|UP|DOWN|LEFT|RIGHT|W|A|S|D|DEL|DELETE|INS|HOME|END|PGUP|PGDN)$/i.test(k.layoutMain) ? 2 : 3);
+  const targets = (scanAll ? [...placed].sort((a, b) => priority(a) - priority(b)) : placed.filter((k) => isoSet.has(k.index)));
+  const keyBudget = performance.now() + 8000;
+  const letters = [], capReads = {}, legendReads = {}, mainReads = {}, fStyles = {}, missing = {}, personal = {}, keyOffsets = {};
+  const allBoxes = [];
+  placed.forEach((k, pi) => {
+    keyOffsets[k.index] = [offsets[pi][0], offsets[pi][1]];
+    allBoxes.push(capBox(g, k.u, offsets[pi]));
+  });
+  const markNames = nets.keys.marksNames ?? ["scratch", "stain", "discoloration", "dirt", "sticker", "shine"];
+  const stickerIdx = markNames.indexOf("sticker");
+  const baseAlphaChroma = alphaCap && /^#[0-9a-f]{6}$/i.test(alphaCap) ? chromaOf(parseRgb01(alphaCap)) : 0;
+  // Identify top-right corner 1u key (frequent artisan slot on 65%/75% boards like FC660M/Keychron).
+  const minY = Math.min(...placed.map((k) => k.u[1]));
+  const topRowKeys = placed.filter((k) => k.u[1] <= minY + 0.6 && k.u[2] <= 1.25);
+  const topRightIdx = topRowKeys.length ? topRowKeys.reduce((best, k) => (k.u[0] > best.u[0] ? k : best), topRowKeys[0]).index : -1;
+  let stemColour = null;
+  for (const k of targets) {
+    if (!isoSet.has(k.index) && !fSet.has(k.index) && performance.now() > keyBudget) break;
+    const pi = placed.indexOf(k);
+    const box = allBoxes[pi];
+    const crop = cutKey(picture, back, box, half);
+    const res = await nets.readAll(crop);
+    const [mainName, mainP, bestIdx, sumExp] = softmaxTop(res.main, nets.keys.legend);
+    mainReads[k.index] = [mainName, mainP];
+    if (isoSet.has(k.index)) letters.push({ ...k, box, read: { main: [mainName, mainP] } });
+    if (scanAll && res.cap) capReads[k.index] = res.cap;
+    if (scanAll && res.legendColour) legendReads[k.index] = res.legendColour;
+    if (scanAll && fSet.has(k.index)) {
+      const st = {};
+      const maxL = res.main[bestIdx];
+      for (const [ic, idx] of iconIdx) st[ic] = Math.exp(res.main[idx] - maxL) / sumExp;
+      fStyles[k.index] = st;
+    }
+    let isMissing = false;
+    if (scanAll && res.state) {
+      const [stName, stP] = softmaxTop(res.state, nets.keys.stateNames);
+      if ((stName === "cap-missing" || stName === "switch-missing") && stP >= MISSING_SURE) {
+        missing[k.index] = stName;
+        isMissing = true;
+        if (stName === "cap-missing" && !stemColour) stemColour = sampleStemColour(crop);
+      }
+    }
+    if (scanAll && !isMissing) {
+      const is1u = k.u[2] <= 1.25 && k.u[3] <= 1.25;
+      const isSpace = k.u[2] >= 4.0 && k.u[3] <= 1.25;
+      const isArtisanSlot = is1u && (ARTISAN_SLOTS.test(k.layoutMain) || k.index === topRightIdx || (k.u[0] <= 0.1 && k.u[1] <= minY + 0.1));
+      const kindTop = res.kind ? softmaxTop(res.kind, nets.keys.kindNames) : null;
+      const wornTop = res.worn ? softmaxTop(res.worn, [false, true]) : null;
+      const stickerP = res.marks && stickerIdx >= 0 ? res.marks[stickerIdx] : 0;
+      const activeMarks = [];
+      if (res.marks) {
+        for (let mi = 0; mi < markNames.length; mi++) {
+          if (markNames[mi] !== "sticker" && markNames[mi] !== "shine" && res.marks[mi] >= MARK_SURE) activeMarks.push(markNames[mi]);
+        }
+      }
+      const artisanVisual = isArtisanSlot && (mainP < 0.44 || mainName === "?" || mainName === "")
+        ? cropComplexity(crop, baseAlphaChroma) : null;
+      if (kindTop && kindTop[0] === "encoder" && kindTop[1] >= ENCODER_SURE && is1u) {
+        personal[k.index] = { kind: "encoder", p: kindTop[1] };
+      } else if (share >= PHOTO_TRUST && stickerP >= STICKER_SURE) {
+        personal[k.index] = { kind: "sticker", p: pyRound(stickerP, 3), photoPrint: "full" };
+      } else if (share >= PHOTO_TRUST && mainName === "<custom>" && mainP >= CUSTOM_SURE) {
+        personal[k.index] = { kind: "custom", p: mainP, photoPrint: "full" };
+      } else if (share >= PHOTO_TRUST && isSpace && mainName === "<custom>" && mainP >= 0.45) {
+        personal[k.index] = { kind: "custom", p: mainP, photoPrint: "full" };
+      } else if (share >= PHOTO_TRUST && artisanVisual && (artisanVisual.rgbStd >= 0.13 || artisanVisual.chJump >= 0.18)) {
+        personal[k.index] = { kind: "custom", p: pyRound(1 - mainP, 3), photoPrint: "full" };
+      } else if (share >= PHOTO_TRUST && wornTop && wornTop[0] === true && wornTop[1] >= WORN_SURE) {
+        personal[k.index] = { kind: "worn", p: wornTop[1], photoPrint: "wear" };
+      } else if (share >= PHOTO_TRUST && activeMarks.length) {
+        personal[k.index] = { kind: "mark", marks: activeMarks, photoPrint: "wear" };
+      }
+    }
+  }
+  clock("keys", t);
+  // If > MAX_WORN_KEYS keys look "worn", the board is almost certainly blank or side-printed (stealth), not worn.
+  const wornIds = Object.entries(personal).filter(([, p]) => p.kind === "worn").map(([i]) => i);
+  if (wornIds.length > MAX_WORN_KEYS) for (const i of wornIds) delete personal[i];
+  // If >= 40% of alphanumeric keys have custom non-Latin/alien/icon graphics (e.g. DSA Drifter, Aurebesh,
+  // pixel glyphs), promote remaining non-blank keys without strong Latin certainty so the whole set is cohesive.
+  if (scanAll && share >= PHOTO_TRUST) {
+    const alphaKeys = placed.filter((k) => ALPHA_ROLES.has(k.role) && k.u[2] <= 1.25 && k.u[3] <= 1.25 && !missing[k.index]);
+    const customAlphas = alphaKeys.filter((k) => personal[k.index]?.photoPrint === "full").length;
+    if (alphaKeys.length >= 20 && customAlphas / alphaKeys.length >= 0.40) {
+      for (const k of placed) {
+        if (missing[k.index] || personal[k.index] || k.u[2] >= 4.0) continue;
+        const [, p] = mainReads[k.index] ?? ["", 0];
+        if (p < 0.90) personal[k.index] = { kind: "custom", p: 0.75, photoPrint: "full" };
+      }
+    }
+  }
+  const { caps: accents, legends: legendColours, refinedAlpha, refinedMod } = scanAll
+    ? personalColours(capReads, legendReads, entries, alphaCap, modCap)
+    : { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null };
+  const mediaIcons = scanAll ? mediaRowIcons(entries, fStyles) : {};
+  const refinedCase = share >= PHOTO_TRUST ? refineCaseColour(flat, flatW, flatH, frame.rect, frame.pxPerMm, allBoxes, caseColour, refinedAlpha ?? alphaCap, refinedMod ?? modCap) : null;
+  const caseDecals = share >= PHOTO_TRUST ? detectCaseDecals(flat, flatW, flatH, frame.rect, frame.pxPerMm, caseMm, allBoxes) : [];
+  const camera = share >= PHOTO_TRUST && extentU
+    ? { type: "homography", g, back, extentU, pitchMm: PITCH_MM, imagePx: [image.width, image.height], keyOffsets }
+    : null;
+  return {
+    language: iso ? languageFromLetters(letters) : null,
+    letters, accents, legendColours, refinedAlpha, refinedMod, personal, mediaIcons, missing, stemColour, caseColour: refinedCase, caseDecals, halfRow, camera,
+    marks: marks.length, share, times,
+  };
+}
+
+export function applyPassTwo(description, passTwo, expandFn, library) {
+  const accents = passTwo.accents ?? {};
+  const legendColours = passTwo.legendColours ?? {};
+  const personal = passTwo.personal ?? {};
+  const mediaIcons = passTwo.mediaIcons ?? {};
+  const missing = passTwo.missing ?? {};
+  const caseDecals = passTwo.caseDecals ?? [];
+  const hasAccents = Object.keys(accents).length > 0;
+  const hasLegCol = Object.keys(legendColours).length > 0;
+  const hasPersonal = Object.keys(personal).length > 0;
+  const hasMedia = Object.keys(mediaIcons).length > 0;
+  const hasMissing = Object.keys(missing).length > 0;
+  const hasDecals = caseDecals.length > 0;
+  const hasCaseCol = Boolean(passTwo.caseColour);
+  const hasWayCol = Boolean(passTwo.refinedAlpha || passTwo.refinedMod);
+  const hasHalf = Boolean(passTwo.halfRow?.due);
+  const [expanded] = expandFn(description, library);
+  const hasBadSpace = expanded.keys.some((k) => (k.w ?? 1) >= 4 && k.legend?.main === "Alt Gr");
+  if (!hasAccents && !hasLegCol && !hasPersonal && !hasMedia && !hasMissing && !hasDecals && !hasCaseCol && !hasWayCol && !hasHalf && !hasBadSpace) {
+    return { description, changed: false, needsPhoto: false, summary: "" };
+  }
+  const next = JSON.parse(JSON.stringify(expanded));
+  // Fix 96% layout spacebars mis-tagged as "Alt Gr" in layouts.json.
+  for (const k of next.keys) {
+    if ((k.w ?? 1) >= 4 && k.legend?.main === "Alt Gr") {
+      k.legend = { ...(k.legend ?? {}), main: "" };
+      k.role = "space";
+    }
+  }
+  if (hasCaseCol) next.case = { ...(next.case ?? {}), colour: passTwo.caseColour };
+  if (hasWayCol) {
+    const way = { ...(next.keycaps?.colourway ?? {}) };
+    if (passTwo.refinedAlpha) way.alpha = { ...(way.alpha ?? {}), cap: passTwo.refinedAlpha };
+    if (passTwo.refinedMod) way.modifier = { ...(way.modifier ?? {}), cap: passTwo.refinedMod };
+    next.keycaps = { ...(next.keycaps ?? {}), colourway: way };
+  }
+  if (hasHalf && !next.keys.some((k) => k.r)) {
+    const y0 = passTwo.halfRow.y;
+    for (const k of next.keys) {
+      const y = k.y ?? 0;
+      if (Math.abs(y - y0) < 1e-3 && (k.h ?? 1) === 1) k.h = 0.5;
+      else if (y >= y0 + 1 - 1e-3) k.y = +(y - 0.5).toFixed(4);
+    }
+  }
+  if (hasAccents) {
+    for (const [idx, colour] of Object.entries(accents)) {
+      const k = next.keys[Number(idx)];
+      if (k) k.colour = { ...(k.colour ?? {}), cap: colour };
+    }
+  }
+  if (hasLegCol) {
+    for (const [idx, colour] of Object.entries(legendColours)) {
+      const k = next.keys[Number(idx)];
+      if (k) k.colour = { ...(k.colour ?? {}), legend: colour };
+    }
+  }
+  if (hasMedia) {
+    for (const [idx, icon] of Object.entries(mediaIcons)) {
+      const k = next.keys[Number(idx)];
+      if (!k) continue;
+      const leg = { ...(k.legend ?? {}) };
+      if (leg.main) leg.extra = [leg.main, ...(leg.extra ?? []).filter((e) => e !== leg.main)].slice(0, 8);
+      leg.main = icon;
+      leg.layout = "fkey";
+      k.legend = leg;
+    }
+  }
+  if (hasMissing) {
+    for (const [idx, st] of Object.entries(missing)) {
+      const k = next.keys[Number(idx)];
+      if (k) k.state = st;
+    }
+    if (passTwo.stemColour) next.switches = { ...(next.switches ?? {}), stemColour: passTwo.stemColour };
+  }
+  let nStickers = 0, nCustom = 0, nWorn = 0, nEncoders = 0, needsPhoto = false;
+  if (hasPersonal) {
+    for (const [idx, item] of Object.entries(personal)) {
+      const k = next.keys[Number(idx)];
+      if (!k || k.state === "cap-missing" || k.state === "switch-missing") continue;
+      if (item.kind === "encoder") {
+        k.kind = "encoder";
+        nEncoders++;
+      } else if (item.kind === "sticker") {
+        k.marks = [...(k.marks ?? []), { kind: "sticker" }];
+        k.photoPrint = "full";
+        nStickers++;
+        needsPhoto = true;
+      } else if (item.kind === "custom") {
+        k.capSwap = { ...(k.capSwap ?? {}), kind: "other-set" };
+        k.photoPrint = "full";
+        nCustom++;
+        needsPhoto = true;
+      } else if (item.kind === "worn") {
+        k.legend = { ...(k.legend ?? {}), worn: true };
+        k.photoPrint = "wear";
+        nWorn++;
+        needsPhoto = true;
+      } else if (item.kind === "mark" && item.marks?.length) {
+        k.marks = [...(k.marks ?? []), ...item.marks.map((kind) => ({ kind }))];
+        k.photoPrint = "wear";
+        nWorn++;
+        needsPhoto = true;
+      }
+    }
+  }
+  if (hasDecals && passTwo.camera) {
+    next.case = { ...(next.case ?? {}), decals: [...(next.case?.decals ?? []), ...caseDecals] };
+    needsPhoto = true;
+  }
+  // Concise Swedish summary of personal details spotted automatically on the user's keyboard.
+  const bits = [];
+  const nAcc = Object.keys(accents).length;
+  const nLeg = Object.keys(legendColours).length;
+  const nMiss = Object.keys(missing).length;
+  if (nMiss) bits.push(nMiss === 1 ? "1 saknad tangent" : `${nMiss} saknade tangenter`);
+  if (nEncoders) bits.push(nEncoders === 1 ? "1 vred" : `${nEncoders} vred`);
+  if (nStickers + caseDecals.length) {
+    const tot = nStickers + caseDecals.length;
+    bits.push(tot === 1 ? "1 klistermärke" : `${tot} klistermärken`);
+  }
+  if (nCustom) bits.push(nCustom === 1 ? "1 specialtangent" : `${nCustom} specialtangenter`);
+  if (nAcc) bits.push(nAcc === 1 ? "1 egen färg" : `${nAcc} egna färger`);
+  else if (nLeg) bits.push(nLeg === 1 ? "1 färgat tryck" : `${nLeg} färgade tryck`);
+  if (nWorn) bits.push(nWorn === 1 ? "1 sliten tangent" : `${nWorn} slitna tangenter`);
+  return { description: next, changed: true, needsPhoto, summary: bits.slice(0, 3).join(" · ") };
 }
