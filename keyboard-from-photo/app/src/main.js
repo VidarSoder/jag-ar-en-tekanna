@@ -189,7 +189,7 @@ function reveal({ animate = true, reframe = false, sideBySide = false } = {}) {
       mv.cameraTarget = target.target;
       mv.jumpCameraToGoal();
     }
-    progressDone();
+    $("status").classList.remove("on");
   }
   $("speed").textContent = num(current.keys);
   $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto gick inte att läsa"
@@ -502,6 +502,7 @@ function lettersOf(file, reading, made, kit) {
     caseColour: reading.reading.colours?.case ?? null,
     alphaCap: reading.reading.colours?.alphaCap ?? null,
     modCap: reading.reading.colours?.modifierCap ?? null,
+    alphaLegend: reading.reading.colours?.alphaLegend ?? null,
     iso: reading.description.layout?.standard === "iso",
   };
   const said = lettersInBrowser(file, job).then((r) => {
@@ -1130,6 +1131,7 @@ function prebuildNeighbours(id) {
   if (idx < 0) return;
   if (idx + 1 < items.length) prebuildShared(items[idx + 1].id);
   if (idx - 1 >= 0) prebuildShared(items[idx - 1].id);
+  if (idx + 2 < items.length) prebuildShared(items[idx + 2].id);
 }
 
 // A shared keyboard (?delad=<id>, from Delade or a link): opens immediately side-by-side (original photo +
@@ -1167,9 +1169,20 @@ async function fromShared(id, { push = false, animate = false } = {}) {
     return;
   }
 
-  begin();
+  const keepCompareStage = !animate && comparing && stage.classList.contains("has-mug");
+  if (keepCompareStage) {
+    playing++;
+    shareable = null;
+    exploded = false;
+    updateExplodeButton();
+    $("notice").hidden = true;
+    setActions("busy");
+  } else {
+    begin();
+  }
   ensureSharedRecords(id).then(() => { if (!stale() && activeSharedId === id) renderSharedDock(id); });
   progress("build", 0);
+  let photoShown = false;
   const built = await buildSharedRecord(id, (phase, data) => {
     if (stale()) return;
     if (phase === "photo" && data?.bitmap) {
@@ -1177,6 +1190,7 @@ async function fromShared(id, { push = false, animate = false } = {}) {
       viewEl.classList.toggle("compare", !animate);
       viewEl.classList.remove("docked");
       setPhotoImmediate(data.bitmap);
+      photoShown = true;
     } else if (phase === "letters") {
       progress("letters", 0.35);
     } else if (phase === "build") {
@@ -1189,7 +1203,7 @@ async function fromShared(id, { push = false, animate = false } = {}) {
     notice("Det delade tangentbordet finns inte", "Det kan ha tagits bort, eller lästs av en äldre version av appen. Välj ett exempel eller lägg till ett eget foto.");
     return;
   }
-  if ($("photo").hidden) {
+  if (!photoShown) {
     const bitmap = await createImageBitmap(built.blob);
     if (stale()) { bitmap.close?.(); return; }
     setPhotoImmediate(bitmap);

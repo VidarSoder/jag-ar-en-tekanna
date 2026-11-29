@@ -23,7 +23,7 @@ function tile({ id, shared }, idx) {
   const li = document.createElement("li");
   li.className = "tile";
   const a = Object.assign(document.createElement("a"), { href: `./?delad=${encodeURIComponent(id)}` });
-  a.setAttribute("aria-label", `Delat tangentbord, ${when(shared)}. Bygg det i 3D.`);
+  a.setAttribute("aria-label", `Delat tangentbord, ${when(shared)}. Visa foto och 3D-modell sida vid sida.`);
   const img = Object.assign(document.createElement("img"), {
     src: `api/delade/${encodeURIComponent(id)}/bild`,
     alt: "",

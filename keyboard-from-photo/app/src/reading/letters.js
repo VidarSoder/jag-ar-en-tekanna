@@ -749,7 +749,24 @@ const lumOf = (v) => 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
 const chromaVec = (v) => { const s = Math.max(v[0] + v[1] + v[2], 1e-6); return [v[0] / s, v[1] / s, v[2] / s]; };
 const meanAbs3 = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2])) / 3;
 
-export function personalColours(capReads, legendReads, entries, alphaCap, modCap = null) {
+const hueDeg = ([r, g, b]) => {
+  const hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo;
+  if (d < 1e-4) return -1;
+  const s = hi === r ? ((g - b) / d) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (s * 60 + 360) % 360;
+};
+const hueDist = (a, b) => {
+  const ha = hueDeg(a), hb = hueDeg(b);
+  if (ha < 0 || hb < 0) return 180;
+  const d = Math.abs(ha - hb);
+  return Math.min(d, 360 - d);
+};
+// Preserve bright pastel Pass-1 colourways (e.g. mint green, lilac, baby blue) when Pass 1 already
+// captured the hue and Pass 2's key-crop average would crush its brightness into a darker/oversaturated tint.
+const keepPastel = (pass1, pass2) => chromaOf(pass1) >= 0.12 && lumOf(pass1) >= 0.58
+  && lumOf(pass2) <= lumOf(pass1) + 0.02 && hueDist(pass1, pass2) < 50;
+
+export function personalColours(capReads, legendReads, entries, alphaCap, modCap = null, alphaLegend = null) {
   const idx = Object.keys(capReads).map(Number);
   if (idx.length < AC_MIN_KEYS || !alphaCap || !/^#[0-9a-f]{6}$/i.test(alphaCap)) {
     return { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null };
@@ -776,14 +793,15 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   let refinedAlpha = null, refinedMod = null;
 
   // Refine washed-out Pass-1 global colourways when Pass 2's per-key medians clearly show a vivid
-  // custom keycap set (e.g. Miami teal+pink, GMK Red Samurai burgundy+black, taxi-yellow QuickFire).
-  if (alphaIdxs.length >= 8 && chromaOf(baseAlpha) >= 0.12
+  // custom keycap set (e.g. Miami teal+pink, GMK Red Samurai burgundy+black, taxi-yellow QuickFire),
+  // without darkening already-accurate bright pastel Pass-1 sets.
+  if (alphaIdxs.length >= 8 && chromaOf(baseAlpha) >= 0.12 && !keepPastel(alphaTarget, baseAlpha)
       && (chromaOf(alphaTarget) < 0.08 || meanAbs3(baseAlpha, alphaTarget) >= 0.14
         || (chromaOf(baseAlpha) >= 0.22 && chromaOf(baseAlpha) - chromaOf(alphaTarget) >= 0.10))) {
     refinedAlpha = hexOf(baseAlpha[0], baseAlpha[1], baseAlpha[2]);
     alphaTarget = parseRgb01(refinedAlpha);
   }
-  if ((pureModIdxs.length >= 4 || modIdxs.length >= 4)
+  if ((pureModIdxs.length >= 4 || modIdxs.length >= 4) && !keepPastel(modTarget, baseMod)
       && ((chromaOf(baseMod) >= 0.12 && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
           || (chromaOf(baseMod) >= 0.22 && chromaOf(baseMod) - chromaOf(modTarget) >= 0.10)))
         || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18))) {
@@ -860,6 +878,13 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     const baseLegCh = chromaVec(baseLeg);
     if (chromaOf(baseLeg) >= 0.16 && Math.abs(lumOf(baseLeg) - lumOf(alphaTarget)) >= 0.18) {
       refinedLegend = hexOf(baseLeg[0], baseLeg[1], baseLeg[2]);
+    } else if (alphaLegend && /^#[0-9a-f]{6}$/i.test(alphaLegend)) {
+      const p1Leg = parseRgb01(alphaLegend);
+      const p1Contrast = Math.abs(lumOf(alphaTarget) - lumOf(p1Leg));
+      const p2Contrast = Math.abs(lumOf(alphaTarget) - lumOf(baseLeg));
+      if (p1Contrast < 0.30 && p2Contrast >= 0.32 && p2Contrast >= p1Contrast + 0.12) {
+        refinedLegend = hexOf(baseLeg[0], baseLeg[1], baseLeg[2]);
+      }
     }
     isBacklit = lumOf(baseAlpha) < 0.28 && chromaOf(baseLeg) >= 0.14;
     for (let n = 0; n < legIdx.length; n++) {
@@ -1105,10 +1130,10 @@ export function detectCaseDecals(flatRgb, w, h, rect, pxPerMm, caseMm, keyBoxes,
 // colours, stickers/novelties/artisans (photo-printed), wear/marks, rotary encoders, missing keycaps
 // (+ real MX switch stem colour), media row icons, half-height top row, vivid case hue & case decals.
 const MISSING_SURE = 0.80, FIT_TRUST = 0.45, PHOTO_TRUST = 0.55;
-const STICKER_SURE = 0.68, CUSTOM_SURE = 0.62, WORN_SURE = 0.86, MARK_SURE = 0.68, ENCODER_SURE = 0.55, CORNER_ENCODER_SURE = 0.35, MAX_WORN_KEYS = 8;
+const STICKER_SURE = 0.68, CUSTOM_SURE = 0.62, REGULAR_CUSTOM_SURE = 0.78, WORN_SURE = 0.86, MARK_SURE = 0.68, ENCODER_SURE = 0.55, CORNER_ENCODER_SURE = 0.35, MAX_WORN_KEYS = 8;
 const PRIME_ARTISAN_SLOTS = /^(ESC|F13)$/i;
-const NAV_ARTISAN_SLOTS = /^(PRTSC|SCRLK|PAUSE|INS|DEL|DELETE|HOME|END|PGUP|PGDN)$/i;
-export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU = null, caseColour = null, alphaCap = null, modCap = null, iso = false }) {
+const NAV_ARTISAN_SLOTS = /^(PRTSC|SCRLK|PAUSE|INS|DEL|DELETE|HOME|END|PGUP|PGDN|UP|DOWN|LEFT|RIGHT|ENTER|RETURN)$/i;
+export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU = null, caseColour = null, alphaCap = null, modCap = null, alphaLegend = null, iso = false }) {
   const times = {}, clock = (name, t) => { times[name] = Math.round(performance.now() - t); return performance.now(); };
   let t = performance.now();
   const picture = { width: image.width, height: image.height, data: image.data, step: 4 };
@@ -1231,11 +1256,14 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
         return Math.exp(res.kind[idx] - m) / s;
       })() : 0;
       const encThresh = k.index === topRightIdx ? CORNER_ENCODER_SURE : ENCODER_SURE;
+      const capDistinct = res.cap && alphaCap && /^#[0-9a-f]{6}$/i.test(alphaCap)
+        ? meanAbs3(parseRgb01(res.cap), parseRgb01(alphaCap)) >= 0.16 : false;
+      const customThresh = (isPrimeArtisan || isNavArtisan || isSpace || capDistinct) ? CUSTOM_SURE : REGULAR_CUSTOM_SURE;
       if (is1u && encProb >= encThresh) {
         personal[k.index] = { kind: "encoder", p: pyRound(encProb, 3) };
       } else if (share >= PHOTO_TRUST && stickerP >= STICKER_SURE) {
         personal[k.index] = { kind: "sticker", p: pyRound(stickerP, 3), photoPrint: "full" };
-      } else if (share >= PHOTO_TRUST && mainName === "<custom>" && mainP >= CUSTOM_SURE) {
+      } else if (share >= PHOTO_TRUST && mainName === "<custom>" && mainP >= customThresh) {
         personal[k.index] = { kind: "custom", p: mainP, photoPrint: "full" };
       } else if (share >= PHOTO_TRUST && spaceVisual) {
         personal[k.index] = { kind: "custom", p: mainP, photoPrint: "full" };
@@ -1266,7 +1294,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     }
   }
   const colourResult = scanAll
-    ? personalColours(capReads, legendReads, entries, alphaCap, modCap)
+    ? personalColours(capReads, legendReads, entries, alphaCap, modCap, alphaLegend)
     : { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null, refinedLegend: null, isBacklit: false, baseAlphaHex: null };
   let { caps: accents, legends: legendColours, refinedAlpha, refinedMod, refinedLegend, isBacklit, baseAlphaHex } = colourResult;
   // Detect monochrome AND rainbow / multi-zone RGB backlit dark keyboards directly from bright
@@ -1377,6 +1405,22 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       const ep = await probeEncoder(gx0U, minY);
       if (ep >= CORNER_ENCODER_SURE) {
         controls.push({ kind: "knob", x: +(gx0U + 0.5).toFixed(3), y: +(minY + 0.5).toFixed(3), diameterMm: 17.5 });
+      }
+    }
+    // Also probe empty >= 0.75u internal gaps on the right half of the top row (e.g. F12–PrtSc knob
+    // slot on Keychron Q3 / Q6 / V3 / Ajazz TKL & fullsize boards) with the strict ENCODER_SURE bar.
+    const sortedTop = [...topOcc].sort((a, b) => a.u[0] - b.u[0]);
+    const midBoardX = gx0U + (gx1U - gx0U) * 0.45;
+    for (let i = 1; i < sortedTop.length; i++) {
+      const gapStart = sortedTop[i - 1].u[0] + sortedTop[i - 1].u[2];
+      const gapEnd = sortedTop[i].u[0];
+      if (gapStart >= midBoardX && gapEnd - gapStart >= 0.75) {
+        const cx = (gapStart + gapEnd) / 2 - 0.5;
+        const ep = await probeEncoder(cx, minY);
+        if (ep >= ENCODER_SURE) {
+          controls.push({ kind: "knob", x: +(cx + 0.5).toFixed(3), y: +(minY + 0.5).toFixed(3), diameterMm: 17.5 });
+          break;
+        }
       }
     }
   }

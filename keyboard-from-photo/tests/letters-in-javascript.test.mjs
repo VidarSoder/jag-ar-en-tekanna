@@ -153,6 +153,18 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   assert.equal(pc.caps[2], undefined, "normal alpha cap untouched");
   assert.ok(pc.legends[12], "vivid green modifier legend colour detected");
 
+  // personalColours preserves bright pastel Pass-1 sets (e.g. mint Varmilo) & lifts low-contrast grey legends,
+  // while still refining washed-out grey Pass-1 modifiers into vivid teal (e.g. Keychron Q6).
+  const mintCaps = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i < 12 ? "#43b44e" : "#50c056"]));
+  const mintLegs = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, "#2b302e"]));
+  const pcMint = personalColours(mintCaps, mintLegs, fakeEntries, "#99c8b1", "#7fbaa8", "#797b7f");
+  assert.equal(pcMint.refinedAlpha, null, "bright pastel mint alpha preserved");
+  assert.equal(pcMint.refinedMod, null, "bright pastel mint modifier preserved");
+  assert.equal(pcMint.refinedLegend, "#2b302e", "low-contrast grey legend upgraded to readable dark legend");
+  const tealCaps = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i < 12 ? "#222726" : "#26645a"]));
+  const pcTeal = personalColours(tealCaps, mintLegs, fakeEntries, "#222726", "#444e50", "#e6e5e7");
+  assert.equal(pcTeal.refinedMod, "#26645a", "washed-out grey modifier still refined to vivid teal");
+
   // Real MX stem sampling on a missing-key crop
   const blueCrop = new Float32Array(3 * 96 * 96);
   for (let i = 0; i < 96 * 96; i++) { blueCrop[i] = 0.14; blueCrop[96 * 96 + i] = 0.46; blueCrop[2 * 96 * 96 + i] = 0.80; }
