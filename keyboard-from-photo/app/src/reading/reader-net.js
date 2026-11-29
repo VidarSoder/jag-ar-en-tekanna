@@ -372,6 +372,21 @@ export async function readPhoto(net, image) {
   }
   const colours = Object.fromEntries(net.colourNames.map((name, k) => [name, hexOf(out.colours[k])]));
   const corners = out.corners.map(([cx, cy]) => [pyRound((cx * N - ox) / nw, 4), pyRound((cy * N - oy) / nh, 4)]);
+  // A numpad is taller than wide. A keyboard read as one where the case lies wide in the photo is another board: the
+  // next name the reader had (a numpad seen from low down lies wide too, so a sure reading takes more).
+  if (/numpad/.test(picked.ref)) {
+    const [p, q, r, s] = corners.map(([x, y]) => [x * image.width, y * image.height]), side = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]);
+    const wide = (side(p, q) + side(r, s)) / Math.max(1, side(q, r) + side(p, s));
+    if (wide >= (sure.ref < 0.55 ? 1.15 : 1.45)) {
+      const logits = out.names.ref, names = net.vocab.ref;
+      let best = -1;
+      for (let i = 0; i < logits.length; i++) if (!/numpad/.test(names[i]) && (best < 0 || logits[i] > logits[best])) best = i;
+      let sum = 0;
+      for (const v of logits) sum += Math.exp(v - logits[best]);
+      picked.ref = names[best];
+      sure.ref = pyRound(1 / sum, 3);
+    }
+  }
   const maskShare = maskCoverage(out.mask, N, nw, nh, ox, oy);
   const quadArea = polygonArea(corners);
   return { picked, sure, colours, corners, maskShare, quadArea };

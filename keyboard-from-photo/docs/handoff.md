@@ -19,6 +19,23 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 00:00 (personal parts and colours, the night before the deadline).**
+- **Logos between and beside the keys** are read (`letters.js` detectGapDecals): HHKB's corner, FILCO, CM Storm, Redragon,
+  Tt, Logitech. Ink on an even patch of case, with even case all round it. On 47 boards checked by eye: seven gained theirs;
+  none false except that Q6's four keys over the numpad, which its layout lacks, come out as one print. Not found: Dell (the
+  layout has keys there), 65-pink-white, Corsair K65 and SteelSeries badges, HHKB on an easel (too small).
+- **A case print lands where the photo has it** when the case is made wider (Apple's on the Extended Keyboard lay under the
+  keys): detectCaseDecals goes through the fitted grid, not the photo's case edges.
+- **A keyboard read as a numpad** where its case lies wide (8 of 373: ZX Spectrum, Apple IIc Plus, Zenith, Toshiba) takes the
+  reader's next name (`reader-net.js` readPhoto; only the page: the Python reader still says numpad). 12 to 60-key boards
+  read as ortho_5x15 are nearer, not right.
+- **Glare on black letters** is no grey cap (Realforce 0.938 -> 1.000; 56 references 0.9374 -> 0.9385); a board all in one
+  strong colour keeps its modifiers' (purple-brass, lost by 71b852d4).
+- All 373 photos before these, against 1306e375: 334 descriptions the same; the other 39 are the RGB prints, the modifier
+  and letter colours and the split board meant to change (one spoilt, purple-brass: fixed above).
+- **Colours by eye, all 373:** most plain, two-tone and beige boards are right. See the colour plan in
+  [colours.md](colours.md) for those that are not and how to fix them.
+
 **2026-11-29, 22:45 (the misses fixed the evening before the deadline; on the web only, no simulator).**
 - **Eight example boards** re-measured on their photos by one agent each (IoU: Pi 0.931 -> 0.992, IBM UK 0.937 -> 0.988,
   K835 0.945 -> 0.981, MX Keys 0.968 -> 0.993, office black 0.946 -> 0.963, M0110 and Swedish office about as before,
@@ -32,7 +49,8 @@ the history.
 - **Cap colours** (`letters.js` personalColours): on 56 references caps within 0.12 of the photo 0.906 -> 0.937, error
   0.0575 -> 0.0510, no board worse on the share. The modifier row alone names the modifier colour where it is
   one hue and the nav block another; a pale board's letters are no longer refined to a tint (M0110, Ducky SF, GMMK honey); keys in the letters'
-  colour are judged apart from the clusters (a first version drew them in, and 021 lost its green keys).
+  colour are judged apart from the clusters. A first version took the modifier row's colour on patchwork boards too, and
+  021 lost its green keys: hence "one hue" (spread < 0.06, chroma >= 0.10).
 - **RGB legends** take each key's own print (`sampleLitPrint`), not its neighbourhood's glow.
 - **Split boards** get pass 2 (`split-letters.js`): each half laid by itself, only cap colours and missing caps, and only
   where nearly every key and mark agree. Right on custom-split-ortho-white (two orange caps); corne, Kinesis 360 and

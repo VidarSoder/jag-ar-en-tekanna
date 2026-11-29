@@ -829,7 +829,7 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     alphaTarget = parseRgb01(refinedAlpha);
   }
   if (modPool.length >= 4 && modSpread < 0.13 && !keepPastel(modTarget, baseMod)
-      && ((chromaOf(baseMod) >= 0.12 && (refinedAlpha || meanAbs3(baseModCh, baseAlphaCh) >= 0.06) && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
+      && ((chromaOf(baseMod) >= 0.12 && (refinedAlpha || meanAbs3(baseModCh, baseAlphaCh) >= 0.06 || (chromaOf(alphaTarget) >= 0.14 && chromaOf(baseMod) >= 0.20)) && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
             || (chromaOf(baseMod) >= 0.22 && chromaOf(baseMod) - chromaOf(modTarget) >= 0.10)))
         || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18)
         || strongDarkMiss(baseMod, modTarget) || strongLightMiss(baseMod, modTarget))) {
@@ -908,6 +908,15 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
       if (meanAbs3(parseRgb01(hex), ownTarget) < 0.09) continue;
       caps[ki] = hex;
     }
+  }
+
+  // Glare on dark caps: letters read lighter without a hue of their own, with the other letters' lightness running up to
+  // theirs. A lighter cap stands apart from the rest.
+  const paleAlphas = alphaIdxs.filter((n) => caps[idx[n]] && chromaOf(c[n]) < 0.12 && lumOf(c[n]) > lumOf(baseAlpha));
+  const plainAlphas = alphaIdxs.filter((n) => !caps[idx[n]]);
+  if (paleAlphas.length && plainAlphas.length >= 12 && lumOf(baseAlpha) < 0.5
+      && Math.min(...paleAlphas.map((n) => lumOf(c[n]))) - Math.max(...plainAlphas.map((n) => lumOf(c[n]))) < 0.10) {
+    for (const n of paleAlphas) delete caps[idx[n]];
   }
 
   // The keys in the letters' colour beside the clusters (apart from them, so none is drawn into one).
@@ -1100,7 +1109,8 @@ export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseCol
 // Detect high-contrast stickers, logos or badges on the keyboard's case bezel (outside all keys)
 // from the straightened board RGB, returning case.decals rectangles in mm. Only scans bezel strips
 // at least 9 mm deep so slim-bezel frames never false-trigger on rim shadows or glare.
-export function detectCaseDecals(flatRgb, w, h, rect, pxPerMm, caseMm, keyBoxes, extentU = null, placed = null) {
+// toUnits (board px -> u, the fitted grid): the decals' places on the built case, whose edges need not be the photo's.
+export function detectCaseDecals(flatRgb, w, h, rect, pxPerMm, caseMm, keyBoxes, extentU = null, placed = null, toUnits = null) {
   if (!flatRgb || !rect || !pxPerMm || !caseMm || !keyBoxes?.length) return [];
   const rx0 = rect[0][0], ry0 = rect[0][1], rx1 = rect[2][0], ry1 = rect[2][1];
   const rimPad = Math.max(3, Math.round(3.0 * pxPerMm));
@@ -1189,8 +1199,9 @@ export function detectCaseDecals(flatRgb, w, h, rect, pxPerMm, caseMm, keyBoxes,
     const wMm = (x1 - x0 + 1) / pxPerMm + 2.0, hMm = (y1 - y0 + 1) / pxPerMm + 2.0;
     const meanD = sumD / count;
     if (areaMm2 < 20 || areaMm2 > 750 || wMm < 6 || hMm < 5 || wMm > 52 || hMm > 28 || meanD < 70) continue;
-    const cxMm = +(((bx0 + (x0 + x1) / 2) - rx0) / pxPerMm).toFixed(2);
-    const cyBackMm = ((by0 + (y0 + y1) / 2) - ry0) / pxPerMm;
+    const at = [bx0 + (x0 + x1) / 2, by0 + (y0 + y1) / 2], u = toUnits && extentU ? toUnits(at) : null;
+    const cxMm = +(u ? (u[0] - extentU[0]) * PITCH_MM : (at[0] - rx0) / pxPerMm).toFixed(2);
+    const cyBackMm = u ? (u[1] - extentU[1]) * PITCH_MM : (at[1] - ry0) / pxPerMm;
     const cyMm = +(caseMm[1] - cyBackMm).toFixed(2);
     if (builtKeysMm) {
       const dx0 = cxMm - wMm / 2, dx1 = cxMm + wMm / 2, dy0 = cyBackMm - hMm / 2, dy1 = cyBackMm + hMm / 2;
@@ -1200,6 +1211,95 @@ export function detectCaseDecals(flatRgb, w, h, rect, pxPerMm, caseMm, keyBoxes,
     decals.push({ kind: "sticker", atMm: [cxMm, cyMm], sizeMm: [+wMm.toFixed(2), +hMm.toFixed(2)], score: meanD * Math.sqrt(areaMm2) });
   }
   return decals.sort((a, b) => b.score - a.score).slice(0, 3).map(({ score: _, ...d }) => d);
+}
+
+// Logos and lettering on the case's own surface between and beside the keys (HHKB's corner, over a TKL's arrows, over
+// the numpad), which detectCaseDecals' strips leave out: ink on an even patch, letters nearer than 2.5 mm taken as one
+// print, with even case all round it. Shadows and glare run into the keys or the rim, and are none of it.
+export function detectGapDecals(flatRgb, w, h, rect, pxPerMm, caseMm, keyBoxes, extentU, placed, toUnits, taken = []) {
+  if (!flatRgb || !rect || !pxPerMm || !extentU || !placed?.length || !toUnits) return [];
+  const step = Math.max(1, Math.round(pxPerMm / 2)), mm = pxPerMm / step;                   // about 2 px per mm
+  const x0 = Math.ceil(rect[0][0]), y0 = Math.ceil(rect[0][1]), x1 = Math.floor(rect[2][0]), y1 = Math.floor(rect[2][1]);
+  const W = Math.floor((Math.min(w, x1) - Math.max(0, x0)) / step), H = Math.floor((Math.min(h, y1) - Math.max(0, y0)) / step);
+  if (W < 40 || H < 20) return [];
+  const ox = Math.max(0, x0), oy = Math.max(0, y0), rgb = new Float32Array(W * H * 3), open = new Uint8Array(W * H).fill(1);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    for (let c = 0; c < 3; c++) {
+      let t = 0;
+      for (let j = 0; j < step; j++) for (let i = 0; i < step; i++) t += flatRgb[((oy + y * step + j) * w + ox + x * step + i) * 3 + c];
+      rgb[(y * W + x) * 3 + c] = t / (step * step);
+    }
+    if (x < 3 * mm || y < 3 * mm || x >= W - 3 * mm || y >= H - 3 * mm) open[y * W + x] = 0;
+  }
+  for (const [kx0, ky0, kx1, ky1] of keyBoxes) {
+    const a = Math.max(0, Math.floor((kx0 - ox) / step - 2 * mm)), b = Math.min(W, Math.ceil((kx1 - ox) / step + 2 * mm));
+    const c = Math.max(0, Math.floor((ky0 - oy) / step - 2 * mm)), d = Math.min(H, Math.ceil((ky1 - oy) / step + 2 * mm));
+    for (let y = c; y < d; y++) open.fill(0, y * W + a, y * W + Math.max(a, b));
+  }
+  const label = (mask, reach) => {                           // the mask's blobs: pixels within reach of each other
+    const seen = new Uint8Array(W * H), out = [], r = Math.max(1, Math.round(reach));
+    for (let i = 0; i < W * H; i++) {
+      if (!mask[i] || seen[i]) continue;
+      const list = [i];
+      seen[i] = 1;
+      for (let n = 0; n < list.length; n++) {
+        const px = list[n] % W, py = (list[n] - px) / W;
+        for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+          const qx = px + dx, qy = py + dy, q = qy * W + qx;
+          if (qx >= 0 && qy >= 0 && qx < W && qy < H && mask[q] && !seen[q]) { seen[q] = 1; list.push(q); }
+        }
+      }
+      out.push(list);
+    }
+    return out;
+  };
+  const found = [], ink = new Uint8Array(W * H);
+  for (const patch of label(open, 1)) {
+    if (patch.length < 10 * 9 * mm * mm) continue;
+    // The case round it as it lies there: each pixel against its own surroundings' median (a coarse grid, 6 mm cells).
+    const cell = Math.max(4, Math.round(6 * mm)), cells = new Map();
+    for (const i of patch) { const key = Math.floor(Math.floor(i / W) / cell) * 4096 + Math.floor((i % W) / cell); if (!cells.has(key)) cells.set(key, []); cells.get(key).push(i); }
+    const meds = new Map();
+    for (const key of cells.keys()) {
+      const near = [];
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) near.push(...(cells.get(key + dy * 4096 + dx) ?? []));
+      meds.set(key, [0, 1, 2].map((c) => median(near.map((i) => rgb[i * 3 + c]))));
+    }
+    for (const [key, list] of cells) {
+      const m = meds.get(key);
+      for (const i of list) if (Math.hypot(rgb[i * 3] - m[0], rgb[i * 3 + 1] - m[1], rgb[i * 3 + 2] - m[2]) >= 38) ink[i] = 1;
+    }
+  }
+  for (const blob of label(ink, 2.5 * mm)) {
+    let a = W, b = 0, c = H, d = 0;
+    for (const i of blob) { const x = i % W, y = (i - x) / W; a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); }
+    const bw = (b - a + 1) / mm, bh = (d - c + 1) / mm, fill = blob.length / ((b - a + 1) * (d - c + 1));
+    if (bw < 7 || bw > 80 || bh < 2.5 || bh > 32 || blob.length < 8 * mm * mm || fill < 0.08 || fill > 0.75 || bh > 2.2 * bw) continue;
+    // The ring round it (1 mm off, all open) is case of one colour, nothing of the print in it.
+    const m = Math.max(1, Math.round(mm)), ring = [];
+    let closed = 0, all = 0;
+    for (let y = c - m; y <= d + m; y++) for (let x = a - m; x <= b + m; x++) {
+      if (x > a - m && x < b + m && y > c - m && y < d + m) continue;
+      all++;
+      const i = y * W + x;
+      if (x < 0 || y < 0 || x >= W || y >= H || !open[i]) closed++;
+      else ring.push([rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]]);
+    }
+    if (closed > 0.04 * all) continue;
+    const base = [0, 1, 2].map((k) => median(ring.map((p) => p[k]))), far = (p) => Math.hypot(p[0] - base[0], p[1] - base[1], p[2] - base[2]);
+    if (ring.filter((p) => far(p) > 34).length > 0.06 * ring.length) continue;
+    const strong = median(blob.map((i) => far([rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]])));
+    if (strong < 50) continue;
+    const u = toUnits([ox + (a + b + 1) / 2 * step, oy + (c + d + 1) / 2 * step]);
+    const cx = (u[0] - extentU[0]) * PITCH_MM, cy = (u[1] - extentU[1]) * PITCH_MM, ww = bw + 2, hh = bh + 2;
+    if (cx - ww / 2 < 1 || cx + ww / 2 > caseMm[0] - 1 || cy - hh / 2 < 1 || cy + hh / 2 > caseMm[1] - 1) continue;
+    if (placed.some((k) => cx - ww / 2 < (k.u[0] + k.u[2] - extentU[0]) * PITCH_MM && cx + ww / 2 > (k.u[0] - extentU[0]) * PITCH_MM
+        && cy - hh / 2 < (k.u[1] + k.u[3] - extentU[1]) * PITCH_MM && cy + hh / 2 > (k.u[1] - extentU[1]) * PITCH_MM)) continue;
+    const at = [+cx.toFixed(2), +(caseMm[1] - cy).toFixed(2)];
+    if (taken.some((t) => Math.abs(t.atMm[0] - at[0]) < (t.sizeMm[0] + ww) / 2 && Math.abs(t.atMm[1] - at[1]) < (t.sizeMm[1] + hh) / 2)) continue;
+    found.push({ kind: "logo", atMm: at, sizeMm: [+ww.toFixed(2), +hh.toFixed(2)], score: strong * Math.sqrt(blob.length) });
+  }
+  return found.sort((p, q) => q.score - p.score).slice(0, 3).map(({ score: _, ...d }) => d);
 }
 
 // Full browser pass 2: aligner + fit + snap + per-key reads -> language, personal per-key cap & legend
@@ -1409,6 +1509,8 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       refinedLegend = hexOf(bMed[0], bMed[1], bMed[2]);
       isBacklit = true;
       isRainbowRgb = true;
+      // A key whose print is not seen: as the prints round it, where most keys' are seen, else as the glow round it.
+      const around = litPrint.size >= 0.6 * placed.length ? [...litPrint].map(([ki, rgb]) => [ki, rgb, byIdx.get(ki)?.centreU ?? [0, 0]]) : ledEntries;
       for (const k of placed) {
         if (missing[k.index]) continue;
         if (litPrint.has(k.index)) {                         // its own print is seen: that, not its neighbourhood's
@@ -1418,14 +1520,14 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
         }
         const [kx, ky] = k.centreU;
         let sr = 0, sg = 0, sb = 0, sw = 0;
-        for (const [, rgb, [lx, ly]] of ledEntries) {
+        for (const [, rgb, [lx, ly]] of around) {
           const d2 = (kx - lx) * (kx - lx) + (ky - ly) * (ky - ly);
           if (d2 > 12.25) continue; // 3.5u radius
           const w = Math.exp(-d2 / (2 * 1.25 * 1.25));
           sr += rgb[0] * w; sg += rgb[1] * w; sb += rgb[2] * w; sw += w;
         }
         if (sw < 1e-4) {
-          const near = ledEntries
+          const near = around
             .map(([, rgb, [lx, ly]]) => [Math.hypot(kx - lx, ky - ly), rgb])
             .sort((a, b) => a[0] - b[0]).slice(0, 3);
           for (const [, rgb] of near) { sr += rgb[0]; sg += rgb[1]; sb += rgb[2]; sw += 1; }
@@ -1670,9 +1772,11 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       }
     }
   }
+  const unitsBack = inverse(g), toUnits = (p) => apply(unitsBack, [p])[0];
   const caseDecals = wideDecals.length
     ? wideDecals
-    : (share >= PHOTO_TRUST ? detectCaseDecals(flat, flatW, flatH, frame.rect, frame.pxPerMm, activeCaseMm, allBoxes, activeExtentU, placed) : []);
+    : (share >= PHOTO_TRUST ? detectCaseDecals(flat, flatW, flatH, frame.rect, frame.pxPerMm, activeCaseMm, allBoxes, activeExtentU, placed, toUnits) : []);
+  if (share >= 0.78 && activeExtentU && !placed.some((k) => k.r)) caseDecals.push(...detectGapDecals(flat, flatW, flatH, frame.rect, frame.pxPerMm, activeCaseMm, allBoxes, activeExtentU, placed, toUnits, caseDecals));
   const camera = share >= PHOTO_TRUST && activeExtentU
     ? { type: "homography", g, back, extentU: activeExtentU, pitchMm: PITCH_MM, imagePx: [image.width, image.height], keyOffsets }
     : null;
@@ -1894,10 +1998,8 @@ export function applyPassTwo(description, passTwo, expandFn, library) {
   const nMiss = Object.keys(missing).length;
   if (nMiss) bits.push(nMiss === 1 ? "1 saknad tangent" : `${nMiss} saknade tangenter`);
   if (nEncoders) bits.push(nEncoders === 1 ? "1 vred" : `${nEncoders} vred`);
-  if (nStickers + caseDecals.length) {
-    const tot = nStickers + caseDecals.length;
-    bits.push(tot === 1 ? "1 klistermärke" : `${tot} klistermärken`);
-  }
+  if (nStickers) bits.push(nStickers === 1 ? "1 klistermärke" : `${nStickers} klistermärken`);
+  if (caseDecals.length) bits.push(caseDecals.length === 1 ? "1 tryck på höljet" : `${caseDecals.length} tryck på höljet`);
   if (nCustom) bits.push(nCustom === 1 ? "1 specialtangent" : `${nCustom} specialtangenter`);
   if (passTwo.isRainbowRgb) bits.push("RGB-belysning");
   if (nAcc) bits.push(nAcc === 1 ? "1 egen färg" : `${nAcc} egna färger`);

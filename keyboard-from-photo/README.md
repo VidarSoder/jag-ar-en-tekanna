@@ -46,6 +46,7 @@ keyboard-from-photo/
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
+│   ├── colours.md         the cap colours: how a cap gets its own, which boards come out wrong, how to fix each kind
 │   └── approach.md        how this part works and which of the project's tools it uses
 ├── dev-server.py          the site locally (web-shell's server), or --dist the built one
 ├── app/                   the site: open index.html through any web server

@@ -16,7 +16,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildAll, makeKit } from "../app/src/building/build-keyboard.js";
 import { expand } from "../app/src/building/from-description.js";
-import { accentColours, alignerNet, apply, applyPassTwo, boardFrame, capBox, cutKey, detectCaseDecals, fit, halved, inverse, keyEntries, keysNet, languageFromLetters, letterKeys, mediaRowIcons, personalColours, sampleStemColour, snap, topRow } from "../app/src/reading/letters.js";
+import { accentColours, alignerNet, apply, applyPassTwo, boardFrame, capBox, cutKey, detectCaseDecals, detectGapDecals, fit, halved, inverse, keyEntries, keysNet, languageFromLetters, letterKeys, mediaRowIcons, personalColours, sampleStemColour, snap, topRow } from "../app/src/reading/letters.js";
 import { modelWeights } from "../app/src/reading/reader-net.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -165,6 +165,13 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   const pcTeal = personalColours(tealCaps, mintLegs, fakeEntries, "#222726", "#444e50", "#e6e5e7");
   assert.equal(pcTeal.refinedMod, "#26645a", "washed-out grey modifier still refined to vivid teal");
 
+  // Glare on black letters is no cap of its own (the other letters' lightness runs up to it); a lighter cap apart is.
+  const dark = [...Array(40).keys()].map((i) => ({ index: i, role: "alpha", u: [i % 10, Math.floor(i / 10), 1, 1] }));
+  const grey = (v) => `#${v.toString(16).padStart(2, "0").repeat(3)}`;
+  const glare = Object.fromEntries(dark.map((k) => [k.index, grey(k.index < 20 ? 50 : 50 + (k.index - 19) * 7)]));
+  assert.deepEqual(personalColours(glare, {}, dark, "#2c2c2e", "#2c2c2e").caps, {});
+  assert.deepEqual(Object.keys(personalColours({ ...Object.fromEntries(dark.map((k) => [k.index, grey(50)])), 7: grey(225) }, {}, dark, "#2c2c2e", "#2c2c2e").caps), ["7"]);
+
   // Real MX stem sampling on a missing-key crop
   const blueCrop = new Float32Array(3 * 96 * 96);
   for (let i = 0; i < 96 * 96; i++) { blueCrop[i] = 0.14; blueCrop[96 * 96 + i] = 0.46; blueCrop[2 * 96 * 96 + i] = 0.80; }
@@ -177,6 +184,17 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   const decals = detectCaseDecals(flat, flatW, flatH, [[0, 0], [flatW, 0], [flatW, flatH], [0, flatH]], 1.0, [200, 100], [[10, 35, 190, 90]]);
   assert.equal(decals.length, 1);
   assert.equal(decals[0].kind, "sticker");
+
+  // A print between the keys (two letters make one); ink that runs into a key is a shadow. 4 px per mm, keys to the left.
+  const gapFlat = new Uint8ClampedArray(800 * 400 * 3).fill(225);
+  const block = (x0, y0, x1, y1, v) => { for (let y = y0; y < y1; y++) gapFlat.fill(v, (y * 800 + x0) * 3, (y * 800 + x1) * 3); };
+  for (let i = 0; i < 4; i++) block(580 + i * 20, 250, 592 + i * 20, 282, 60);
+  block(500, 120, 540, 150, 60);
+  const keyU = { u: [1, 1, 5, 3], index: 0 }, box = [[76, 76, 500, 324]];
+  const prints = detectGapDecals(gapFlat, 800, 400, [[0, 0], [800, 0], [800, 400], [0, 400]], 4, [200, 100], box, [0, 0, 10.5, 5.25], [keyU], ([x, y]) => [x / 4 / 19.05, y / 4 / 19.05]);
+  assert.equal(prints.length, 1, "one print, and no shadow beside the key");
+  assert.equal(prints[0].kind, "logo");
+  assert.ok(Math.abs(prints[0].atMm[0] - 154) < 1.5 && Math.abs(prints[0].atMm[1] - 33.5) < 1.5, `the print at ${prints[0].atMm}`);
 
   // Media row icons (port of media_row.py)
   const entries = [1, 2, 3].map((n, i) => ({ index: i, layoutMain: `F${n}` }));
