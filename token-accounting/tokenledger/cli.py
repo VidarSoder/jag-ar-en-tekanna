@@ -252,28 +252,32 @@ def cmd_merge_check(args, ledger):
     breaks C4. This rebuilds such a ledger the way the driver would: HEAD's chain, then every
     request only the other side recorded, re-chained.
     """
-    rel = os.path.relpath(os.path.abspath(ledger.path), os.path.abspath(args.repo))
-    head = subprocess.run(["git", "-C", args.repo, "show", f"HEAD:{rel}"], capture_output=True)
-    if head.returncode != 0 or not os.path.exists(ledger.path):
-        return 0  # first commit, or the ledger is not tracked at this path in HEAD
+    head_bytes = commit_rules.find_ledger(args.repo, "HEAD")
+    if head_bytes is None or not ledger.shard_paths():
+        return 0  # first commit, or the ledger is not tracked in HEAD
     with ledger.locked():
-        with open(ledger.path, "rb") as f:
-            work = f.read()
-        if work.startswith(head.stdout):
+        work = ledger.raw_bytes()
+        if work.startswith(head_bytes):
             return 0
-        tmp = ledger.path + ".merge-check"
-        with open(tmp, "wb") as f:
-            f.write(head.stdout)
+        tmp_ours = ledger.path + ".merge-check-ours"
+        tmp_theirs = ledger.path + ".merge-check-theirs"
+        with open(tmp_ours, "wb") as f:
+            f.write(head_bytes)
+        with open(tmp_theirs, "wb") as f:
+            f.write(work)
         try:
-            cmd_merge_driver(argparse.Namespace(ours=tmp, theirs=ledger.path), None)
-            missing = set(latest_by_key(Ledger(ledger.path).entries())) - set(latest_by_key(Ledger(tmp).entries()))
+            cmd_merge_driver(argparse.Namespace(ours=tmp_ours, theirs=tmp_theirs), None)
+            rebuilt = Ledger(tmp_ours, max_shard_bytes=0)
+            missing = set(latest_by_key(Ledger(tmp_theirs, max_shard_bytes=0).entries())) - set(latest_by_key(rebuilt.entries()))
             if missing:
                 raise LedgerError(f"merge check would drop {len(missing)} request(s); leaving the ledger as it is")
-            os.replace(tmp, ledger.path)
+            ledger.write_bytes(rebuilt.raw_bytes())
         finally:
-            if os.path.exists(tmp):
-                os.remove(tmp)
-    subprocess.run(["git", "-C", args.repo, "add", rel], check=True)
+            for tmp in (tmp_ours, tmp_theirs):
+                if os.path.exists(tmp):
+                    os.remove(tmp)
+    rels = [os.path.relpath(os.path.abspath(p), os.path.abspath(args.repo)) for p in ledger.shard_paths()]
+    subprocess.run(["git", "-C", args.repo, "add", *rels], check=True)
     if args.stop:
         # git (2.39) commits the tree it built before pre-merge-commit ran, so the merge stops here
         # and `git commit` finishes it with the rebuilt ledger staged.

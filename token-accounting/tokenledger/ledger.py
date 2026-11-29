@@ -12,11 +12,39 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 
 SCHEMA_VERSION = 1
 ZERO_HASH = "0" * 64
 TOKEN_FIELDS = ("input", "output", "cache_creation_input", "cache_read_input", "reasoning")
 KINDS = ("genesis", "usage", "amend")
+MAX_SHARD_BYTES = 50 * 1024 * 1024  # 50 MiB: keeps every tracked file well under GitHub's 100 MiB limit
+
+
+def shard_spec(path):
+    """Directory, stem, extension and compiled regex for sealed shards alongside `path`."""
+    directory = os.path.dirname(path) or "."
+    stem, ext = os.path.splitext(os.path.basename(path))
+    pattern = re.compile(rf"^{re.escape(stem)}-(\d+){re.escape(ext)}$")
+    return directory, stem, ext, pattern
+
+
+def split_bytes(data, max_bytes=MAX_SHARD_BYTES):
+    """Split newline-terminated ledger bytes into sealed chunks <= max_bytes plus an active tail < max_bytes.
+
+    Concatenating all returned sealed chunks followed by the tail equals `data` byte for byte.
+    """
+    sealed = []
+    pos, n = 0, len(data)
+    while n - pos >= max_bytes:
+        cut = data.rfind(b"\n", pos, pos + max_bytes)
+        if cut < pos:
+            cut = data.find(b"\n", pos + max_bytes)
+            if cut < 0:
+                break
+        sealed.append(data[pos:cut + 1])
+        pos = cut + 1
+    return sealed, data[pos:]
 
 
 def utcnow():
@@ -37,8 +65,9 @@ class LedgerError(Exception):
 
 
 class Ledger:
-    def __init__(self, path):
+    def __init__(self, path, max_shard_bytes=MAX_SHARD_BYTES):
         self.path = path
+        self.max_shard_bytes = max_shard_bytes
         self.lock_path = os.path.join(os.path.dirname(path) or ".", ".token-ledger.lock")
 
     @contextlib.contextmanager
@@ -52,11 +81,38 @@ class Ledger:
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
-    def entries(self):
-        if not os.path.exists(self.path):
+    def sealed_paths(self):
+        """Immutable sealed shard files (e.g. token-ledger-001.jsonl, ...), sorted numerically."""
+        directory, _, _, pattern = shard_spec(self.path)
+        if not os.path.isdir(directory):
             return []
-        with open(self.path, "rb") as f:
-            return parse(f.read(), self.path)
+        found = []
+        for name in os.listdir(directory):
+            m = pattern.match(name)
+            if m:
+                found.append((int(m.group(1)), os.path.join(directory, name)))
+        return [p for _, p in sorted(found)]
+
+    def shard_paths(self):
+        """All existing files making up this ledger in chain order: sealed shards then active tail."""
+        paths = self.sealed_paths()
+        if os.path.exists(self.path):
+            paths.append(self.path)
+        return paths
+
+    def raw_bytes(self):
+        """Exact concatenated bytes of the ledger across all shards."""
+        parts = []
+        for p in self.shard_paths():
+            with open(p, "rb") as f:
+                parts.append(f.read())
+        return b"".join(parts)
+
+    def entries(self):
+        data = self.raw_bytes()
+        if not data:
+            return []
+        return parse(data, self.path)
 
     def state(self, entries=None):
         """Latest entry per usage key, plus where the chain ends."""
@@ -67,6 +123,64 @@ class Ledger:
             "next_seq": head["seq"] + 1 if head else 0,
             "prev": head["hash"] if head else ZERO_HASH,
         }
+
+    def roll_if_needed(self):
+        """Roll the active file into numbered sealed shards once it reaches max_shard_bytes."""
+        if not self.max_shard_bytes or not os.path.exists(self.path):
+            return []
+        if os.path.getsize(self.path) < self.max_shard_bytes:
+            return []
+        with open(self.path, "rb") as f:
+            active = f.read()
+        sealed_chunks, tail = split_bytes(active, self.max_shard_bytes)
+        if not sealed_chunks:
+            return []
+        directory, stem, ext, pattern = shard_spec(self.path)
+        existing = [int(pattern.match(os.path.basename(p)).group(1)) for p in self.sealed_paths()]
+        next_num = (max(existing) + 1) if existing else 1
+        created = []
+        for chunk in sealed_chunks:
+            shard_path = os.path.join(directory, f"{stem}-{next_num:03d}{ext}")
+            tmp = shard_path + ".tmp"
+            with open(tmp, "wb") as f:
+                f.write(chunk)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, shard_path)
+            created.append(shard_path)
+            next_num += 1
+        tmp_tail = self.path + ".tmp"
+        with open(tmp_tail, "wb") as f:
+            f.write(tail)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_tail, self.path)
+        return created
+
+    def write_bytes(self, data):
+        """Rewrite the ledger's shard files from full concatenated bytes (used by merge-check)."""
+        directory, stem, ext, _ = shard_spec(self.path)
+        os.makedirs(directory, exist_ok=True)
+        sealed_chunks, tail = split_bytes(data, self.max_shard_bytes) if self.max_shard_bytes else ([], data)
+        written = set()
+        for idx, chunk in enumerate(sealed_chunks, 1):
+            shard_path = os.path.join(directory, f"{stem}-{idx:03d}{ext}")
+            tmp = shard_path + ".tmp"
+            with open(tmp, "wb") as f:
+                f.write(chunk)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, shard_path)
+            written.add(os.path.abspath(shard_path))
+        for old in self.sealed_paths():
+            if os.path.abspath(old) not in written:
+                os.remove(old)
+        tmp_tail = self.path + ".tmp"
+        with open(tmp_tail, "wb") as f:
+            f.write(tail)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_tail, self.path)
 
     def append(self, records, state=None):
         """Chain and append records (dicts without seq/prev/hash). Caller must hold the lock."""
@@ -86,6 +200,7 @@ class Ledger:
             f.write("".join(lines))
             f.flush()
             os.fsync(f.fileno())
+        self.roll_if_needed()
         return len(lines)
 
 

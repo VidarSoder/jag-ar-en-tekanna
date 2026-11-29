@@ -8,7 +8,7 @@ from unittest import mock
 
 from tokenledger.cli import REPO_ROOT
 from tokenledger.enforcement import agent_guard, commit_rules
-from tokenledger.ledger import parse
+from tokenledger.ledger import Ledger, parse
 from tokenledger.enforcement.commit_rules import verify_history
 from tokenledger.sources import claude_code
 
@@ -209,6 +209,28 @@ class HistoryTests(unittest.TestCase):
         subprocess.run(["git", "-C", repo, "commit", "-q", "--allow-empty", "-m", "old"], env=ENV, check=True)
         self.assertEqual(verify_history(repo), ([], 0))
 
+    def test_sharded_ledger_preserves_chain_and_passes_history_rules(self):
+        # Record a few entries, then split the active ledger into sealed shard(s) + active tail
+        # and keep appending through the normal hooks: C1-C5 must all pass seamlessly.
+        self.record("s1", 7)
+        self.record("s2", 8)
+        self.add_file("b.txt")
+        self.git("commit", "-qm", "before shard")
+        ledger_path = os.path.join(self.repo, "token-accounting", "records", "token-ledger.jsonl")
+        with open(ledger_path, "rb") as f:
+            before = f.read()
+        led = Ledger(ledger_path, max_shard_bytes=500)
+        created = led.roll_if_needed()
+        self.assertTrue(len(created) >= 1, "expected at least one sealed shard")
+        self.assertEqual(led.raw_bytes(), before)
+        self.record("s3", 9)
+        self.add_file("c.txt")
+        self.git("commit", "-qm", "after shard")
+        self.assertEqual(self.problems(), [])
+        msg = self.git("log", "-1", "--format=%B").stdout
+        self.assertIn("Token-Ledger-Entries: 5", msg)
+        self.assertIn("Token-Usage: openai/gpt-5 requests=4 input=0 output=34", msg)
+
 
 class GuardTests(unittest.TestCase):
     def blocked(self, tool, **inp):
@@ -225,6 +247,8 @@ class GuardTests(unittest.TestCase):
             self.assertTrue(self.blocked("Bash", command=cmd), cmd)
         self.assertTrue(self.blocked("Write", file_path="/r/audit/token-ledger.jsonl"))
         self.assertTrue(self.blocked("Edit", file_path="audit/token-ledger.jsonl"))
+        self.assertTrue(self.blocked("Edit", file_path="token-accounting/records/token-ledger-001.jsonl"))
+        self.assertTrue(self.blocked("Bash", command="rm token-accounting/records/token-ledger-001.jsonl"))
 
     def test_allows_normal_work(self):
         for cmd in ["git commit -m 'add feature'", "git commit -am 're-enable the -x flag'", "git push origin main",

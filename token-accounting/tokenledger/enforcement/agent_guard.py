@@ -10,6 +10,8 @@ import re
 from ..layout import CLI_PATH
 
 LEDGER_NAME = "token-ledger.jsonl"
+LEDGER_RE = re.compile(r"^token-ledger(?:-\d+)?\.jsonl$")
+LEDGER_CMD_RE = re.compile(r"token-ledger(?:-\d+)?\.jsonl")
 EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 GIT = r"\bgit\b(?:\s+-[Cc]\s+\S+|\s+--?[\w.-]+(?:=\S+)?)*\s+"
 
@@ -53,14 +55,14 @@ def check(payload):
     inp = payload.get("tool_input") or {}
     if tool in EDIT_TOOLS:
         path = inp.get("file_path") or inp.get("notebook_path") or ""
-        if os.path.basename(path) == LEDGER_NAME:
+        if LEDGER_RE.match(os.path.basename(path)):
             return f"the token ledger is append-only and written only by {CLI_PATH}"
     if tool == "Bash":
         cmd = inp.get("command") or ""
         for pattern, reason in BASH_RULES:
             if re.search(pattern, cmd, re.IGNORECASE | re.MULTILINE):
                 return reason
-        if LEDGER_NAME in cmd and LEDGER_WRITE.search(shell_code(cmd)):
+        if LEDGER_CMD_RE.search(cmd) and LEDGER_WRITE.search(shell_code(cmd)):
             return (f"this command could modify the token ledger; it is written only by {CLI_PATH} "
                     f"(read it with `{CLI_PATH} report --format json` or a plain cat/jq without redirects; "
                     "for scripted edits of other files that mention the ledger, use the Edit tool)")

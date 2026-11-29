@@ -16,10 +16,11 @@ commit must:
 """
 
 import collections
+import os
 import subprocess
 
 from .. import layout
-from ..ledger import TOKEN_FIELDS, LedgerError, latest_by_key, parse, verify
+from ..ledger import TOKEN_FIELDS, LedgerError, latest_by_key, parse, shard_spec, verify
 from ..providers import renormalize
 
 # Merges let through C4's append-only check by name, each with what happened. Each one must still
@@ -98,11 +99,45 @@ def find_layout(repo, rev):
 
 
 def find_ledger(repo, rev):
-    """The ledger's bytes in `rev` ("" means the index), wherever that commit kept it, or None."""
+    """The ledger's concatenated bytes in `rev` ("" means the index), across any sealed shards + active file."""
     for lay in LAYOUTS:
-        data = git(repo, "show", f"{rev}:{lay['ledger']}", check=False)
-        if data is not None:
-            return data
+        ledger_rel = lay["ledger"]
+        directory, _, _, pattern = shard_spec(ledger_rel)
+        active_name = os.path.basename(ledger_rel)
+        if rev == "":
+            listing = git(repo, "ls-files", "-s", "--", directory, check=False)
+            if not listing:
+                continue
+            entries = []
+            for line in listing.decode().splitlines():
+                meta, path = line.split("\t", 1)
+                parts = meta.split()
+                if len(parts) >= 3 and parts[2] == "0" and os.path.dirname(path) == directory:
+                    entries.append((os.path.basename(path), parts[1]))
+        else:
+            listing = git(repo, "ls-tree", rev, "--", f"{directory}/", check=False)
+            if not listing:
+                continue
+            entries = []
+            for line in listing.decode().splitlines():
+                meta, path = line.split("\t", 1)
+                parts = meta.split()
+                if len(parts) >= 3 and parts[1] == "blob" and os.path.dirname(path) == directory:
+                    entries.append((os.path.basename(path), parts[2]))
+        sealed = []
+        active_sha = None
+        for name, sha in entries:
+            if name == active_name:
+                active_sha = sha
+            else:
+                m = pattern.match(name)
+                if m:
+                    sealed.append((int(m.group(1)), sha))
+        if not sealed and active_sha is None:
+            continue
+        shas = [sha for _, sha in sorted(sealed)] + ([active_sha] if active_sha is not None else [])
+        chunks = [git(repo, "cat-file", "blob", sha) for sha in shas]
+        return b"".join(chunks)
     return None
 
 
@@ -135,7 +170,7 @@ def write_commit_msg(msg_path, repo):
     lay = find_layout(repo, "")
     if lay is None:
         return  # policy not in force for this commit
-    data = git(repo, "show", f":{lay['ledger']}", check=False)
+    data = find_ledger(repo, "")
     if data is None:
         raise LedgerError(f"{lay['ledger']} is not staged; the policy requires it in every commit")
     entries = parse(data, lay["ledger"])

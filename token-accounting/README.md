@@ -20,7 +20,8 @@ token-accounting/
 ├── README.md                  this file
 ├── policy.json                switches the commit rules on (removing it is itself a violation)
 ├── records/
-│   ├── token-ledger.jsonl     the ledger: one hash-chained JSON entry per line
+│   ├── token-ledger-NNN.jsonl immutable sealed 50 MiB shards of the ledger (concatenated in order before token-ledger.jsonl)
+│   ├── token-ledger.jsonl     the active tail of the ledger: one hash-chained JSON entry per line
 │   └── session-parts.jsonl    which part each session works on (`tag`), for reports; appended only
 ├── bin/
 │   └── tokenledger            command-line entry point

@@ -13,7 +13,18 @@ import { fileURLToPath } from "node:url";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = join(PART, "app"), TRAINING = join(PART, "training"), EVAL = join(PART, "eval");
-const LEDGER = join(PART, "..", "token-accounting", "records", "token-ledger.jsonl"); // read only
+const LEDGER_DIR = join(PART, "..", "token-accounting", "records"); // read only
+const LEDGER = join(LEDGER_DIR, "token-ledger.jsonl");
+
+function ledgerFiles() {
+  if (!existsSync(LEDGER_DIR)) return [];
+  const sealed = readdirSync(LEDGER_DIR)
+    .map((name) => [/^token-ledger-(\d+)\.jsonl$/.exec(name), name])
+    .filter(([m]) => m)
+    .sort((a, b) => Number(a[0][1]) - Number(b[0][1]))
+    .map(([, name]) => join(LEDGER_DIR, name));
+  return existsSync(LEDGER) ? [...sealed, LEDGER] : sealed;
+}
 
 // What each DeepSeek call was for, from the purpose its caller recorded (labeling/deepseek.py).
 const TASKS = [[/: review /, "Granska masker"], [/: screen /, "Sålla nya foton"], [/suggest/, "Skriva sökfrågor"]];
@@ -23,7 +34,9 @@ const MODEL_NAMES = { "claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5":
 // model and, for DeepSeek, per task. Counts exactly as the providers reported them.
 function tokenUse() {
   const inForce = new Map();
-  for (const e of jsonl(LEDGER)) if (e.kind === "usage" || e.kind === "amend") inForce.set(e.key, e);
+  for (const file of ledgerFiles()) {
+    for (const e of jsonl(file)) if (e.kind === "usage" || e.kind === "amend") inForce.set(e.key, e);
+  }
   const all = [...inForce.values()];
   const sum = (entries) => entries.reduce((s, e) => {
     const t = e.tokens;

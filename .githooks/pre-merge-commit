@@ -7,11 +7,10 @@
 # with the ledger as staged. That covers a merge that took the other side's ledger as it was (C4;
 # merge-check rebuilds it) and new usage the sync records.
 set -e
-LEDGER=token-accounting/records/token-ledger.jsonl
-before=$(git rev-parse -q --verify ":$LEDGER" || true)
+before=$(git ls-files -s -- 'token-accounting/records/token-ledger*.jsonl' || true)
 python3 token-accounting/bin/tokenledger merge-check --stop
 .githooks/pre-commit "$@"
-if [ "$(git rev-parse -q --verify ":$LEDGER" || true)" != "$before" ]; then
+if [ "$(git ls-files -s -- 'token-accounting/records/token-ledger*.jsonl' || true)" != "$before" ]; then
   echo "tokenledger: the checks staged new ledger lines, which git merge would leave out of the merge commit." >&2
   echo "Finish the merge with: git commit --no-edit" >&2
   exit 1

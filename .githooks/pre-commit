@@ -8,3 +8,6 @@ python3 token-accounting/bin/tokenledger merge-check
 python3 token-accounting/bin/tokenledger sync --quiet
 python3 token-accounting/bin/tokenledger verify --quiet
 git add token-accounting/records/token-ledger.jsonl
+for shard in token-accounting/records/token-ledger-*.jsonl; do
+  if [ -e "$shard" ]; then git add "$shard"; fi
+done
