@@ -85,8 +85,9 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .stage:not(.has-mug) .dock-exit { background: color-mix(in srgb, var(--ink, #1d1a16) 9%, transparent); color: var(--ink, #1d1a16); }
 .dock-exit:hover, .dock-exit:focus-visible { background: rgb(255 255 255 / 0.26); }
 @media (max-width: 639px) {
-  .dock:not(.shared-mode) { display: flex; justify-content: center; gap: 8px; padding: 0 12px 12px; }
-  .dock:not(.shared-mode) .ex { width: 48px; height: 48px; flex: none; }
+  .dock:not(.shared-mode) { display: flex; justify-content: safe center; gap: 6px; padding: 0 12px 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .dock:not(.shared-mode)::-webkit-scrollbar { display: none; }
+  .dock:not(.shared-mode) .ex { width: 46px; height: 46px; flex: none; }
   .dock.shared-mode { display: flex; gap: 6px; padding: 0 10px 10px; }
   .dock-strip .ex { width: 46px; height: 46px; }
   .dock-nav { width: 32px; height: 32px; }

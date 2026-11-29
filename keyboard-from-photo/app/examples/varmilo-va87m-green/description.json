@@ -1,0 +1,1106 @@
+{
+ "schema": "keyboard/1",
+ "id": "varmilo-va87m-green",
+ "name": "Varmilo VA87M, TKL ANSI, white case, translucent green caps",
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 87
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:tkl_ansi",
+  "enter": "ansi",
+  "leftShift": "ansi",
+  "rightShift": "2.75u",
+  "backspace": "2u",
+  "bottomRow": "6.25u",
+  "functionRow": "gapped",
+  "arrows": "inverted-t",
+  "navCluster": "full",
+  "numpad": "none"
+ },
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "Esc",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F1",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F2",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 4.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F3",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 5.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F4",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F5",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F6",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F7",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 9.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F8",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 11.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F9",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 12.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F10",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 13.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F11",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 14.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "F12",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "PrtSc",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "ScrLk",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R5",
+   "legend": {
+    "main": "Pause",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "`",
+    "shift": "~",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 1.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "1",
+    "shift": "!",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "2",
+    "shift": "@",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 3.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "3",
+    "shift": "#",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 4.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "4",
+    "shift": "$",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 5.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "5",
+    "shift": "%",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 6.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "6",
+    "shift": "^",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 7.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "7",
+    "shift": "&",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 8.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "8",
+    "shift": "*",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 9.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "9",
+    "shift": "(",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 10.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "0",
+    "shift": ")",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "-",
+    "shift": "_",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.0,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "=",
+    "shift": "+",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 13.0,
+   "y": 1.5,
+   "w": 2.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "← Backspace",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 2.5,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "Tab",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 1.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "Q"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "W"
+   }
+  },
+  {
+   "x": 3.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "E"
+   }
+  },
+  {
+   "x": 4.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "R"
+   }
+  },
+  {
+   "x": 5.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "T"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "Y"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "U"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "I"
+   }
+  },
+  {
+   "x": 9.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "O"
+   }
+  },
+  {
+   "x": 10.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "P"
+   }
+  },
+  {
+   "x": 11.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "[",
+    "shift": "{",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "]",
+    "shift": "}",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 13.5,
+   "y": 2.5,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "\\",
+    "shift": "|",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 3.5,
+   "w": 1.75,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "Caps Lock",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 1.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "A"
+   }
+  },
+  {
+   "x": 2.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "S"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "D"
+   }
+  },
+  {
+   "x": 4.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "F"
+   }
+  },
+  {
+   "x": 5.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "G"
+   }
+  },
+  {
+   "x": 6.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "H"
+   }
+  },
+  {
+   "x": 7.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "J"
+   }
+  },
+  {
+   "x": 8.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "K"
+   }
+  },
+  {
+   "x": 9.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "L"
+   }
+  },
+  {
+   "x": 10.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": ";",
+    "shift": ":",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.75,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "'",
+    "shift": "\"",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.75,
+   "y": 3.5,
+   "w": 2.25,
+   "h": 1.0,
+   "profileRow": "R3",
+   "legend": {
+    "main": "Enter",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 4.5,
+   "w": 2.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "⇧Shift",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 2.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Z"
+   }
+  },
+  {
+   "x": 3.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "X"
+   }
+  },
+  {
+   "x": 4.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "C"
+   }
+  },
+  {
+   "x": 5.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "V"
+   }
+  },
+  {
+   "x": 6.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "B"
+   }
+  },
+  {
+   "x": 7.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "N"
+   }
+  },
+  {
+   "x": 8.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "M"
+   }
+  },
+  {
+   "x": 9.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": ",",
+    "shift": "<",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 10.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": ".",
+    "shift": ">",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "/",
+    "shift": "?",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.25,
+   "y": 4.5,
+   "w": 2.75,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "⇧Shift",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 5.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Ctrl",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 1.25,
+   "y": 5.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "⊞"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 5.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Alt",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 5.5,
+   "w": 6.25,
+   "h": 1.0,
+   "profileRow": "R4"
+  },
+  {
+   "x": 10.0,
+   "y": 5.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Alt",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 11.25,
+   "y": 5.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "⊞",
+    "extra": [
+     "Lock"
+    ],
+    "layout": "letter-altgr"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 5.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Fn",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 13.75,
+   "y": 5.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "Ctrl",
+    "extra": [
+     "▤"
+    ],
+    "layout": "letter-altgr"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "Insert",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "Home",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R1",
+   "legend": {
+    "main": "PgUp",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "Delete",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "End",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R2",
+   "legend": {
+    "main": "PgDn",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "↑"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 5.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "←"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 5.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "↓"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 5.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "R4",
+   "legend": {
+    "main": "→"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "oem",
+  "sculpt": "sculpted",
+  "dish": "cylindrical",
+  "material": "unknown",
+  "legends": {
+   "language": "en-US",
+   "os": "windows",
+   "method": "unknown",
+   "placement": "top-center"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#a3e2ad",
+    "legend": "#3f7a55"
+   }
+  }
+ },
+ "internals": {
+  "mechanism": "cherry-mx",
+  "resolution": {
+   "step": "cues",
+   "build": "mx-plate-pcb",
+   "note": "Switch housings and their LEDs show under the floating caps: MX-style switches on a plate and PCB (the switch's make is not sourced; assumed)."
+  },
+  "plate": {
+   "colour": "#ecebe6"
+  }
+ },
+ "switches": {
+  "family": "mx",
+  "housingTopColour": "#e6ecee",
+  "housingBottomColour": "#e6ecee",
+  "light": "north"
+ },
+ "case": {
+  "material": "plastic",
+  "finish": "matte",
+  "keyExposure": "floating",
+  "outline": "rounded-rectangle",
+  "sideProfile": "wedge",
+  "cornerRadiusMm": 4.0,
+  "heightMm": {
+   "front": 9.5,
+   "back": 14.4
+  },
+  "colour": "#ecebe6",
+  "footprintMm": {
+   "width": 356.0,
+   "depth": 134.0
+  },
+  "bezelMm": {
+   "left": 4.17,
+   "top": 9.79,
+   "right": 4.17,
+   "bottom": 0.38
+  },
+  "keySinkMm": -7.4
+ },
+ "provenanceDefault": {
+  "source": "measured",
+  "by": "claude",
+  "ref": "eval/gold/photos/varmilo-va87m-green.jpg",
+  "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+ },
+ "provenance": {
+  "/keycaps/profile": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "by": "claude",
+   "note": "Translucent 'jelly' caps, sculpted rows as the side view shows; drawn as OEM. Not Varmilo's stock set, so the profile is not sourced."
+  },
+  "/keycaps/colourway": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+  },
+  "/case/material": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "by": "claude",
+   "note": "A white case; the catalog does not state its material."
+  },
+  "/keycaps/legends/language": {
+   "source": "seen",
+   "confidence": 0.8,
+   "by": "claude",
+   "note": "US ANSI punctuation where the focus allows (2 @, ; :, ' \", / ?)."
+  },
+  "/case/footprintMm": {
+   "source": "spec",
+   "by": "claude",
+   "note": "The case kept at its sourced size (356 x 134 mm, layout.json describe.caseSizeMm, from catalog/boards.json); centred on the key grid (assumed), only its heights fitted to the silhouette."
+  },
+  "/case/heightMm": {
+   "source": "spec",
+   "confidence": 0.5,
+   "by": "claude",
+   "note": "catalog/boards.json varmilo-va87m: 33 mm high with keycaps. The back is that less the F-row cap's height (OEM R5 11.2 mm, description/keycap-profiles.json) and how far the caps stand above the case (7.4 mm, keySinkMm): 14.4 mm. The front (not in any source) is assumed 9.5 mm: the least that holds the drawn build under a plate level with the rim (switch 5.0 mm below the plate, 1.6 mm PCB, a 1.5 mm floor); the silhouette, fitted, asks for a thinner front than the build allows."
+  },
+  "/case/keySinkMm": {
+   "source": "inferred",
+   "confidence": 0.6,
+   "by": "claude",
+   "note": "Floating caps over a plate level with the case's rim (seen): the MX housing stands 6.6 mm above the plate (11.6 mm tall, 5.0 mm below it: description/mechanisms.json) and the builder seats the cap 0.8 mm above it, so the caps' bottoms are 7.4 mm above the rim."
+  },
+  "/switches": {
+   "source": "seen",
+   "confidence": 0.6,
+   "by": "claude",
+   "note": "Light housings glowing white under the floating caps, each lit from its back (north); the stems are hidden under the caps (the builder's default colour)."
+  },
+  "/internals/plate/colour": {
+   "source": "seen",
+   "confidence": 0.7,
+   "by": "claude",
+   "note": "A white plate level with the white case shows between the floating caps."
+  },
+  "/case/colour": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+  },
+  "/case/bezelMm": {
+   "source": "measured",
+   "by": "claude",
+   "note": "The case's outline (gold mask corners) round the fitted key grid."
+  }
+ },
+ "notes": "Read off the photo by Claude, 2026-10-29, redone 2026-10-31: Varmilo VA87M, TKL ANSI, a white case with translucent mint-green caps lit from below by white LEDs, photographed from low in front and to the left (about 55 degrees off vertical) with shallow focus: the left and back keys are blurred, the near right side sharp. Standard TKL: Esc, F-row in groups of four (F1 at 2 u), PrtSc/ScrLk/Pause, the nav block, inverted-T arrows; bottom row 1.25 x 3, a 6.25 u space bar, Alt, a Windows key with 'Lock', Fn, and Ctrl with a menu icon (1.25 each). Legends dark green on the caps' tops, main and shifted characters side by side on the number row (2 @, 5 %, 7 &). The far F-row and the left side's legends are read where the blur allows; elsewhere they are the standard ANSI ones (assumed). Key plane from eight legends marked by eye (anchors), held as marked (keys.py's seam search is misled by the blur and the caps' glow). On this photo the legends sit about 0.4 u in front of the caps' top centres (measured on five sharp keys: the arrows, Ctrl and Fn), so the anchors carry that offset (anchorOffsetU); without it the whole layout landed 0.4 u too far forward and the case could not fit. The camera starts from the key plane's homography (a start from straight above cannot reach this view). The case is kept at its sourced size (356 x 134 mm, catalog/boards.json), centred across the keys, its place front to back fitted to the silhouette; its back height from the sourced 33 mm overall, its front assumed (see provenance). The caps float 7.4 mm over a white plate level with the rim, over light, lit switch housings."
+}
