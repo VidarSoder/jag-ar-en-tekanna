@@ -82,9 +82,9 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
       }
       kept = null;
       self.postMessage({ id, language: said.language, letters: said.letters.map((k) => [k.layoutMain, ...k.read.main]),
-        accents: said.accents, legendColours: said.legendColours, refinedAlpha: said.refinedAlpha, refinedMod: said.refinedMod,
-        personal: said.personal, mediaIcons: said.mediaIcons,
-        missing: said.missing, stemColour: said.stemColour, caseColour: said.caseColour, caseDecals: said.caseDecals, halfRow: said.halfRow,
+        accents: said.accents, legendColours: said.legendColours, isRainbowRgb: said.isRainbowRgb, refinedAlpha: said.refinedAlpha, refinedMod: said.refinedMod, refinedLegend: said.refinedLegend,
+        personal: said.personal, controls: said.controls, mediaIcons: said.mediaIcons,
+        missing: said.missing, stemColour: said.stemColour, caseColour: said.caseColour, extraBezelMm: said.extraBezelMm, caseDecals: said.caseDecals, halfRow: said.halfRow,
         camera: said.camera, photo, marks: said.marks, share: said.share, backend: nets.backend, times: said.times,
         ms: Math.round(performance.now() - started) }, transfer);
     } catch (err) {
