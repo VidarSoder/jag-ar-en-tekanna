@@ -785,7 +785,13 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   const medRgb = (ns) => [0, 1, 2].map((ch) => median(ns.map((n) => c[n][ch])));
   const baseAll = medRgb(idx.map((_, n) => n));
   const baseAlpha = alphaIdxs.length >= 6 ? medRgb(alphaIdxs) : baseAll;
-  const baseMod = pureModIdxs.length >= 4 ? medRgb(pureModIdxs) : modIdxs.length >= 4 ? medRgb(modIdxs) : baseAlpha;
+  const modPool = pureModIdxs.length >= 4 ? pureModIdxs : modIdxs;
+  const baseMod = modPool.length >= 4 ? medRgb(modPool) : baseAlpha;
+  // Measure how cohesive the modifier keys are (median distance to baseMod): a single-colour vivid
+  // modifier set (e.g. Keychron Q6 teal, Miami pink) has low spread (< 0.13), whereas a multicolour
+  // patchwork (blue + green + brown + yellow modifiers) has wide spread and should NOT be collapsed
+  // into a bogus median modifier hue.
+  const modSpread = modPool.length >= 4 ? median(modPool.map((n) => meanAbs3(c[n], baseMod))) : 0;
   const baseAlphaCh = chromaVec(baseAlpha), baseModCh = chromaVec(baseMod);
 
   let alphaTarget = parseRgb01(alphaCap);
@@ -801,7 +807,7 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     refinedAlpha = hexOf(baseAlpha[0], baseAlpha[1], baseAlpha[2]);
     alphaTarget = parseRgb01(refinedAlpha);
   }
-  if ((pureModIdxs.length >= 4 || modIdxs.length >= 4) && !keepPastel(modTarget, baseMod)
+  if (modPool.length >= 4 && modSpread < 0.13 && !keepPastel(modTarget, baseMod)
       && ((chromaOf(baseMod) >= 0.12 && (chromaOf(modTarget) < 0.08 || meanAbs3(baseMod, modTarget) >= 0.14
           || (chromaOf(baseMod) >= 0.22 && chromaOf(baseMod) - chromaOf(modTarget) >= 0.10)))
         || (refinedAlpha && meanAbs3(baseMod, modTarget) >= 0.18))) {
@@ -810,11 +816,10 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   }
 
   const shiftA = [0, 1, 2].map((ch) => Math.min(Math.max(alphaTarget[ch] - baseAlpha[ch], -0.20), 0.20));
-  const shiftM = [0, 1, 2].map((ch) => Math.min(Math.max(modTarget[ch] - baseMod[ch], -0.20), 0.20));
 
   // Compare each key against its OWN builder-assigned colourway group (alpha vs modifier) so both
   // custom accent keys AND role-swapped keys (teal F1-F4/Spacebar on Miami, cream numpad on Carbon,
-  // two-tone Model M F-row) land on their true colour cleanly.
+  // white Spacebar/F-row/arrows on multicolour boards, two-tone Model M F-row) land cleanly.
   const twoToneGap = meanAbs3(baseAlpha, baseMod);
   const clusterCand = [], singleStrong = new Set();
   for (let n = 0; n < idx.length; n++) {
@@ -823,10 +828,11 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     const ownBase = isAlpha ? baseAlpha : baseMod;
     const ownBaseCh = isAlpha ? baseAlphaCh : baseModCh;
     const dOwn = meanAbs3(rgb, ownBase);
+    const dAlpha = meanAbs3(rgb, baseAlpha);
     const dCh = meanAbs3(chromaVec(rgb), ownBaseCh);
     const isVivid = ch >= 0.14 && ((dOwn >= 0.12 && dCh >= 0.05) || (ch >= 0.22 && dCh >= 0.085 && dOwn >= 0.095));
-    const isTwoToneSwap = !isAlpha && !PURE_MOD_ROLES.has(role) && twoToneGap >= 0.09
-      && meanAbs3(rgb, baseAlpha) < 0.055 && dOwn >= 0.085;
+    const isTwoToneSwap = !isAlpha && role !== "modifier" && twoToneGap >= 0.09
+      && dAlpha < 0.09 && dOwn >= 0.085 && dAlpha <= dOwn * 0.65;
     const isStrongContrast = (ch >= 0.10 && dCh >= 0.045) ? dOwn >= 0.24 : dOwn >= 0.34;
     if (isVivid || isTwoToneSwap || ((ch >= 0.09 && dCh >= 0.045) ? dOwn >= 0.17 : dOwn >= 0.25)) clusterCand.push(n);
     if ((ch >= 0.17 && dOwn >= 0.15 && dCh >= 0.065) || (ch >= 0.24 && dCh >= 0.095 && dOwn >= 0.10) || isStrongContrast) singleStrong.add(n);
@@ -850,15 +856,16 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
   const caps = {};
   for (const g of groups) {
     const rawMed = [0, 1, 2].map((ch) => median(g.map((n) => c[n][ch])));
-    // If a cluster matches the other base colour closely (e.g. teal F1-F4 matching alphaTarget teal),
-    // snap straight to that exact colour for a cohesive keyset look!
-    const nearAlpha = meanAbs3(rawMed, baseAlpha) < 0.08;
-    const nearMod = meanAbs3(rawMed, baseMod) < 0.08;
+    // If a cluster matches the other base colour closely (e.g. white Spacebar/F-row/arrows or teal
+    // F1-F4 matching alphaTarget), snap straight to that exact colour for a cohesive keyset look!
+    const nearAlpha = meanAbs3(rawMed, baseAlpha) < 0.095 && meanAbs3(rawMed, baseAlpha) < meanAbs3(rawMed, baseMod) * 0.75;
+    const nearMod = modSpread < 0.13 && meanAbs3(rawMed, baseMod) < 0.08;
+    // Always apply the homogeneous alpha white-balance shift (shiftA) to distinct accent clusters so
+    // an averaged modifier hue error never corrupts brown/green/yellow/blue accent keys.
+    const sCap = chromaOf(rawMed) >= 0.14 ? shiftA.map((v) => Math.min(Math.max(v, -0.08), 0.08)) : shiftA;
     for (const n of g) {
       const ki = idx[n], isAlpha = ALPHA_ROLES.has(roleByIdx.get(ki));
       const ownTarget = isAlpha ? alphaTarget : modTarget;
-      const shift = isAlpha ? shiftA : shiftM;
-      const sCap = chromaOf(rawMed) >= 0.20 ? shift.map((v) => Math.min(Math.max(v, -0.08), 0.08)) : shift;
       const hex = (!isAlpha && nearAlpha) ? hexOf(alphaTarget[0], alphaTarget[1], alphaTarget[2])
         : (isAlpha && nearMod) ? hexOf(modTarget[0], modTarget[1], modTarget[2])
         : hexOf(rawMed[0] + sCap[0], rawMed[1] + sCap[1], rawMed[2] + sCap[2]);
@@ -867,7 +874,8 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     }
   }
 
-  // Per-key custom legend ink colours + global vivid backlit legend colour (e.g. Razer green RGB).
+  // Per-key custom legend ink colours + global vivid backlit/chromatic legend colour (e.g. Razer
+  // green RGB or coral-red legends on baby-blue keycaps).
   const legends = {};
   let refinedLegend = null;
   let isBacklit = false;
@@ -876,7 +884,8 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     const lc = legIdx.map((i) => parseRgb01(legendReads[i]));
     const baseLeg = [0, 1, 2].map((ch) => median(lc.map((v) => v[ch])));
     const baseLegCh = chromaVec(baseLeg);
-    if (chromaOf(baseLeg) >= 0.16 && Math.abs(lumOf(baseLeg) - lumOf(alphaTarget)) >= 0.18) {
+    if (chromaOf(baseLeg) >= 0.16 && (Math.abs(lumOf(baseLeg) - lumOf(alphaTarget)) >= 0.18
+        || (meanAbs3(baseLeg, alphaTarget) >= 0.22 && hueDist(baseLeg, alphaTarget) >= 45))) {
       refinedLegend = hexOf(baseLeg[0], baseLeg[1], baseLeg[2]);
     } else if (alphaLegend && /^#[0-9a-f]{6}$/i.test(alphaLegend)) {
       const p1Leg = parseRgb01(alphaLegend);
@@ -1148,6 +1157,8 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
   t = clock("fit", t);
   if (!g) return { language: null, letters: [], accents: {}, legendColours: {}, isRainbowRgb: false, personal: {}, controls: [], mediaIcons: {}, missing: {}, stemColour: null, caseColour: null, extraBezelMm: null, caseDecals: [], halfRow: null, camera: null, marks: marks.length, share: 0, times };
   const offsets = snap(g, placed.map((k) => k.centreU), marks, frame.pxPerMm);
+  const [, snapDist] = marks.length ? nearest(apply(g, placed.map((k) => k.centreU)), marks) : [[], placed.map(() => Infinity)];
+  const keySnapped = Array.from(snapDist, (v) => v < 0.35 * PITCH_MM * frame.pxPerMm);
   const halfRow = share >= FIT_TRUST ? topRow(g, placed, marks, PITCH_MM * frame.pxPerMm) : null;
   const back = inverse(frame.hu);
   let small = null;
@@ -1155,8 +1166,8 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
   const isoSet = new Set(iso ? letterKeys(entries).map((k) => k.index) : []);
   const fSet = new Set(entries.filter((k) => /^F([1-9]|1[0-2])$/.test(k.layoutMain) || MEDIA_ICONS.includes(k.layoutMain)).map((k) => k.index));
   const iconIdx = MEDIA_ICONS.map((ic) => [ic, nets.keys.legend.indexOf(ic)]).filter(([, idx]) => idx >= 0);
-  // Estimate 1u key size in original photo pixels; distant wide-room shots (< 16 px per key) are too
-  // blurry for reliable per-key colour/wear/sticker extraction.
+  // Estimate 1u key size in original photo pixels: per-key cap colour / media icons work cleanly
+  // down to 12 px (500-640 px web photos), while photo-printed stickers/custom/wear need >= 16 px.
   const midBox = placed.length ? capBox(g, placed[Math.floor(placed.length / 2)].u, offsets[Math.floor(placed.length / 2)]) : null;
   const keyPxInPhoto = midBox ? (() => {
     const q = apply(back, [[midBox[0], midBox[1]], [midBox[2], midBox[1]], [midBox[2], midBox[3]], [midBox[0], midBox[3]]]);
@@ -1179,7 +1190,8 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     }
     return false;
   })();
-  const scanAll = nets.backend === "webgpu" && share >= (hasErgoGap ? 0.72 : FIT_TRUST) && placed.length <= 125 && keyPxInPhoto >= 16;
+  const scanAll = nets.backend === "webgpu" && share >= (hasErgoGap ? 0.72 : FIT_TRUST) && placed.length <= 125 && keyPxInPhoto >= 12;
+  const photoPrintOk = share >= PHOTO_TRUST && keyPxInPhoto >= 16;
   const priority = (k) => (isoSet.has(k.index) ? 0 : fSet.has(k.index) ? 1 : /^(ESC|ENTER|RETURN|SPACE|BACKSPACE|TAB|UP|DOWN|LEFT|RIGHT|W|A|S|D|DEL|DELETE|INS|HOME|END|PGUP|PGDN)$/i.test(k.layoutMain) ? 2 : 3);
   const targets = (scanAll ? [...placed].sort((a, b) => priority(a) - priority(b)) : placed.filter((k) => isoSet.has(k.index)));
   const keyBudget = performance.now() + 8000;
@@ -1206,14 +1218,17 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     const [mainName, mainP, bestIdx, sumExp] = softmaxTop(res.main, nets.keys.legend);
     mainReads[k.index] = [mainName, mainP];
     if (isoSet.has(k.index)) letters.push({ ...k, box, read: { main: [mainName, mainP] } });
-    if (scanAll && res.cap) {
+    // When global alignment is partial (share < 0.78, e.g. cropped/angled shots), only trust
+    // per-key colour/state/personal crops that actually snapped to a detected keycap peak.
+    const trustKey = share >= 0.78 || keySnapped[pi];
+    if (scanAll && trustKey && res.cap) {
       capReads[k.index] = res.cap;
       if (k.u[2] < 4.0 && k.u[3] <= 2.25 && lumOf(parseRgb01(res.cap)) < 0.40) {
         const led = sampleBrightLegend(crop);
         if (led) backlitByKey.set(k.index, led);
       }
     }
-    if (scanAll && res.legendColour) legendReads[k.index] = res.legendColour;
+    if (scanAll && trustKey && res.legendColour) legendReads[k.index] = res.legendColour;
     if (scanAll && fSet.has(k.index)) {
       const st = {};
       const maxL = res.main[bestIdx];
@@ -1221,7 +1236,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       fStyles[k.index] = st;
     }
     let isMissing = false;
-    if (scanAll && res.state) {
+    if (scanAll && trustKey && res.state) {
       const [stName, stP] = softmaxTop(res.state, nets.keys.stateNames);
       if ((stName === "cap-missing" || stName === "switch-missing") && stP >= MISSING_SURE) {
         missing[k.index] = stName;
@@ -1229,7 +1244,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
         if (stName === "cap-missing" && !stemColour) stemColour = sampleStemColour(crop);
       }
     }
-    if (scanAll && !isMissing) {
+    if (scanAll && trustKey && !isMissing) {
       const is1u = k.u[2] <= 1.25 && k.u[3] <= 1.25;
       const isSpace = k.u[2] >= 4.0 && k.u[3] <= 1.25;
       const isPrimeArtisan = is1u && (PRIME_ARTISAN_SLOTS.test(k.layoutMain) || k.index === topRightIdx || (k.u[0] <= 0.1 && k.u[1] <= minY + 0.1));
@@ -1261,17 +1276,17 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       const customThresh = (isPrimeArtisan || isNavArtisan || isSpace || capDistinct) ? CUSTOM_SURE : REGULAR_CUSTOM_SURE;
       if (is1u && encProb >= encThresh) {
         personal[k.index] = { kind: "encoder", p: pyRound(encProb, 3) };
-      } else if (share >= PHOTO_TRUST && stickerP >= STICKER_SURE) {
+      } else if (photoPrintOk && stickerP >= STICKER_SURE) {
         personal[k.index] = { kind: "sticker", p: pyRound(stickerP, 3), photoPrint: "full" };
-      } else if (share >= PHOTO_TRUST && mainName === "<custom>" && mainP >= customThresh) {
+      } else if (photoPrintOk && mainName === "<custom>" && mainP >= customThresh) {
         personal[k.index] = { kind: "custom", p: mainP, photoPrint: "full" };
-      } else if (share >= PHOTO_TRUST && spaceVisual) {
+      } else if (photoPrintOk && spaceVisual) {
         personal[k.index] = { kind: "custom", p: mainP, photoPrint: "full" };
-      } else if (share >= PHOTO_TRUST && artisanVisual && (artisanVisual.chJump >= 0.16 || (isPrimeArtisan && artisanVisual.rgbStd >= 0.21))) {
+      } else if (photoPrintOk && artisanVisual && (artisanVisual.chJump >= 0.16 || (isPrimeArtisan && artisanVisual.rgbStd >= 0.21))) {
         personal[k.index] = { kind: "custom", p: pyRound(1 - mainP, 3), photoPrint: "full" };
-      } else if (share >= PHOTO_TRUST && wornTop && wornTop[0] === true && wornTop[1] >= WORN_SURE) {
+      } else if (photoPrintOk && wornTop && wornTop[0] === true && wornTop[1] >= WORN_SURE) {
         personal[k.index] = { kind: "worn", p: wornTop[1], photoPrint: "wear" };
-      } else if (share >= PHOTO_TRUST && activeMarks.length) {
+      } else if (photoPrintOk && activeMarks.length) {
         personal[k.index] = { kind: "mark", marks: activeMarks, photoPrint: "wear" };
       }
     }
@@ -1282,7 +1297,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
   if (wornIds.length > MAX_WORN_KEYS) for (const i of wornIds) delete personal[i];
   // If >= 40% of alphanumeric keys have custom non-Latin/alien/icon graphics (e.g. DSA Drifter, Aurebesh,
   // pixel glyphs), promote remaining non-blank keys without strong Latin certainty so the whole set is cohesive.
-  if (scanAll && share >= PHOTO_TRUST) {
+  if (scanAll && photoPrintOk) {
     const alphaKeys = placed.filter((k) => ALPHA_ROLES.has(k.role) && k.u[2] <= 1.25 && k.u[3] <= 1.25 && !missing[k.index]);
     const customAlphas = alphaKeys.filter((k) => personal[k.index]?.photoPrint === "full").length;
     if (alphaKeys.length >= 20 && customAlphas / alphaKeys.length >= 0.40) {
@@ -1297,6 +1312,13 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     ? personalColours(capReads, legendReads, entries, alphaCap, modCap, alphaLegend)
     : { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null, refinedLegend: null, isBacklit: false, baseAlphaHex: null };
   let { caps: accents, legends: legendColours, refinedAlpha, refinedMod, refinedLegend, isBacklit, baseAlphaHex } = colourResult;
+  // On low-resolution web photos (12-16 px per key), specular glare can mimic achromatic grey caps;
+  // keep vivid chromatic accents (e.g. orange/red Esc) and drop low-chroma glare false positives.
+  if (keyPxInPhoto < 16) {
+    for (const [ki, hex] of Object.entries(accents)) {
+      if (chromaOf(parseRgb01(hex)) < 0.14) delete accents[ki];
+    }
+  }
   // Detect monochrome AND rainbow / multi-zone RGB backlit dark keyboards directly from bright
   // chromatic LED pixels on dark keycaps (Razer green, ASUS ROG red, Ornata purple, or rainbow
   // waves like Ornata Chroma / Corsair K65 / SteelSeries Apex 7).
