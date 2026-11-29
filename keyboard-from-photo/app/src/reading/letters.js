@@ -1452,12 +1452,60 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
       right: (Math.min(ru[1][0], ru[2][0]) - gx1U) * PITCH_MM,
       bottom: (Math.min(ru[2][1], ru[3][1]) - gy1U) * PITCH_MM,
     };
+    const refCaseHex = refinedCase ?? caseColour;
+    const refCaseRgb = refCaseHex && /^#[0-9a-f]{6}$/i.test(refCaseHex)
+      ? parseRgb01(refCaseHex).map((v) => v * 255)
+      : null;
+    // Sample a candidate expanded strip in flattened board coordinates: verify its border actually
+    // matches the keyboard's case colour (rejecting desk/display-box/neighboring-board overhang)
+    // and measure high-contrast hardware features (equalizer bars, clocks, screens, trackballs).
+    const inspectStrip = (u0, v0, u1, v1) => {
+      const samples = [], border = [];
+      const stepsX = 24, stepsY = 12;
+      for (let iy = 0; iy <= stepsY; iy++) {
+        const v = v0 + (v1 - v0) * (iy / stepsY);
+        for (let ix = 0; ix <= stepsX; ix++) {
+          const u = u0 + (u1 - u0) * (ix / stepsX);
+          const [sx, sy] = apply(g, [[u, v]])[0];
+          const px = Math.round(sx), py = Math.round(sy);
+          if (px < 0 || px >= flatW || py < 0 || py >= flatH) continue;
+          const o = (py * flatW + px) * 3;
+          const rgb = [flat[o], flat[o + 1], flat[o + 2]];
+          samples.push(rgb);
+          if (ix === 0 || ix === stepsX || iy === 0 || iy === stepsY) border.push(rgb);
+        }
+      }
+      if (samples.length < 40 || border.length < 12) return { matchesCase: false, contrast: 0 };
+      const base = [0, 1, 2].map((c) => median(border.map((p) => p[c])));
+      const matchesCase = !refCaseRgb || Math.hypot(base[0] - refCaseRgb[0], base[1] - refCaseRgb[1], base[2] - refCaseRgb[2]) <= 75;
+      if (!matchesCase) return { matchesCase: false, contrast: 0 };
+      let hi = 0;
+      for (const p of samples) if (Math.hypot(p[0] - base[0], p[1] - base[1], p[2] - base[2]) >= 42) hi++;
+      return { matchesCase: true, contrast: hi / samples.length };
+    };
     const nextB = { ...cur };
     const expandedSides = [];
+    const stripMeta = {};
     for (const side of ["left", "top", "right", "bottom"]) {
       if (photoBezel[side] >= cur[side] + 14 && photoBezel[side] >= 22 && photoBezel[side] <= 90) {
-        nextB[side] = Math.min(68, Math.round(photoBezel[side]));
+        const candMm = Math.min(68, Math.round(photoBezel[side]));
+        const pad = 2 / PITCH_MM;
+        const [u0, v0, u1, v1] = side === "top"
+          ? [gx0U, gy0U - candMm / PITCH_MM + pad, gx1U, gy0U - pad]
+          : side === "bottom"
+            ? [gx0U, gy1U + pad, gx1U, gy1U + candMm / PITCH_MM - pad]
+            : side === "right"
+              ? [gx1U + pad, gy0U, gx1U + candMm / PITCH_MM - pad, gy1U]
+              : [gx0U - candMm / PITCH_MM + pad, gy0U, gx0U - pad, gy1U];
+        const info = inspectStrip(u0, v0, u1, v1);
+        // Reject overhang that doesn't match the case colour, and reject huge blank asymmetric
+        // left/right wings (e.g. desk/tray/adjacent keyboard) with zero hardware contrast.
+        const oppSide = side === "left" ? "right" : side === "right" ? "left" : null;
+        const blankSideWing = oppSide && candMm >= 28 && photoBezel[oppSide] < 18 && info.contrast < 0.05;
+        if (!info.matchesCase || blankSideWing) continue;
+        nextB[side] = candMm;
         expandedSides.push(side);
+        stripMeta[side] = info;
       }
     }
     if (expandedSides.length) {
@@ -1491,34 +1539,6 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
           extraBezelMm.top = +Math.max(4, nextB.top - knobExtraMm).toFixed(1);
         }
       }
-      // Check each expanded strip for high-contrast hardware (equalizer bars, clocks, screens, knobs, trackballs).
-      const stripContrast = (u0, v0, u1, v1) => {
-        const samples = [], border = [];
-        const stepsX = 24, stepsY = 12;
-        for (let iy = 0; iy <= stepsY; iy++) {
-          const v = v0 + (v1 - v0) * (iy / stepsY);
-          for (let ix = 0; ix <= stepsX; ix++) {
-            const u = u0 + (u1 - u0) * (ix / stepsX);
-            const [sx, sy] = apply(g, [[u, v]])[0];
-            const px = Math.round(sx), py = Math.round(sy);
-            if (px < 0 || px >= flatW || py < 0 || py >= flatH) continue;
-            const o = (py * flatW + px) * 3;
-            const rgb = [flat[o], flat[o + 1], flat[o + 2]];
-            samples.push(rgb);
-            if (ix === 0 || ix === stepsX || iy === 0 || iy === stepsY) border.push(rgb);
-          }
-        }
-        if (samples.length < 40 || border.length < 12) return 0;
-        const base = [0, 1, 2].map((c) => median(border.map((p) => p[c])));
-        const refCaseHex = refinedCase ?? caseColour;
-        if (refCaseHex && /^#[0-9a-f]{6}$/i.test(refCaseHex)) {
-          const cr = parseRgb01(refCaseHex).map((v) => v * 255);
-          if (Math.hypot(base[0] - cr[0], base[1] - cr[1], base[2] - cr[2]) > 75) return 0;
-        }
-        let hi = 0;
-        for (const p of samples) if (Math.hypot(p[0] - base[0], p[1] - base[1], p[2] - base[2]) >= 42) hi++;
-        return hi / samples.length;
-      };
       const [Wmm, Dmm] = activeCaseMm;
       for (const side of expandedSides) {
         let cxMm, cyMm, wMm, hMm, u0, v0, u1, v1;
@@ -1543,7 +1563,7 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
           u0 = activeExtentU[0] + 2 / PITCH_MM; u1 = gx0U - 2 / PITCH_MM;
           v0 = activeExtentU[1] + 3 / PITCH_MM; v1 = activeExtentU[3] - 3 / PITCH_MM;
         }
-        if (stripContrast(u0, v0, u1, v1) >= 0.05) {
+        if (inspectStrip(u0, v0, u1, v1).contrast >= 0.05) {
           wideDecals.push({ kind: "sticker", atMm: [+cxMm.toFixed(2), +cyMm.toFixed(2)], sizeMm: [+wMm.toFixed(2), +hMm.toFixed(2)] });
         }
       }
@@ -1583,7 +1603,46 @@ export function applyPassTwo(description, passTwo, expandFn, library) {
   const hasHalf = Boolean(passTwo.halfRow?.due);
   const [expanded] = expandFn(description, library);
   const hasBadSpace = expanded.keys.some((k) => (k.w ?? 1) >= 4 && k.legend?.main === "Alt Gr");
-  if (!hasAccents && !hasLegCol && !hasPersonal && !hasControls && !hasMedia && !hasMissing && !hasDecals && !hasBezel && !hasCaseCol && !hasWayCol && !hasHalf && !hasBadSpace) {
+  // Layouts like catalog:commodore-64 hardcode per-key colour.cap on every key (e.g. brown C64 caps),
+  // which would clobber photos of light-keycap variants (Commodore SX-64, C64C) and leave unreadable
+  // dark-on-dark legends. When the library hardcodes >= 85% of keys and clearly disagrees with the
+  // photo's alphaCap, replace the majority hardcoded cap with the photo's alpha colour and let the
+  // minority hardcoded group (e.g. C64/SX-64 F1-F8) inherit the photo's modifier colour.
+  const photoAlphaHex = passTwo.refinedAlpha ?? description.keycaps?.colourway?.alpha?.cap ?? null;
+  let libMajCap = null;
+  if ((!description.keys?.length || description.keysMode === "patch")
+      && photoAlphaHex && /^#[0-9a-f]{6}$/i.test(photoAlphaHex) && expanded.keys.length >= 20) {
+    const capCounts = new Map();
+    let withCap = 0;
+    for (const k of expanded.keys) {
+      const c = k.colour?.cap;
+      if (typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c)) {
+        const lc = c.toLowerCase();
+        capCounts.set(lc, (capCounts.get(lc) ?? 0) + 1);
+        withCap++;
+      }
+    }
+    if (withCap >= expanded.keys.length * 0.85 && capCounts.size) {
+      let bestHex = null, bestN = 0;
+      for (const [h, n] of capCounts) if (n > bestN) { bestN = n; bestHex = h; }
+      if (bestHex && meanAbs3(parseRgb01(bestHex), parseRgb01(photoAlphaHex)) >= 0.22) libMajCap = bestHex;
+    }
+  }
+  const hasLibCapOverride = Boolean(libMajCap);
+  const checkLowContrast = (capHex, legHex, thresh = 0.20) => {
+    if (!capHex || !legHex || !/^#[0-9a-f]{6}$/i.test(capHex) || !/^#[0-9a-f]{6}$/i.test(legHex)) return null;
+    const capRgb = parseRgb01(capHex), legRgb = parseRgb01(legHex);
+    if (chromaOf(legRgb) >= 0.20) return null; // preserve chromatic backlit legends
+    const capLum = lumOf(capRgb), legLum = lumOf(legRgb);
+    if (Math.abs(capLum - legLum) >= thresh) return null;
+    return capLum >= 0.48 ? "#1e2022" : "#f2f2f0";
+  };
+  const baseWay = expanded.keycaps?.colourway ?? {};
+  const hasLowContrast = Boolean(
+    checkLowContrast(passTwo.refinedAlpha ?? baseWay.alpha?.cap, passTwo.refinedLegend ?? baseWay.alpha?.legend)
+    || checkLowContrast(passTwo.refinedMod ?? baseWay.modifier?.cap, passTwo.refinedLegend ?? baseWay.modifier?.legend ?? baseWay.alpha?.legend),
+  );
+  if (!hasAccents && !hasLegCol && !hasPersonal && !hasControls && !hasMedia && !hasMissing && !hasDecals && !hasBezel && !hasCaseCol && !hasWayCol && !hasHalf && !hasBadSpace && !hasLibCapOverride && !hasLowContrast) {
     return { description, changed: false, needsPhoto: false, summary: "" };
   }
   const next = JSON.parse(JSON.stringify(expanded));
@@ -1605,6 +1664,36 @@ export function applyPassTwo(description, passTwo, expandFn, library) {
       way.modifier = { ...(way.modifier ?? {}), legend: passTwo.refinedLegend };
     }
     next.keycaps = { ...(next.keycaps ?? {}), colourway: way };
+  }
+  if (hasLibCapOverride) {
+    const activeAlpha = next.keycaps?.colourway?.alpha?.cap ?? photoAlphaHex;
+    for (const k of next.keys) {
+      const c = k.colour?.cap;
+      if (typeof c !== "string") continue;
+      if (c.toLowerCase() === libMajCap) {
+        if (ALPHA_ROLES.has(k.role ?? "other") || k.role === "space") {
+          delete k.colour.cap;
+          if (!Object.keys(k.colour).length) delete k.colour;
+        } else {
+          k.colour = { ...k.colour, cap: activeAlpha };
+        }
+      } else {
+        delete k.colour.cap;
+        if (!Object.keys(k.colour).length) delete k.colour;
+      }
+    }
+  }
+  {
+    const way = next.keycaps?.colourway ?? {};
+    const fixAlphaLeg = checkLowContrast(way.alpha?.cap, way.alpha?.legend);
+    if (fixAlphaLeg) {
+      next.keycaps = { ...(next.keycaps ?? {}), colourway: { ...way, alpha: { ...way.alpha, legend: fixAlphaLeg } } };
+    }
+    const w2 = next.keycaps?.colourway ?? {};
+    const fixModLeg = checkLowContrast(w2.modifier?.cap, w2.modifier?.legend ?? w2.alpha?.legend);
+    if (fixModLeg) {
+      next.keycaps = { ...(next.keycaps ?? {}), colourway: { ...w2, modifier: { ...w2.modifier, legend: fixModLeg } } };
+    }
   }
   if (hasHalf && !next.keys.some((k) => k.r)) {
     const y0 = passTwo.halfRow.y;

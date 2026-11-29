@@ -98,6 +98,23 @@ export async function buildKeyboard(description, kit, options = {}) {
   return (await buildAll(description, kit, options)).glb;
 }
 
+// Fast metadata-only layout plan for pass 2 (avoids building a throwaway first GLB/atlas just to get caseMm/extentU).
+export async function planPassTwo(description, kit) {
+  const refName = description.layout?.ref;
+  const own = description.keys?.length && (description.keysMode ?? "complete") === "complete";
+  if (!own && refName != null && !Object.hasOwn(kit.library.layouts, refName) && !kit.library.products && kit.fetchProducts) {
+    const products = await kit.fetchProducts();
+    kit.library.products = products.layouts ?? products;
+  }
+  const input = toRef(description, kit.library);
+  const [l, b, r, f] = input.case.extentU;
+  return {
+    keys: input.keyboard.keys,
+    extentU: input.case.extentU,
+    caseMm: [(r - l) * input.pitchMm, (f - b) * input.pitchMm],
+  };
+}
+
 // The same, with what went into it: the builder's input (ref), the build (mesh, atlas, parts) and
 // the atlas as PNG. Options as buildKeyboard's, and: desk (false: never on the desk), metal (the
 // case's shell metallic), keep (part-name prefixes: a static GLB of only those, glb.js toGlb).

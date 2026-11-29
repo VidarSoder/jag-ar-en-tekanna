@@ -19,7 +19,7 @@
 // and Nordic ones): after the first build, pass 2 (reading/letters.js, in the reader's worker) reads the keys right
 // of P, L and 0, and where they name another language the reading is built again in it before it is shown.
 
-import { buildAll, buildKeyboard, buildStl, loadKit } from "./building/build-keyboard.js";
+import { buildAll, buildKeyboard, buildStl, loadKit, planPassTwo } from "./building/build-keyboard.js";
 import { expand } from "./building/from-description.js";
 import { applyPassTwo } from "./reading/letters.js";
 import { lettersInBrowser, readInBrowser, warm } from "./reading/reader-client.js";
@@ -435,11 +435,12 @@ async function fromPhoto(file, language = null) {
   if (stale()) return;
   await showPhotoOnStage(bitmap);
   if (stale()) return;
-  // The reader reads the photo in a worker (the model is fetched on the first photo), the builder
-  // builds what it read; if either fails, the standard keyboard (publishing/make-standard.py).
+  // Start Pass 1 reading, vocabulary, builder kit (setting.glb + fonts + layouts) and 3D viewer in parallel!
   const read = readInBrowser(file).catch((err) => { console.warn("reading failed:", err); return null; });
   const vocab = vocabulary().catch(() => null);           // the reader's names, for the language picker
-  await sweep("read", reduced ? 200 : 1400, stale);
+  const kitReady = loadKit().catch((err) => { console.warn("loading kit failed:", err); return null; });
+  const viewerLoad = ensureViewer().catch(() => {});
+  await sweep("read", reduced ? 160 : 600, stale);
   if (stale()) return;
   const reading = await creep("keys", read, stale);
   if (stale()) return;
@@ -460,28 +461,27 @@ async function fromPhoto(file, language = null) {
     const due = lettersDue(reading);                       // pass 2: language, per-key accents, media row, half row, missing caps
     progress(due ? "letters" : "build", 0);
     await new Promise(requestAnimationFrame);              // the status shows before the build starts
-    const names = await vocab;
+    const [names, kit] = await Promise.all([vocab, kitReady]);
+    if (stale()) return;
     if (language && names && reading.description.layout?.standard !== "none" && language !== reading.reading.picked.language) {
       reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language } };
       reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
     }
     try {
-      const kit = await loadKit();
-      let made = null, photo = null, camera = null, details = "", pass2Data = null;
-      const metal = isMetalFinish(reading.description.case?.finish);
+      if (!kit) throw new Error("builder kit unavailable");
+      let photo = null, camera = null, details = "", pass2Data = null;
       if (due && names) {
-        const pass2 = await creep("letters", buildAll(reading.description, kit, { compact: true, metal }).then((m) => { made = m; return lettersOf(file, reading, m, kit); })
-          .catch((err) => { console.warn("building the reading failed:", err); return null; }), stale);
+        const plan = await planPassTwo(reading.description, kit);
+        const pass2 = await creep("letters", lettersOf(file, reading, plan)
+          .catch((err) => { console.warn("pass 2 failed:", err); return null; }), stale);
         if (stale()) return;
         pass2Data = pass2;
         const same = (l) => SAME_LANGUAGE[l] ?? l;
-        let changed = false;
-        if (pass2?.language && !language && made && same(pass2.language) !== same(reading.reading.picked.language)) {
+        if (pass2?.language && !language && same(pass2.language) !== same(reading.reading.picked.language)) {
           reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language: pass2.language } };
           reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
-          changed = true;
         }
-        if (pass2 && made) {
+        if (pass2) {
           const applied = applyPassTwo(reading.description, pass2, expand, kit.library);
           if (applied.changed) {
             reading.description = applied.description;
@@ -490,12 +490,11 @@ async function fromPhoto(file, language = null) {
               photo = pass2.photo;
               camera = pass2.camera;
             }
-            changed = true;
           }
         }
-        if (changed) made = null;                          // built again with pass 2's language, personal colours, stickers & photo print
       }
-      made ??= await buildAll(reading.description, kit, { compact: true, metal: isMetalFinish(reading.description.case?.finish), photo, camera });
+      progress("build", 0.3);
+      const made = await buildAll(reading.description, kit, { compact: true, metal: isMetalFinish(reading.description.case?.finish), photo, camera });
       bytes = made.glb.buffer;
       readBuilt = true;
       if (readBuilt) {
@@ -509,6 +508,7 @@ async function fromPhoto(file, language = null) {
   }
   let model;
   try {
+    await viewerLoad;
     await ensureViewer();
     bytes ??= await fetch("standard/model.glb").then((r) => r.arrayBuffer());
     const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
@@ -535,12 +535,11 @@ async function fromPhoto(file, language = null) {
 // stickers/novelties/artisans (photo-printed), wear, rotary encoders, missing keycaps, media icons & case decals.
 const LETTERS_WAIT = 18000;
 const lettersDue = (reading) => reading.backend === "webgpu" && reading.reading.picked.split !== "split";
-function lettersOf(file, reading, made, kit) {
-  const [full] = expand(reading.description, kit.library);
+function lettersOf(file, reading, plan) {
   const job = {
-    corners: reading.reading.corners, keys: full.keys,
-    caseMm: [made.built.parts.case.widthMm, made.built.parts.case.depthMm],
-    extentU: made.ref?.case?.extentU ?? null,
+    corners: reading.reading.corners, keys: plan.keys,
+    caseMm: plan.caseMm,
+    extentU: plan.extentU ?? null,
     caseColour: reading.reading.colours?.case ?? null,
     alphaCap: reading.reading.colours?.alphaCap ?? null,
     modCap: reading.reading.colours?.modifierCap ?? null,
@@ -1209,18 +1208,17 @@ function buildSharedRecord(id, onProgress = null) {
     const runName = shared.run ?? net.run;
     let description = describe({ ...shared.reading.picked }, shared.reading.colours, net, runName);
     description.name = "Delat tangentbord";
-    const metal = isMetalFinish(description.case?.finish);
-    let made = null, photo = null, camera = null, details = "", pass2Data = null;
+    let photo = null, camera = null, details = "", pass2Data = null;
 
     const canPass2 = gpu && Array.isArray(shared.reading.corners) && shared.reading.corners.length === 4 && shared.reading.picked.split !== "split" && shared.blob;
     if (canPass2) {
       onProgress?.("letters");
       const fakeReading = { reading: shared.reading, description, run: runName, backend: "webgpu" };
-      const pass2 = await buildAll(description, kit, { compact: true, metal })
-        .then((m) => { made = m; return lettersOf(shared.blob, fakeReading, m, kit); })
+      const pass2 = await planPassTwo(description, kit)
+        .then((plan) => lettersOf(shared.blob, fakeReading, plan))
         .catch((err) => { console.warn("shared pass2 failed:", err); return null; });
       pass2Data = pass2;
-      if (pass2 && made) {
+      if (pass2) {
         const applied = applyPassTwo(description, pass2, expand, kit.library);
         if (applied.changed) {
           description = applied.description;
@@ -1229,12 +1227,11 @@ function buildSharedRecord(id, onProgress = null) {
             photo = pass2.photo;
             camera = pass2.camera;
           }
-          made = null;
         }
       }
     }
     onProgress?.("build");
-    made ??= await buildAll(description, kit, { compact: true, metal: isMetalFinish(description.case?.finish), photo, camera });
+    const made = await buildAll(description, kit, { compact: true, metal: isMetalFinish(description.case?.finish), photo, camera });
     const entry = { blob: shared.blob, reading: shared.reading, run: runName, description, vocab: net, bytes: made.glb.buffer, photo, camera, details, pass2: pass2Data };
     if (sharedModelCache.size >= 24) sharedModelCache.delete(sharedModelCache.keys().next().value);
     sharedModelCache.set(id, entry);
@@ -1417,6 +1414,23 @@ async function fromShared(id, { push = false, animate = false } = {}) {
   }
   await hydrateShared3d(id, { playAnimation: animate, showProgress: true });
 }
+
+// Touch swipe left/right on phones to flip between shared keyboards in two-printscreen mode.
+let swipeStart = null;
+viewEl.addEventListener("touchstart", (e) => {
+  if (!activeSharedId || !current?.previewOnly || !(sharedRecords?.length > 1) || e.touches.length !== 1) return;
+  swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now() };
+}, { passive: true });
+viewEl.addEventListener("touchend", (e) => {
+  if (!swipeStart || !activeSharedId || !current?.previewOnly || !(sharedRecords?.length > 1)) { swipeStart = null; return; }
+  const touch = e.changedTouches[0];
+  const dx = touch.clientX - swipeStart.x, dy = touch.clientY - swipeStart.y, dt = performance.now() - swipeStart.t;
+  swipeStart = null;
+  if (dt > 600 || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  const idx = sharedRecords.findIndex((r) => r.id === activeSharedId);
+  const target = idx + (dx < 0 ? 1 : -1);
+  if (target >= 0 && target < sharedRecords.length) run(() => fromShared(sharedRecords[target].id, { push: true }));
+}, { passive: true });
 
 addEventListener("popstate", () => {
   const id = new URLSearchParams(location.search).get("delad");

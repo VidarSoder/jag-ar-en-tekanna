@@ -219,4 +219,28 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   assert.ok(built.built.parts.skins.length >= 2, "full-colour photo skin created for sticker + custom cap");
   assert.ok(built.built.parts.skinImage, "skin atlas generated");
   assert.ok(built.glb.byteLength > 20000);
+
+  // Hardcoded library keycap colours (e.g. brown catalog:commodore-64) yield to light-keycap photo
+  // variants (Commodore SX-64), and unreadable dark-on-dark base colourways flip legend contrast.
+  const sx64 = {
+    schema: "keyboard/1",
+    layout: { ref: "catalog:commodore-64", standard: "none" },
+    keycaps: { profile: "oem", colourway: { alpha: { cap: "#e2e2df", legend: "#242424" }, modifier: { cap: "#a8a8a5", legend: "#242424" } } },
+  };
+  const { description: sxOut, changed: sxChanged } = applyPassTwo(sx64, {}, expand, kit.library);
+  assert.equal(sxChanged, true);
+  const alphaKey = sxOut.keys.find((k) => k.role === "alpha");
+  const f1Key = sxOut.keys.find((k) => /^f\s*1$/i.test(k.legend?.main ?? ""));
+  assert.ok(f1Key, "found f1 key in catalog:commodore-64");
+  assert.equal(alphaKey.colour?.cap, undefined, "hardcoded brown C64 alpha cap stripped so white SX-64 colourway applies");
+  assert.equal(f1Key.colour?.cap, undefined, "hardcoded tan C64 F-key stripped so grey SX-64 modifier colourway applies");
+
+  const darkOnDark = {
+    schema: "keyboard/1",
+    layout: { ref: "qmk:60_ansi", standard: "ansi" },
+    keycaps: { profile: "cherry", colourway: { alpha: { cap: "#28221c", legend: "#202020" } } },
+  };
+  const { description: contrastOut, changed: contrastChanged } = applyPassTwo(darkOnDark, {}, expand, kit.library);
+  assert.equal(contrastChanged, true);
+  assert.equal(contrastOut.keycaps.colourway.alpha.legend, "#f2f2f0", "dark-on-dark base colourway flips to readable light legend");
 });
