@@ -89,6 +89,24 @@ test("share, list, read, photo, report away, take back", async () => {
   assert.equal(env.store.has(`delad/${id}`), false);
 });
 
+test("share with 3D render printscreen serves /modell, reports keys & render flag, and deletes both on take back", async () => {
+  const env = fakeEnv();
+  const r = await worker.fetch(post("/api/delade", { photo: b64(jpeg(768, 512)), render: b64(jpeg(768, 576)), reading: READING, run: "r8-msoup1", keys: 87 }), env);
+  assert.equal(r.status, 200);
+  const { id, token } = await r.json();
+  const list = await (await worker.fetch(new Request(`${SITE}/api/delade`), env)).json();
+  assert.equal(list.items[0].render, true);
+  const one = await (await worker.fetch(new Request(`${SITE}/api/delade/${id}`), env)).json();
+  assert.equal(one.render, true);
+  assert.equal(one.keys, 87);
+  const modell = await worker.fetch(new Request(`${SITE}/api/delade/${id}/modell`), env);
+  assert.equal(modell.status, 200);
+  assert.equal(modell.headers.get("content-type"), "image/jpeg");
+  assert.equal((await worker.fetch(post(`/api/delade/${id}/ta-bort`, "{}", { "x-token": token }), env)).status, 200);
+  assert.equal(env.store.has(`delad/${id}`), false);
+  assert.equal(env.store.has(`render/${id}`), false);
+});
+
 test("not a keyboard, not from the site, not a picture, too many: turned away", async () => {
   const mug = fakeEnv([{ label: "COFFEE MUG", score: 0.95 }]);
   assert.equal((await worker.fetch(post("/api/delade", { photo: b64(jpeg(384, 256)), reading: READING }), mug)).status, 422);

@@ -28,7 +28,7 @@ import { bounded, dayFull, hex, ID, json, jpegSize, newId, overLimit, sameSite, 
 import { checkKeyboard } from "./keyboard-check.js";
 import { base64Bytes, cleanReading, MAX_PHOTO, MAX_SIDE, NAME } from "./share-input.js";
 
-const MAX_BODY = 192 * 1024; // bytes
+const MAX_BODY = 360 * 1024; // bytes (photo JPEG + optional 3D render printscreen JPEG + reading JSON)
 const PER_HOUR = 6, PER_DAY = 250; // tries per sender, and for the site
 const PAGE = 24, REPORTS_TO_HIDE = 3, LIST_SECONDS = 15;
 
@@ -88,12 +88,14 @@ async function route(request, env, ctx, url) {
     if (!safeSameSite(request, url)) return json({ error: "origin" }, 403);
     return share(request, env, ctx, url);
   }
-  const part = path.match(/^\/api\/delade\/([^/]+)(?:\/(bild|anmal|ta-bort))?$/);
+  const part = path.match(/^\/api\/delade\/([^/]+)(?:\/(bild|modell|anmal|ta-bort))?$/);
   if (!part || !ID.test(part[1])) return null;
   const [, id, what] = part;
-  if (!what || what === "bild") {
+  if (!what || what === "bild" || what === "modell") {
     if (request.method !== "GET") return json({ error: "method" }, 405, { allow: "GET" });
-    return what ? cached(request, ctx, () => photo(env, id)) : cached(request, ctx, () => one(env, id));
+    return what === "bild" ? cached(request, ctx, () => photo(env, id))
+      : what === "modell" ? cached(request, ctx, () => renderPhoto(env, id))
+      : cached(request, ctx, () => one(env, id));
   }
   if (request.method !== "POST") return json({ error: "method" }, 405, { allow: "POST" });
   if (!safeSameSite(request, url)) return json({ error: "origin" }, 403);
@@ -128,8 +130,13 @@ async function share(request, env, ctx, url) {
   try { body = JSON.parse(new TextDecoder().decode(text)); } catch { body = null; }
   const reading = cleanReading(body?.reading);
   const bytes = base64Bytes(body?.photo);
+  const renderBytes = body?.render !== undefined ? base64Bytes(body.render) : null;
   const run = typeof body?.run === "string" && NAME.test(body.run) ? body.run : null;
+  const keys = Number.isInteger(body?.keys) && body.keys > 0 && body.keys <= 250 ? body.keys : undefined;
   if (!reading || !bytes || bytes.length > MAX_PHOTO) return json({ error: "not a share" }, 400);
+  if (body?.render !== undefined && (!renderBytes || renderBytes.length > MAX_PHOTO || !jpegSize(renderBytes, { minBytes: 512, maxSide: MAX_SIDE }))) {
+    return json({ error: "not a picture" }, 400);
+  }
   const size = jpegSize(bytes, { minBytes: 1024, maxSide: MAX_SIDE });
   if (!size) return json({ error: "not a picture" }, 400);
   if (await overLimit(request, env, "delade", PER_HOUR)) return json({ error: "slow down" }, 429, { "retry-after": "3600" });
@@ -137,9 +144,16 @@ async function share(request, env, ctx, url) {
   const check = await checkKeyboard(env, bytes);
   if (!check.keyboard) return json({ error: "not a keyboard" }, 422);
   const id = newId(), token = hex(16), shared = new Date().toISOString();
-  const metadata = { shared, reading, run, w: size[0], h: size[1], score: check.score, reports: 0, token: await sha256(token) };
+  const metadata = {
+    shared, reading, run, w: size[0], h: size[1], score: check.score, reports: 0, token: await sha256(token),
+    ...(renderBytes ? { hasRender: true } : {}),
+    ...(keys ? { keys } : {}),
+  };
   if (JSON.stringify(metadata).length > 1000) return json({ error: "not a share" }, 400);
-  await env.DELADE.put(`delad/${id}`, bytes, { metadata });
+  await Promise.all([
+    env.DELADE.put(`delad/${id}`, bytes, { metadata }),
+    ...(renderBytes ? [env.DELADE.put(`render/${id}`, renderBytes)] : []),
+  ]);
   bustCache(url, ctx, ["/api/delade"]);
   return json({ id, token });
 }
@@ -149,19 +163,28 @@ const visible = (metadata) => metadata && (metadata.reports ?? 0) < REPORTS_TO_H
 async function list(env, cursor) {
   const page = await env.DELADE.list({ prefix: "delad/", limit: PAGE, cursor: cursor && cursor.length < 512 ? cursor : undefined });
   const items = page.keys.filter((k) => visible(k.metadata))
-    .map((k) => ({ id: k.name.slice(6), shared: k.metadata.shared, w: k.metadata.w, h: k.metadata.h }));
+    .map((k) => ({ id: k.name.slice(6), shared: k.metadata.shared, w: k.metadata.w, h: k.metadata.h, ...(k.metadata.hasRender ? { render: true } : {}) }));
   return json({ items, cursor: page.list_complete ? null : page.cursor }, 200, { "cache-control": `public, max-age=${LIST_SECONDS}, stale-while-revalidate=60` });
 }
 
 async function one(env, id) {
   const { metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
   if (!visible(metadata)) return json({ error: "not found" }, 404);
-  const { shared, reading, run } = metadata;
-  return json({ id, shared, reading, run }, 200, { "cache-control": "public, max-age=300, stale-while-revalidate=3600" });
+  const { shared, reading, run, hasRender, keys } = metadata;
+  return json({ id, shared, reading, run, ...(hasRender ? { render: true } : {}), ...(keys ? { keys } : {}) }, 200, { "cache-control": "public, max-age=300, stale-while-revalidate=3600" });
 }
 
 async function photo(env, id) {
   const { value, metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
+  if (!value || !visible(metadata)) return json({ error: "not found" }, 404);
+  return new Response(value, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=3600, stale-while-revalidate=86400", "x-content-type-options": "nosniff" } });
+}
+
+async function renderPhoto(env, id) {
+  const [{ metadata }, value] = await Promise.all([
+    env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer"),
+    env.DELADE.get(`render/${id}`, "arrayBuffer"),
+  ]);
   if (!value || !visible(metadata)) return json({ error: "not found" }, 404);
   return new Response(value, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=3600, stale-while-revalidate=86400", "x-content-type-options": "nosniff" } });
 }
@@ -174,7 +197,7 @@ async function report(request, env, ctx, url, id) {
   if (await overLimit(request, env, `anmal/${id}`, 1)) return json({ ok: true });
   const reports = (metadata.reports ?? 0) + 1;
   await env.DELADE.put(`delad/${id}`, value, { metadata: { ...metadata, reports } });
-  if (reports >= REPORTS_TO_HIDE) bustCache(url, ctx, ["/api/delade", `/api/delade/${id}`, `/api/delade/${id}/bild`]);
+  if (reports >= REPORTS_TO_HIDE) bustCache(url, ctx, ["/api/delade", `/api/delade/${id}`, `/api/delade/${id}/bild`, `/api/delade/${id}/modell`]);
   return json({ ok: true, hidden: reports >= REPORTS_TO_HIDE });
 }
 
@@ -183,7 +206,7 @@ async function undo(request, env, ctx, url, id) {
   if (!TOKEN.test(token)) return json({ error: "token" }, 403);
   const { metadata } = await env.DELADE.getWithMetadata(`delad/${id}`, "arrayBuffer");
   if (!metadata || metadata.token !== (await sha256(token))) return json({ error: "token" }, 403);
-  await env.DELADE.delete(`delad/${id}`);
-  bustCache(url, ctx, ["/api/delade", `/api/delade/${id}`, `/api/delade/${id}/bild`]);
+  await Promise.all([env.DELADE.delete(`delad/${id}`), env.DELADE.delete(`render/${id}`)]);
+  bustCache(url, ctx, ["/api/delade", `/api/delade/${id}`, `/api/delade/${id}/bild`, `/api/delade/${id}/modell`]);
   return json({ ok: true, deleted: true });
 }

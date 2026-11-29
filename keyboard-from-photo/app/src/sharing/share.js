@@ -54,23 +54,69 @@ export async function smallJpeg(bitmap, corners = null) {
   return null;
 }
 
-// Pre-encodes the share JPEG while the confirmation dialog is open so confirming feels instant.
-export async function prepareShare(file, corners = null) {
-  const bitmap = await createImageBitmap(file);
-  try { return await smallJpeg(bitmap, corners); }
-  finally { bitmap.close?.(); }
+// Captures a crisp 3D printscreen JPEG (<= SIDE px, <= MAX_BYTES) directly from <model-viewer>,
+// center-cropping wide viewports to ~4:3 around the keyboard so it pairs cleanly beside the photo.
+export async function captureRenderJpeg(mv) {
+  if (!mv || typeof mv.toBlob !== "function") return null;
+  try {
+    const raw = await mv.toBlob({ mimeType: "image/png", idealAspect: false });
+    if (!raw) return null;
+    const bmp = await createImageBitmap(raw);
+    try {
+      const targetAr = 4 / 3;
+      let sx = 0, sy = 0, sw = bmp.width, sh = bmp.height;
+      if (sw / sh > targetAr * 1.12) {
+        sw = Math.round(sh * targetAr);
+        sx = Math.round((bmp.width - sw) / 2);
+      } else if (sh / sw > 1.25) {
+        sh = Math.round(sw / targetAr);
+        sy = Math.round((bmp.height - sh) / 2);
+      }
+      const s = Math.min(1, SIDE / Math.max(sw, sh));
+      const canvas = new OffscreenCanvas(Math.max(1, Math.round(sw * s)), Math.max(1, Math.round(sh * s)));
+      canvas.getContext("2d").drawImage(bmp, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      for (const quality of [0.84, 0.74, 0.64, 0.54]) {
+        const blob = await canvas.convertToBlob({ type: "image/jpeg", quality });
+        if (blob.size <= MAX_BYTES) {
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let bin = "";
+          for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          return btoa(bin);
+        }
+      }
+      return null;
+    } finally {
+      bmp.close?.();
+    }
+  } catch {
+    return null;
+  }
+}
+
+// Pre-encodes both the cropped photo JPEG and the 3D render printscreen while the confirmation dialog is open.
+export async function prepareShare(file, corners = null, viewer = null) {
+  const photoJob = createImageBitmap(file).then(async (bitmap) => {
+    try { return await smallJpeg(bitmap, corners); }
+    finally { bitmap.close?.(); }
+  });
+  const renderJob = viewer ? captureRenderJpeg(viewer) : Promise.resolve(null);
+  const [encoded, render] = await Promise.all([photoJob, renderJob]);
+  return encoded ? { ...encoded, render } : null;
 }
 
 // Resolves to { id } when shared, or { error } with why not: "keyboard" (the check saw none), "busy"
 // (too many tries; try later), "failed" (anything else).
-export async function shareKeyboard({ bitmap, prepared = null, reading, run }) {
+export async function shareKeyboard({ bitmap, prepared = null, reading, run, keys = null }) {
   try {
     const encoded = prepared ?? (await smallJpeg(bitmap, reading.corners));
     if (!encoded?.photo) return { error: "failed" };
     const payload = { picked: reading.picked, colours: reading.colours };
     if (encoded.corners) payload.corners = encoded.corners;
+    const body = { photo: encoded.photo, reading: payload, run };
+    if (encoded.render) body.render = encoded.render;
+    if (Number.isInteger(keys) && keys > 0) body.keys = keys;
     const res = await fetch("api/delade", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ photo: encoded.photo, reading: payload, run }) });
+      body: JSON.stringify(body) });
     if (res.status === 422) return { error: "keyboard" };
     if (res.status === 429 || res.status === 503) return { error: "busy" };
     if (!res.ok) { console.warn("share refused:", res.status, await res.text()); return { error: "failed" }; }
@@ -131,12 +177,26 @@ export async function listShared(cursor = null) {
   return res.json();
 }
 
+const warmedImages = new Set();
+export function warmSharedImages(id, hasRender = true) {
+  if (!/^[0-9]{13}-[a-f0-9]{12}$/.test(id)) return;
+  for (const kind of hasRender ? ["bild", "modell"] : ["bild"]) {
+    const url = `api/delade/${id}/${kind}`;
+    if (warmedImages.has(url)) continue;
+    warmedImages.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
+}
+
 async function fetchShared(id) {
   if (!/^[0-9]{13}-[a-f0-9]{12}$/.test(id)) return null;
   try {
     const [metaRes, imgRes] = await Promise.all([fetch(`api/delade/${id}`), fetch(`api/delade/${id}/bild`)]);
     if (!metaRes.ok || !imgRes.ok) return null;
     const [share, blob] = await Promise.all([metaRes.json(), imgRes.blob()]);
+    if (share.render) warmSharedImages(id, true);
     const bitmap = await createImageBitmap(blob);
     return { ...share, blob, bitmap };
   } catch {

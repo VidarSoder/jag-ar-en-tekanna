@@ -46,6 +46,7 @@
   <section class="stage" id="stage" aria-label="3D-modellen">
     <div class="view">
       <model-viewer id="viewer" camera-controls interaction-prompt="none" shadow-intensity="0" exposure="1" tone-mapping="neutral" environment-image="scene/environment.hdr" camera-target="0m 0.018m -0.03m" camera-orbit="-14deg 62deg 0.9m" field-of-view="32deg" min-camera-orbit="-Infinity 0deg 0.18m" max-camera-orbit="Infinity 88deg 2.4m" min-field-of-view="8deg" max-field-of-view="80deg" animation-name="build" disable-pan aria-label="3D-modellen. Dra för att vrida tangentbordet."><div slot="progress-bar"></div></model-viewer>
+      <div class="render-shot" id="render-shot" hidden><button type="button" class="render-frame" id="render-frame" aria-label="Öppna interaktiv 3D-modell"><img id="render-img" alt="3D-modell av det delade tangentbordet" decoding="async"></button></div>
       <div class="spec" id="spec"><strong id="speed"></strong><span id="spec-text">tangenter, var och en på sin plats</span><span class="lang" id="lang"><label for="lang-pick">Språk på tangenterna</label><select id="lang-pick" disabled><option value="sv-SE">Svenska (och finska)</option><option value="nb-NO">Norska</option><option value="da-DK">Danska</option><option value="en-GB">Engelska (brittisk)</option><option value="en-US">Engelska (amerikansk)</option><option value="de-DE">Tyska</option><option value="ja-JP">Japanska</option></select></span></div>
       <input type="file" id="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
       <button type="button" class="slot pick"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</span><span class="loading"><i class="spinner" aria-hidden="true"></i>Laddar…</span></button>
@@ -128,7 +129,6 @@
   </div>
 </dialog>
 <!--shell:foot index-->
-<script type="module" src="vendor/model-viewer@3.5.0/model-viewer.min.js"></script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

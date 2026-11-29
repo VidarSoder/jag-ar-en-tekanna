@@ -25,12 +25,13 @@ import { applyPassTwo } from "./reading/letters.js";
 import { lettersInBrowser, readInBrowser, warm } from "./reading/reader-client.js";
 import { describe, SAME_LANGUAGE } from "./reading/describe.js";
 import { isKeyboardReading } from "./reading/reader-net.js";
-import { listShared, loadShared, prefetchShared, prepareShare, readSharedList, saveSharedList, shareKeyboard, shareUrl, takeBack } from "./sharing/share.js";
+import { listShared, loadShared, prepareShare, readSharedList, saveSharedList, shareKeyboard, shareUrl, takeBack, warmSharedImages } from "./sharing/share.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const num = (v) => v.toLocaleString("sv-SE");
 const stage = $("stage"), viewEl = stage.querySelector(".view"), frame = $("frame"), mv = $("viewer");
+const renderShot = $("render-shot"), renderFrame = $("render-frame"), renderImg = $("render-img");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let comparing = false;   // the photo beside the model, rather than docked in the corner
 let exploded = false;    // paused at the anatomy beat so the visitor can inspect every internal layer
@@ -40,7 +41,46 @@ let generation = 0;      // a newer click makes older work stale
 let shareable = null;    // one's own photo, read and built: { file, reading, run }, what "Dela" sends
 let readNow = null;      // the reading on screen (one's own photo or a shared one): { reading, run, vocab }, for the language picker
 let activeSharedId = null;
+let hydrateTimer = 0;
+let fadeToken = 0;
 const sharedModelCache = new Map();                        // id -> built GLB & metadata for instant Prev/Next switching
+let viewerReady = null;
+function ensureViewer() {
+  if (customElements.get("model-viewer")) return Promise.resolve();
+  return (viewerReady ??= new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = "vendor/model-viewer@3.5.0/model-viewer.min.js";
+    s.onload = () => customElements.whenDefined("model-viewer").then(resolve, reject);
+    s.onerror = reject;
+    document.head.append(s);
+  }));
+}
+function showRenderShot(url, ar = 4 / 3) {
+  fadeToken++;
+  renderShot.classList.remove("fading");
+  renderFrame.style.setProperty("--ar", ar.toFixed(4));
+  renderShot.hidden = false;
+  viewEl.classList.add("shot-only");
+  renderImg.onload = () => {
+    if (renderImg.naturalWidth && renderImg.naturalHeight) {
+      renderFrame.style.setProperty("--ar", (renderImg.naturalWidth / renderImg.naturalHeight).toFixed(4));
+    }
+  };
+  renderImg.src = url;
+}
+function hideRenderShot(fade = false) {
+  viewEl.classList.remove("shot-only");
+  if (renderShot.hidden) return;
+  const tok = ++fadeToken;
+  if (fade && !reduced) {
+    renderShot.classList.add("fading");
+    setTimeout(() => { if (tok === fadeToken) { renderShot.hidden = true; renderShot.classList.remove("fading"); } }, 240);
+  } else {
+    renderShot.hidden = true;
+    renderShot.classList.remove("fading");
+  }
+}
 let webgpuOk = null;
 const hasWebGpu = () => (webgpuOk ??= Boolean(navigator.gpu) ? navigator.gpu.requestAdapter().then(Boolean).catch(() => false) : Promise.resolve(false));
 const vocabulary = () => fetch("models/reader/model.json").then((r) => r.json());   // the reader's names (describe()'s vocab)
@@ -82,6 +122,7 @@ async function fromExample(id) {
     fetch(`examples/${id}/photo.webp?v=${info.v}`).then((r) => r.blob()).then(createImageBitmap),
     fetch(`examples/${id}/trace.json?v=${info.v}`).then((r) => r.json()),
     fetch(`examples/${id}/model.glb?v=${info.v}`).then((r) => r.arrayBuffer()),   // v: its content hash
+    ensureViewer(),
   ]);
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
@@ -123,7 +164,7 @@ async function fromDescription(description, photo = null, reading = null) {
   if (stale()) return;
   progress("build", 0);
   await new Promise(requestAnimationFrame);                // the status shows before the work starts
-  const bytes = await buildKeyboard(description, await loadKit(), { compact: true });
+  const [bytes] = await Promise.all([buildKeyboard(description, await loadKit(), { compact: true }), ensureViewer()]);
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
   const model = showModel(bytes.buffer);
@@ -468,6 +509,7 @@ async function fromPhoto(file, language = null) {
   }
   let model;
   try {
+    await ensureViewer();
     bytes ??= await fetch("standard/model.glb").then((r) => r.arrayBuffer());
     const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
     model = showModel(bytes);
@@ -527,7 +569,7 @@ function descriptionUrl(description) {
 // change builds the same reading again with the chosen language; a share sent after it carries that language.
 function showLanguage() {
   const pick = $("lang-pick"), r = readNow;
-  const on = Boolean(r?.vocab && r.description?.layout?.standard !== "none" && [...pick.options].some((o) => o.value === r.reading.picked.language));
+  const on = Boolean(!activeSharedId && r?.vocab && r.description?.layout?.standard !== "none" && [...pick.options].some((o) => o.value === r.reading.picked.language));
   if (on) pick.value = r.reading.picked.language;
   pick.disabled = !on;
   $("spec").classList.toggle("lang-on", on);
@@ -601,6 +643,8 @@ async function creep(stageName, work, stale) {
 
 function begin() {
   playing++;                                               // a build still narrating stops
+  clearTimeout(hydrateTimer);
+  hideRenderShot(false);
   shareable = null;
   readNow = null;
   exploded = false;
@@ -654,6 +698,7 @@ async function showPhotoOnStage(bitmap) {
   frame.style.transform = "";
   frame.classList.remove("traced");
   frame.querySelector("canvas")?.remove();
+  frame.querySelector("img.photo-img")?.remove();
   const canvas = Object.assign(document.createElement("canvas"), { width: bitmap.width, height: bitmap.height });
   canvas.getContext("bitmaprenderer").transferFromImageBitmap(bitmap);
   frame.prepend(canvas);
@@ -715,12 +760,34 @@ function setPhotoImmediate(bitmap) {
   frame.style.transform = "";
   frame.classList.add("traced");
   frame.querySelector("canvas")?.remove();
+  frame.querySelector("img.photo-img")?.remove();
   const canvas = Object.assign(document.createElement("canvas"), { width: bitmap.width, height: bitmap.height });
   canvas.getContext("bitmaprenderer").transferFromImageBitmap(bitmap);
   frame.prepend(canvas);
   frame.style.setProperty("--ar", (canvas.width / canvas.height).toFixed(4));
   $("trace").replaceChildren();
   layer.hidden = false;
+}
+
+function setPhotoUrl(url, ar = null) {
+  const layer = $("photo");
+  frame.style.transition = "none";
+  frame.style.transform = "";
+  frame.classList.add("traced");
+  frame.querySelector("canvas")?.remove();
+  let img = frame.querySelector("img.photo-img");
+  if (!img) {
+    img = Object.assign(document.createElement("img"), { className: "photo-img", alt: "", decoding: "async" });
+    frame.prepend(img);
+  }
+  if (ar && Number.isFinite(ar) && ar > 0.2 && ar < 5) frame.style.setProperty("--ar", ar.toFixed(4));
+  img.onload = () => {
+    if (img.naturalWidth && img.naturalHeight) frame.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(4));
+  };
+  img.src = url;
+  $("trace").replaceChildren();
+  layer.hidden = false;
+  return img;
 }
 
 function setComparing(on) {
@@ -760,12 +827,28 @@ $("again").onclick = () => usable($("again")) && last && run(() => (last.example
 $("notice-retry").onclick = () => { $("notice").hidden = true; examples[0].focus(); };
 $("rebuild").onclick = () => {
   if (!usable($("rebuild"))) return;
+  if (current?.previewOnly && current.sharedId) {
+    run(() => hydrateShared3d(current.sharedId, { playAnimation: true, showProgress: true }));
+    return;
+  }
   if (comparing) setComparing(false);
   exploded = false;
   updateExplodeButton();
   play();
 };
-$("explode").onclick = () => usable($("explode")) && setExploded(!exploded);
+$("explode").onclick = () => {
+  if (!usable($("explode"))) return;
+  if (current?.previewOnly && current.sharedId) {
+    run(() => hydrateShared3d(current.sharedId, { explode: true, showProgress: true }));
+    return;
+  }
+  setExploded(!exploded);
+};
+renderFrame.onclick = () => {
+  if (current?.previewOnly && current.sharedId) {
+    run(() => hydrateShared3d(current.sharedId, { showProgress: true }));
+  }
+};
 addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });
 addEventListener("dragleave", () => document.body.classList.remove("dragging"));
 addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dragging"); upload(e.dataTransfer.files[0]); });
@@ -773,7 +856,13 @@ addEventListener("paste", (e) => {
   const file = [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith("image/"));
   if (file) upload(file);
 });
-frame.onclick = () => setComparing(!comparing);
+frame.onclick = () => {
+  if (current?.previewOnly && current.sharedId && comparing) {
+    run(() => hydrateShared3d(current.sharedId, { uncompare: true, showProgress: true }));
+    return;
+  }
+  setComparing(!comparing);
+};
 
 // The buttons are always there; when one can't be used it says why.
 const TIPS = {
@@ -813,10 +902,14 @@ const openSaveMenu = (open) => { saveMenu.classList.toggle("open", open); $("sav
 $("save").onclick = () => usable($("save")) && openSaveMenu(!saveMenu.classList.contains("open"));
 // The description: everything read from the photo, as keyboard/1, the input the builder and every
 // later generator takes.
+async function ensureHydratedForSave() {
+  if (current?.previewOnly && current.sharedId) await hydrateShared3d(current.sharedId, { showProgress: true });
+  return Boolean(current && !current.previewOnly);
+}
 saveMenu.querySelector('[data-format="json"]').onclick = async (e) => {
   openSaveMenu(false);
   e.currentTarget.blur();
-  if (!current?.description) return;
+  if (!(await ensureHydratedForSave()) || !current?.description) return;
   const blob = await fetch(current.description).then((r) => r.blob());
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${current.id}.keyboard.json` });
   a.click();
@@ -830,6 +923,7 @@ saveMenu.querySelector('[data-format="glb-clean"]').onclick = async (e) => {
   const saveBtn = $("save");
   saveBtn.setAttribute("aria-busy", "true");
   try {
+    if (!(await ensureHydratedForSave())) return;
     const desc = await ensureDescription();
     const bytes = await buildKeyboard(desc, await loadKit(), { desk: false, compact: true, metal: isMetalFinish(desc?.case?.finish), photo: current.photo ?? null, camera: current.camera ?? null });
     const blob = new Blob([bytes], { type: "model/gltf-binary" });
@@ -848,6 +942,7 @@ saveMenu.querySelector('[data-format="stl"]').onclick = async (e) => {
   const saveBtn = $("save");
   saveBtn.setAttribute("aria-busy", "true");
   try {
+    if (!(await ensureHydratedForSave())) return;
     const desc = await ensureDescription();
     const bytes = await buildStl(desc, await loadKit());
     const blob = new Blob([bytes], { type: "model/stl" });
@@ -862,7 +957,7 @@ saveMenu.querySelector('[data-format="stl"]').onclick = async (e) => {
 saveMenu.querySelector('[data-format="glb"]').onclick = async (e) => {
   openSaveMenu(false);
   e.currentTarget.blur();
-  if (!current) return;
+  if (!(await ensureHydratedForSave()) || !mv.src) return;
   const blob = await fetch(mv.src).then((r) => r.blob());
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${current.id}.glb` });
   a.click();
@@ -873,10 +968,12 @@ addEventListener("pointerdown", (e) => {
 });
 addEventListener("keydown", (e) => { if (e.key === "Escape") openSaveMenu(false); });
 
-// The reader's model (17 MB) loads in the background once the page has drawn and gone quiet, so
-// the first photo is read at once; reader-client.js leaves it for the first photo on a slow
-// connection or when the visitor saves data.
-addEventListener("load", () => (window.requestIdleCallback ?? ((f) => setTimeout(f, 3000)))(warm, { timeout: 4000 }), { once: true });
+// On the main page (not a shared gallery link), warm the 3D viewer and reader weights once idle.
+// On ?delad=<id>, skip eager warming so the two printscreens load first with zero contention.
+addEventListener("load", () => {
+  if (new URLSearchParams(location.search).has("delad")) return;
+  (window.requestIdleCallback ?? ((f) => setTimeout(f, 3000)))(() => { ensureViewer().catch(() => {}); warm(); }, { timeout: 4000 });
+}, { once: true });
 
 function run(task) {
   task().catch((err) => {
@@ -898,7 +995,7 @@ $("share").onclick = () => {
   if (!usable($("share")) || !shareable) return;
   if (shareable.id) { $("share-link").value = shareUrl(shareable.id); showShareState("done"); }
   else {
-    shareable.prepared ??= prepareShare(shareable.file, shareable.reading.corners).catch(() => null);
+    shareable.prepared ??= prepareShare(shareable.file, shareable.reading.corners, mv).catch(() => null);
     showShareState("ask");
   }
   $("share-copy").textContent = "Kopiera";
@@ -912,7 +1009,7 @@ $("share-yes").onclick = async () => {
   let result;
   try {
     const prepared = what.prepared ? await what.prepared : null;
-    result = await shareKeyboard({ bitmap: prepared ? null : await createImageBitmap(what.file), prepared, reading: what.reading, run: what.run });
+    result = await shareKeyboard({ bitmap: prepared ? null : await createImageBitmap(what.file), prepared, reading: what.reading, run: what.run, keys: current?.keys ?? null });
   } catch (err) { console.warn("share failed:", err); result = { error: "failed" }; }
   $("share-yes").textContent = "Dela";
   if (result.id) {
@@ -978,6 +1075,8 @@ async function loadMoreSharedRecords() {
 
 function exitSharedMode(clearUrl = false) {
   activeSharedId = null;
+  clearTimeout(hydrateTimer);
+  hideRenderShot(false);
   if (dock.classList.contains("shared-mode")) {
     dock.classList.remove("shared-mode");
     dock.setAttribute("aria-label", "Exempelfoton");
@@ -1016,7 +1115,7 @@ function renderSharedDock(id) {
     btn.setAttribute("aria-label", `Delat tangentbord ${i + 1} av ${items.length}`);
     const img = Object.assign(document.createElement("img"), { src: `api/delade/${encodeURIComponent(item.id)}/bild`, alt: "", width: 48, height: 48, loading: "lazy", decoding: "async" });
     btn.append(img);
-    btn.addEventListener("pointerenter", () => prebuildShared(item.id), { once: true, passive: true });
+    btn.addEventListener("pointerenter", () => warmSharedImages(item.id, item.render !== false), { once: true, passive: true });
     btn.onclick = () => { if (item.id !== activeSharedId) run(() => fromShared(item.id, { push: true })); };
     strip.append(btn);
   }
@@ -1029,9 +1128,9 @@ function renderSharedDock(id) {
   exit.onclick = () => exitSharedMode(true);
   dock.replaceChildren(prev, strip, next, ...(items.length > 1 ? [meta] : []), exit);
   requestAnimationFrame(() => strip.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" }));
-  // Prefetch neighbours immediately (metadata + photo) so prebuilding can finish instantaneously.
-  if (idx > 0) prefetchShared(items[idx - 1].id);
-  if (idx >= 0 && idx < items.length - 1) prefetchShared(items[idx + 1].id);
+  // Prefetch neighbour printscreens immediately so switching takes ~15-30 ms.
+  if (idx > 0) warmSharedImages(items[idx - 1].id, items[idx - 1].render !== false);
+  if (idx >= 0 && idx < items.length - 1) warmSharedImages(items[idx + 1].id, items[idx + 1].render !== false);
   if (idx >= items.length - 3 && sharedCursor) loadMoreSharedRecords();
 }
 
@@ -1115,110 +1214,178 @@ function buildSharedRecord(id, onProgress = null) {
   return job;
 }
 
-// Silently prebuilds adjacent shared records in the background so Prev/Next clicks swap in < 100 ms.
-let prebuildChain = Promise.resolve();
-function prebuildShared(id) {
-  if (!id || sharedModelCache.has(id) || sharedBuildJobs.has(id)) return;
-  prebuildChain = prebuildChain.then(() => {
-    if (sharedModelCache.has(id) || !activeSharedId) return;
-    return buildSharedRecord(id).catch(() => {});
-  });
-}
-
-function prebuildNeighbours(id) {
+function warmNeighbourShots(id) {
   const items = sharedRecords ?? [];
   const idx = items.findIndex((r) => r.id === id);
   if (idx < 0) return;
-  if (idx + 1 < items.length) prebuildShared(items[idx + 1].id);
-  if (idx - 1 >= 0) prebuildShared(items[idx - 1].id);
-  if (idx + 2 < items.length) prebuildShared(items[idx + 2].id);
+  for (const offset of [1, -1, 2, -2]) {
+    const nb = items[idx + offset];
+    if (nb) warmSharedImages(nb.id, nb.render !== false);
+  }
 }
 
-// A shared keyboard (?delad=<id>, from Delade or a link): opens immediately side-by-side (original photo +
-// finished interactive 3D keyboard, no intro animation unless the user clicks replay) and swaps in place
-// with zero flash when switching between cached/prebuilt records.
+// Hydrates the interactive 3D engine (model-viewer.min.js) + GLB for a shared keyboard AFTER the two
+// printscreens are already visible, or immediately when the visitor clicks replay / explode / 3D / download.
+let activeHydration = null;
+async function hydrateShared3d(id, { playAnimation = false, explode = false, uncompare = false, showProgress = false, silent = false } = {}) {
+  const gen = generation;
+  const stale = () => gen !== generation || activeSharedId !== id;
+  if (activeHydration && activeHydration.id === id && !playAnimation && !explode && !uncompare && silent) return activeHydration.promise;
+
+  const task = (async () => {
+    if (showProgress) progress("build", 0);
+    const [built] = await Promise.all([
+      buildSharedRecord(id, showProgress ? (phase) => {
+        if (stale()) return;
+        if (phase === "letters") progress("letters", 0.35);
+        else if (phase === "build") progress("build", 0.6);
+      } : null),
+      ensureViewer(),
+    ]);
+    if (stale()) return false;
+    if (!built || built.missing) {
+      if (!silent) {
+        if (built?.ref) console.warn("shared keyboard not buildable here:", built.ref);
+        notice("Det delade tangentbordet finns inte", "Det kan ha tagits bort, eller lästs av en äldre version av appen. Välj ett exempel eller lägg till ett eget foto.");
+      }
+      return false;
+    }
+    readNow = { reading: built.reading, run: built.run, description: built.description, vocab: built.vocab, photo: built.photo, camera: built.camera, details: built.details, pass2: built.pass2 };
+    const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
+    const model = showModel(built.bytes);
+    await loaded;
+    if (stale()) return false;
+    current = {
+      id: `delad-${id.slice(-6)}`, sharedId: id, previewOnly: false, read: true, name: "Delat tangentbord",
+      keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
+      description: descriptionUrl(built.description), descObj: built.description, details: built.details, photo: built.photo, camera: built.camera,
+    };
+    mv.pause();
+    mv.currentTime = 0;
+    const animate = playAnimation;
+    const sideBySide = !animate && !uncompare && comparing;
+    reveal({ animate, reframe: !animate, sideBySide });
+    hideRenderShot(!animate);
+    if (explode) setExploded(true);
+    else if (uncompare && comparing) setComparing(false);
+    return true;
+  })();
+
+  activeHydration = { id, promise: task };
+  try { return await task; }
+  finally { if (activeHydration?.promise === task) activeHydration = null; }
+}
+
+const waitImage = (img) => new Promise((resolve) => {
+  if (img.complete) return resolve(img.naturalWidth > 0);
+  const done = (ok) => { img.removeEventListener("load", onLoad); img.removeEventListener("error", onErr); resolve(ok); };
+  const onLoad = () => done(true);
+  const onErr = () => done(false);
+  img.addEventListener("load", onLoad, { once: true });
+  img.addEventListener("error", onErr, { once: true });
+});
+
+// A shared keyboard (?delad=<id>, from Delade or a link): immediately shows BOTH printscreens side by side
+// (original photo + 3D render printscreen) without waiting for model-viewer or the animation engine, then
+// loads the interactive 3D / animation engine in the background after the visitor settles (or on click).
 async function fromShared(id, { push = false, animate = false } = {}) {
   last = { shared: id };
   activeSharedId = id;
+  clearTimeout(hydrateTimer);
   if (push) history.pushState({ delad: id }, "", `./?delad=${encodeURIComponent(id)}`);
   const gen = ++generation;
   const stale = () => gen !== generation;
 
-  const cached = sharedModelCache.get(id);
-  if (cached) {
-    playing++;
-    shareable = null;
-    exploded = false;
-    updateExplodeButton();
-    $("notice").hidden = true;
-    ensureSharedRecords(id).then(() => { if (!stale() && activeSharedId === id) { renderSharedDock(id); prebuildNeighbours(id); } });
-    const bitmap = await createImageBitmap(cached.blob);
-    if (stale()) { bitmap.close?.(); return; }
-    setPhotoImmediate(bitmap);
-    readNow = { reading: cached.reading, run: cached.run, description: cached.description, vocab: cached.vocab, photo: cached.photo, camera: cached.camera, details: cached.details, pass2: cached.pass2 };
-    const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
-    const model = showModel(cached.bytes);
-    await loaded;
+  playing++;
+  shareable = null;
+  readNow = null;
+  exploded = false;
+  updateExplodeButton();
+  $("notice").hidden = true;
+  $("spec").classList.remove("lang-on");
+
+  const rec = (sharedRecords ?? []).find((r) => r.id === id) ?? null;
+  const recAr = rec?.w && rec?.h ? rec.w / rec.h : null;
+  const hasStoredRender = rec ? rec.render !== false : true;
+  ensureSharedRecords(id).then(() => {
+    if (stale() || activeSharedId !== id) return;
+    renderSharedDock(id);
+    warmNeighbourShots(id);
+  });
+
+  // Fast path: two instant printscreens side by side, 3D/animation engine deferred after!
+  if (!animate && hasStoredRender) {
+    comparing = true;
+    viewEl.classList.add("compare");
+    viewEl.classList.remove("docked");
+    frame.disabled = false;
+    frame.setAttribute("aria-pressed", "true");
+    frame.setAttribute("aria-label", "Visa bara 3D-modellen");
+    stage.classList.remove("busy");
+    stage.classList.add("has-mug");
+    $("status").classList.remove("on");
+
+    const photoEl = setPhotoUrl(`api/delade/${encodeURIComponent(id)}/bild`, recAr);
+    showRenderShot(`api/delade/${encodeURIComponent(id)}/modell`);
+
+    const cached = sharedModelCache.get(id);
+    const cachedKeys = cached?.description?.keys?.length ?? rec?.keys ?? 0;
+    current = {
+      id: `delad-${id.slice(-6)}`, sharedId: id, previewOnly: true, read: true, name: "Delat tangentbord",
+      keys: cachedKeys,
+    };
+    $("speed").textContent = cachedKeys ? num(cachedKeys) : "";
+    $("spec-text").textContent = cached?.details ? `tangenter · ${cached.details}`
+      : cachedKeys ? "tangenter · delat tangentbord" : "Delat tangentbord · klicka på 3D för att vrida";
+    $("spec").classList.add("on");
+    showLanguage();
+    setActions("ready");
+
+    const [photoOk, renderOk] = await Promise.all([waitImage(photoEl), waitImage(renderImg)]);
     if (stale()) return;
-    current = { id: `delad-${id.slice(-6)}`, read: true, name: "Delat tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
-                description: descriptionUrl(cached.description), descObj: cached.description, details: cached.details, photo: cached.photo, camera: cached.camera };
-    mv.pause();
-    mv.currentTime = 0;
-    reveal({ animate, reframe: !animate, sideBySide: !animate });
-    prebuildNeighbours(id);
-    return;
+
+    if (photoOk && renderOk) {
+      // Lightweight metadata fetch populates exact key count while printscreens are already painted.
+      fetch(`api/delade/${encodeURIComponent(id)}`).then((r) => (r.ok ? r.json() : null)).then((meta) => {
+        if (stale() || activeSharedId !== id || !current?.previewOnly || !meta) return;
+        if (meta.keys) {
+          current.keys = meta.keys;
+          $("speed").textContent = num(meta.keys);
+          $("spec-text").textContent = "tangenter · delat tangentbord";
+        }
+      }).catch(() => {});
+      window.ready = true;
+      warmNeighbourShots(id);
+      // Load the 3D & animation engine quietly AFTER the visitor settles (never slowing down flips).
+      hydrateTimer = setTimeout(() => {
+        if (!stale() && activeSharedId === id && current?.previewOnly) {
+          hydrateShared3d(id, { silent: true }).catch(() => {});
+        }
+      }, 650);
+      return;
+    }
+    if (!photoOk) {
+      hideRenderShot(false);
+      notice("Det delade tangentbordet finns inte", "Det kan ha tagits bort, eller lästs av en äldre version av appen. Välj ett exempel eller lägg till ett eget foto.");
+      return;
+    }
+    // Older shared record without a stored 3D printscreen: fall through smoothly to direct 3D hydration.
+    hideRenderShot(false);
   }
 
-  const keepCompareStage = !animate && comparing && stage.classList.contains("has-mug");
-  if (keepCompareStage) {
-    playing++;
-    shareable = null;
-    exploded = false;
-    updateExplodeButton();
-    $("notice").hidden = true;
-    setActions("busy");
-  } else {
+  // Fallback / explicit animation replay: hydrate 3D engine & GLB directly.
+  if (animate) {
     begin();
+    ensureSharedRecords(id).then(() => { if (!stale() && activeSharedId === id) renderSharedDock(id); });
+  } else {
+    comparing = true;
+    viewEl.classList.add("compare");
+    viewEl.classList.remove("docked");
+    setPhotoUrl(`api/delade/${encodeURIComponent(id)}/bild`, recAr);
+    stage.classList.add("has-mug");
+    setActions("busy");
   }
-  ensureSharedRecords(id).then(() => { if (!stale() && activeSharedId === id) renderSharedDock(id); });
-  progress("build", 0);
-  let photoShown = false;
-  const built = await buildSharedRecord(id, (phase, data) => {
-    if (stale()) return;
-    if (phase === "photo" && data?.bitmap) {
-      comparing = !animate;
-      viewEl.classList.toggle("compare", !animate);
-      viewEl.classList.remove("docked");
-      setPhotoImmediate(data.bitmap);
-      photoShown = true;
-    } else if (phase === "letters") {
-      progress("letters", 0.35);
-    } else if (phase === "build") {
-      progress("build", 0.6);
-    }
-  });
-  if (stale()) return;
-  if (!built || built.missing) {
-    if (built?.ref) console.warn("shared keyboard not buildable here:", built.ref);
-    notice("Det delade tangentbordet finns inte", "Det kan ha tagits bort, eller lästs av en äldre version av appen. Välj ett exempel eller lägg till ett eget foto.");
-    return;
-  }
-  if (!photoShown) {
-    const bitmap = await createImageBitmap(built.blob);
-    if (stale()) { bitmap.close?.(); return; }
-    setPhotoImmediate(bitmap);
-  }
-  readNow = { reading: built.reading, run: built.run, description: built.description, vocab: built.vocab, photo: built.photo, camera: built.camera, details: built.details, pass2: built.pass2 };
-  const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
-  const model = showModel(built.bytes);
-  await loaded;
-  if (stale()) return;
-  current = { id: `delad-${id.slice(-6)}`, read: true, name: "Delat tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
-              description: descriptionUrl(built.description), descObj: built.description, details: built.details, photo: built.photo, camera: built.camera };
-  mv.pause();
-  mv.currentTime = 0;
-  reveal({ animate, reframe: !animate, sideBySide: !animate });
-  prebuildNeighbours(id);
+  await hydrateShared3d(id, { playAnimation: animate, showProgress: true });
 }
 
 addEventListener("popstate", () => {

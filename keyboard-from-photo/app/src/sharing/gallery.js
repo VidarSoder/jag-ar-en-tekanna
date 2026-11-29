@@ -12,14 +12,17 @@ let cursor = null, loading = false;
 const allItems = [];
 const warmed = new Set();
 
-function warmTile(id) {
+function warmTile(item) {
+  const id = typeof item === "string" ? item : item.id;
   if (warmed.has(id)) return;
   warmed.add(id);
   fetch(`api/delade/${encodeURIComponent(id)}`).catch(() => {});
   fetch(`api/delade/${encodeURIComponent(id)}/bild`).catch(() => {});
+  if (item?.render) fetch(`api/delade/${encodeURIComponent(id)}/modell`).catch(() => {});
 }
 
-function tile({ id, shared }, idx) {
+function tile(item, idx) {
+  const { id, shared } = item;
   const li = document.createElement("li");
   li.className = "tile";
   const a = Object.assign(document.createElement("a"), { href: `./?delad=${encodeURIComponent(id)}` });
@@ -34,8 +37,8 @@ function tile({ id, shared }, idx) {
   });
   if (idx < 6) img.fetchPriority = "high";
   a.append(img);
-  a.addEventListener("pointerenter", () => warmTile(id), { once: true, passive: true });
-  a.addEventListener("focus", () => warmTile(id), { once: true });
+  a.addEventListener("pointerenter", () => warmTile(item), { once: true, passive: true });
+  a.addEventListener("focus", () => warmTile(item), { once: true });
   const foot = document.createElement("div");
   foot.className = "tile-foot";
   const date = Object.assign(document.createElement("span"), { textContent: when(shared) });
@@ -91,7 +94,7 @@ async function more() {
     if (base === 0) {
       const top = page.items.slice(0, 3);
       (window.requestIdleCallback ?? ((f) => setTimeout(f, 250)))(() => {
-        for (const item of top) warmTile(item.id);
+        for (const item of top) warmTile(item);
       }, { timeout: 1000 });
     }
   } catch (err) {
