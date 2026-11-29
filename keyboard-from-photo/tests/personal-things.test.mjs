@@ -7,6 +7,7 @@
 //
 //   node --test keyboard-from-photo/tests/personal-things.test.mjs
 
+import { strips } from "../app/src/building/shapes.js";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -69,4 +70,18 @@ test("every icon name is a glyph of its font, and the fonts' record lists every 
   const listed = json(join(FONTS, "sources.json")).fonts.map((f) => f.file).sort();
   assert.deepEqual(listed, readdirSync(FONTS).filter((f) => f.endsWith(".ttf")).sort());
   for (const f of Object.values(FAMILY_FILES)) assert.ok(listed.includes(f), f);
+});
+
+test("a turned key's hole in the case lies inside its turned outline", () => {
+  const turn = (a) => ([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+  for (const deg of [0, 5, 15, -30, 45]) {
+    const ring = [[-9, -18], [9, -18], [9, 18], [-9, 18]].map(turn(deg * Math.PI / 180));
+    const inside = (x, y) => { const [lx, ly] = turn(-deg * Math.PI / 180)([x, y]); return Math.abs(lx) <= 9 + 1e-6 && Math.abs(ly) <= 18 + 1e-6; };
+    let area = 0;
+    for (const [x0, y0, x1, y1] of strips(ring, 1.2)) {
+      for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) assert.ok(inside(x, y), `${deg} degrees: a corner outside the cap`);
+      area += (x1 - x0) * (y1 - y0);
+    }
+    assert.ok(area > 0.9 * 18 * 36, `${deg} degrees: the hole is ${area.toFixed(0)} of ${18 * 36} mm2`);
+  }
 });

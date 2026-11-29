@@ -22,7 +22,7 @@ import { bodies, bodyPlaces, controlsOf, keyColours, keyRects, keyTurn } from ".
 import { layoutAtlas } from "./legends.js";
 import { cos, pyRound, radians, sin, tan } from "./python-numbers.js";
 import { camera, decalTexture, photoSkin, skinAtlas } from "./photo-print.js";
-import { ccw, deck, insetRing, Mesh, outlineDeck, prism, roundedRect, walls } from "./shapes.js";
+import { ccw, deck, insetRing, Mesh, outlineDeck, prism, roundedRect, strips, walls } from "./shapes.js";
 
 // The case as a tray: outer walls up to the rim (rim(y)), a band across the rim's top, inner
 // walls down to the floor (floor(y)), the floor, and the bottom.
@@ -353,11 +353,15 @@ export function build(ref, { profiles, internals, cleanSides = false }) {
       const key = kb.keys[i];
       if (key.state === "empty") continue;                  // no key at all here: the case is whole
       for (const [x, y, w, h] of keyRects(key)) {
-        let [ax, ay] = toMm(x, y + h);
-        let [bx, by] = toMm(x + w, y);
-        if (turns.has(i)) {                                  // a turned key: the hole round its turned outline
-          const pts = [[ax, ay], [bx, ay], [bx, by], [ax, by]].map((p) => turns.get(i)(p));
-          [ax, ay, bx, by] = [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+        const [ax, ay] = toMm(x, y + h);
+        const [bx, by] = toMm(x + w, y);
+        if (turns.has(i)) {                                  // a turned key: its turned outline, in strips no wider than its cap there
+          const pts = [[ax + gw, ay + gd], [bx - gw, ay + gd], [bx - gw, by - gd], [ax + gw, by - gd]].map((p) => turns.get(i)(p));
+          for (const [sx0, sy0, sx1, sy1] of strips(pts, 1.2)) {
+            const q = [Math.max(sx0, area[0]), Math.max(sy0, area[1]), Math.min(sx1, area[2]), Math.min(sy1, area[3])];
+            if (q[0] < q[2] && q[1] < q[3]) holes.push(q);
+          }
+          continue;
         }
         holes.push([Math.max(ax + gw, area[0]), Math.max(ay + gd, area[1]), Math.min(bx - gw, area[2]), Math.min(by - gd, area[3])]);
       }

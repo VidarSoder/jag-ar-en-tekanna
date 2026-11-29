@@ -67,9 +67,9 @@ def outline(mask, points=80):
 def main():
     gold = json.loads((GOLD / "gold.json").read_text())
     entries = {e["id"]: e for e in gold["keyboards"] + gold["wide"]}
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for id_ in (d.name for d in list(OUT.iterdir()) if d.is_dir() and d.name != "live"):   # live/ and live.json are read in the page, not made here
+        shutil.rmtree(OUT / id_)
     listing = []
     builder = Builder()
     for id_ in EXAMPLES:

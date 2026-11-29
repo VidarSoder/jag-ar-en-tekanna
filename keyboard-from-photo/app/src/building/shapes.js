@@ -133,6 +133,31 @@ export function insidePolygon(ring, x, y) {
   return inside;
 }
 
+// A convex ring cut across y into rectangles at most `step` high, each as wide as the ring is at the
+// strip's narrower edge (so every rectangle lies inside the ring).
+export function strips(ring, step) {
+  const y0 = Math.min(...ring.map((p) => p[1])), y1 = Math.max(...ring.map((p) => p[1]));
+  const span = (y) => {
+    const xs = [];
+    for (let i = 0; i < ring.length; i++) {
+      const [px, py] = ring[i], [qx, qy] = ring[(i + 1) % ring.length];
+      if ((py <= y && y <= qy) || (qy <= y && y <= py)) {
+        if (Math.abs(qy - py) < 1e-9) xs.push(px, qx);
+        else xs.push(px + (qx - px) * (y - py) / (qy - py));
+      }
+    }
+    return [Math.min(...xs), Math.max(...xs)];
+  };
+  const n = Math.max(1, Math.ceil((y1 - y0) / step)), out = [];
+  for (let k = 0; k < n; k++) {
+    const ya = y0 + (y1 - y0) * k / n, yb = y0 + (y1 - y0) * (k + 1) / n;
+    const [a, b] = [span(ya), span(yb)];
+    const q = [Math.max(a[0], b[0]), ya, Math.min(a[1], b[1]), yb];
+    if (q[0] < q[2]) out.push(q);
+  }
+  return out;
+}
+
 // A counter-clockwise ring moved `by` mm inward: each edge shifted along its inner normal, the
 // corners where the shifted edges meet (a mitre).
 export function insetRing(ring, by) {
