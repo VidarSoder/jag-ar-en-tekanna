@@ -88,6 +88,12 @@ async function more() {
     saveSharedList(allItems, cursor);
     $("tiles").append(...page.items.map((item, i) => tile(item, base + i)), ...(cursor ? [moreTile()] : []));
     updateStatus();
+    if (base === 0) {
+      const top = page.items.slice(0, 3);
+      (window.requestIdleCallback ?? ((f) => setTimeout(f, 250)))(() => {
+        for (const item of top) warmTile(item.id);
+      }, { timeout: 1000 });
+    }
   } catch (err) {
     console.warn("gallery:", err);
     $("gallery-status").textContent = "Det gick inte att hämta de delade tangentborden just nu.";
