@@ -26,6 +26,8 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .stage, .stage > .dock { position: relative; }      /* the dock positioned too, so it paints over the layer */
 .stage::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
 .stage.has-mug::before { opacity: 1; }
+.stage.instant-dark::before { transition: none; opacity: 1; }
+.stage.instant-dark .empty, .stage.instant-dark .slot { transition: none; opacity: 0; }
 .has-mug .spec, .has-mug .hint { color: rgb(255 255 255 / 0.72); }
 .has-mug .spec strong { color: #fff; }
 .has-mug .spec span { color: rgb(255 255 255 / 0.72); }   /* the shell's muted grey is 3.4:1 on the black stage */
@@ -81,7 +83,7 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 }
 
 /* Shared-records carousel inside .dock (same fixed height -> CLS = 0 across wide, tall & phone). */
-.dock.shared-mode { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px 12px; overflow: visible; }
+.dock.shared-mode { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px 12px; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden; }
 .dock-nav { flex: none; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px;
   background: rgb(255 255 255 / 0.14); color: #fff; cursor: pointer; transition: background-color 0.12s, opacity 0.12s; }
 .dock-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }

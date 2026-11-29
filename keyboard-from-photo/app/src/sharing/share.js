@@ -55,10 +55,13 @@ export async function smallJpeg(bitmap, corners = null) {
 }
 
 // Captures a crisp 3D printscreen JPEG (<= SIDE px, <= MAX_BYTES) directly from <model-viewer>,
-// center-cropping wide viewports to ~4:3 around the keyboard so it pairs cleanly beside the photo.
-export async function captureRenderJpeg(mv) {
+// snapping to the finished rest frame if an optional prepareFrame() hook is given, and center-cropping
+// wide viewports to ~4:3 around the keyboard so it pairs cleanly beside the photo.
+export async function captureRenderJpeg(mv, prepareFrame = null) {
   if (!mv || typeof mv.toBlob !== "function") return null;
+  let restore = null;
   try {
+    if (typeof prepareFrame === "function") restore = await prepareFrame();
     const raw = await mv.toBlob({ mimeType: "image/png", idealAspect: false });
     if (!raw) return null;
     const bmp = await createImageBitmap(raw);
@@ -90,16 +93,18 @@ export async function captureRenderJpeg(mv) {
     }
   } catch {
     return null;
+  } finally {
+    restore?.();
   }
 }
 
 // Pre-encodes both the cropped photo JPEG and the 3D render printscreen while the confirmation dialog is open.
-export async function prepareShare(file, corners = null, viewer = null) {
+export async function prepareShare(file, corners = null, viewer = null, prepareFrame = null) {
   const photoJob = createImageBitmap(file).then(async (bitmap) => {
     try { return await smallJpeg(bitmap, corners); }
     finally { bitmap.close?.(); }
   });
-  const renderJob = viewer ? captureRenderJpeg(viewer) : Promise.resolve(null);
+  const renderJob = viewer ? captureRenderJpeg(viewer, prepareFrame) : Promise.resolve(null);
   const [encoded, render] = await Promise.all([photoJob, renderJob]);
   return encoded ? { ...encoded, render } : null;
 }

@@ -645,6 +645,7 @@ function begin() {
   playing++;                                               // a build still narrating stops
   clearTimeout(hydrateTimer);
   hideRenderShot(false);
+  stage.classList.remove("instant-dark");
   shareable = null;
   readNow = null;
   exploded = false;
@@ -991,11 +992,40 @@ function run(task) {
 // Opening the dialog pre-encodes the JPEG in the background so confirming sends immediately.
 const dialog = $("share-dialog");
 const showShareState = (state) => { dialog.dataset.state = state; };
+// Snaps model-viewer to the finished, fully-lit rest frame for capturing a crisp shared 3D printscreen,
+// then restores the live animation/camera right after toBlob() finishes.
+async function snapViewerToRestForCapture() {
+  if (!current || !customElements.get("model-viewer")) return null;
+  const end = current.build?.durationS ?? mv.duration ?? 0;
+  const wasPaused = mv.paused;
+  const prevTime = mv.currentTime;
+  const prevExposure = mv.exposure;
+  const prevOrbit = mv.cameraOrbit;
+  const prevTarget = mv.cameraTarget;
+  const needsSnap = !wasPaused || exploded || prevExposure < 0.98 || Math.abs(prevTime - end) > 0.2;
+  if (!needsSnap) return null;
+  seekModel(end);
+  mv.exposure = 1;
+  const rest = view("rest", current);
+  mv.cameraOrbit = rest.orbit;
+  mv.cameraTarget = rest.target;
+  mv.jumpCameraToGoal();
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return () => {
+    mv.exposure = prevExposure;
+    mv.cameraOrbit = prevOrbit;
+    mv.cameraTarget = prevTarget;
+    mv.jumpCameraToGoal();
+    if (wasPaused) seekModel(prevTime);
+    else { mv.currentTime = prevTime; mv.play({ repetitions: 1 }); }
+  };
+}
+
 $("share").onclick = () => {
   if (!usable($("share")) || !shareable) return;
   if (shareable.id) { $("share-link").value = shareUrl(shareable.id); showShareState("done"); }
   else {
-    shareable.prepared ??= prepareShare(shareable.file, shareable.reading.corners, mv).catch(() => null);
+    shareable.prepared ??= prepareShare(shareable.file, shareable.reading.corners, mv, snapViewerToRestForCapture).catch(() => null);
     showShareState("ask");
   }
   $("share-copy").textContent = "Kopiera";
@@ -1113,7 +1143,7 @@ function renderSharedDock(id) {
     const btn = Object.assign(document.createElement("button"), { type: "button", className: "ex" });
     btn.setAttribute("aria-pressed", String(item.id === id));
     btn.setAttribute("aria-label", `Delat tangentbord ${i + 1} av ${items.length}`);
-    const img = Object.assign(document.createElement("img"), { src: `api/delade/${encodeURIComponent(item.id)}/bild`, alt: "", width: 48, height: 48, loading: "lazy", decoding: "async" });
+    const img = Object.assign(document.createElement("img"), { src: `api/delade/${encodeURIComponent(item.id)}/bild`, alt: "", width: 48, height: 48, loading: i < 8 ? "eager" : "lazy", decoding: "async" });
     btn.append(img);
     btn.addEventListener("pointerenter", () => warmSharedImages(item.id, item.render !== false), { once: true, passive: true });
     btn.onclick = () => { if (item.id !== activeSharedId) run(() => fromShared(item.id, { push: true })); };
@@ -1322,7 +1352,7 @@ async function fromShared(id, { push = false, animate = false } = {}) {
     frame.setAttribute("aria-pressed", "true");
     frame.setAttribute("aria-label", "Visa bara 3D-modellen");
     stage.classList.remove("busy");
-    stage.classList.add("has-mug");
+    stage.classList.add("instant-dark", "has-mug");
     $("status").classList.remove("on");
 
     const photoEl = setPhotoUrl(`api/delade/${encodeURIComponent(id)}/bild`, recAr);
