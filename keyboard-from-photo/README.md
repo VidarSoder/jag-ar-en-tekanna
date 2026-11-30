@@ -31,6 +31,7 @@ renders, machines, the loop) is [docs/gameplan.md](docs/gameplan.md). Then
 ```
 keyboard-from-photo/
 ├── README.md              this map
+├── LICENSE                MIT, for the code (scope: the main README)
 ├── docs/
 │   ├── handoff.md         where the work stands, what comes next, how to run it: read first, update last
 │   ├── gameplan.md        the fixed plan: two passes, the judges, the renders, the machines, the loop, the targets

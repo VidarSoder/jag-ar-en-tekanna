@@ -35,6 +35,7 @@ Pages, GitHub Pages). `python3 dev-server.py` serves `app/` locally, `--dist` th
 ```
 mug-from-photo/
 ├── README.md
+├── LICENSE                    MIT, for the code (scope: the main README)
 ├── LICENSES.md                 every licence: what ships with the page, what training uses (non-commercial is fine: SeeKopp is free)
 ├── docs/
 │   ├── gameplan.md             approach, phases, budgets, how we'll know it works

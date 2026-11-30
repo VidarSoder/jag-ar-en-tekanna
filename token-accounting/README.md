@@ -18,6 +18,7 @@ append-only, hash-chained ledger that a third party can verify.
 ```
 token-accounting/
 ├── README.md                  this file
+├── LICENSE                    MIT, for the code (scope: the main README)
 ├── policy.json                switches the commit rules on (removing it is itself a violation)
 ├── records/
 │   ├── token-ledger-NNN.jsonl immutable sealed 50 MiB shards of the ledger (concatenated in order before token-ledger.jsonl)

@@ -98,3 +98,17 @@ token-accounting/bin/tokenledger install
 ```
 
 Claude Code-sessioner gör det automatiskt när de startar.
+
+## Licens
+
+Koden är öppen under MIT-licensen. Den ligger som `LICENSE` i varje del, eftersom roten bara har
+projektets gemensamma filer. MIT gäller koden vi har skrivit, men inte:
+
+- foton, exempel, 3D-modeller gjorda av foton, träningsdata och modellernas vikter, som följer sina
+  källors licenser (en del bara för icke-kommersiell användning),
+- typsnitt och bibliotek från andra (till exempel i `vendor/` och `fonts/`), som har sina egna licenser,
+- varumärken och logotyper, som tillhör sina ägare.
+
+Alla källor: [SeeTangent](https://tangent-xgm.pages.dev/licenser),
+[SeeKopp](https://kopp-e2j.pages.dev/licenser) och
+[`mug-from-photo/LICENSES.md`](mug-from-photo/LICENSES.md).

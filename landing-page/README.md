@@ -13,6 +13,7 @@ tools, so a change there reaches all three.
 ```
 landing-page/
 ├── README.md
+├── LICENSE                MIT, for the code (scope: the main README)
 ├── dev-server.py          the page locally (port 4820), or --dist the built one
 ├── app/
 │   ├── index.html         two cards, one per tool; the shared header and footer

@@ -11,6 +11,7 @@ or keyboards.
 ```
 web-shell/
 ├── README.md
+├── LICENSE                MIT, for the code (scope: the main README)
 ├── site/                  what every site's pages load, at shell/ (dev server and build alike)
 │   ├── base.css           type, colours, top bar and menu, pills, tooltips, footer, phone rules;
 │   │                      linked before the site's own stylesheet, which may set :root again

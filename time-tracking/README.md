@@ -9,6 +9,7 @@ Where the time goes on this project: every Claude Code turn, every timed run
 ```
 time-tracking/
 ├── README.md
+├── LICENSE                MIT, for the code (scope: the main README)
 ├── records/
 │   ├── time-log.jsonl     one JSON entry per line, appended only
 │   └── .state/            local only (gitignored): the current activity, open turns
