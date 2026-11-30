@@ -546,6 +546,7 @@ function lettersOf(file, reading, plan) {
     corners: reading.reading.corners, keys: plan.keys,
     caseMm: plan.caseMm,
     extentU: plan.extentU ?? null,
+    alternatives: plan.alternatives ?? [],
     caseColour: reading.reading.colours?.case ?? null,
     alphaCap: reading.reading.colours?.alphaCap ?? null,
     modCap: reading.reading.colours?.modifierCap ?? null,
@@ -553,7 +554,7 @@ function lettersOf(file, reading, plan) {
     iso: reading.description.layout?.standard === "iso",
   };
   const said = lettersInBrowser(file, job).then((r) => {
-    console.info("pass2:", { lang: r.language, accents: Object.keys(r.accents ?? {}).length, legends: Object.keys(r.legendColours ?? {}).length,
+    console.info("pass2:", { lang: r.language, layout: r.layoutRef ?? null, accents: Object.keys(r.accents ?? {}).length, legends: Object.keys(r.legendColours ?? {}).length,
       personal: Object.keys(r.personal ?? {}).length, decals: (r.caseDecals ?? []).length, media: Object.keys(r.mediaIcons ?? {}).length,
       missing: Object.keys(r.missing ?? {}).length, halfRow: r.halfRow?.due ?? false, marks: r.marks, share: +r.share.toFixed(3), ms: r.ms, times: r.times });
     return split ? { ...r, split } : r;

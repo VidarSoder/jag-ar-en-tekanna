@@ -83,7 +83,7 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
         transfer.push(rgb.buffer);
       }
       kept = null;
-      self.postMessage({ id, language: said.language, letters: said.letters.map((k) => [k.layoutMain, ...k.read.main]),
+      self.postMessage({ id, language: said.language, layoutRef: said.layoutRef ?? null, letters: said.letters.map((k) => [k.layoutMain, ...k.read.main]),
         accents: said.accents, legendColours: said.legendColours, isRainbowRgb: said.isRainbowRgb, refinedAlpha: said.refinedAlpha, refinedMod: said.refinedMod, refinedLegend: said.refinedLegend,
         personal: said.personal, controls: said.controls, mediaIcons: said.mediaIcons,
         missing: said.missing, stemColour: said.stemColour, caseColour: said.caseColour, extraBezelMm: said.extraBezelMm, caseDecals: said.caseDecals, halfRow: said.halfRow,
