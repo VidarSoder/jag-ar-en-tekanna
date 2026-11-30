@@ -19,6 +19,19 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 17:30 (the owner's Mac; same branch, not deployed).** The owner's shared photo (8203955504941-88d5160af389, an Apple Wireless
+  Keyboard) was read right (`catalog:apple-magic-keyboard-iso`, chiclet, scissor, floating) and **built wrong**: neither pass 2 nor the
+  share path is at fault. The builder has no measures for chiclet caps (`keycap-profiles.json`: unknown, so OEM caps), never reads
+  `keyExposure`, and gives every case 18-26 mm and an 8 mm rim. (The full-size Macs below are another fault, found on the way.)
+- **Fix (`describe.js` only):** a scissor board read as chiclet gets the references' flat caps (`profileGeometry`, 2.2 mm) and a 1 mm sink; a
+  floating one a thin case too (5-11 mm). Assumed, not measured, and said so. The rim is unchanged, so pass 2 reads as before. The
+  profile table and the builder are not touched: the training renders draw as they did.
+- **Looked at:** the owner's photo (half-height F-row found too), MX Keys, the ThinkPad USB; all 46 chiclet scissor gold boards build without error.
+  Not looked at: the other chiclet boards built, and the end-to-end outline scores (chain.py uses describe()): **run them on the GPU box
+  before deploying**.
+- **Left:** the wide rim (it moves pass 2's frame), the aluminium strip and tube at the back, cmd/alt words, the backspace arrow, the
+  blank eject key, and caps and cases for chiclet on rubber domes and for low-profile boards.
+
 **2026-11-30, 15:30 (full-size Macs; on branch `claude/kind-austin-175899`, not deployed).** The owner's phone photo of a Mac keyboard
   built a PC board. That photo has not been seen; this is what reproduces.
 - **Cause:** Mac modifiers come only from a layout's own legends (`catalog:apple-*`), and the reader's 181 layout names hold no full-size
