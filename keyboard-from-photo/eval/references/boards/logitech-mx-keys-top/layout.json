@@ -85,11 +85,18 @@
    "style": "fkey-apple"
   },
   "F11": {
-   "main": "🔇",
-   "extra": [
-    "F11"
-   ],
-   "style": "fkey-apple"
+   "glyphs": [
+    {
+     "icon": "volume-xmark",
+     "pos": "top-center",
+     "size": "small"
+    },
+    {
+     "text": "F11",
+     "pos": "bottom-center",
+     "size": "small"
+    }
+   ]
   },
   "F12": {
    "main": "🔉",
@@ -355,16 +362,26 @@
    "style": "left-small"
   },
   "Enter": {
-   "main": "enter",
-   "style": "right-bottom"
+   "glyphs": [
+    {
+     "text": "enter",
+     "pos": "center-right",
+     "size": "small"
+    }
+   ]
   },
   "Shift": {
    "main": "shift",
    "style": "left-small"
   },
   "Right Shift": {
-   "main": "shift",
-   "style": "right-bottom"
+   "glyphs": [
+    {
+     "text": "shift",
+     "pos": "center-right",
+     "size": "small"
+    }
+   ]
   },
   "Ctrl": {
    "main": "ctrl",

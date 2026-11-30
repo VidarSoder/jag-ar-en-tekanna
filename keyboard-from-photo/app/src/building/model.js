@@ -111,6 +111,15 @@ export function capTop(x0, y0, x1, y1, profile) {
   return [tx0, ty0, tx1, ty1];
 }
 
+// A dished top's normals: its height falls with the square of the distance across from its middle, so its slope is
+// linear in x, and the triangles from its centre shade as the cylinder they stand for.
+const dished = (x0, x1, dish, tilt) => ([x]) => {
+  const W = x1 - x0, s = W > 0 ? Math.min(Math.max(2 * (x - (x0 + x1) / 2) / W, -1), 1) : 0;
+  const n = [W > 0 ? -4 * dish * s / W : 0, tan(tilt), 1];
+  const len = Math.sqrt(n[0] * n[0] + n[1] * n[1] + 1);
+  return n.map((v) => v / len);
+};
+
 // One keycap over the slot (x0..x1, y0..y1) in mm, base at baseZ. With `cell` (its place in the
 // legend atlas), the top face maps onto the cell (the back edge at the cell's top) and the sides
 // onto a plain spot of it.
@@ -140,9 +149,10 @@ export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = nu
       const fy = Math.min(Math.max((ty1 - q[1]) / (ty1 - ty0), 0), 1);
       return [u0 + fx * (u1 - u0), v0 + fy * (v1 - v0)];
     };
+    mesh.normalOf = dished(tx0, tx1, dish, tilt);
     const n = top.length;
     for (let i = 0; i < n; i++) mesh.tri(centre, top[i], top[(i + 1) % n], mat);
-    mesh.uvOf = null;
+    mesh.uvOf = mesh.normalOf = null;
     return;
   }
   if (cell) {
@@ -155,8 +165,10 @@ export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = nu
       return [u0 + fx * (u1 - u0), v0 + fy * (v1 - v0)];
     };
   }
-  prism(mesh, bottom, top, mat, mat, centre);
-  mesh.uvOf = null;
+  prism(mesh, bottom, top, mat);
+  mesh.normalOf = dished(tx0, tx1, dish, tilt);
+  for (let i = 0; i < top.length; i++) mesh.tri(centre, top[i], top[(i + 1) % top.length], mat);
+  mesh.uvOf = mesh.normalOf = null;
 }
 
 // Two rectangles (mm) of one key as an L: the taller as its stem, the other ending level with it at the back or the
@@ -240,6 +252,7 @@ export function keycapL(mesh, shape, baseZ, profile, row, mat, cell, onBar) {
   });
   const pieces = [[lettered, onCell, null], [clipped(rest, across, corner[across], beside), () => cell.plain, null],
     [clipped(rest, across, corner[across], -beside), () => cell.plain, corner]];
+  mesh.normalOf = dished(x0, x1, dish, tilt);
   for (const [piece, uv, from] of pieces) {
     if (piece.length < 3) continue;
     mesh.uvOf = uv;
@@ -252,7 +265,7 @@ export function keycapL(mesh, shape, baseZ, profile, row, mat, cell, onBar) {
       if (!same(p) && !same(q)) mesh.tri([...mid, topZ(...mid)], p, q, mat);
     });
   }
-  mesh.uvOf = null;
+  mesh.uvOf = mesh.normalOf = null;
 }
 
 // An artisan (keys[].artisan) over the slot (x0..x1, y0..y1) in mm, base at baseZ, on the board

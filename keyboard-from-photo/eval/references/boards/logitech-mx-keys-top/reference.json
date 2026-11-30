@@ -184,11 +184,18 @@
     "h": 0.78,
     "profileRow": "uniform",
     "legend": {
-     "main": "🔇",
-     "extra": [
-      "F11"
-     ],
-     "layout": "fkey-apple"
+     "glyphs": [
+      {
+       "icon": "volume-xmark",
+       "pos": "top-center",
+       "size": "small"
+      },
+      {
+       "text": "F11",
+       "pos": "bottom-center",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -745,8 +752,13 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "enter",
-     "layout": "right-bottom"
+     "glyphs": [
+      {
+       "text": "enter",
+       "pos": "center-right",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -873,8 +885,13 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "shift",
-     "layout": "right-bottom"
+     "glyphs": [
+      {
+       "text": "shift",
+       "pos": "center-right",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1766,7 +1783,7 @@
    "style": "fkey-apple"
   },
   "11": {
-   "style": "fkey-apple"
+   "style": "center"
   },
   "12": {
    "style": "fkey-apple"
@@ -1916,7 +1933,7 @@
    "style": "stack"
   },
   "61": {
-   "style": "right-bottom"
+   "style": "center"
   },
   "62": {
    "style": "left-small"
@@ -1952,7 +1969,7 @@
    "style": "stack"
   },
   "73": {
-   "style": "right-bottom"
+   "style": "center"
   },
   "74": {
    "style": "left-small"

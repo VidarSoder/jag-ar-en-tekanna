@@ -1,4 +1,4 @@
-// A built keyboard as GLB (glTF 2.0, binary): real size in metres, Y up, flat normals (each
+// A built keyboard as GLB (glTF 2.0, binary): real size in metres, Y up, flat normals but for the caps' dished tops (each
 // triangle its own corners, for crisp keycap edges). Every part is a node of its own at its pivot
 // (the case and its footprint, each layer and the PCB's parts placed on it, each stabilizer, switch
 // and key, each special cap's print from the photo), with its mesh, its circuit lines and its ink
@@ -106,7 +106,8 @@ class Writer {
       let x = e1[1] * e2[2] - e1[2] * e2[1], y = e1[2] * e2[0] - e1[0] * e2[2], z = e1[0] * e2[1] - e1[1] * e2[0];
       const len = Math.max(Math.sqrt(x * x + y * y + z * z), 1e-12);
       x /= len; y /= len; z /= len;
-      for (let k = 0; k < 3; k++) nrm.set([x, z, -y], j * 9 + k * 3);
+      const own = mesh.n.get(t);                              // a curved face's
+      for (let k = 0; k < 3; k++) nrm.set(own ? [own[3 * k], own[3 * k + 2], -own[3 * k + 1]] : [x, z, -y], j * 9 + k * 3);
       if (uv) uv.set(mesh.uv.slice(6 * t, 6 * t + 6), j * 6);
     });
     const attributes = { POSITION: this.accessor(pos, "VEC3", 3, 34962, true), NORMAL: this.accessor(nrm, "VEC3", 3, 34962) };

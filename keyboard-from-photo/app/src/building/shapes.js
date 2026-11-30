@@ -13,13 +13,23 @@ export class Mesh {
     this.m = [];        // material per triangle
     this.k = [];        // key per triangle
     this.g = [];        // part per triangle
+    this.n = new Map(); // a curved face's own normals: triangle -> x, y, z per corner (the rest are flat)
     this.uvOf = null;
+    this.normalOf = null; // the surface's direction at a point, while a curved face is drawn
     this.key = -1;      // the key the next triangles belong to (-1: the case)
     this.group = "case"; // the part they belong to
     this.xform = null;  // a rotated key's turn, applied to every point drawn for it
   }
 
   tri(a, b, c, mat) {
+    if (this.normalOf) {
+      this.n.set(this.m.length, [a, b, c].flatMap((q) => {
+        const n = this.normalOf(q);
+        if (!this.xform) return n;
+        const p = this.xform(q), t = this.xform([q[0] + n[0], q[1] + n[1], q[2] + n[2]]);   // a turn is rigid
+        return [t[0] - p[0], t[1] - p[1], t[2] - p[2]];
+      }));
+    }
     for (const q of [a, b, c]) {
       const uv = this.uvOf ? this.uvOf(q) : [0.0, 0.0];   // from the unturned point
       const p = this.xform ? this.xform(q) : q;

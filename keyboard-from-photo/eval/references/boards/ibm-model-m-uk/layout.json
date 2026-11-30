@@ -525,88 +525,148 @@
    "style": "left"
   },
   "Pad 7": {
-   "main": "7",
-   "extra": [
-    "",
-    "Home"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "7",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "Home",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 8": {
-   "main": "8",
-   "extra": [
-    "",
-    "↑"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "8",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "↑",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 9": {
-   "main": "9",
-   "extra": [
-    "",
-    "PgUp"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "9",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "PgUp",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 4": {
-   "main": "4",
-   "extra": [
-    "",
-    "←"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "4",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "←",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 6": {
-   "main": "6",
-   "extra": [
-    "",
-    "→"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "6",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "→",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 1": {
-   "main": "1",
-   "extra": [
-    "",
-    "End"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "1",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "End",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 2": {
-   "main": "2",
-   "extra": [
-    "",
-    "↓"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "2",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "↓",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 3": {
-   "main": "3",
-   "extra": [
-    "",
-    "PgDn"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "3",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "PgDn",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 0": {
-   "main": "0",
-   "extra": [
-    "",
-    "Ins"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": "0",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "Ins",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad 5": {
    "main": "5",
    "style": "corners"
   },
   "Pad .": {
-   "main": ".",
-   "extra": [
-    "",
-    "Del"
-   ],
-   "style": "corners"
+   "glyphs": [
+    {
+     "text": ".",
+     "pos": "top-left",
+     "size": "normal"
+    },
+    {
+     "text": "Del",
+     "pos": "bottom-left",
+     "size": "small"
+    }
+   ]
   },
   "Pad Enter": {
    "main": "Enter",

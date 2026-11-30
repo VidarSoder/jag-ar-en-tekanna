@@ -1098,11 +1098,18 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "7",
-     "extra": [
-      "Home"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "7",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "Home",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1112,11 +1119,18 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "8",
-     "extra": [
-      "↑"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "8",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "↑",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1126,11 +1140,18 @@
     "h": 1.0,
     "profileRow": "R2",
     "legend": {
-     "main": "9",
-     "extra": [
-      "PgUp"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "9",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "PgUp",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1150,11 +1171,18 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "4",
-     "extra": [
-      "←"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "4",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "←",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1164,8 +1192,13 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "5",
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "5",
+       "pos": "top-left",
+       "size": "normal"
+      }
+     ]
     }
    },
    {
@@ -1175,11 +1208,18 @@
     "h": 1.0,
     "profileRow": "R3",
     "legend": {
-     "main": "6",
-     "extra": [
-      "→"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "6",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "→",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1189,11 +1229,18 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "1",
-     "extra": [
-      "End"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "1",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "End",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1203,11 +1250,18 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "2",
-     "extra": [
-      "↓"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "2",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "↓",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1217,11 +1271,18 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "3",
-     "extra": [
-      "PgDn"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": "3",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "PgDn",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1242,12 +1303,18 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": "0",
-     "extra": [
-      "",
-      "Ins"
-     ],
-     "layout": "corners"
+     "glyphs": [
+      {
+       "text": "0",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "Ins",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    },
    {
@@ -1257,11 +1324,18 @@
     "h": 1.0,
     "profileRow": "R4",
     "legend": {
-     "main": ".",
-     "extra": [
-      "Del"
-     ],
-     "layout": "numpad"
+     "glyphs": [
+      {
+       "text": ".",
+       "pos": "top-left",
+       "size": "normal"
+      },
+      {
+       "text": "Del",
+       "pos": "bottom-left",
+       "size": "small"
+      }
+     ]
     }
    }
   ],
@@ -1707,43 +1781,43 @@
    "style": "center"
   },
   "95": {
-   "style": "numpad"
+   "style": "center"
   },
   "96": {
-   "style": "numpad"
+   "style": "center"
   },
   "97": {
-   "style": "numpad"
+   "style": "center"
   },
   "98": {
    "style": "center"
   },
   "99": {
-   "style": "numpad"
+   "style": "center"
   },
   "100": {
-   "style": "numpad"
+   "style": "center"
   },
   "101": {
-   "style": "numpad"
+   "style": "center"
   },
   "102": {
-   "style": "numpad"
+   "style": "center"
   },
   "103": {
-   "style": "numpad"
+   "style": "center"
   },
   "104": {
-   "style": "numpad"
+   "style": "center"
   },
   "105": {
    "style": "small"
   },
   "106": {
-   "style": "corners"
+   "style": "center"
   },
   "107": {
-   "style": "numpad"
+   "style": "center"
   }
  },
  "keysFrom": "keys",

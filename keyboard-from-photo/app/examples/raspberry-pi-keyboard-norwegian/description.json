@@ -162,8 +162,13 @@
    "h": 0.619,
    "profileRow": "uniform",
    "legend": {
-    "main": "Num Lock",
-    "layout": "left-top"
+    "glyphs": [
+     {
+      "text": "Num Lock",
+      "pos": "top-left",
+      "size": "normal"
+     }
+    ]
    }
   },
   {

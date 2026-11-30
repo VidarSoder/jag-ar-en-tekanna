@@ -24,8 +24,11 @@ the history.
   served instead of a weight is refused (`fetch-again.js`) and there is a `404.html`; pass 2 never falls back to JavaScript.
 - `office-black-100` (worn-off letters look like a bug) and the four live-read examples are out of the dock: the live ones were visibly wrong next to their photos (the code and photos stay; put a
   `data-live-example` button back in `index.html` when they read well). The three worst cup examples are out as well.
-- `internals.js`: the membrane's traces follow the slope under assumed flat caps (a silver line showed at the fn key on 22 of 64 boards).
-- Known, not fixed: the dished cap's top is a fan with flat normals (faint X creases); live reads draw only `main` (no shifted signs);
+- `internals.js`: the membrane's traces follow the slope on every board (a silver line showed at the fn key on 22 of 64 read boards, and above
+  the MX Keys' arrows). `model.js`/`shapes.js`/`glb.js`: a dished top carries its own normals (linear across, so the fan shades as a cylinder):
+  the X creases are gone, no point moved. All reference `model.glb`s, the examples and the standard board are rebuilt.
+- `layout.json` legends may carry `glyphs` (`make-reference.py`): the numpads, K835's shift and Windows key, MX Keys' F11, Enter and shift.
+- Known, not fixed: live reads draw only `main` (no shifted signs);
   the gold's live boards (K65, Apex 7, GMMK) have white legends.
 
 **2026-11-30, 17:30 (the owner's Mac; merged with the next).** The owner's shared photo (8203955504941-88d5160af389, an Apple Wireless

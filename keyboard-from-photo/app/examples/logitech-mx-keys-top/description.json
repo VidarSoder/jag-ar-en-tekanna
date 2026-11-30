@@ -183,11 +183,18 @@
    "h": 0.78,
    "profileRow": "uniform",
    "legend": {
-    "main": "🔇",
-    "extra": [
-     "F11"
-    ],
-    "layout": "fkey-apple"
+    "glyphs": [
+     {
+      "icon": "volume-xmark",
+      "pos": "top-center",
+      "size": "small"
+     },
+     {
+      "text": "F11",
+      "pos": "bottom-center",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -744,8 +751,13 @@
    "h": 1.0,
    "profileRow": "uniform",
    "legend": {
-    "main": "enter",
-    "layout": "right-bottom"
+    "glyphs": [
+     {
+      "text": "enter",
+      "pos": "center-right",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -872,8 +884,13 @@
    "h": 1.0,
    "profileRow": "uniform",
    "legend": {
-    "main": "shift",
-    "layout": "right-bottom"
+    "glyphs": [
+     {
+      "text": "shift",
+      "pos": "center-right",
+      "size": "small"
+     }
+    ]
    }
   },
   {

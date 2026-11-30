@@ -817,8 +817,13 @@
    "h": 1.0,
    "profileRow": "R4",
    "legend": {
-    "main": "shift",
-    "layout": "right-bottom"
+    "glyphs": [
+     {
+      "text": "shift",
+      "pos": "center-right",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -839,7 +844,12 @@
    "h": 1.0,
    "profileRow": "R4",
    "legend": {
-    "main": "⊞"
+    "glyphs": [
+     {
+      "icon": "windows-logo",
+      "size": "small"
+     }
+    ]
    }
   },
   {

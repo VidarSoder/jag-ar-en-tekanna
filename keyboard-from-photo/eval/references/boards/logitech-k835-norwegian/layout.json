@@ -340,16 +340,25 @@
    "style": "stack"
   },
   "Right Shift": {
-   "main": "shift",
-   "style": "right-bottom"
+   "glyphs": [
+    {
+     "text": "shift",
+     "pos": "center-right",
+     "size": "small"
+    }
+   ]
   },
   "Ctrl": {
    "main": "ctrl",
    "style": "small"
   },
   "Win": {
-   "main": "⊞",
-   "style": "center"
+   "glyphs": [
+    {
+     "icon": "windows-logo",
+     "size": "small"
+    }
+   ]
   },
   "Alt": {
    "main": "alt",

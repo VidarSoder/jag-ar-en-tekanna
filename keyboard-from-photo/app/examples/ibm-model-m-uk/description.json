@@ -1132,12 +1132,18 @@
    "h": 1.0,
    "profileRow": "R2",
    "legend": {
-    "main": "7",
-    "extra": [
-     "",
-     "Home"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "7",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "Home",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1147,12 +1153,18 @@
    "h": 1.0,
    "profileRow": "R2",
    "legend": {
-    "main": "8",
-    "extra": [
-     "",
-     "↑"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "8",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "↑",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1162,12 +1174,18 @@
    "h": 1.0,
    "profileRow": "R2",
    "legend": {
-    "main": "9",
-    "extra": [
-     "",
-     "PgUp"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "9",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "PgUp",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1191,12 +1209,18 @@
    "h": 1.0,
    "profileRow": "R3",
    "legend": {
-    "main": "4",
-    "extra": [
-     "",
-     "←"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "4",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "←",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1217,12 +1241,18 @@
    "h": 1.0,
    "profileRow": "R3",
    "legend": {
-    "main": "6",
-    "extra": [
-     "",
-     "→"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "6",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "→",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1232,12 +1262,18 @@
    "h": 1.0,
    "profileRow": "R4",
    "legend": {
-    "main": "1",
-    "extra": [
-     "",
-     "End"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "1",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "End",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1247,12 +1283,18 @@
    "h": 1.0,
    "profileRow": "R4",
    "legend": {
-    "main": "2",
-    "extra": [
-     "",
-     "↓"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "2",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "↓",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1262,12 +1304,18 @@
    "h": 1.0,
    "profileRow": "R4",
    "legend": {
-    "main": "3",
-    "extra": [
-     "",
-     "PgDn"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "3",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "PgDn",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1291,12 +1339,18 @@
    "h": 1.0,
    "profileRow": "R4",
    "legend": {
-    "main": "0",
-    "extra": [
-     "",
-     "Ins"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": "0",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "Ins",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -1306,12 +1360,18 @@
    "h": 1.0,
    "profileRow": "R4",
    "legend": {
-    "main": ".",
-    "extra": [
-     "",
-     "Del"
-    ],
-    "layout": "corners"
+    "glyphs": [
+     {
+      "text": ".",
+      "pos": "top-left",
+      "size": "normal"
+     },
+     {
+      "text": "Del",
+      "pos": "bottom-left",
+      "size": "small"
+     }
+    ]
    }
   }
  ],

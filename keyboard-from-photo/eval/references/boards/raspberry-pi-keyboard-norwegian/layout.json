@@ -129,8 +129,13 @@
    "style": "corners"
   },
   "Num Lock": {
-   "main": "Num Lock",
-   "style": "left-top"
+   "glyphs": [
+    {
+     "text": "Num Lock",
+     "pos": "top-left",
+     "size": "normal"
+    }
+   ]
   },
   "PrtScn": {
    "main": "PrtScn",

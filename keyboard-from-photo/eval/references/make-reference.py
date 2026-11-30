@@ -181,7 +181,7 @@ def describe(id_, layout, fit, photo_img, mask):
     for k, c in zip(keys, rgb):
         own = np.linalg.norm(c - alpha) > 70
         spec = layout.get("legends", {}).get(k["label"], {})
-        legend = {f: spec[f] for f in ("main", "shift", "altgr", "extra") if spec.get(f)}
+        legend = {f: spec[f] for f in ("main", "shift", "altgr", "extra", "glyphs") if spec.get(f)}
         entry = {"x": k["x"], "y": k["y"], "w": k["w"], "h": k["h"], "profileRow": profile_row(k, layout)}
         if legend:                                          # a cap with nothing printed (a space bar) has none
             entry["legend"] = legend

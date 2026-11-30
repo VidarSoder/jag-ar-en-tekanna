@@ -23,7 +23,6 @@
 //   inside.TRAVEL, inside.buildName(ref), inside.add(mesh, ref, keysMm, planeZ, area, outline)
 //   // -> { build, layers, zero, lines, subs, anatomy }
 
-import { CHICLET } from "../reading/describe.js";
 import { cos, dist, pyRound, radians, sin } from "./python-numbers.js";
 import { deck, insidePolygon, outlineDeck, prism, roundedRect, walls } from "./shapes.js";
 
@@ -225,8 +224,7 @@ export function internalsOf(MECH) {
     for (const i of [...m.where.keys()].sort((a, b) => a - b)) of[String(i)] = m.where.get(i);
     const anatomy = { build, matrix: { rows: m.rows.size, cols: m.cols.size, of } };
     const subs = [];
-    const ctx = { mesh, present, zero, area, outline, layers, line, colours, paint, own, anatomy, subs,
-      followSlope: kb.keycaps?.profileGeometry?.note === CHICLET.note, ...m };   // a reading's flat caps on a whole keyboard's case
+    const ctx = { mesh, present, zero, area, outline, layers, line, colours, paint, own, anatomy, subs, ...m };
     if (build === "mx-plate-pcb") mx(ctx);
     else membrane(ctx, build);
     mesh.group = "case";
@@ -403,7 +401,7 @@ export function internalsOf(MECH) {
     }
   }
 
-  function membrane({ mesh, present, zero, area, outline, layers, rows, cols, centres, line, anatomy, followSlope }, build) {
+  function membrane({ mesh, present, zero, area, outline, layers, rows, cols, centres, line, anatomy }, build) {
     const spanOf = new Map(layers.map(([label, b, t]) => [label, [b, t]]));
     // The steel base plate (scissor boards), with a pair of hooks per key for its scissor.
     if (spanOf.has("layer:backplate")) {
@@ -441,7 +439,7 @@ export function internalsOf(MECH) {
         const ms = members.map((i, n) => [centres.get(i), n])
           .sort((p, q) => (bottom ? p[0][0] - q[0][0] : q[0][1] - p[0][1]) || p[1] - q[1]).map(([c]) => c);
         // A long one on a sloping stack follows the slope: at one height it came up through flat caps.
-        const along = (p, q) => (!followSlope || Math.abs(zero(p[1]) - zero(q[1])) < STEEP ? route(p, q, zero(p[1]) + t + 0.02)
+        const along = (p, q) => (Math.abs(zero(p[1]) - zero(q[1])) < STEEP ? route(p, q, zero(p[1]) + t + 0.02)
           : route(p, q, 0).map((seg) => seg.map(([x, y]) => [x, y, zero(y) + t + 0.02])));
         for (let n = 0; n + 1 < ms.length; n++) line(label, "line:silver", along(ms[n], ms[n + 1]));
       }

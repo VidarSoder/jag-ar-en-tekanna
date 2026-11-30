@@ -436,6 +436,7 @@ export function photoSkin(mesh, kb, photo, cam, capOf, turned, keyColours) {
         mesh.p.push(x, y, z + SKIN_LIFT);
         mesh.uv.push((x - tx0) / (tx1 - tx0), (ty1 - y) / (ty1 - ty0));   // in the cell; placed by skinAtlas
       }
+      if (mesh.n.has(n)) mesh.n.set(mesh.m.length, mesh.n.get(n));   // as curved as the top it copies
       mesh.m.push("photo");
       mesh.k.push(-1);
       mesh.g.push(label);
