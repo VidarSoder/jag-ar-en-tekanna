@@ -231,6 +231,67 @@ class HistoryTests(unittest.TestCase):
         self.assertIn("Token-Ledger-Entries: 5", msg)
         self.assertIn("Token-Usage: openai/gpt-5 requests=4 input=0 output=34", msg)
 
+    def roll(self):
+        path = os.path.join(self.repo, "token-accounting", "records", "token-ledger.jsonl")
+        self.assertTrue(Ledger(path, max_shard_bytes=500).roll_if_needed())
+
+    def commit(self, name, key):
+        self.record(key, 4)
+        self.add_file(name + ".txt")
+        self.git("commit", "-qm", name)
+
+    def keys(self, rev="HEAD"):
+        return [e["key"].split(":")[-1] for e in parse(commit_rules.find_ledger(self.repo, rev))[1:]]
+
+    def merge(self, branch):
+        """Merge through the normal hooks; they may stop it to have `git commit` finish it with a rebuilt ledger."""
+        ours = commit_rules.find_ledger(self.repo, "HEAD")
+        sealed = commit_rules.find_ledger(self.repo, "HEAD", sealed_only=True)
+        self.git("merge", "-q", "--no-edit", branch)
+        self.assertTrue(commit_rules.find_ledger(self.repo, "HEAD").startswith(ours))
+        self.assertEqual(commit_rules.find_ledger(self.repo, "HEAD", sealed_only=True), sealed)
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(self.git("status", "--short", "--untracked-files=all", "--", "token-accounting/records").stdout, "")
+
+    def test_branches_with_the_same_sealed_shards_merge_into_one_valid_chain(self):
+        self.record("s1", 7)
+        self.roll()
+        self.commit("sharded", "s2")
+        self.git("checkout", "-qb", "feature")
+        self.commit("f", "f1")
+        self.git("checkout", "-q", "main")
+        self.commit("m", "m1")
+        self.merge("feature")
+        self.assertEqual(self.keys(), ["first", "s1", "s2", "m1", "f1"])
+
+    def test_a_branch_from_before_the_shards_merges_into_the_sharded_ledger(self):
+        self.git("checkout", "-qb", "feature")
+        self.commit("f", "f1")
+        self.git("checkout", "-q", "main")
+        self.record("m1", 3)
+        self.roll()
+        self.commit("sharded", "m2")
+        self.merge("feature")
+        self.assertEqual(self.keys(), ["first", "m1", "m2", "f1"])
+
+    def test_a_side_with_other_sealed_shards_stops_the_merge_and_changes_nothing(self):
+        self.record("s1", 7)
+        self.roll()
+        self.commit("sharded", "s2")
+        self.git("checkout", "-qb", "feature")
+        self.record("f1", 4)
+        self.roll()  # feature alone seals one more shard
+        self.commit("f", "f2")
+        self.git("checkout", "-q", "main")
+        self.commit("m", "m1")
+        head, ours = self.git("rev-parse", "HEAD").stdout, commit_rules.find_ledger(self.repo, "HEAD")
+        with self.assertRaises(subprocess.CalledProcessError) as err:
+            self.git("merge", "-q", "--no-edit", "feature")
+        self.assertIn("does not continue the sealed shards", err.exception.stderr)
+        self.git("merge", "--abort")
+        self.assertEqual((self.git("rev-parse", "HEAD").stdout, commit_rules.find_ledger(self.repo, "HEAD")), (head, ours))
+        self.assertEqual(self.problems(), [])
+
 
 class GuardTests(unittest.TestCase):
     def blocked(self, tool, **inp):

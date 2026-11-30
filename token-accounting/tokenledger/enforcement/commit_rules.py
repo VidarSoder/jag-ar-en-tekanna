@@ -98,8 +98,9 @@ def find_layout(repo, rev):
     return None
 
 
-def find_ledger(repo, rev):
-    """The ledger's concatenated bytes in `rev` ("" means the index), across any sealed shards + active file."""
+def find_ledger(repo, rev, sealed_only=False):
+    """The ledger's concatenated bytes in `rev` ("" means the index), across any sealed shards + active file
+    (`sealed_only`: the sealed shards alone)."""
     for lay in LAYOUTS:
         ledger_rel = lay["ledger"]
         directory, _, _, pattern = shard_spec(ledger_rel)
@@ -135,7 +136,7 @@ def find_ledger(repo, rev):
                     sealed.append((int(m.group(1)), sha))
         if not sealed and active_sha is None:
             continue
-        shas = [sha for _, sha in sorted(sealed)] + ([active_sha] if active_sha is not None else [])
+        shas = [sha for _, sha in sorted(sealed)] + ([active_sha] if active_sha is not None and not sealed_only else [])
         chunks = [git(repo, "cat-file", "blob", sha) for sha in shas]
         return b"".join(chunks)
     return None

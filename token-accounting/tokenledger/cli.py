@@ -12,7 +12,7 @@ import uuid
 from . import layout, parts, providers
 from .enforcement import agent_guard, commit_rules
 from .sources import claude_code
-from .ledger import Ledger, LedgerError, canonical, latest_by_key, verify
+from .ledger import Ledger, LedgerError, canonical, latest_by_key, parse, verify
 from .providers import renormalize
 
 REPO_ROOT = layout.REPO_ROOT
@@ -217,10 +217,36 @@ def cmd_tag(args, ledger):
     print(f"session {line['session_id']} counts towards {line['part']}")
 
 
+def merge_sealed(args):
+    """The entries of HEAD's sealed shards, for a merge git runs ([] when both files are whole ledgers)."""
+    repo = getattr(args, "repo", None)
+    return parse(commit_rules.find_ledger(repo, "HEAD", sealed_only=True) or b"") if repo else []
+
+
+def load_merge_side(sealed, side, name):
+    """One side's whole ledger, verified: its file when that starts at entry 0, else behind the sealed shards."""
+    entries = side.entries()
+    if sealed and (not entries or entries[0].get("seq") != 0):
+        if entries and (entries[0].get("seq"), entries[0].get("prev")) != (len(sealed), sealed[-1]["hash"]):
+            raise LedgerError(f"{name} side's ledger does not continue the sealed shards in HEAD, so it cannot be merged")
+        entries = sealed + entries
+    problems = verify(entries, renormalize)
+    if problems:
+        raise LedgerError(f"{name} side's ledger failed verification, refusing to merge:\n  " + "\n  ".join(problems))
+    return entries
+
+
 def cmd_merge_driver(args, ledger):
-    """git merge driver: keep our chain and re-chain any usage only the other branch recorded."""
-    ours, theirs = Ledger(args.ours), Ledger(args.theirs)
-    ours_entries, theirs_entries = load_verified(ours), load_verified(theirs)
+    """git merge driver: keep our chain and re-chain any usage only the other branch recorded.
+
+    git hands over each side's active file alone, so a side whose file starts after entry 0 is read behind the
+    sealed shards in HEAD. A side that does not continue them (it sealed other shards) stops the merge.
+    """
+    ours = Ledger(args.ours, max_shard_bytes=0)  # git's temporary file: the next append to the real ledger rolls it
+    theirs = Ledger(args.theirs, max_shard_bytes=0)
+    sealed = merge_sealed(args)
+    ours_entries = load_merge_side(sealed, ours, "our")
+    theirs_entries = load_merge_side(sealed, theirs, "the other")
     if not ours_entries:
         with open(args.ours, "w", encoding="utf-8") as f:
             f.writelines(canonical(e) + "\n" for e in theirs_entries)

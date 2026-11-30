@@ -58,6 +58,10 @@ Each branch's ledger is its own valid chain. The merge driver (registered by
 `tokenledger install`) keeps our side's chain unchanged and appends any request
 only the other side recorded, re-chained, with `merged_from` pointing to the
 original entry. The original entries stay in that branch's history.
+git gives the driver each side's active file alone, so it reads a side that starts after
+entry 0 behind the sealed shards in HEAD. A side whose file does not continue them (it
+sealed shards of its own) stops the merge with the message "does not continue the sealed
+shards"; nothing is changed. The merge driver that runs is the checked-out branch's own.
 
 ## Calls made through opencode (e.g. DeepSeek)
 
