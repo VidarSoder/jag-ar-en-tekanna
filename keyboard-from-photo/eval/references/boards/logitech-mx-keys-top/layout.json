@@ -10,7 +10,7 @@
   "Esc": {
    "main": "esc",
    "extra": [
-    "🔓"
+    "🔒"
    ],
    "style": "fkey-apple"
   },
@@ -50,18 +50,42 @@
    "style": "fkey-apple"
   },
   "F6": {
-   "main": "◠",
-   "extra": [
-    "F6"
-   ],
-   "style": "fkey-apple"
+   "glyphs": [
+    {
+     "text": "◠",
+     "pos": "center",
+     "size": "normal"
+    },
+    {
+     "text": "·  ·  ·",
+     "pos": "top-center",
+     "size": "small"
+    },
+    {
+     "text": "F6",
+     "pos": "bottom-right",
+     "size": "small"
+    }
+   ]
   },
   "F7": {
-   "main": "◠",
-   "extra": [
-    "F7"
-   ],
-   "style": "fkey-apple"
+   "glyphs": [
+    {
+     "text": "◠",
+     "pos": "center",
+     "size": "normal"
+    },
+    {
+     "text": "\\ ı /",
+     "pos": "top-center",
+     "size": "small"
+    },
+    {
+     "text": "F7",
+     "pos": "bottom-right",
+     "size": "small"
+    }
+   ]
   },
   "F8": {
    "main": "⏪",
@@ -85,18 +109,11 @@
    "style": "fkey-apple"
   },
   "F11": {
-   "glyphs": [
-    {
-     "icon": "volume-xmark",
-     "pos": "top-center",
-     "size": "small"
-    },
-    {
-     "text": "F11",
-     "pos": "bottom-center",
-     "size": "small"
-    }
-   ]
+   "main": "🔇",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey-apple"
   },
   "F12": {
    "main": "🔉",
@@ -132,12 +149,12 @@
   "Menu": {
    "main": "▤",
    "extra": [
-    "🔓"
+    "🔒"
    ],
    "style": "fkey-apple"
   },
   "Lock": {
-   "main": "🔓",
+   "main": "🔒",
    "style": "fkey-apple"
   },
   "`": {
@@ -448,7 +465,7 @@
    "style": "small"
   },
   "Clear": {
-   "main": "clear | 🔓",
+   "main": "clear | 🔒",
    "style": "small"
   },
   "Pad /": {

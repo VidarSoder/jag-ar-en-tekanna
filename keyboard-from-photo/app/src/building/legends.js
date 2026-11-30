@@ -8,6 +8,7 @@
 // A key's drawing comes from its legend (keyboard/1: main, shift, altgr, extra) and its layout:
 //   center       main large, centred in the upper part (letters, arrows)
 //   small        main small, centred (F-keys, Esc, nav and modifier names); "\n" breaks lines
+//   word         main a little larger than small, centred (a word on a cap whose description gives no layout)
 //   stack        shift above, main below, centred (number row, punctuation)
 //   numpad       main large on top, extra[0] small below (numpad keys with a second function)
 //   left         main large, at the left (a backspace arrow)
@@ -22,6 +23,7 @@
 //   letter-numpad / nordic-numpad  a letter or a Nordic key with its numpad sign small and dim at the upper right
 //   logo         a mark drawn on the key: extra ["raspberry"] the Raspberry Pi berry
 //   fkey-apple   main (an icon) above, extra[0] (F1...) small at the lower right
+//   fkey-short   the same on a half-height key: the icon in the middle, F1... small at its right
 //   left-bottom / right-bottom  main small in that corner (Apple's Shift, Tab, Return, Delete)
 //   apple-mod    extra[0] (⌘ ⌥ ^) at the top right, main (cmd, alt, ctrl) at the bottom left
 // Worn legends (legend.worn: "all" or "main") are left out, as the board looks. Marks (keys[].marks:
@@ -228,6 +230,7 @@ function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn
   };
   if (style === "center") put([cx, y0 + 0.44 * h], main, big, "mm", colour, 0.80 * w, 0.72 * h);
   else if (style === "small") put([cx, y0 + 0.48 * h], main, small, "mm", colour, 0.82 * w, 0.76 * h);
+  else if (style === "word") put([cx, y0 + 0.48 * h], main, pyRound(0.255 * u), "mm", colour, 0.82 * w, 0.76 * h);
   else if (style === "stack") {
     put([cx, y0 + 0.28 * h], legend.shift ?? "", mid, "mm", colour, 0.80 * w, 0.36 * h);
     put([cx, y0 + 0.70 * h], main, mid, "mm", colour, 0.80 * w, 0.36 * h);
@@ -249,7 +252,7 @@ function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn
     if (extra.length > 1) put([x0 + 0.14 * u, y0 + 0.70 * h], extra[1], mid, "lm", colour, 0.44 * w, 0.36 * h);
   } else if (style === "letter-altgr") {
     put([cx, y0 + 0.40 * h], main, big, "mm", colour, 0.76 * w, 0.52 * h);
-    for (const e of extra.slice(0, 1)) put([x1 - 0.14 * u, y0 + 0.74 * h], e, small, "rm", colour, 0.44 * w, 0.30 * h);
+    put([x1 - 0.14 * u, y0 + 0.74 * h], extra[0] ?? legend.altgr ?? "", small, "rm", colour, 0.44 * w, 0.30 * h);
   } else if (style === "letter-kana") {
     put([x0 + 0.15 * u, y0 + 0.32 * h], main, mid, "lm", colour, 0.46 * w, 0.38 * h);
     put([x1 - 0.14 * u, y0 + 0.70 * h], legend.altgr ?? "", mid, "rm", colour, 0.46 * w, 0.38 * h);
@@ -279,6 +282,9 @@ function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn
   } else if (style === "fkey-apple") {
     put([cx, y0 + 0.40 * h], main, mid, "mm", colour, 0.76 * w, 0.42 * h);
     for (const e of extra.slice(0, 1)) put([x1 - 0.12 * u, y0 + 0.78 * h], e, pyRound(0.16 * u), "rm", colour, 0.44 * w, 0.24 * h);
+  } else if (style === "fkey-short") {
+    put([cx, y0 + 0.48 * h], main, big, "mm", colour, 0.40 * w, 0.72 * h);
+    for (const e of extra.slice(0, 1)) put([x1 - 0.14 * u, y0 + 0.70 * h], e, pyRound(0.24 * u), "rm", colour, 0.28 * w, 0.44 * h);
   } else if (style === "left-bottom") put([x0 + 0.14 * u, y0 + 0.72 * h], main, small, "lm", colour, Math.max(0.6 * w, w - 0.28 * u), 0.36 * h);
   else if (style === "right-bottom") put([x1 - 0.14 * u, y0 + 0.72 * h], main, small, "rm", colour, Math.max(0.6 * w, w - 0.28 * u), 0.36 * h);
   else if (style === "apple-mod") {

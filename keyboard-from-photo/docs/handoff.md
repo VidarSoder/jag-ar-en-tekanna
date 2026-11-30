@@ -20,6 +20,10 @@ accurate (the ratchet, gameplan section 7). The newest state first; the dated se
 the history.
 
 **2026-11-30, evening (deadline polish, before the SweClockers entry).** Reviewed by agents (code, end to end, every board, every example):
+- Every sign on an upload's caps (`from-description.js` `legendStyle`, for keys whose description gives no `legend.layout`): shifted signs (`stack`, or
+  `nordic` corners with AltGr), € µ and JIS kana (JIS layouts only), numpad second functions (full size and numpads), words at their printed size
+  (`word`), Apple boards their own way (words in the corners, option/command, F numbers, Swedish ° and €). `legendDrawing[i].legend` overrides what is
+  drawn, the description is untouched. Icon glyphs make a cap special (photo-printed): the examples use text glyphs. Compared before/after on 15 boards.
 - The page: work that was overtaken no longer reports or draws; a missing share link says so; a broken file clears the stage; a page
   served instead of a weight is refused (`fetch-again.js`) and there is a `404.html`; pass 2 never falls back to JavaScript.
 - `office-black-100` (worn-off letters look like a bug) and the four live-read examples are out of the dock: the live ones were visibly wrong next to their photos (the code and photos stay; put a

@@ -307,6 +307,46 @@ export function keyGrid(keys) {
 const DRAWN = ["knob", "dial", "roller", "scroll-wheel", "button"];
 export const controlsOf = (kb) => (kb.features?.controls || []).filter((c) => DRAWN.includes(c.kind) && "x" in c && "y" in c);
 
+// How a board prints its caps, for the keys whose description does not say (legend.layout): whether its caps carry
+// third signs (a board that prints AltGr signs sets them all in the corners), whether it is an Apple layout (words in
+// the lower corners, hardly any third signs), the numpad's second functions by key id, and the grid's middle.
+const KANA = /^[\u3040-\u30ff\u31f0-\u31ff]/u, LETTER = /^\p{L}$/u;
+function legendBoard(kb, legends) {
+  const ref = kb.layout?.ref ?? "", [x0, , x1] = keyGrid(kb.keys);
+  const lang = language(kb, legends), apple = /^catalog:apple-(magic|macbook|aluminium|white)/.test(ref), swedish = lang === "sv-SE";
+  const kana = /_jis/.test(ref);                              // a board only its language says is Japanese is misread: no kana
+  const third = (l) => (!l?.altgr || (apple ? !(swedish && l.altgr === "@") : !kana && KANA.test(l.altgr)) ? "" : l.altgr);
+  const names = { ...legends.names, ...(legends.namesByLanguage?.[lang] || {}) };
+  const numpad = /^qmk:(fullsize|numpad)/.test(ref) ? { kp7: names.home, kp8: names.up, kp9: names.pgup, kp4: names.left, kp6: names.right,
+    kp1: names.end, kp2: names.down, kp3: names.pgdn, kp0: names.ins, kpdot: names.del } : {};
+  return { apple, swedish, iso: /-iso$/.test(ref), third, numpad, corners: !apple && kb.keys.some((k) => third(k.legend) && k.legend.shift), middle: (x0 + x1) / 2 };
+}
+
+// What a Swedish Apple keyboard prints where a PC's prints another sign, and the words by the modifiers' signs.
+const APPLE_SWEDISH = { "½": "°", "¤": "€" }, APPLE_MODS = { "⌥": ["option", "alt"], "⌘": ["command", "cmd"] }, APPLE_EDGE = /^[⇥⇪⇧⌫]$/u;
+
+// The place of a key's legends when its description names none, and the legends themselves where the board prints
+// more than the description holds: every sign its cap carries is drawn. Shifted signs over the main one, or in the
+// corners on a board with AltGr signs; a letter with its AltGr sign or its kana below; a numpad digit over its second
+// function; words (Ctrl, F1, Page Up) small, as caps print them; the rest alone in the middle.
+function legendStyle(key, board) {
+  const legend = key.legend ?? {}, { main = "", extra = [] } = legend, altgr = board.third(legend);
+  if (!key.legend || legend.worn || key.artisan) return { style: "center" };
+  const left = key.x + (key.w ?? 1) / 2 < board.middle, short = (key.h ?? 1) < 0.8;
+  if (extra.length) return { style: board.apple && /^F\d+$/.test(extra[0]) ? (short ? "fkey-short" : "fkey-apple") : "center" };
+  if (altgr && !legend.shift && LETTER.test(main)) return { style: KANA.test(altgr) ? "letter-kana" : "letter-altgr" };
+  if (legend.shift || altgr) {
+    const shift = board.apple && board.swedish ? APPLE_SWEDISH[legend.shift] ?? legend.shift : legend.shift;
+    return { style: board.corners || altgr ? "nordic" : "stack", legend: { ...legend, shift, altgr } };
+  }
+  if (board.numpad[key.id] && /^[\d.,]$/.test(main)) return { style: "numpad", legend: { ...legend, extra: [board.numpad[key.id]] } };
+  if (board.apple && Object.hasOwn(APPLE_MODS, main)) {
+    return { style: "apple-mod", legend: { ...legend, main: APPLE_MODS[main][board.iso ? 1 : 0], extra: [main], side: left ? "Left" : "Right" } };
+  }
+  if (board.apple && key.role === "modifier" && !short && ([...main].length > 1 || APPLE_EDGE.test(main))) return { style: left ? "left-bottom" : "right-bottom" };
+  return { style: [...main].length > 1 && !short ? "word" : "center" };
+}
+
 // The builder's input from a keyboard/1 description (its key array expanded first). The key pitch:
 // as given, else the layout's, else 19.05 mm. With the photo (RGB pixels: photo-print.js) and the
 // camera fitted to it, the case's decals and special caps take their pixels from it.
@@ -341,9 +381,11 @@ export function toRef(description, library, { pitch = null, photo = null, camera
   const alpha = (kb.keycaps?.colourway || {}).alpha || {};
   const sink = c.keySinkMm;
   const drawing = {};
+  const board = legendBoard(kb, library.legends);
   kb.keys.forEach((key, i) => {
     const legend = key.legend || {};
-    drawing[String(i)] = { style: legend.layout ?? "center", ...("worn" in legend ? { worn: legend.worn } : {}) };
+    const told = legend.layout && !(board.apple && legend.layout === "fkey" && /^F\d+$/.test(legend.extra?.[0] ?? ""));   // pass 2's icons: set as Apple's others
+    drawing[String(i)] = { ...(told ? { style: legend.layout } : legendStyle(key, board)), ...("worn" in legend ? { worn: legend.worn } : {}) };
   });
   return {
     keyboard: kb,

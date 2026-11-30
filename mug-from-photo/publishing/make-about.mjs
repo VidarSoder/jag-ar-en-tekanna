@@ -444,28 +444,27 @@ export function renderLicences(n, made = new Date()) {
     <h2>Källor och licenser</h2>
     <h3>Exempelfotona</h3>
     <ul class="sources">
-      ${examples.map((p) => `<li>${p.source ? `<a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.label)}</a>` : esc(p.label)}: ${esc(p.credit)}, ${esc(p.license)}</li>`).join("\n      ")}
+      ${examples.map((p) => `<li>${p.source ? `<a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.label)}</a>` : esc(p.label)}: ${esc(p.credit)}, ${esc(/^(public domain|allmän egendom)$/i.test(p.license) ? "allmän egendom" : p.license)}</li>`).join("\n      ")}
     </ul>
-    <p class="note">Mumin-illustrationer © Moomin Characters; visas här bara för lokal testning.</p>
     <h3>Rummet och bordet i 3D-vyn</h3>
     <ul class="sources">
       <li><a href="https://polyhaven.com/a/warm_restaurant_night" rel="noopener" target="_blank">Warm Restaurant (Night)</a> och <a href="https://polyhaven.com/a/wood_table_001" rel="noopener" target="_blank">Wood Table 001</a> från <a href="https://polyhaven.com" rel="noopener" target="_blank">Poly Haven</a>, CC0.</li>
     </ul>
     <h3>Träning och mätning</h3>
     <ul class="sources">
-      <li>Foton från <a href="https://commons.wikimedia.org" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0, public domain, CC BY, CC BY-SA), med källa per foto.</li>
+      <li>Foton från <a href="https://commons.wikimedia.org" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0, allmän egendom, CC BY, CC BY-SA), med källa per foto.</li>
       <li>Foton via <a href="https://openverse.org" rel="noopener" target="_blank">Openverse</a>, med licens och källa per foto.</li>
       <li><a href="https://www.lvisdataset.org" rel="noopener" target="_blank">LVIS</a> (CC BY 4.0) på <a href="https://cocodataset.org" rel="noopener" target="_blank">COCO</a>-foton från Flickr med fri licens.</li>
       <li>Fler foton från COCO och Open Images, med Flickr-licens per foto (några bara för icke-kommersiellt bruk), där maskerna ritats av SAM 3 och BiRefNet.</li>
       <li><a href="https://storage.googleapis.com/openimages/web/index.html" rel="noopener" target="_blank">Open Images</a> (masker CC BY 4.0, foton CC BY 2.0 från Flickr, med fotograf per foto).</li>
-      <li>Foton från <a href="https://huggingface.co/datasets/Spawning/PD12M" rel="noopener" target="_blank">PD12M</a> och Megalith (CC0 och public domain), CommonCatalog (CC BY) och <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html" rel="noopener" target="_blank">Amazon Berkeley Objects</a> (CC BY 4.0, © Amazon.com).</li>
+      <li>Foton från <a href="https://huggingface.co/datasets/Spawning/PD12M" rel="noopener" target="_blank">PD12M</a> och Megalith (CC0 och allmän egendom), CommonCatalog (CC BY) och <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html" rel="noopener" target="_blank">Amazon Berkeley Objects</a> (CC BY 4.0, © Amazon.com).</li>
       <li>Bordsytor och rumspanoramor i de renderade koppfotona från <a href="https://polyhaven.com" rel="noopener" target="_blank">Poly Haven</a> (CC0).</li>
       <li>Koppväggar uppmätta på 3D-modeller från Objaverse (CC BY), <a href="https://sketchfab.com" rel="noopener" target="_blank">Sketchfab</a> (CC BY, CC BY-SA och CC BY-NC, med upphovsperson och länk per modell i träningens förteckning), Toys4K (Stojanov m.fl. 2021; bara i träningen, mätningarna delas inte vidare) och Google Scanned Objects (CC BY 4.0).</li>
       <li><a href="https://www.ycbbenchmarks.com" rel="noopener" target="_blank">YCB</a> och <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/" rel="noopener" target="_blank">Google Scanned Objects</a> (CC BY 4.0): 3D-skannade muggar och riggfoton.</li>
     </ul>
     <h3>Byggt med</h3>
     <ul class="sources">
-      <li>I sidan: <a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), <a href="https://github.com/elalish/manifold" rel="noopener" target="_blank">manifold</a> (Apache 2.0, för utskriftsfilerna) utskärningsmodellen, byggd på ${n.backbone.name} (ImageNet-vikter, ${n.backbone.licence === "apache-2.0" ? "Apache 2.0" : "BSD-3"}), och läsmodellen, byggd på MobileNetV3-Small (ImageNet-vikter, BSD-3).</li>
+      <li>I sidan: <a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), <a href="https://github.com/elalish/manifold" rel="noopener" target="_blank">manifold</a> (Apache 2.0, för utskriftsfilerna) utskärningsmodellen, byggd på ${n.backbone.name} (ImageNet-vikter, ${n.backbone.licence === "apache-2.0" ? "Apache 2.0" : "BSD-3"}), och läsmodellen, byggd på ${n.readingBackbone} (ImageNet-vikter, ${n.readingBackbone.startsWith("RepViT") ? "Apache 2.0" : "BSD-3"}).</li>
       <li>För träningen: PyTorch och torchvision (BSD-3), timm (Apache 2.0), BiRefNet (MIT) och SAM 3 (Metas SAM-licens) som lärare för maskerna, och DeepSeek som granskar dem.</li>
       <li>Allt med licens och länk samlas också i <code>mug-from-photo/LICENSES.md</code> i källkoden.</li>
     </ul>

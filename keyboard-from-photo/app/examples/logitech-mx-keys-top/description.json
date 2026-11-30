@@ -31,7 +31,7 @@
    "legend": {
     "main": "esc",
     "extra": [
-     "🔓"
+     "🔒"
     ],
     "layout": "fkey-apple"
    }
@@ -113,11 +113,23 @@
    "h": 0.78,
    "profileRow": "uniform",
    "legend": {
-    "main": "◠",
-    "extra": [
-     "F6"
-    ],
-    "layout": "fkey-apple"
+    "glyphs": [
+     {
+      "text": "◠",
+      "pos": "center",
+      "size": "normal"
+     },
+     {
+      "text": "·  ·  ·",
+      "pos": "top-center",
+      "size": "small"
+     },
+     {
+      "text": "F6",
+      "pos": "bottom-right",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -127,11 +139,23 @@
    "h": 0.78,
    "profileRow": "uniform",
    "legend": {
-    "main": "◠",
-    "extra": [
-     "F7"
-    ],
-    "layout": "fkey-apple"
+    "glyphs": [
+     {
+      "text": "◠",
+      "pos": "center",
+      "size": "normal"
+     },
+     {
+      "text": "\\ ı /",
+      "pos": "top-center",
+      "size": "small"
+     },
+     {
+      "text": "F7",
+      "pos": "bottom-right",
+      "size": "small"
+     }
+    ]
    }
   },
   {
@@ -183,18 +207,11 @@
    "h": 0.78,
    "profileRow": "uniform",
    "legend": {
-    "glyphs": [
-     {
-      "icon": "volume-xmark",
-      "pos": "top-center",
-      "size": "small"
-     },
-     {
-      "text": "F11",
-      "pos": "bottom-center",
-      "size": "small"
-     }
-    ]
+    "main": "🔇",
+    "extra": [
+     "F11"
+    ],
+    "layout": "fkey-apple"
    }
   },
   {
@@ -289,7 +306,7 @@
    "legend": {
     "main": "▤",
     "extra": [
-     "🔓"
+     "🔒"
     ],
     "layout": "fkey-apple"
    }
@@ -301,7 +318,7 @@
    "h": 0.78,
    "profileRow": "uniform",
    "legend": {
-    "main": "🔓",
+    "main": "🔒",
     "layout": "fkey-apple"
    }
   },
@@ -1083,7 +1100,7 @@
    "h": 1.0,
    "profileRow": "uniform",
    "legend": {
-    "main": "clear | 🔓",
+    "main": "clear | 🔒",
     "layout": "small"
    }
   },

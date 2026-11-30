@@ -18,7 +18,7 @@ buildSite({
   app: join(PART, "app"), dist: join(PART, "dist"),
   liveSite: "https://kopp-e2j.pages.dev/",
   entries: ["src/main.js", "src/pipeline/worker.js", "src/pipeline/fit-worker.js"],
-  pages: ["index.html", "hur-funkar-det.html", "licenser.html"],
+  pages: ["index.html", "hur-funkar-det.html", "licenser.html", "404.html"],
   // Manifold (WebAssembly) is not bundled: the worker loads it on the first print download.
   copy: ["vendor/manifold-3d@3.5.4", "models", "examples", "scene", "about", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"],
   worker: join(PART, "reporting", "worker.js"),

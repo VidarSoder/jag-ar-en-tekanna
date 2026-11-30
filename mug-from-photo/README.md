@@ -47,6 +47,7 @@ mug-from-photo/
 │   ├── site.json               what web-shell's shared header and footer say for SeeKopp: logo, name, motto, menu, footer facts
 │   ├── hur-funkar-det.html     how it works, with the numbers (made by publishing/make-about.mjs; never by hand)
 │   ├── licenser.html           privacy and every source's licence, from the footer (made by publishing/make-about.mjs)
+│   ├── 404.html                the page for an address that leads nowhere
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
 │   ├── og.jpg                  the share image, 1200×630 (made by publishing/make-icons.sh)
 │   ├── examples/               example photos and thumbnails, WebP (never trained on; credited in manifest.json)
