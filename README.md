@@ -32,7 +32,6 @@ eller ladda upp ett eget foto.
 | `.claude/launch.json` | lokala webbservrar: SeeKopp på 4817 (bygget på 4816), SeeTangent på 4818 (bygget på 4819), SeeLab på 4820 |
 | `.githooks/` | git-hooks: strukturkontroll, synk och verifiering av tokenloggen, commit-trailers |
 | `.github/workflows/checks.yml` | CI: strukturkontroll, tokenkontroller, alla delars tester |
-| `.github/workflows/deploy-sites.yml` | Ska publicera SeeTangent och SeeLab på Cloudflare Pages vid push till main; saknar än så länge Cloudflares nyckel, så de publiceras för hand (SeeKopp publiceras av Cloudflares Git-koppling) |
 | `.gitattributes` | sammanslagningsdrivrutin för tokenloggen |
 
 ## Uppsättning, en gång per klon

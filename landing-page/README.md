@@ -28,5 +28,4 @@ landing-page/
     node landing-page/publishing/build.mjs
     npx wrangler@3.114.0 pages deploy landing-page/dist --project-name seelab --branch main   # by hand
 
-`.github/workflows/deploy-sites.yml` would deploy it on a push to main that touches `landing-page/` or
-`web-shell/`, but the repository has no `CLOUDFLARE_API_TOKEN` secret yet, so its runs fail.
+It is deployed by hand only, also when `web-shell/` changes.

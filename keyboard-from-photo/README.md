@@ -5,8 +5,7 @@ principles as [mug-from-photo](../mug-from-photo/README.md): a hand-checked gold
 every change scored against it and kept only when the numbers get better.
 
 The site is **SeeTangent** (SeeKopp's sibling), live at https://tangent-xgm.pages.dev/ (Cloudflare
-Pages project `tangent`, deployed by hand with the commands below: `.github/workflows/deploy-sites.yml` would do it
-on every push, but the repository has no `CLOUDFLARE_API_TOKEN` secret, so its runs fail), on the shared shell (`web-shell/`):
+Pages project `tangent`, deployed by hand with the commands below), on the shared shell (`web-shell/`):
 SeeKopp's design, header, footer, stage and about page, with its own logo, texts and examples.
 SeeLab (`landing-page/`) links both.
 
