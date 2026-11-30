@@ -35,6 +35,7 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .stage.has-mug::before { opacity: 1; }
 .stage.instant-dark::before { transition: none; opacity: 1; }
 .stage.instant-dark .empty, .stage.instant-dark .slot { transition: none; opacity: 0; }
+.spec strong { min-height: 1.05em; }             /* its line is there before the count is */
 .has-mug .spec, .has-mug .hint { color: rgb(255 255 255 / 0.72); }
 .has-mug .spec strong { color: #fff; }
 .has-mug .spec span { color: rgb(255 255 255 / 0.72); }   /* the shell's muted grey is 3.4:1 on the black stage */
@@ -117,10 +118,8 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
   .dock-nav { width: 32px; height: 32px; }
   .dock-meta { display: none; }
   .spec { max-width: calc(100% - 32px); }
-  .spec .lang { flex-wrap: wrap; }
   /* Side-by-side gallery view on phones: photo cleanly in top half below .spec, 3D model/printscreen in bottom half (no overlap). */
   .compare .photo { inset: 72px 14px calc(50% + 6px); }
-  .compare:has(.spec.lang-on) .photo { inset: 96px 14px calc(50% + 6px); }
   .compare #viewer { left: 0; width: 100%; top: calc(50% - 2px); height: calc(50% - 8px); }
   .compare .render-shot { inset: calc(50% + 6px) 14px 54px; }
 }
@@ -147,17 +146,6 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
   #share .label { display: none; }
   #share[data-tip]::after { left: auto; right: 0; }
 }
-
-/* The legends' language, under the key count when a keyboard is read from a photo with a standard layout: the reader
-   often mixes the Nordic languages up and has no name for some (Spanish, Greek), so the visitor can say. Its line is
-   always there inside .spec (positioned over the stage), hidden until it applies, so showing it moves nothing. */
-.spec .lang { display: flex; align-items: center; gap: 6px; margin-top: 4px; visibility: hidden; pointer-events: none; }
-.spec.on.lang-on .lang { visibility: visible; pointer-events: auto; }
-.busy .spec .lang, .view:has(.status.on) .spec .lang { pointer-events: none; }   /* .spec is faded out then */
-.spec .lang label { font-size: 12px; color: var(--muted); }
-.has-mug .spec .lang label { color: rgb(255 255 255 / 0.72); }
-.spec .lang select { height: 28px; padding: 0 8px; border: 1px solid var(--line, #d9cfc2); border-radius: 999px; font: inherit; font-size: 13px;
-  background: var(--surface, #fffaf0); color: var(--ink, #1d1a16); cursor: pointer; }
 
 /* Exploded view (#explode): positioned over .view so nothing ever shifts layout (CLS = 0). */
 .pill.round.explode-btn { right: calc(14px + var(--save-w) + 8px + 40px); }

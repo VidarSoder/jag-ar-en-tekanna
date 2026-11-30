@@ -1,5 +1,5 @@
 // SeeTangent's server side, on Cloudflare Pages: publishing/build.mjs bundles this file as the site's
-// _worker.js, and _routes.json sends it only /api/*; every other request is the static site. Shared
+// _worker.js, and _routes.json sends it only /api/*, / and /delade; every other request is the static site. Shared
 // keyboards are kept in Workers KV (the DELADE binding, publishing/wrangler.toml); whether a photo
 // shows a keyboard is decided here by Workers AI (the AI binding, keyboard-check.js).
 //
@@ -36,6 +36,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) {
+      if (url.pathname === "/delade" && request.method === "GET") return galleryPage(request, env, ctx, url);
       const delad = url.pathname === "/" && request.method === "GET" ? url.searchParams.get("delad") : null;
       if (delad && ID.test(delad)) return sharedPage(request, env, ctx, url, delad);
       return env.ASSETS.fetch(request);
@@ -48,6 +49,20 @@ export default {
     }
   },
 };
+
+// The gallery with its first page of shares written into it and their photos asked for at once, so the tiles come with the
+// page instead of after it. The plain page when the list cannot be had.
+async function galleryPage(request, env, ctx, url) {
+  const listUrl = new Request(new URL("/api/delade", url.origin).toString(), { method: "GET" });
+  const [asset, page] = await Promise.all([env.ASSETS.fetch(request), cached(listUrl, ctx, () => list(env, null)).then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  if (asset.status !== 200 || !page) return asset;
+  const ahead = page.items.slice(0, 6).map(({ id }) => `<link rel="preload" as="image" href="api/delade/${id}/bild" fetchpriority="high">`).join("");
+  const data = `<script type="application/json" id="first-page">${JSON.stringify(page).replace(/</g, "\\u003c")}</script>`;
+  const html = (await asset.text()).replace("</head>", () => `${ahead}</head>`).replace("</main>", () => `</main>${data}`);
+  const headers = new Headers(asset.headers);
+  for (const h of ["content-length", "etag", "last-modified"]) headers.delete(h);
+  return new Response(html, { status: 200, headers });
+}
 
 // Rewrite Open Graph / Twitter image tags on /?delad=<id> so pasted links show the shared keyboard photo.
 async function sharedPage(request, env, ctx, url, id) {

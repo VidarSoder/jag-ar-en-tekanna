@@ -19,6 +19,28 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 15:00 (the half-read K260, the language picker gone, the gallery's speed, new photos).**
+- **Half reads:** the page asked for the reader's names (`model.json`) a second time per photo; one dropped request skipped pass 2 and
+  the language silently (reproduced on 496d7320 by dropping just that request). The names now come with the reading (reader-worker.js), and
+  every file the page needs is asked for again (`app/src/fetch-again.js`). Pass 2's 18 s count from when its networks are here (45 s for those),
+  a lost GPU is made again for the next photo, and a pass 2 that still fails says so under the key count. Tested in Chrome with dropped, cut, 503
+  and 24 s late files: only a dead network loses the details.
+- **The language picker is gone** (the owner: it finds the language by itself).
+- **Speed:** the build runs in a worker (`building/build-worker.js`; the page stood still 516 ms, now 0). `/delade` comes with its first page of shares
+  written in (worker.js galleryPage, `_routes.json`), main and gallery have names by content, links skip Cloudflare's `.html` redirect, Chrome makes
+  the page under the pointer ahead (`ahead.json`, Speculation-Rules). The dock is kept between flips and a flip's photo frame is put in anew: shift 0.15 -> 0.
+  Measured on this Mac, live before against local after: open a tile 143-188 -> 80 ms, flips about 30 ms both. What is left: 200 ms when the 3D is first
+  drawn (model-viewer's shaders). Nothing here is arithmetic a faster language would help.
+- **New photos** (Openverse and Wikimedia Commons, openly licensed, none named in our records, 30 with a keyboard and ten that show none; not kept
+  in the repository): seven of the ten were turned away (not a magazine page, a board's label, a blurred close-up). Two faults fixed: `qmk:ortho_5x15` is where
+  the reader puts boards it has no name for (0 of 15 right over the 373), so unless nearly sure the likeliest staggered board is taken (an XD75 and three
+  Preonics stay grids); cream letters read white beside cold modifiers keep their cream. Still wrong: two keyboards in one photo, parts of a board,
+  split Atreus-like boards as Planck.
+- All 373 photos on this build against the last full run (`ref9`): no failure, and only
+  eleven boards differ in more than the case's print. Ten are photos the reader took for a 5x15 grid (laptops, the ZX
+  Spectrum+, a Psion) that now get a staggered layout; none of them has its exact layout. The eleventh is
+  the red-framed 65 % board, whose letters are cream now. All eleven looked at beside the live build: all better.
+
 **2026-11-30, 10:30 (no glints on dark cases' prints).** `photo-print.js` clearGlints: on a reading's own wide print (100 mm and
   up) over a dark case (below 85 of 255), light specks with eight fellows, clumps among forty and whole glittering fields are
   cleared, and the rim of the keys' well along the front. Glare that stays keeps its grain, or it looks like spots of paint. The
@@ -258,7 +280,7 @@ The owner used Antigravity (Gemini 4 Neon) from 28 Nov 14:27; it wrote no handof
     2026-11-22), and the input size is not shown to be the cause (t18 at 768 px is no better on gold). Candidate
     levers, none tried: real Nordic labels (11 nb, 23 da of 2,277; the 259 combined-Nordic photos by primary letter,
     days of labelling), finding the renders' sv-SE bias, and the key reader's letters (`chain.language_from_letters`).
-- **The site has a language picker** ("Språk på tangenterna", under the key count): offered whenever a reading with a
+- **The site had a language picker until 2026-11-30** (the owner: the point is that it finds the language by itself): offered whenever a reading with a
   standard layout is on screen (one's own photo or a shared one), never only when the reader is unsure, since wrong
   reads are often sure (19 of the 67 at 0.8 or more; 082 at 0.89). A change builds the same reading again with that
   language; a share sent after it carries it (checked by catching the POST in the page: picked.language sv-SE, nothing

@@ -137,3 +137,17 @@ test("everything outside /api/ is the static site, with dynamic OG tags on /?del
   assert.ok(page.includes('content="768"'));
   assert.ok(page.includes('content="512"'));
 });
+
+test("the gallery comes with its first page written in, and plainly when the list fails", async () => {
+  const env = fakeEnv();
+  const { id } = await (await worker.fetch(post("/api/delade", { photo: b64(jpeg(768, 512)), reading: READING, run: "r8-msoup1" }), env)).json();
+  env.ASSETS = { fetch: async () => new Response("<html><head></head><main></main></html>", { headers: { etag: "x", "content-type": "text/html" } }) };
+  const res = await worker.fetch(new Request(`${SITE}/delade`), env), html = await res.text();
+  assert.equal(res.headers.get("etag"), null);
+  assert.ok(html.includes(`<link rel="preload" as="image" href="api/delade/${id}/bild"`));
+  const data = JSON.parse(html.match(/id="first-page">(.*?)<\/script>/)[1]);
+  assert.equal(data.items[0].id, id);
+  env.DELADE.list = async () => { throw new Error("down"); };
+  const plain = await worker.fetch(new Request(`${SITE}/delade`), env);
+  assert.equal(await plain.text(), "<html><head></head><main></main></html>");
+});

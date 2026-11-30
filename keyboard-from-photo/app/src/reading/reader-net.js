@@ -89,10 +89,16 @@ export async function createReader(graph, weights, { gpu = true } = {}) {
   if (!onGpu) return { ...net, forward: async (rgb, h, w) => net.forward(rgb, h, w) };
   return {
     ...net, backend: "webgpu",
+    get lost() { return onGpu.lost; },
     async forward(rgb, h, w) {
       if (h !== onGpu.input || w !== onGpu.input || onGpu.lost) return net.forward(rgb, h, w);
-      const [pooled, pix, last] = await onGpu.run(rgb);
-      return net.heads(pooled, { ...onGpu.pixels, data: pix }, last && { ...onGpu.last, data: last });
+      try {
+        const [pooled, pix, last] = await onGpu.run(rgb);
+        return net.heads(pooled, { ...onGpu.pixels, data: pix }, last && { ...onGpu.last, data: last });
+      } catch (err) {
+        console.warn("WebGPU failed for the reader, using JavaScript", err);
+        return net.forward(rgb, h, w);
+      }
     },
   };
 }
@@ -355,6 +361,9 @@ function polygonArea(pts) {
   return pyRound(Math.abs(s) / 2, 4);
 }
 
+const GRID_SURE = 0.93, GRID_OTHER = 0.02;
+const NOT_STAGGERED = /numpad|ortho|planck|preonic|split_3x5|alice|maltron|steno|typematrix|dactyl|corne|kyria|lily58|lotus58|sofle|moonlander|voyager|glove80|defy|kinesis|ErgoDox|freestyle|sculpt|960-ergo|x-bows|model-100|tartarus|g13|preh|luminex|blackberry/i;
+
 // The reader's outputs for one photo (RGBA pixels): the names it picks and how sure it is of each,
 // the colours (#rrggbb) and the case top's corners (shares of the photo's width and height).
 export async function readPhoto(net, image) {
@@ -387,7 +396,23 @@ export async function readPhoto(net, image) {
       sure.ref = pyRound(1 / sum, 3);
     }
   }
+  // The 5 x 15 grid is where the reader puts boards it has no name for (laptops, home computers, a part of a board; none of
+  // the 15 of 373 test photos it named so is one). Unless it is nearly sure, the likeliest board with staggered rows it
+  // also thought of, if it gave that one any weight.
+  let guessed = false;                                       // the layout is only near: not to be trusted key by key
+  if (picked.ref === "qmk:ortho_5x15" && sure.ref < GRID_SURE) {
+    const logits = out.names.ref, names = net.vocab.ref;
+    let best = -1, sum = 0;
+    for (const v of logits) sum += Math.exp(v);
+    for (let i = 0; i < logits.length; i++) if (!NOT_STAGGERED.test(names[i]) && (best < 0 || logits[i] > logits[best])) best = i;
+    const share = Math.exp(logits[best]) / sum;
+    if (share >= GRID_OTHER) {
+      picked.ref = names[best];
+      sure.ref = pyRound(share, 3);
+      guessed = true;
+    }
+  }
   const maskShare = maskCoverage(out.mask, N, nw, nh, ox, oy);
   const quadArea = polygonArea(corners);
-  return { picked, sure, colours, corners, maskShare, quadArea };
+  return { picked, sure, colours, corners, maskShare, quadArea, ...(guessed ? { guessed } : {}) };
 }

@@ -18,7 +18,7 @@ const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
 buildSite({
   app: join(PART, "app"), dist: join(PART, "dist"),
   liveSite: "https://tangent-xgm.pages.dev/",
-  entries: ["src/main.js", "src/reading/reader-worker.js", "src/sharing/gallery.js"],
+  entries: ["src/main.js", "src/reading/reader-worker.js", "src/building/build-worker.js", "src/sharing/gallery.js"],
   pages: ["index.html", "delade.html", "hur-funkar-det.html", "licenser.html"],
   // the server: shared keyboards (sharing/README.md); only /api/* reaches it
   worker: join(PART, "sharing", "worker.js"),
@@ -45,7 +45,7 @@ buildSite({
 
 // Route /api/* and / (for dynamic OG previews on /?delad=<id>) through _worker.js, while keeping all static
 // assets (.js, .bin, .glb, .webp, .woff2, other HTML pages) on Cloudflare Pages' direct static edge.
-writeFileSync(join(PART, "dist", "_routes.json"), JSON.stringify({ version: 1, include: ["/api/*", "/"], exclude: [] }) + "\n");
+writeFileSync(join(PART, "dist", "_routes.json"), JSON.stringify({ version: 1, include: ["/api/*", "/", "/delade"], exclude: [] }) + "\n");
 
 // The networks' weights under a name made from their content (each <name>.json names its own, the worker reads
 // that), so the site keeps them for a year and a new model is a new name: the reader's, and pass 2's two.
@@ -58,3 +58,30 @@ for (const [folder, name] of [["reader", "model"], ["pass-two", "aligner"], ["pa
   writeFileSync(join(at, `${name}.json`), JSON.stringify({ ...JSON.parse(readFileSync(join(at, `${name}.json`), "utf8")), weights }));
   console.log(`${folder} weights: models/${folder}/${weights}`);
 }
+
+// The pages' own scripts under a name made from their content, kept for good: a visit asks the network for the page alone.
+// (The workers keep their names, main.js finds them beside itself.)
+const dist = join(PART, "dist"), pages = ["index.html", "delade.html", "hur-funkar-det.html", "licenser.html"];
+for (const name of ["main", "gallery"]) {
+  const to = `${name}-${createHash("sha256").update(readFileSync(join(dist, `${name}.js`))).digest("hex").slice(0, 12)}.js`;
+  renameSync(join(dist, `${name}.js`), join(dist, to));
+  for (const page of pages) {
+    const at = join(dist, page), html = readFileSync(at, "utf8");
+    if (html.includes(`src="${name}.js"`)) writeFileSync(at, html.replaceAll(`src="${name}.js"`, `src="${to}"`).replace("</head>", `<link rel="modulepreload" href="${to}"></head>`));
+  }
+}
+// Links to the pages' clean addresses: Cloudflare sends /delade.html on to /delade, one more round trip.
+for (const page of pages) {
+  const at = join(dist, page);
+  writeFileSync(at, readFileSync(at, "utf8").replace(/<a href="(delade|hur-funkar-det|licenser)\.html/g, '<a href="$1'));
+}
+// Chrome makes the page a pointer rests on ready before the click (Speculation-Rules); the others ignore it.
+writeFileSync(join(dist, "ahead.json"), JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }] }, eagerness: "moderate" }] }) + "\n");
+const headers = readFileSync(join(dist, "_headers"), "utf8");
+writeFileSync(join(dist, "_headers"), `/main-*
+  Cache-Control: public, max-age=31536000, immutable
+/gallery-*
+  Cache-Control: public, max-age=31536000, immutable
+/ahead.json
+  Content-Type: application/speculationrules+json
+` + headers.replace("  X-Frame-Options: DENY\n", "  X-Frame-Options: DENY\n  Speculation-Rules: \"/ahead.json\"\n"));

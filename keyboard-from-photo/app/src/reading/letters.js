@@ -159,6 +159,7 @@ export async function createLetterNets(alignerGraph, alignerWeights, keysGraph, 
     placeOnGpu?.maxima([64, 64], [1], [[0, 0]], [[[0, 0]]])]).catch((err) => console.warn("WebGPU's first run failed", err));
   return {
     keys, backend: onGpu ? "webgpu" : "javascript", place: placeOnGpu ?? null,
+    get lost() { return Boolean(onGpu?.lost || keysOnGpu?.lost || placeOnGpu?.lost); },
     // A key's crop (3×96×96 in 0..1) -> its main legend's logits.
     async read(rgb) { return (await this.readAll(rgb)).main; },
     async readAll(rgb) {
@@ -174,8 +175,12 @@ export async function createLetterNets(alignerGraph, alignerWeights, keysGraph, 
     },
     async heat(rgb) {
       if (onGpu && !onGpu.lost) {
-        const [data] = await onGpu.run(rgb);
-        return { c: 1, h: Math.ceil(ch / STRIDE), w: Math.ceil(cw / STRIDE), data };
+        try {
+          const [data] = await onGpu.run(rgb);
+          return { c: 1, h: Math.ceil(ch / STRIDE), w: Math.ceil(cw / STRIDE), data };
+        } catch (err) {
+          console.warn("WebGPU failed for the aligner, using JavaScript", err);
+        }
       }
       return aligner.forward(rgb, ch, cw);
     },
@@ -849,6 +854,14 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
         || (chromaOf(p2) >= 0.30 && chromaOf(f) >= 0.30 && chromaOf(p2) - chromaOf(p1) >= 0.10));
     if (!refinedAlpha && alphaIdxs.length >= 8 && told(baseAlpha, faceA, alphaTarget, faceM)) {
       refinedAlpha = hexOf(...baseAlpha);
+      alphaTarget = parseRgb01(refinedAlpha);
+    }
+    // Cream letters read white beside modifiers of a cold colour: the photo's light is not what tints them.
+    const creamHue = (v) => hueDeg(v) >= 35 && hueDeg(v) <= 62;
+    if (!refinedAlpha && alphaIdxs.length >= 20 && faceA && faceM && chromaOf(alphaTarget) < 0.06 && lumOf(alphaTarget) > 0.7
+        && chromaOf(faceA) >= 0.14 && creamHue(faceA) && lumOf(faceA) > 0.6 && chromaOf(faceM) >= 0.10 && hueDist(faceA, faceM) >= 110) {
+      const gain = Math.min(1.15, lumOf(alphaTarget) / lumOf(faceA));
+      refinedAlpha = hexOf(...faceA.map((v) => Math.min(1, v * gain)));
       alphaTarget = parseRgb01(refinedAlpha);
     }
     if (!refinedMod && modPool.length >= 4 && told(baseMod, faceM, modTarget, faceA)) {

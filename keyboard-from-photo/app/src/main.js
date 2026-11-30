@@ -19,8 +19,10 @@
 // and Nordic ones): after the first build, pass 2 (reading/letters.js, in the reader's worker) reads the keys right
 // of P, L and 0, and where they name another language the reading is built again in it before it is shown.
 
-import { buildAll, buildKeyboard, buildStl, loadKit, planPassTwo } from "./building/build-keyboard.js";
+import { buildKeyboard, buildStl, loadKit, planPassTwo } from "./building/build-keyboard.js";
+import { buildBytes, warmBuilder } from "./building/build-client.js";
 import { expand } from "./building/from-description.js";
+import { asBytes, asJson, fetchAgain } from "./fetch-again.js";
 import { applyPassTwo } from "./reading/letters.js";
 import { applySplit } from "./reading/split-letters.js";
 import { lettersInBrowser, readInBrowser, warm } from "./reading/reader-client.js";
@@ -40,7 +42,7 @@ let last = null;         // what was shown last, for "Gör om": { example }, { f
 let current = null;      // the model on screen: { id, name, keys, build, footprintMm, description, descObj, baseDesc, tuned }
 let generation = 0;      // a newer click makes older work stale
 let shareable = null;    // one's own photo, read and built: { file, reading, run }, what "Dela" sends
-let readNow = null;      // the reading on screen (one's own photo or a shared one): { reading, run, vocab }, for the language picker
+let readNow = null;      // the reading on screen (one's own photo or a shared one): { reading, run, description, ... }
 let activeSharedId = null;
 let hydrateTimer = 0;
 let fadeToken = 0;
@@ -53,7 +55,7 @@ function ensureViewer() {
     s.type = "module";
     s.src = "vendor/model-viewer@3.5.0/model-viewer.min.js";
     s.onload = () => customElements.whenDefined("model-viewer").then(resolve, reject);
-    s.onerror = reject;
+    s.onerror = (e) => { viewerReady = null; s.remove(); reject(e); };   // the next one asks again
     document.head.append(s);
   }));
 }
@@ -84,8 +86,8 @@ function hideRenderShot(fade = false) {
 }
 let webgpuOk = null;
 const hasWebGpu = () => (webgpuOk ??= Boolean(navigator.gpu) ? navigator.gpu.requestAdapter().then(Boolean).catch(() => false) : Promise.resolve(false));
-const vocabulary = () => fetch("models/reader/model.json").then((r) => r.json());   // the reader's names (describe()'s vocab)
-const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then((r) => r.json());
+const vocabulary = () => fetchAgain("models/reader/model.json", asJson);   // the reader's names (describe()'s vocab), for a shared keyboard: a photo's reading brings them
+const examplesInfo = fetchAgain("examples/examples.json", asJson, { cache: "no-cache" });
 
 // --- progress -------------------------------------------------------------------------
 
@@ -120,9 +122,9 @@ async function fromExample(id) {
   const info = (await examplesInfo).find((e) => e.id === id);
   begin();
   const [bitmap, trace, bytes] = await Promise.all([
-    fetch(`examples/${id}/photo.webp?v=${info.v}`).then((r) => r.blob()).then(createImageBitmap),
-    fetch(`examples/${id}/trace.json?v=${info.v}`).then((r) => r.json()),
-    fetch(`examples/${id}/model.glb?v=${info.v}`).then((r) => r.arrayBuffer()),   // v: its content hash
+    fetchAgain(`examples/${id}/photo.webp?v=${info.v}`, (r) => r.blob()).then(createImageBitmap),
+    fetchAgain(`examples/${id}/trace.json?v=${info.v}`, asJson),
+    fetchAgain(`examples/${id}/model.glb?v=${info.v}`, asBytes),   // v: its content hash
     ensureViewer(),
   ]);
   if (stale()) return;
@@ -237,7 +239,6 @@ function reveal({ animate = true, reframe = false, sideBySide = false } = {}) {
   $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto gick inte att läsa"
     : current.read ? (current.details ? `tangenter · ${current.details}` : "tangenter, lästa från ditt foto")
     : "tangenter, var och en på sin plats";
-  showLanguage();
   $("spec").classList.add("on");
   setActions("ready");
   window.ready = true;                                     // for capturing the page when it is done
@@ -420,8 +421,8 @@ mv.addEventListener("camera-change", (e) => {
 
 // --- one's own photo: shown and scanned, then told how it is ------------------------------
 
-async function fromPhoto(file, language = null) {
-  last = { file, language };                               // language: the one the visitor picked, kept by "Gör om"
+async function fromPhoto(file) {
+  last = { file };
   const gen = ++generation;
   const stale = () => gen !== generation;
   begin();
@@ -438,9 +439,9 @@ async function fromPhoto(file, language = null) {
   if (stale()) return;
   await showPhotoOnStage(bitmap);
   if (stale()) return;
-  // Start Pass 1 reading, vocabulary, builder kit (setting.glb + fonts + layouts) and 3D viewer in parallel!
+  // Start Pass 1 reading, builder kit (setting.glb + fonts + layouts) and 3D viewer in parallel!
   const read = readInBrowser(file).catch((err) => { console.warn("reading failed:", err); return null; });
-  const vocab = vocabulary().catch(() => null);           // the reader's names, for the language picker
+  warmBuilder();
   const kitReady = loadKit().catch((err) => { console.warn("loading kit failed:", err); return null; });
   const viewerLoad = ensureViewer().catch(() => {});
   await sweep("read", reduced ? 160 : 600, stale);
@@ -464,26 +465,25 @@ async function fromPhoto(file, language = null) {
     const due = lettersDue(reading);                       // pass 2: language, per-key accents, media row, half row, missing caps
     progress(due ? "letters" : "build", 0);
     await new Promise(requestAnimationFrame);              // the status shows before the build starts
-    const [names, kit] = await Promise.all([vocab, kitReady]);
+    const names = reading.vocab, kit = await kitReady;     // names: the reader's (describe()'s vocab)
     if (stale()) return;
-    if (language && names && reading.description.layout?.standard !== "none" && language !== reading.reading.picked.language) {
-      reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language } };
-      reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
-    }
     try {
       if (!kit) throw new Error("builder kit unavailable");
       let photo = null, camera = null, details = "", pass2Data = null;
-      if (due && names) {
+      if (due) {
         const plan = await planPassTwo(reading.description, kit);
         const pass2 = await creep("letters", lettersOf(file, reading, plan)
           .catch((err) => { console.warn("pass 2 failed:", err); return null; }), stale);
         if (stale()) return;
         pass2Data = pass2;
+        if (!pass2) details = "detaljerna gick inte att läsa den här gången, prova Gör om";
         const same = (l) => SAME_LANGUAGE[l] ?? l;
-        if (pass2?.language && !language && same(pass2.language) !== same(reading.reading.picked.language)) {
+        if (pass2?.language && same(pass2.language) !== same(reading.reading.picked.language)) {
           reading.reading = { ...reading.reading, picked: { ...reading.reading.picked, language: pass2.language } };
           reading.description = { ...describe(reading.reading.picked, reading.reading.colours, names, reading.run), name: reading.description.name };
         }
+        // On a layout that is only near, keys that look special in numbers are the layout's misses.
+        if (pass2 && reading.reading.guessed && Object.keys(pass2.personal ?? {}).length > 6) pass2.personal = {};
         if (pass2) {
           const applied = applyLetters(reading.description, pass2, expand, kit.library);
           if (applied.changed) {
@@ -497,8 +497,7 @@ async function fromPhoto(file, language = null) {
         }
       }
       progress("build", 0.3);
-      const made = await buildAll(reading.description, kit, { compact: true, metal: isMetalFinish(reading.description.case?.finish), photo, camera });
-      bytes = made.glb.buffer;
+      bytes = await buildBytes(reading.description, { compact: true, metal: isMetalFinish(reading.description.case?.finish), photo, camera });
       readBuilt = true;
       if (readBuilt) {
         shareable = { file, reading: reading.reading, run: reading.run };
@@ -513,7 +512,7 @@ async function fromPhoto(file, language = null) {
   try {
     await viewerLoad;
     await ensureViewer();
-    bytes ??= await fetch("standard/model.glb").then((r) => r.arrayBuffer());
+    bytes ??= await fetchAgain("standard/model.glb", asBytes);
     const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
     model = showModel(bytes);
     progress("build", 0);
@@ -536,7 +535,8 @@ async function fromPhoto(file, language = null) {
 }
 // Pass 2 on WebGPU for any unibody reading: aligner + key reader for ISO language, per-key personal colours,
 // stickers/novelties/artisans (photo-printed), wear, rotary encoders, missing keycaps, media icons & case decals.
-const LETTERS_WAIT = 18000;
+// The answer is waited for from when their networks (15 MB) are here, and those for a slow network's while.
+const LETTERS_WAIT = 18000, LETTERS_LOAD = 45000;
 const lettersDue = (reading) => reading.backend === "webgpu";
 const applyLetters = (description, r, ...how) => (r.split ? applySplit : applyPassTwo)(description, r, ...how);
 function lettersOf(file, reading, plan) {
@@ -552,13 +552,16 @@ function lettersOf(file, reading, plan) {
     alphaLegend: reading.reading.colours?.alphaLegend ?? null,
     iso: reading.description.layout?.standard === "iso",
   };
-  const said = lettersInBrowser(file, job).then((r) => {
+  let loaded;
+  const ready = new Promise((resolve) => { loaded = resolve; });
+  const late = Promise.race([ready.then(() => "reading"), wait(LETTERS_LOAD)]).then((state) => state && wait(LETTERS_WAIT)).then(() => null);
+  const said = lettersInBrowser(file, job, loaded).then((r) => {
     console.info("pass2:", { lang: r.language, accents: Object.keys(r.accents ?? {}).length, legends: Object.keys(r.legendColours ?? {}).length,
       personal: Object.keys(r.personal ?? {}).length, decals: (r.caseDecals ?? []).length, media: Object.keys(r.mediaIcons ?? {}).length,
       missing: Object.keys(r.missing ?? {}).length, halfRow: r.halfRow?.due ?? false, marks: r.marks, share: +r.share.toFixed(3), ms: r.ms, times: r.times });
     return split ? { ...r, split } : r;
   });
-  return Promise.race([said, wait(LETTERS_WAIT).then(() => null)]).catch((err) => { console.warn("pass2 failed:", err); return null; });
+  return Promise.race([said, late]).catch((err) => { console.warn("pass2 failed:", err); return null; });
 }
 
 // The description as a file to download ("Ladda ner beskrivningen"), for a keyboard built here.
@@ -569,59 +572,7 @@ function descriptionUrl(description) {
   return descriptionBlob;
 }
 
-// The legends' language: offered under the key count whenever a reading with a standard layout is on screen (the
-// reader is often sure and still wrong between the Nordic languages, so it is not kept for unsure reads only). A
-// change builds the same reading again with the chosen language; a share sent after it carries that language.
-function showLanguage() {
-  const pick = $("lang-pick"), r = readNow;
-  const on = Boolean(!activeSharedId && r?.vocab && r.description?.layout?.standard !== "none" && [...pick.options].some((o) => o.value === r.reading.picked.language));
-  if (on) pick.value = r.reading.picked.language;
-  pick.disabled = !on;
-  $("spec").classList.toggle("lang-on", on);
-}
-$("lang-pick").onchange = (e) => run(() => relabel(e.target.value));
 const isMetalFinish = (finish) => ["anodised", "brushed", "brushed-metal", "copper"].includes(finish);
-async function relabel(language) {
-  const r = readNow;
-  if (!r || language === r.reading.picked.language) return;
-  const gen = ++generation;
-  const stale = () => gen !== generation;
-  playing++;                                               // a build still narrating stops
-  $("lang-pick").disabled = true;
-  stage.classList.add("busy");
-  setActions("busy");
-  const kit = await loadKit();
-  const reading = { ...r.reading, picked: { ...r.reading.picked, language } };
-  let description = { ...describe(reading.picked, reading.colours, r.vocab, r.run), name: r.description.name };
-  let details = r.details ?? "", photo = r.photo ?? null, camera = r.camera ?? null;
-  if (r.pass2) {
-    const applied = applyLetters(description, r.pass2, expand, kit.library);
-    if (applied.changed) {
-      description = applied.description;
-      details = applied.summary;
-      if (applied.needsPhoto && r.pass2.photo && r.pass2.camera) {
-        photo = r.pass2.photo;
-        camera = r.pass2.camera;
-      }
-    }
-  }
-  progress("build", 0);
-  await new Promise(requestAnimationFrame);
-  const bytes = await buildKeyboard(description, kit, { compact: true, metal: isMetalFinish(description.case?.finish), photo, camera });
-  if (stale()) return;
-  const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
-  const model = showModel(bytes.buffer);
-  await loaded;
-  if (stale()) return;
-  readNow = { ...r, reading, description, details, photo, camera };
-  if (last?.file) last.language = language;                // "Gör om" reads the photo again and keeps this language
-  if (shareable) shareable = { ...shareable, reading, id: null, prepared: null };   // a share already sent keeps what it was sent with
-  current = { ...current, keys: keyCount(model), build: model.build, footprintMm: model.footprintMm,
-              description: descriptionUrl(description), descObj: description, details, photo, camera };
-  mv.pause();
-  reveal({ animate: false });
-}
-
 async function ensureDescription() {
   if (!current) return null;
   if (!current.descObj && current.description) {
@@ -655,7 +606,6 @@ function begin() {
   readNow = null;
   exploded = false;
   updateExplodeButton();
-  $("spec").classList.remove("lang-on");
   $("notice").hidden = true;
   $("stamp").classList.remove("show");
   stage.classList.add("busy");
@@ -787,10 +737,18 @@ function setPhotoUrl(url, ar = null) {
     img = Object.assign(document.createElement("img"), { className: "photo-img", alt: "", decoding: "async" });
     frame.prepend(img);
   }
-  if (ar && Number.isFinite(ar) && ar > 0.2 && ar < 5) frame.style.setProperty("--ar", ar.toFixed(4));
-  img.onload = () => {
-    if (img.naturalWidth && img.naturalHeight) frame.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(4));
+  // Another photo's shape: the frame is put in anew with it, so no box on the page is seen changing (CLS 0).
+  const shape = (value) => {
+    const to = value.toFixed(4);
+    if (frame.style.getPropertyValue("--ar") === to) return;
+    const focused = document.activeElement === frame;
+    frame.remove();
+    frame.style.setProperty("--ar", to);
+    layer.append(frame);
+    if (focused) frame.focus({ preventScroll: true });
   };
+  if (ar && Number.isFinite(ar) && ar > 0.2 && ar < 5) shape(ar);
+  img.onload = () => { if (img.naturalWidth && img.naturalHeight) shape(img.naturalWidth / img.naturalHeight); };
   img.src = url;
   $("trace").replaceChildren();
   layer.hidden = false;
@@ -830,7 +788,7 @@ $("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) && $("file").click();
 $("again").onclick = () => usable($("again")) && last && run(() => (last.example ? fromExample(last.example)
   : last.shared ? fromShared(last.shared, { animate: true })
-  : last.description ? fromDescription(last.description) : fromPhoto(last.file, last.language)));
+  : last.description ? fromDescription(last.description) : fromPhoto(last.file)));
 $("notice-retry").onclick = () => { $("notice").hidden = true; examples[0].focus(); };
 $("rebuild").onclick = () => {
   if (!usable($("rebuild"))) return;
@@ -975,11 +933,15 @@ addEventListener("pointerdown", (e) => {
 });
 addEventListener("keydown", (e) => { if (e.key === "Escape") openSaveMenu(false); });
 
+// A page the browser makes ahead of a click (Speculation-Rules, publishing/build.mjs) does nothing heavy before it is shown.
+const shown = document.prerendering ? new Promise((resolve) => document.addEventListener("prerenderingchange", resolve, { once: true })) : Promise.resolve();
+
 // On the main page (not a shared gallery link), warm the 3D viewer and reader weights once idle.
 // On ?delad=<id>, skip eager warming so the two printscreens load first with zero contention.
-addEventListener("load", () => {
+addEventListener("load", async () => {
+  await shown;
   if (new URLSearchParams(location.search).has("delad")) return;
-  (window.requestIdleCallback ?? ((f) => setTimeout(f, 3000)))(() => { ensureViewer().catch(() => {}); warm(); }, { timeout: 4000 });
+  (window.requestIdleCallback ?? ((f) => setTimeout(f, 3000)))(() => { ensureViewer().catch(() => {}); warm(); warmBuilder(); }, { timeout: 4000 });
 }, { once: true });
 
 function run(task) {
@@ -1125,49 +1087,60 @@ function exitSharedMode(clearUrl = false) {
   }
 }
 
+// The dock's strip of shared keyboards: made once per list and then only told which one is shown, so a flip
+// touches a few attributes and no picture is made again.
+let sharedDock = null;             // { items, cursor, buttons, prev, next, meta, strip }
 function renderSharedDock(id) {
   const items = sharedRecords ?? [];
+  if (!sharedDock || sharedDock.items !== items || sharedDock.cursor !== sharedCursor || !sharedDock.strip.isConnected) sharedDock = makeSharedDock(items);
+  const { buttons, prev, next, meta, strip } = sharedDock;
   const idx = items.findIndex((r) => r.id === id);
+  buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+  prev.disabled = idx <= 0;
+  next.disabled = idx < 0 || (idx >= items.length - 1 && !sharedCursor);
+  if (meta) meta.textContent = idx >= 0 ? `${idx + 1} / ${items.length}${sharedCursor ? "+" : ""}` : "";
+  requestAnimationFrame(() => buttons[idx]?.isConnected && strip.scrollTo({ left: buttons[idx].offsetLeft - strip.offsetLeft - (strip.clientWidth - buttons[idx].offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" }));
+  warmNeighbourShots(id);          // the neighbours' pictures, so a flip has them already
+  if (idx >= items.length - 3 && sharedCursor) loadMoreSharedRecords();
+}
+
+function flipShared(dir) {
+  const list = sharedRecords ?? [], to = list.findIndex((r) => r.id === activeSharedId) + dir;
+  if (to >= 0 && to < list.length) run(() => fromShared(list[to].id, { push: true }));
+}
+
+function makeSharedDock(items) {
   dock.classList.add("shared-mode");
   dock.setAttribute("aria-label", "Delade tangentbord");
   const chevron = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const prev = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", innerHTML: chevron("M15 6l-6 6 6 6"), disabled: idx <= 0 });
+  const prev = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", innerHTML: chevron("M15 6l-6 6 6 6") });
   prev.setAttribute("aria-label", "Föregående delade tangentbord");
-  prev.onclick = () => { if (idx > 0) run(() => fromShared(items[idx - 1].id, { push: true })); };
-  const next = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", innerHTML: chevron("M9 6l6 6-6 6"), disabled: idx < 0 || (idx >= items.length - 1 && !sharedCursor) });
+  prev.onclick = () => flipShared(-1);
+  const next = Object.assign(document.createElement("button"), { type: "button", className: "dock-nav", innerHTML: chevron("M9 6l6 6-6 6") });
   next.setAttribute("aria-label", "Nästa delade tangentbord");
   next.onclick = async () => {
-    if (idx >= items.length - 2 && sharedCursor) await loadMoreSharedRecords();
     const list = sharedRecords ?? [];
-    const cur = list.findIndex((r) => r.id === activeSharedId);
-    if (cur >= 0 && cur < list.length - 1) run(() => fromShared(list[cur + 1].id, { push: true }));
+    if (list.findIndex((r) => r.id === activeSharedId) >= list.length - 2 && sharedCursor) await loadMoreSharedRecords();
+    flipShared(1);
   };
   const strip = document.createElement("div");
   strip.className = "dock-strip";
-  for (let i = 0; i < items.length; i++) {
-    const item = items[i];
+  const buttons = items.map((item, i) => {
     const btn = Object.assign(document.createElement("button"), { type: "button", className: "ex" });
-    btn.setAttribute("aria-pressed", String(item.id === id));
     btn.setAttribute("aria-label", `Delat tangentbord ${i + 1} av ${items.length}`);
     const img = Object.assign(document.createElement("img"), { src: `api/delade/${encodeURIComponent(item.id)}/bild`, alt: "", width: 48, height: 48, loading: i < 8 ? "eager" : "lazy", decoding: "async" });
     btn.append(img);
     btn.addEventListener("pointerenter", () => warmSharedImages(item.id, item.render !== false), { once: true, passive: true });
     btn.onclick = () => { if (item.id !== activeSharedId) run(() => fromShared(item.id, { push: true })); };
-    strip.append(btn);
-  }
-  const meta = Object.assign(document.createElement("span"), {
-    className: "dock-meta",
-    textContent: idx >= 0 ? `${idx + 1} / ${items.length}${sharedCursor ? "+" : ""}` : "",
+    return btn;
   });
+  strip.append(...buttons);
+  const meta = items.length > 1 ? Object.assign(document.createElement("span"), { className: "dock-meta" }) : null;
   const exit = Object.assign(document.createElement("button"), { type: "button", className: "dock-exit", textContent: "Exempel" });
   exit.setAttribute("aria-label", "Visa exempeltangentbord");
   exit.onclick = () => exitSharedMode(true);
-  dock.replaceChildren(prev, strip, next, ...(items.length > 1 ? [meta] : []), exit);
-  requestAnimationFrame(() => strip.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" }));
-  // Prefetch neighbour printscreens immediately so switching takes ~15-30 ms.
-  if (idx > 0) warmSharedImages(items[idx - 1].id, items[idx - 1].render !== false);
-  if (idx >= 0 && idx < items.length - 1) warmSharedImages(items[idx + 1].id, items[idx + 1].render !== false);
-  if (idx >= items.length - 3 && sharedCursor) loadMoreSharedRecords();
+  dock.replaceChildren(prev, strip, next, ...(meta ? [meta] : []), exit);
+  return { items, cursor: sharedCursor, buttons, prev, next, meta, strip };
 }
 
 // Keyboard arrow navigation between shared records (or examples) when not typing or using a select/dialog.
@@ -1238,8 +1211,8 @@ function buildSharedRecord(id, onProgress = null) {
       }
     }
     onProgress?.("build");
-    const made = await buildAll(description, kit, { compact: true, metal: isMetalFinish(description.case?.finish), photo, camera });
-    const entry = { blob: shared.blob, reading: shared.reading, run: runName, description, vocab: net, bytes: made.glb.buffer, photo, camera, details, pass2: pass2Data };
+    const bytes = await buildBytes(description, { compact: true, metal: isMetalFinish(description.case?.finish), photo, camera });
+    const entry = { blob: shared.blob, reading: shared.reading, run: runName, description, vocab: net, bytes, photo, camera, details, pass2: pass2Data };
     if (sharedModelCache.size >= 24) sharedModelCache.delete(sharedModelCache.keys().next().value);
     sharedModelCache.set(id, entry);
     return entry;
@@ -1336,7 +1309,6 @@ async function fromShared(id, { push = false, animate = false } = {}) {
   exploded = false;
   updateExplodeButton();
   $("notice").hidden = true;
-  $("spec").classList.remove("lang-on");
 
   const rec = (sharedRecords ?? []).find((r) => r.id === id) ?? null;
   const recAr = rec?.w && rec?.h ? rec.w / rec.h : null;
@@ -1372,7 +1344,6 @@ async function fromShared(id, { push = false, animate = false } = {}) {
     $("spec-text").textContent = cached?.details ? `tangenter · ${cached.details}`
       : cachedKeys ? "tangenter · delat tangentbord" : "Delat tangentbord · klicka på 3D för att vrida";
     $("spec").classList.add("on");
-    showLanguage();
     setActions("ready");
 
     const [photoOk, renderOk] = await Promise.all([waitImage(photoEl), waitImage(renderImg)]);
@@ -1391,11 +1362,13 @@ async function fromShared(id, { push = false, animate = false } = {}) {
       window.ready = true;
       warmNeighbourShots(id);
       // Load the 3D & animation engine quietly AFTER the visitor settles (never slowing down flips).
+      await shown;
+      if (stale()) return;
       hydrateTimer = setTimeout(() => {
         if (!stale() && activeSharedId === id && current?.previewOnly) {
           hydrateShared3d(id, { silent: true }).catch(() => {});
         }
-      }, 650);
+      }, 1200);
       return;
     }
     if (!photoOk) {

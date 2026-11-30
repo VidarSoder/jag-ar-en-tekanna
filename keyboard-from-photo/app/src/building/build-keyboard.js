@@ -15,6 +15,7 @@
 // keyboard comes alone. The custom caps' typefaces and icon fonts (data/fonts/sources.json, 1.5 MB)
 // are fetched only for a description that names a font or an icon.
 
+import { asBytes, asJson, fetchAgain } from "../fetch-again.js";
 import { toRef } from "./from-description.js";
 import { toGlb } from "./glb.js";
 import { toStl } from "./stl.js";
@@ -59,33 +60,22 @@ export async function makeKit({ profiles, mechanisms, layouts, legends, products
 // The page's kit, fetched once, relative to the page (app/ and the built site alike).
 let pageKit = null;
 export function loadKit(base = "") {
-  const get = async (path) => {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const r = await fetch(`${base}${path}`);
-        if (!r.ok) throw new Error(`${path}: ${r.status}`);
-        return r;
-      } catch (err) {
-        if (attempt === 1) throw err;
-        await new Promise((res) => setTimeout(res, 150));
-      }
-    }
-  };
+  const json = (path) => fetchAgain(`${base}${path}`, asJson), bytes = (path) => fetchAgain(`${base}${path}`, asBytes);
   pageKit ??= (async () => {
     const data = "src/building/data/";
     const [profiles, mechanisms, layouts, legends, setting, ...fonts] = await Promise.all([
-      get(`${data}keycap-profiles.json`).then((r) => r.json()),
-      get(`${data}mechanisms.json`).then((r) => r.json()),
-      get(`${data}layouts/layouts.json`).then((r) => r.json()),
-      get(`${data}layouts/legends.json`).then((r) => r.json()),
-      get("scene/setting.glb").then((r) => r.arrayBuffer()),
-      ...FONT_FILES.map((f) => get(`${data}fonts/${f}`).then((r) => r.arrayBuffer())),
+      json(`${data}keycap-profiles.json`),
+      json(`${data}mechanisms.json`),
+      json(`${data}layouts/layouts.json`),
+      json(`${data}layouts/legends.json`),
+      bytes("scene/setting.glb"),
+      ...FONT_FILES.map((f) => bytes(`${data}fonts/${f}`)),
     ]);
-    const buffers = (files) => Promise.all(Object.entries(files).map(async ([k, f]) => [k, await get(`${data}fonts/${f}`).then((r) => r.arrayBuffer())]))
+    const buffers = (files) => Promise.all(Object.entries(files).map(async ([k, f]) => [k, await bytes(`${data}fonts/${f}`)]))
       .then(Object.fromEntries);
-    const extra = async () => ({ families: await buffers(FAMILY_FILES), icons: await buffers(ICON_FILES), names: await get(`${data}fonts/icons.json`).then((r) => r.json()) });
-    return makeKit({ profiles, mechanisms, layouts, legends, products: () => get(`${data}layouts/products.json`).then((r) => r.json()),
-      fonts, extra, japanese: () => get(`${data}fonts/${JAPANESE_FILE}`).then((r) => r.arrayBuffer()), setting: new Uint8Array(setting) });
+    const extra = async () => ({ families: await buffers(FAMILY_FILES), icons: await buffers(ICON_FILES), names: await json(`${data}fonts/icons.json`) });
+    return makeKit({ profiles, mechanisms, layouts, legends, products: () => json(`${data}layouts/products.json`),
+      fonts, extra, japanese: () => bytes(`${data}fonts/${JAPANESE_FILE}`), setting: new Uint8Array(setting) });
   })();
   pageKit.catch(() => { pageKit = null; });
   return pageKit;

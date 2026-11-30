@@ -131,8 +131,10 @@ let devicePromise = null;
 // One device for every network and pass on the page's GPU (the reader's, pass 2's).
 export const gpuDevice = () => (devicePromise ??= (async () => {
   const adapter = await globalThis.navigator?.gpu?.requestAdapter();
-  return adapter ? adapter.requestDevice() : null;
-})());
+  const device = adapter ? await adapter.requestDevice() : null;
+  device?.lost.then(() => { devicePromise = null; });        // the next networks get a new one
+  return device;
+})().catch((err) => { devicePromise = null; throw err; }));
 
 // The reader's encoder and decoder: run(x) resolves to [the last stage's channel means, the
 // pixel maps (the mask, then the four corners' heat maps) at a stride of 2].

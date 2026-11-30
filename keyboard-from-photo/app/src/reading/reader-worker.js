@@ -9,37 +9,35 @@
 // expanded description's keys and the built case's size): their networks (models/pass-two/, export-js.py in
 // training/keys) are fetched once a photo is read on WebGPU. A split board's job (`split`) is split-letters.js'.
 
+import { asBytes, asJson, fetchAgain } from "../fetch-again.js";
 import { describe } from "./describe.js";
 import { createLetterNets, readPassTwo } from "./letters.js";
 import { createReader, modelWeights, readPhoto } from "./reader-net.js";
 import { readSplit } from "./split-letters.js";
 
-let reader = null;
-const loadReader = (folder, priority = "auto") => (reader ??= (async () => {
-  const get = async (url) => {
-    const r = await fetch(url, { priority });
-    if (!r.ok) throw new Error(`${url}: ${r.status}`);
-    return r;
-  };
-  const graph = await (await get(new URL("model.json", folder))).json();
-  const bin = await (await get(new URL(graph.weights ?? "model.bin", folder))).arrayBuffer();
-  return createReader(graph, modelWeights(graph, bin));
-})().catch((err) => { reader = null; throw err; }));
+const network = async (base, name, priority) => {
+  const graph = await fetchAgain(new URL(`${name}.json`, base), asJson, { priority });
+  const bin = await fetchAgain(new URL(graph.weights ?? `${name}.bin`, base), asBytes, { priority });
+  return [graph, modelWeights(graph, bin)];
+};
 
-let letterNets = null;
-const loadLetters = (folder, priority = "auto") => (letterNets ??= (async () => {
-  const base = new URL("../pass-two/", folder);
-  const part = async (name) => {
-    const r = await fetch(new URL(`${name}.json`, base), { priority });
-    if (!r.ok) throw new Error(`${name}.json: ${r.status}`);
-    const graph = await r.json();
-    const b = await fetch(new URL(graph.weights ?? `${name}.bin`, base), { priority });
-    if (!b.ok) throw new Error(`${name}.bin: ${b.status}`);
-    return [graph, modelWeights(graph, await b.arrayBuffer())];
+// Made once and kept, until they fail or the GPU is lost under them (a laptop that slept, a phone that ran out of
+// memory): then made again for the next photo.
+const once = (make) => {
+  let made = null;
+  return async (...how) => {
+    if (made && await made.then((net) => net.lost, () => true)) made = null;
+    const mine = (made ??= make(...how));
+    mine.catch(() => { if (made === mine) made = null; });
+    return mine;
   };
-  const [aligner, keys] = await Promise.all([part("aligner"), part("keys")]);
+};
+const loadReader = once(async (folder, priority = "auto") => createReader(...await network(folder, "model", priority)));
+const loadLetters = once(async (folder, priority = "auto") => {
+  const base = new URL("../pass-two/", folder);
+  const [aligner, keys] = await Promise.all([network(base, "aligner", priority), network(base, "keys", priority)]);
   return createLetterNets(...aligner, ...keys);
-})().catch((err) => { letterNets = null; throw err; }));
+});
 
 // The photo's pixels as the reader's Python twin sees them (PIL: no colour management), upright. The last photo read
 // is kept for its letters job, so a phone's photo is not decoded twice; the next photo takes its place.
@@ -72,6 +70,7 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     try {
       const started = performance.now();
       const [nets, image] = await Promise.all([loadLetters(folder), pixels(file)]);
+      self.postMessage({ id, loaded: true });                // the page's wait for the answer starts here
       const said = await (letters.split ? readSplit : readPassTwo)(nets, image, letters);
       const wantsPhoto = Boolean(said.camera && (Object.values(said.personal ?? {}).some((p) => p.photoPrint) || (said.caseDecals ?? []).length));
       let photo = null;
@@ -101,7 +100,8 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     const description = describe(reading.picked, reading.colours, net, net.run);
     if (net.backend === "webgpu") loadLetters(folder).catch(() => {});   // ahead of pass 2
     else kept = null;
-    self.postMessage({ id, reading, description, run: net.run, backend: net.backend, ms: Math.round(performance.now() - started) });
+    const vocab = { vocab: net.vocab, colourNames: net.colourNames, mechanism: net.mechanism, refForm: net.refForm, run: net.run };   // what describe() needs
+    self.postMessage({ id, reading, description, vocab, run: net.run, backend: net.lost ? "javascript" : net.backend, ms: Math.round(performance.now() - started) });
   } catch (err) {
     self.postMessage({ id, error: String(err?.message ?? err) });
   }

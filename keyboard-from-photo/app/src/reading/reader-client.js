@@ -12,6 +12,7 @@ function start() {
   worker.onmessage = ({ data }) => {
     const job = pending.get(data.id);
     if (!job) return;
+    if (data.loaded) { job.loaded?.(); return; }
     pending.delete(data.id);
     if (data.error) job.reject(new Error(data.error));
     else job.resolve(data);
@@ -39,17 +40,19 @@ export function warm() {
 }
 
 // Pass 2's letters on the same photo (reader-worker.js, letters.js). job: { corners, keys, caseMm }. Resolves to
-// { language (or null), letters: [layout legend, read, how sure] per letter key, marks, share, backend, ms }.
-export function lettersInBrowser(file, job) {
+// { language (or null), letters: [layout legend, read, how sure] per letter key, marks, share, backend, ms }. loaded is
+// called once their networks are fetched and the photo is being read.
+export function lettersInBrowser(file, job, loaded = null) {
   if (!worker) start();
   const id = ++nextId;
   return new Promise((resolve, reject) => {
-    pending.set(id, { resolve, reject });
+    pending.set(id, { resolve, reject, loaded });
     worker.postMessage({ id, file, folder: folder(), letters: job });
   });
 }
 
-// file: the photo. Resolves to { reading: { picked, sure, colours, corners }, description, run, backend, ms }.
+// file: the photo. Resolves to { reading: { picked, sure, colours, corners }, description, vocab (the reader's names:
+// describe()'s), run, backend, ms }.
 export function readInBrowser(file) {
   if (!worker) start();
   const id = ++nextId;

@@ -66,7 +66,8 @@ def handler_for(dist, build, watch, built):
         def translate_path(self, path):
             if not built and path.startswith("/shell/"):
                 return str(SHELL / "site" / path[len("/shell/"):].split("?")[0].split("#")[0])
-            return super().translate_path(path)
+            found = super().translate_path(path)           # a page's clean address (/delade), as Cloudflare serves it
+            return f"{found}.html" if not Path(found).exists() and Path(f"{found}.html").is_file() else found
 
         def end_headers(self):
             self.send_header("Cache-Control", "no-store")

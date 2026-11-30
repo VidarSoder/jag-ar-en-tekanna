@@ -79,12 +79,18 @@ function updateStatus() {
     : "Inga delade tangentbord än. Bli först: lägg till ett foto och tryck Dela.";
 }
 
+// The first page, written into the HTML by the server (sharing/worker.js), once; null where it is not.
+let first = document.getElementById("first-page")?.textContent;
+function firstPage() {
+  try { return first && !allItems.length ? JSON.parse(first) : null; } catch { return null; } finally { first = null; }
+}
+
 async function more() {
   if (loading) return;
   loading = true;
   document.getElementById("more")?.closest("li").remove();
   try {
-    const page = await listShared(cursor);
+    const page = firstPage() ?? await listShared(cursor);
     cursor = page.cursor;
     const base = allItems.length;
     allItems.push(...page.items);

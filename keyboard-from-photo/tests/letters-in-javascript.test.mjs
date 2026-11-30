@@ -333,3 +333,12 @@ test("a rough case's glints are cleared from its print; a logo, lone lamps and d
   clearGlints(r.data, w, h, k, 10, kase);
   assert.equal(r.shown(0, 0, w, h), 0, "the rim is gone");
 });
+
+test("cream letters read white keep their cream beside cold modifiers, and a warm light makes none", () => {
+  const keys = Array.from({ length: 40 }, (_, index) => ({ index, role: index < 28 ? "alpha" : "modifier" }));
+  const caps = Object.fromEntries(keys.map(({ index: i }) => [i, i < 28 ? "#cfcac2" : "#3e5867"]));
+  const facesOf = (alpha, mod) => Object.fromEntries(keys.map(({ index: i }) => [i, (i < 28 ? alpha : mod).map((v) => v / 255)]));
+  const read = (alpha, mod) => personalColours(caps, {}, keys, "#e7e8e8", "#527488", null, facesOf(alpha, mod)).refinedAlpha;
+  assert.equal(read([244, 237, 207], [161, 176, 192]), "#efe8cb");
+  assert.equal(read([244, 237, 207], [176, 168, 150]), null);
+});

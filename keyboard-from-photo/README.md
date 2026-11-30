@@ -57,9 +57,11 @@ keyboard-from-photo/
 │   ├── site.json          the shared header and footer's contents: logo, name, motto, menu, facts
 │   ├── src/main.js        reading an example (scan, trace, stamp), the photo's flight, the 3D build; one's own photo
 │   │                      read and built in the browser (fromPhoto); fromDescription for any keyboard/1 description
+│   ├── src/fetch-again.js the files the page cannot do without, asked for again when the network drops them
 │   ├── src/building/      THE keyboard builder (the only one): a keyboard/1 description -> the animated GLB on the
 │   │                      desk; the page runs it in the browser, everything else through building/ in Node
 │   │   ├── build-keyboard.js   the chain: toRef -> build -> atlas -> toGlb -> mergeSetting; loadKit (the page's data)
+│   │   ├── build-worker.js     the builder off the page's thread; build-client.js is the page's side of it
 │   │   ├── from-description.js  the only way in: expand (layout library, patches), rotated keys, bodies, controls
 │   │   ├── model.js       the triangles: case trays and decks, keycaps per profile row, knobs, rollers, decals
 │   │   ├── internals.js   what is inside: PCB and plate, MX switches and stabilizers; membranes, domes, scissors

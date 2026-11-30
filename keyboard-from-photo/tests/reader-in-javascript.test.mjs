@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { buildKeyboard, buildStl, makeKit } from "../app/src/building/build-keyboard.js";
 import { readGlb } from "../app/src/building/merge-setting.js";
 import { accentShown, applyKitConfig, describe, kitConfigOf } from "../app/src/reading/describe.js";
-import { createReaderNet, isKeyboardReading, modelWeights, pillowBilinear } from "../app/src/reading/reader-net.js";
+import { createReaderNet, isKeyboardReading, modelWeights, pillowBilinear, readPhoto } from "../app/src/reading/reader-net.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -183,5 +183,24 @@ test("all 29 SweClockers popular & split 3D kit templates build valid GLB and bi
     const stl = await buildStl(desc, kit);
     const n = new DataView(stl.buffer, stl.byteOffset, stl.byteLength).getUint32(80, true);
     assert.ok(n > 500 && stl.byteLength === 84 + n * 50, `${ref} binary STL valid (${n} tris)`);
+  }
+});
+
+// A stand-in network: these shares for the layouts, everything else plain.
+const standIn = (shares) => {
+  const names = Object.keys(shares);
+  return { input: 8, vocab: { ref: names }, colourNames: ["case"], forward: async () => ({ names: { ref: names.map((n) => Math.log(shares[n])) }, colours: [[0, 0, 0]],
+    corners: [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]], mask: null }) };
+};
+const blank = { width: 16, height: 8, data: new Uint8ClampedArray(16 * 8 * 4).fill(255) };
+
+test("a board without a name of its own is the staggered layout it looks like, and a grid board stays a grid", async () => {
+  const laptop = await readPhoto(standIn({ "qmk:ortho_5x15": 0.6, "qmk:numpad_6x4": 0.3, "qmk:75_iso": 0.1 }), blank);
+  assert.equal(laptop.picked.ref, "qmk:75_iso");
+  assert.equal(laptop.guessed, true);
+  for (const shares of [{ "qmk:ortho_5x15": 0.58, "qmk:planck_mit": 0.34, "qmk:numpad_6x4": 0.075, "qmk:64_ansi": 0.005 }, { "qmk:ortho_5x15": 0.95, "qmk:75_iso": 0.05 }]) {
+    const grid = await readPhoto(standIn(shares), blank);
+    assert.equal(grid.picked.ref, "qmk:ortho_5x15");
+    assert.equal(grid.guessed, undefined);
   }
 });
