@@ -1,5 +1,8 @@
 # Licences of what SeeKopp uses
 
+The code itself is MIT ([LICENSE](LICENSE)); what MIT does not cover is said in the main
+[README](../README.md#licens).
+
 SeeKopp is free and earns nothing, so it is non-commercial use. Material under licences that
 allow only non-commercial use may therefore be used too. Everything is credited here. Each
 photo's own author, licence and source sit in the manifests listed below.
@@ -11,10 +14,15 @@ photo's own author, licence and source sit in the manifests listed below.
 | Instrument Serif (typeface) | SIL Open Font License 1.1 | `web-shell/site/fonts/` (shared, served as `shell/fonts/`), https://github.com/Instrument/instrument-serif |
 | manifold-3d 3.5.4 (the solid for 3MF/STL) | Apache 2.0 | `app/vendor/manifold-3d@3.5.4/LICENSE`, https://github.com/elalish/manifold |
 | The cut-out model (Koppsax) | ours; its backbone is RepViT-M0.9 (Wang et al. 2024, [THU-MIG/RepViT](https://github.com/THU-MIG/RepViT)) with ImageNet weights from timm, `repvit_m0_9.dist_450e_in1k` (Apache 2.0) | `app/models/cutout/` |
-| The reading model (Koppkik) | ours; its backbone is MobileNetV3-Small with ImageNet weights from torchvision (BSD-3-Clause) | `app/models/reading/` |
-| Example photos | per photo (CC0, public domain, CC BY, CC BY-SA) | `app/examples/manifest.json`, credited on the about page |
+| The reading model (Koppkik) | ours; its backbone is RepViT-M0.9 too, with the same ImageNet weights from timm (Apache 2.0) | `app/models/reading/` |
+| Example photos | per photo (public domain, CC BY-SA, one the owner's own) | `app/examples/manifest.json`, credited on the licence page (`app/licenser.html`) |
 | The 3D view's room and table: Poly Haven "Warm Restaurant (Night)" panorama and "Wood Table 001" texture, blurred and resized by `publishing/make-scene.py` | CC0 | `app/scene/`, https://polyhaven.com/a/warm_restaurant_night, https://polyhaven.com/a/wood_table_001 |
-| Moomin illustrations in one example photo | © Moomin Characters | shown for local testing |
+
+## In the repository only (not shipped)
+
+| What | Licence | Where |
+|---|---|---|
+| Moomin illustration on a cup in an early render | © Moomin Characters | `docs/muminmamma.png` |
 
 ## Used for training and measuring (not shipped)
 
@@ -40,7 +48,7 @@ photo's own author, licence and source sit in the manifests listed below.
 | What | Licence |
 |---|---|
 | PyTorch, torchvision | BSD-3-Clause |
-| timm (RepViT-M0.9 weights for the cut-out; MobileNetV4-Conv-Small and other backbones in trials) | Apache 2.0 |
+| timm (RepViT-M0.9 weights for the cut-out and the reading model; MobileNetV4-Conv-Small and other backbones in trials) | Apache 2.0 |
 | BiRefNet, BiRefNet_HR (mask teachers) | MIT |
 | SAM 3, `mlx-community/sam3-8bit` (mask teacher, offline) | SAM License (Meta, 2025-11-19) |
 | DeepSeek (mask reviews, through its API) | DeepSeek's terms of service |
