@@ -42,6 +42,20 @@ Later the same night, the same faces decide between the two groups and find a th
   References 0.8831 -> 0.8844; 20 of 373 boards change, all looked at, each right or no worse. Caps in the other group's colour
   are kept: without that, IBM's and NEC's light keys went dark.
 
+- The two tones by the photo (`twoTones`): the numpad's digits, the F-row's fours, the arrows, the block above them and the space
+  bar take one tone each, told by their faces' lightness against the letters' round them (so a lamp over half the board is no
+  colour); an F-row in two colours by turns (realforce-87u-orange) and keys with a colour of their own are left. Black keys
+  among white letters by a threefold lightness (hhkb-pro-white-alphas-black).
+- The groups and the case beside the photo (`asInPhoto`, last in `readPassTwo`): the photo's bright part that is not burnt out is its
+  white; the hue and saturation are the photo's where that white is near neutral, a tint the photo does not have goes, and the shade is
+  the photo's where it is well lit (darker by at most 20 L, light neutrals lighter by at most 10). A case a little tinted round caps of
+  no tint is left. 51 references in the browser with both changes (before the rule on tinted cases): mean cap error 0.0532 -> 0.0519, caps within 0.12 91.6 -> 90.9 %
+  (macbook-white-2006 and macintosh-plus cross the line by 0.003); ibm-model-m-uk 0.085 -> 0.056, macbook-pro-thai 0.092 -> 0.053.
+- A row none of whose keys lies on a key found in the photo (Cherry G83's and Acer 6312's F-rows) gives no faces, no
+  artisans by looks and no dull caps of its own.
+- Any cap of its own whose face lies with its group's is dropped (the 0.2 floor is gone), and near-alike ones become one (`samePalette`).
+  24 boards compared offline, and 40 photos in the real page (nine change, all the same or nearer their photo by eye).
+
 ## How to fix each
 
 - **Washed-out colours:** take the cap's face from the photo. The colour most common on the cap's top, over a group, is a

@@ -234,6 +234,22 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   assert.equal(under[0], "#e6731a");
   assert.deepEqual(personalColours(evenCaps, {}, dark, "#323232", "#323232", null, faceOf(2)).caps, {});
 
+  // Two grey tones: the numpad's digits have one tone, told by their faces, also where the key reader splits them; a lamp
+  // over half the board moves no key, and an F-row in two colours by turns stays so.
+  const pad = [...Array(60).keys()].map((i) => i < 40 ? { index: i, role: "alpha", u: [1 + i % 10, 1 + Math.floor(i / 10), 1, 1], layoutMain: "x" }
+    : i < 46 ? { index: i, role: "modifier", u: [i % 2 ? 11 : 0, 1 + (i - 40) / 2, 1, 1], layoutMain: "m" }
+    : i < 50 ? { index: i, role: "function", u: [i - 44, 0, 1, 1], layoutMain: `F${i - 45}` } : { index: i, role: "numpad", u: [13 + i % 3, 1 + Math.floor((i - 50) / 3), 1, 1], layoutMain: String(i - 50) });
+  const lamp = (k) => 0.6 + 0.03 * k.u[0], tone = (k, dark) => [0.8, 0.8, 0.78].map((v) => v * lamp(k) * (dark ? 0.6 : 1));
+  const isDark = (k) => k.role === "modifier" || (k.role === "function" && k.index % 2 === 1);
+  const padFaces = Object.fromEntries(pad.map((k) => [k.index, tone(k, isDark(k))]));
+  const padReads = Object.fromEntries(pad.map((k) => [k.index, grey(isDark(k) || (k.role === "numpad" && k.index % 2) ? 140 : 215)]));
+  const padCaps = personalColours(padReads, {}, pad, "#d7d7d7", "#8c8c8c", null, padFaces).caps;
+  assert.deepEqual(Object.keys(padCaps).map(Number), [46, 48, ...Array(10).keys()].map((v, i) => i < 2 ? v : v + 50));
+  assert.ok(Object.values(padCaps).every((hex) => hex === "#d7d7d7"));
+  // Accents of nearly one colour are one colour.
+  const cyan = personalColours(Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i === 0 ? "#26a0b6" : i >= 14 && i < 18 ? "#50bfc7" : "#d8d8d8"])), {}, fakeEntries, "#d8d8d8", "#d8d8d8").caps;
+  assert.equal(new Set(Object.values(cyan)).size, 1);
+
   // Modifiers the first reading left grey-blue, strong blue to the key reader and in the photo beside white letters.
   const twoTone = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i < 12 ? "#e8e8ea" : "#108ad4"]));
   const blueFaces = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, i < 12 ? [0.9, 0.9, 0.91] : [0.1, 0.5, 0.8]]));

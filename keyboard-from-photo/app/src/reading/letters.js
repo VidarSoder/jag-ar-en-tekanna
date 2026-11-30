@@ -815,6 +815,104 @@ const liftToPass1Lum = (p2, p1) => {
   return [Math.min(1, p2[0] * gain), Math.min(1, p2[1] * gain), Math.min(1, p2[2] * gain)];
 };
 
+// The keys that go together by the board's making: F1 to F4, F5 to F8, F9 to F12 (a gap apart), the three right of them,
+// the arrows, the block above those, the numpad's digits, the space bar.
+function keyBlocks(entries) {
+  const all = entries.filter((k) => k.u), blocks = [];
+  const row = all.filter((k) => k.role === "function").sort((a, b) => a.u[1] - b.u[1] || a.u[0] - b.u[0]);
+  for (let i = 0, run = []; i < row.length; i++) {
+    run.push(row[i]);
+    const next = row[i + 1];
+    if (next && Math.abs(next.u[1] - row[i].u[1]) < 0.1 && next.u[0] - row[i].u[0] - row[i].u[2] < 0.2) continue;
+    if (run.length >= 3 && run.length <= 6) blocks.push(run);
+    run = [];
+  }
+  const arrow = (k) => /^[\u2190-\u2193]$/.test(k.layoutMain ?? "");
+  const nav = all.filter((k) => k.role === "nav"), pad = all.filter((k) => k.role === "numpad" && /^[0-9.,]$/.test(k.layoutMain ?? ""));
+  const low = nav.filter(arrow), high = nav.filter((k) => !arrow(k) && low.length && k.u[1] > Math.min(...all.map((o) => o.u[1])) + 0.6);
+  const top = nav.filter((k) => !arrow(k) && !high.includes(k));
+  for (const b of [low, high, top.length === 3 ? top : [], pad]) if (b.length >= 3) blocks.push(b);
+  for (const k of all) if (k.role === "space" && k.u[2] >= 3) blocks.push([k]);
+  return blocks;
+}
+
+// Letters of one tone and the rest of another: a key's tone is told by its face against the letters' round it (so a shadow
+// or a lamp over one side of the board is no colour), and the keys that go together have one tone unless their own
+// faces say otherwise (an F-row in two colours by turns). Caps of other colours than the two groups' are left.
+function twoTones(caps, idx, c, entries, faces, alphaTarget, modTarget, alphaIdxs, [baseAlpha, modRef]) {
+  if (meanAbs3(alphaTarget, modTarget) < 0.05) return;
+  const alphaHex = hexOf(...alphaTarget), modHex = hexOf(...modTarget), at = new Map(idx.map((ki, n) => [ki, n])), by = new Map(entries.map((k) => [k.index, k]));
+  const ownColour = (ki) => caps[ki] && caps[ki] !== alphaHex && caps[ki] !== modHex;
+  const letters = alphaIdxs.map((n) => idx[n]).filter((ki) => faces[ki] && !caps[ki] && by.get(ki)?.u);
+  const mods = idx.filter((ki) => faces[ki] && !caps[ki] && by.get(ki)?.u && by.get(ki).role === "modifier");
+  if (letters.length < 12) return;
+  const med3 = (ks) => [0, 1, 2].map((ch) => median(ks.map((ki) => faces[ki][ch])));
+  const faceA = med3(letters);
+  // Letters in the modifiers' tone beside letters three times as light or dark (an HHKB's black number row under white
+  // letters): no light does that.
+  if (mods.length >= 4) {
+    const faceM = med3(mods), gap = meanAbs3(faceA, faceM);
+    if (gap >= 0.35 && meanAbs3(alphaTarget, modTarget) >= 0.25 && median(mods.map((ki) => meanAbs3(faces[ki], faceM))) < 0.15 * gap && median(letters.map((ki) => meanAbs3(faces[ki], faceA))) < 0.15 * gap) {
+      for (const ki of letters) {
+        if (meanAbs3(faces[ki], faceM) < 0.2 * meanAbs3(faces[ki], faceA)) caps[ki] = modHex;
+      }
+    }
+  }
+  // The space bar (or a key of another role) given a colour of its own though its face is the letters' own.
+  for (const ki of idx) {
+    if (!ownColour(ki) || !faces[ki] || by.get(ki)?.role === "modifier" || ALPHA_ROLES.has(by.get(ki)?.role)) continue;
+    if (meanAbs3(faces[ki], faceA) < 0.06 && meanAbs3(parseRgb01(caps[ki]), alphaTarget) >= 0.15 && meanAbs3(alphaTarget, modTarget) >= 0.15) caps[ki] = alphaHex;
+  }
+  const lum = (ki) => Math.log(Math.max(lumOf(faces[ki]), 0.02)), light = letters.filter((ki) => !caps[ki]);
+  const round = (ki) => {                                  // the letters' lightness about a key, its own left out
+    const [x, y, w, h] = by.get(ki).u, near = light.filter((o) => o !== ki).map((o) => { const u = by.get(o).u; return [(u[0] + u[2] / 2 - x - w / 2) ** 2 + (u[1] + u[3] / 2 - y - h / 2) ** 2, lum(o)]; });
+    const least = Math.min(...near.map((v) => v[0]));
+    let sum = 0, weight = 0;
+    for (const [d, l] of near) { const k = Math.exp((least - d) / 8); sum += k * l; weight += k; }
+    return sum / weight;
+  };
+  let toneOf = null;                                       // 0 the letters' tone, 1 the modifiers'
+  if (light.length >= 20 && mods.length >= 5) {
+    const apart = mods.map((ki) => lum(ki) - round(ki)), gap = median(apart);
+    if (Math.abs(gap) >= 0.18 && median(apart.map((v) => Math.abs(v - gap))) < 0.4 * Math.abs(gap) && median(light.map((ki) => Math.abs(lum(ki) - round(ki)))) < 0.25 * Math.abs(gap)) toneOf = (ki) => (lum(ki) - round(ki)) / gap;
+  }
+  const plain = chromaOf(alphaTarget) < 0.2 && chromaOf(modTarget) < 0.2;
+  for (const block of keyBlocks(entries)) {
+    const keys = block.map((k) => k.index).filter((ki) => at.has(ki) && !ownColour(ki));
+    if (keys.length <= block.length / 2) continue;         // the others have a colour of their own: so may these
+    const set = (ki, alpha) => { if (alpha) caps[ki] = alphaHex; else delete caps[ki]; };
+    const seen = keys.filter((ki) => faces[ki]);
+    if (toneOf && seen.length >= 0.6 * keys.length) {
+      const tones = seen.map(toneOf), mid = median(tones);
+      const even = median(tones.map((t) => Math.abs(t - mid))) < 0.2 && tones.filter((t) => Math.abs(t - mid) > 0.45).length <= seen.length / 5;
+      const reads = median(keys.map((ki) => meanAbs3(c[at.get(ki)], baseAlpha) - meanAbs3(c[at.get(ki)], modRef)));
+      if (!even) continue;
+      if (mid < 0.4 && reads < (mid < 0.25 ? 0.2 : 0.06)) { for (const ki of keys) set(ki, true); continue; }
+      if (mid > 0.7) { for (const ki of keys) set(ki, false); continue; }
+    }
+    if (!plain || keys.length < 3) continue;
+    // Their faces do not tell: the most of them, when they are of one tone and the rest of nearly that.
+    const alpha = keys.filter((ki) => caps[ki] === alphaHex).length / keys.length;
+    const faceSpread = seen.length >= 3 ? Math.max(...seen.map((ki) => lumOf(faces[ki]))) - Math.min(...seen.map((ki) => lumOf(faces[ki]))) : 0;
+    if (faceSpread >= 0.5 * meanAbs3(alphaTarget, modTarget) + 0.1) continue;
+    if (alpha >= 0.6) for (const ki of keys) set(ki, true);
+    else if (alpha <= 0.5) for (const ki of keys) set(ki, false);
+  }
+}
+
+// Caps of their own in nearly one colour are one colour, the one most keys have (a space bar and arrows of one cyan).
+function samePalette(caps) {
+  const count = new Map();
+  for (const hex of Object.values(caps)) count.set(hex, (count.get(hex) ?? 0) + 1);
+  const kept = [], to = new Map();
+  for (const [hex] of [...count].sort((a, b) => b[1] - a[1])) {
+    const v = parseRgb01(hex);
+    const like = kept.find((k) => { const o = parseRgb01(k); return meanAbs3(v, o) < 0.06 || (Math.min(chromaOf(v), chromaOf(o)) >= 0.2 && hueDist(v, o) < 12 && meanAbs3(v, o) < 0.13); });
+    if (like) to.set(hex, like); else kept.push(hex);
+  }
+  for (const ki of Object.keys(caps)) if (to.has(caps[ki])) caps[ki] = to.get(caps[ki]);
+}
+
 // faces (a key's face in the photo, faceColour): a group's colour is also refined where the key reader and the photo tell
 // one same strong colour, whatever else lies in the group.
 export function personalColours(capReads, legendReads, entries, alphaCap, modCap = null, alphaLegend = null, faces = null) {
@@ -1063,10 +1161,13 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
       for (const n of ns) {
         if (!caps[idx[n]] || meanAbs3(faces[idx[n]], faceG) >= 0.06) continue;
         const cap = parseRgb01(caps[idx[n]]);
-        if (meanAbs3(cap, own) >= 0.2 && meanAbs3(cap, other) >= 0.03) delete caps[idx[n]];
+        if (meanAbs3(cap, other) >= 0.03) delete caps[idx[n]];
       }
     }
   }
+
+  if (faces) twoTones(caps, idx, c, entries, faces, alphaTarget, modTarget, alphaIdxs, [baseAlpha, modRef]);
+  samePalette(caps);
 
   // Per-key custom legend ink colours + global vivid backlit/chromatic legend colour (e.g. Razer
   // green RGB or coral-red legends on baby-blue keycaps).
@@ -1151,6 +1252,67 @@ function faceColour(crop) {
   return near.length ? [0, 1, 2].map((c) => near.reduce((t, v) => t + v[c], 0) / near.length) : m;
 }
 
+// The two groups' colours and the case's beside the photo's own (docs/colours.md): the reader answers the colour without the
+// light, and draws it towards grey (yellowed and cream boards) and towards the middle (dark modifiers and cases too light).
+// The photo's brightest part that is not burnt out tells its light.
+export function photoWhite(picture) {
+  const { width, height, data, step } = picture, k = Math.max(1, Math.floor(Math.sqrt((width * height) / 40000))), at = [];
+  for (let y = k >> 1; y < height; y += k) {
+    for (let x = k >> 1; x < width; x += k) {
+      const i = (y * width + x) * step, v = [data[i] / 255, data[i + 1] / 255, data[i + 2] / 255];
+      if (Math.max(...v) < 0.985) at.push(v);
+    }
+  }
+  if (at.length < 400) return null;
+  at.sort((a, b) => lumOf(b) - lumOf(a));
+  const top = at.slice(0, Math.max(12, Math.floor(at.length * 0.03)));
+  return [0, 1, 2].map((c) => median(top.map((v) => v[c])));
+}
+const toLab = (v) => {
+  const l = v.map((x) => (x > 0.04045 ? ((x + 0.055) / 1.055) ** 2.4 : x / 12.92));
+  const [x, y, z] = [(0.4124 * l[0] + 0.3576 * l[1] + 0.1805 * l[2]) / 0.95047, 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2], (0.0193 * l[0] + 0.1192 * l[1] + 0.9505 * l[2]) / 1.08883]
+    .map((t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116));
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+};
+const fromLab = ([L, a, b]) => {
+  const fy = (L + 16) / 116, [x, y, z] = [fy + a / 500, fy, fy - b / 200].map((t) => (t > 0.2069 ? t ** 3 : (t - 16 / 116) / 7.787));
+  const X = x * 0.95047, Z = z * 1.08883;
+  return [3.2406 * X - 1.5372 * y - 0.4986 * Z, -0.9689 * X + 1.8758 * y + 0.0415 * Z, 0.0557 * X - 0.204 * y + 1.057 * Z]
+    .map((l) => Math.min(1, Math.max(0, l > 0.0031308 ? 1.055 * Math.max(l, 0) ** (1 / 2.4) - 0.055 : 12.92 * l)));
+};
+// Strongly coloured caps throw their colour on the rim round them (a white case under green caps).
+export function capsOnRim(med, seen) {
+  const [, a, b] = toLab(med);
+  return seen.some((f) => {
+    if (!f) return false;
+    const [, fa, fb] = toLab(f);
+    return Math.hypot(fa, fb) >= 20 && Math.abs((((Math.atan2(fb, fa) - Math.atan2(b, a)) * 180) / Math.PI + 540) % 360 - 180) < 40;
+  });
+}
+const TINT_KEPT = 0.85, DARKER = 0.75, DARKER_MOST = 20, LIGHTER = 0.6, LIGHTER_MOST = 10, RIM_EVEN = 0.085;   // Lab; lightness 0..1
+// The colour hex as the photo tells it (seen, 0..1, the group's median face or the case's rim), or null: the hue and
+// saturation where the photo's white is near neutral, and its shade where it is well lit: a light colour's lighter,
+// any colour's darker. A dark colour is never lighter and keeps its hue (glare, the room's colours).
+export function asInPhoto(hex, seen, white) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex ?? "") || !seen || !white) return null;
+  const lit = lumOf(white), cast = chromaOf(white) / Math.max(...white);
+  if (lit < 0.6 || cast > 0.15) return null;
+  const even = seen.map((v, c) => Math.min(1, (v * lit) / white[c]));
+  const [L, a, b] = toLab(parseRgb01(hex)), [rl, fa, fb] = toLab(even), [fl] = toLab(even.map((v) => Math.min(1, v / lit)));
+  const C = Math.hypot(a, b), F = Math.hypot(fa, fb), hue = ((Math.atan2(fb, fa) * 180) / Math.PI + 360) % 360;
+  const apart = Math.abs((((Math.atan2(fb, fa) - Math.atan2(b, a)) * 180) / Math.PI + 540) % 360 - 180);
+  let next = [L, a, b];
+  if (L >= 35 && fl >= 25) {
+    const need = (4 + 50 * cast) * (hue >= 60 && hue <= 115 ? 1 : 2);           // cream to yellow, as plastic yellows; else light more often than plastic
+    if (F - C >= need && (C < 6 || apart < 40)) next = [L, a + TINT_KEPT * (fa - a), b + TINT_KEPT * (fb - b)];
+    else if (cast < 0.08 && C < 10 && F < 4 && C - F >= 2) next = [L, fa, fb];   // a tint the photo does not have
+  }
+  if (L >= 25 && lit >= (L >= 80 ? 0.85 : 0.75) && L - fl >= 8) next[0] = L - Math.min(DARKER * (L - fl), DARKER_MOST);
+  else if (lit >= 0.85 && cast < 0.1 && L >= 55 && C < 15 && rl - L >= 8) next[0] = Math.min(96, L + Math.min(LIGHTER * (rl - L), LIGHTER_MOST));
+  const out = hexOf(...fromLab(next));
+  return next[0] === L && next[1] === a && next[2] === b ? null : out;
+}
+
 // The colour a key's own print glows in (a 96x96 key crop, the cap's top): its brightest pixels, white ones too (the
 // glow round the cap, sampleBrightLegend, mixes its neighbours' in). Null when nothing on the cap stands out.
 function sampleLitPrint(crop) {
@@ -1216,13 +1378,9 @@ export function sampleStemColour(crop) {
   return low < 0.48 ? pick : null;
 }
 
-// Refine a washed-out pass-1 case colour using true median rim pixels from the straightened photo:
-// (a) vivid colourful case rims distinct from the keycap colours, or
-// (b) genuinely matte-black / charcoal case rims that Pass 1 misread as medium/light grey.
-export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseColour, alphaCap = null, modCap = null) {
-  if (!flatRgb || !rect || !pxPerMm || !caseColour || !/^#[0-9a-f]{6}$/i.test(caseColour) || !keyBoxes?.length) return null;
-  const orig = parseRgb01(caseColour);
-  if (chromaOf(orig) >= 0.12) return null;                          // pass 1 already captured a vivid case hue
+// The case's rim in the straightened photo: the pixels within the outline and off the keys (burnt-out and black ones left out).
+function caseRim(flatRgb, w, h, rect, pxPerMm, keyBoxes) {
+  if (!flatRgb || !rect || !pxPerMm || !keyBoxes?.length) return null;
   const rx0 = rect[0][0], ry0 = rect[0][1], rx1 = rect[2][0], ry1 = rect[2][1];
   const gx0 = Math.min(...keyBoxes.map((b) => b[0])), gy0 = Math.min(...keyBoxes.map((b) => b[1]));
   const gx1 = Math.max(...keyBoxes.map((b) => b[2])), gy1 = Math.max(...keyBoxes.map((b) => b[3]));
@@ -1256,7 +1414,16 @@ export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseCol
     }
   }
   if (rs.length < 120) return null;
-  const med = [median(rs), median(gs), median(bs)];
+  return { med: [median(rs), median(gs), median(bs)], lums, maxBezelMm };
+}
+
+// Refine a washed-out pass-1 case colour using true median rim pixels from the straightened photo:
+// (a) vivid colourful case rims distinct from the keycap colours, or
+// (b) genuinely matte-black / charcoal case rims that Pass 1 misread as medium/light grey.
+export function refineCaseColour(rim, caseColour, alphaCap = null, modCap = null) {
+  if (!rim || !caseColour || !/^#[0-9a-f]{6}$/i.test(caseColour)) return null;
+  const orig = parseRgb01(caseColour), { med, lums, maxBezelMm } = rim;
+  if (chromaOf(orig) >= 0.12) return null;                          // pass 1 already captured a vivid case hue
   if (chromaOf(med) >= 0.16 && lumOf(orig) < 0.55) {
     if (alphaCap && /^#[0-9a-f]{6}$/i.test(alphaCap) && meanAbs3(med, parseRgb01(alphaCap)) < 0.18) return null;
     if (modCap && /^#[0-9a-f]{6}$/i.test(modCap) && meanAbs3(med, parseRgb01(modCap)) < 0.18) return null;
@@ -1264,7 +1431,7 @@ export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseCol
   }
   // Catch matte-black / dark anodized cases misread as medium/light grey by Pass 1 (requires >= 75%
   // of rim pixels to be genuinely dark and a >= 6 mm bezel so bright silver rims never darken).
-  if (rs.length >= 200 && maxBezelMm >= 6.0 && lumOf(orig) >= 0.42 && lumOf(med) <= 0.32 && (lumOf(orig) - lumOf(med)) >= 0.28 && chromaOf(med) < 0.10) {
+  if (lums.length >= 200 && maxBezelMm >= 6.0 && lumOf(orig) >= 0.42 && lumOf(med) <= 0.32 && (lumOf(orig) - lumOf(med)) >= 0.28 && chromaOf(med) < 0.10) {
     lums.sort((a, b) => a - b);
     if (lums[Math.floor(lums.length * 0.75)] <= 0.38) return hexOf(med[0], med[1], med[2]);
   }
@@ -1521,6 +1688,11 @@ export async function readPassTwo(nets, image, job) {
   const offsets = snap(g, placed.map((k) => k.centreU), marks, frame.pxPerMm);
   const [, snapDist] = marks.length ? nearest(apply(g, placed.map((k) => k.centreU)), marks) : [[], placed.map(() => Infinity)];
   const keySnapped = Array.from(snapDist, (v) => v < 0.35 * PITCH_MM * frame.pxPerMm);
+  // A row none of whose keys lies on one found in the photo, on a board that otherwise does (the F-row of another make's
+  // case, a half key off): its crops are of the gaps and the case between, and their colours no cap's.
+  const rowOf = (k) => Math.round(k.u[1] * 2), rowKeys = new Map();
+  placed.forEach((k, i) => { const r = rowKeys.get(rowOf(k)) ?? [0, 0]; rowKeys.set(rowOf(k), [r[0] + (keySnapped[i] ? 1 : 0), r[1] + 1]); });
+  const offRows = new Set(share >= 0.7 ? [...rowKeys].filter(([, [on, n]]) => n >= 6 && on <= n * 0.1).map(([r]) => r) : []);
   const halfRow = share >= FIT_TRUST ? topRow(g, placed, marks, PITCH_MM * frame.pxPerMm) : null;
   const back = inverse(frame.hu);
   let small = null;
@@ -1585,7 +1757,7 @@ export async function readPassTwo(nets, image, job) {
     const trustKey = share >= 0.78 || keySnapped[pi];
     if (scanAll && trustKey && res.cap) {
       capReads[k.index] = res.cap;
-      faces[k.index] = faceColour(crop);
+      if (!offRows.has(rowOf(k))) faces[k.index] = faceColour(crop);
       if (k.u[2] < 4.0 && k.u[3] <= 2.25 && lumOf(parseRgb01(res.cap)) < 0.40) {
         const led = sampleBrightLegend(crop);
         if (led) backlitByKey.set(k.index, led);
@@ -1623,7 +1795,7 @@ export async function readPassTwo(nets, image, job) {
           if (markNames[mi] !== "sticker" && markNames[mi] !== "shine" && res.marks[mi] >= MARK_SURE) activeMarks.push(markNames[mi]);
         }
       }
-      const artisanVisual = (isPrimeArtisan || isNavArtisan) && (mainP < 0.44 || mainName === "?" || mainName === "")
+      const artisanVisual = (isPrimeArtisan || isNavArtisan) && !offRows.has(rowOf(k)) && (mainP < 0.44 || mainName === "?" || mainName === "")
         ? cropComplexity(crop, baseAlphaChroma) : null;
       const spaceVisual = isSpace && mainName === "<custom>" && mainP >= 0.45 && mainP < CUSTOM_SURE
         ? cropComplexity(crop, baseAlphaChroma).chJump >= 0.14 : false;
@@ -1677,6 +1849,14 @@ export async function readPassTwo(nets, image, job) {
     ? personalColours(capReads, legendReads, entries, alphaCap, modCap, alphaLegend, faces)
     : { caps: {}, legends: {}, refinedAlpha: null, refinedMod: null, refinedLegend: null, isBacklit: false, baseAlphaHex: null };
   let { caps: accents, legends: legendColours, refinedAlpha, refinedMod, refinedLegend, isBacklit, baseAlphaHex } = colourResult;
+  if (offRows.size) {
+    const groups = [refinedAlpha ?? alphaCap, refinedMod ?? modCap].filter((h) => /^#[0-9a-f]{6}$/i.test(h ?? "")).map(parseRgb01);
+    for (const k of placed) {
+      if (!accents[k.index] || !offRows.has(rowOf(k))) continue;
+      const cap = parseRgb01(accents[k.index]);
+      if (chromaOf(cap) < 0.25 && groups.every((v) => meanAbs3(v, cap) >= 0.03)) delete accents[k.index];
+    }
+  }
   // On low-resolution web photos (12-16 px per key), specular glare can mimic achromatic grey caps;
   // keep vivid chromatic accents (e.g. orange/red Esc) and drop low-chroma glare false positives.
   if (keyPxInPhoto < 16) {
@@ -1819,7 +1999,36 @@ export async function readPassTwo(nets, image, job) {
     }
   }
   const mediaIcons = scanAll ? mediaRowIcons(entries, fStyles) : {};
-  const refinedCase = share >= PHOTO_TRUST ? refineCaseColour(flat, flatW, flatH, frame.rect, frame.pxPerMm, allBoxes, caseColour, refinedAlpha ?? alphaCap, refinedMod ?? modCap) : null;
+  const rim = share >= PHOTO_TRUST ? caseRim(flat, flatW, flatH, frame.rect, frame.pxPerMm, allBoxes) : null;
+  const refinedCase = refineCaseColour(rim, caseColour, refinedAlpha ?? alphaCap, refinedMod ?? modCap);
+  let caseSeen = null;                                       // what is told against the case (decals, below) keeps the reader's
+  // The groups and the case beside the photo (asInPhoto), last: the caps' own colours above are told against the reader's.
+  if (scanAll && share >= PHOTO_TRUST) {
+    const white = photoWhite(picture), roleOf = new Map(entries.map((k) => [k.index, k.role ?? "other"]));
+    const seen = (is) => {
+      const f = Object.keys(faces).filter((i) => !accents[i] && !missing[i] && is(roleOf.get(Number(i)))).map((i) => faces[i]);
+      return f.length >= 4 ? [0, 1, 2].map((c) => median(f.map((v) => v[c]))) : null;
+    };
+    const alphaNow = refinedAlpha ?? alphaCap, modNow = refinedMod ?? modCap;
+    const faceA = seen((r) => ALPHA_ROLES.has(r)), faceM = seen((r) => r === "modifier") ?? seen((r) => PURE_MOD_ROLES.has(r));
+    const alphaSeen = asInPhoto(alphaNow, faceA, white), modSeen = asInPhoto(modNow, faceM, white);
+    for (const [i, hex] of Object.entries(accents)) {        // caps drawn in the other group's colour follow it
+      if (alphaSeen && hex === alphaNow) accents[i] = alphaSeen;
+      else if (modSeen && hex === modNow) accents[i] = modSeen;
+    }
+    refinedAlpha = alphaSeen ?? refinedAlpha;
+    refinedMod = modSeen ?? refinedMod;
+    if (rim && rim.maxBezelMm >= 4.5 && rim.lums.length >= 200 && !capsOnRim(rim.med, [faceA, faceM])) {
+      const mid = median(rim.lums);
+      if (median(rim.lums.map((l) => Math.abs(l - mid))) <= RIM_EVEN) caseSeen = asInPhoto(refinedCase ?? caseColour, rim.med, white);
+      // A case a little tinted round caps of no tint is a lamp's or the desk's colour on its rim (ducky-one-2-sf-white-desk).
+      if (caseSeen) {
+        const ab = (hex) => toLab(parseRgb01(hex)).slice(1), [ca, cb] = ab(refinedCase ?? caseColour), [sa, sb] = ab(caseSeen);
+        const gain = Math.hypot(sa, sb) - Math.hypot(ca, cb), caps = refinedAlpha ?? alphaCap;
+        if (gain >= 6 && gain < 30 && /^#[0-9a-f]{6}$/i.test(caps ?? "") && Math.hypot(...ab(caps)) < 8) caseSeen = null;
+      }
+    }
+  }
   // Detect genuine wide asymmetric case features (e.g. top LCD/equalizer forehead, right trackball
   // bay, left macro wing, or built-in chin >= 22 mm) by comparing the reader's photo corners against
   // the aligner-fitted keycap grid in layout units, then expand bezelMm and photo-print any rich
@@ -1999,7 +2208,7 @@ export async function readPassTwo(nets, image, job) {
     : null;
   return {
     language: iso ? languageFromLetters(letters) : null,
-    letters, accents, legendColours, isRainbowRgb, refinedAlpha, refinedMod, refinedLegend, personal, controls, mediaIcons, missing, stemColour, caseColour: refinedCase, extraBezelMm, caseDecals, halfRow, camera,
+    letters, accents, legendColours, isRainbowRgb, refinedAlpha, refinedMod, refinedLegend, personal, controls, mediaIcons, missing, stemColour, caseColour: caseSeen ?? refinedCase, extraBezelMm, caseDecals, halfRow, camera,
     marks: marks.length, share, times,
   };
 }
