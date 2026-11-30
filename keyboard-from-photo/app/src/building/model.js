@@ -352,7 +352,7 @@ export function build(ref, { profiles, internals, cleanSides = false }) {
       const [tx0, ty0, tx1, ty1] = key.artisan ? artisanTop(ax, ay, bx, by, profile, key.artisan.shape) : capTop(ax, ay, bx, by, profileOf(key));
       const draw = drawing[String(i)] ?? {};
       faces.push({ wMm: tx1 - tx0, hMm: ty1 - ty0, capRgb: rgb(cap), legend: j === legendPart ? draw.legend ?? key.legend : null,
-        style: draw.style ?? "center", worn: draw.worn, colour: rgb(legendColour), marks: j === legendPart ? key.marks : null });
+        style: draw.style ?? "center", worn: draw.worn, bar: draw.bar && j === legendPart, colour: rgb(legendColour), marks: j === legendPart ? key.marks : null });
       caps.push([i, key, ax, ay, bx, by]);
       if (!capOf.has(i)) capOf.set(i, cap);
     });

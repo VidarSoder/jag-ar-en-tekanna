@@ -210,9 +210,19 @@ function fitSize(fonts, value, size, maxW, maxH = Infinity) {
   return Math.max(6, s);
 }
 
+// The raised bar on F and J, moulded in the cap: its lit back edge and the shadow along its front, in the cap's colour.
+function homingBar(s, [x0, y0, x1, y1], capRgb) {
+  const u = Math.min(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, y = y0 + 0.85 * (y1 - y0), half = 0.15 * u, t = Math.max(1.5, 0.022 * u);
+  const to = (target, k) => [...capRgb.map((c) => Math.round(c + (target - c) * k)), 255];
+  s.fill(roundedBox(cx - half, y, cx + half, y + 2 * t, t), to(0, 0.34));
+  s.fill(roundedBox(cx - half, y - t, cx + half, y + t, t), to(255, 0.3));
+}
+
 // box: [x0, y0, x1, y1] px of the cap's top face in the atlas.
-function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn, custom = null) {
+function drawCell(s, base, box, capRgb, legend, style, colour, worn, custom = null, bar = false) {
+  const [x0, y0, x1, y1] = box;
   s.set(x0 - PAD, y0 - PAD, x1 - x0 + 2 * PAD + 1, y1 - y0 + 2 * PAD + 1, [...capRgb, 255]);
+  if (bar && base) homingBar(s, box, capRgb);
   if (worn === "all" || !legend || !base) return;
   if (legend.glyphs?.length) drawGlyphs(s, base, custom, [x0, y0, x1, y1], legend.glyphs, colour);
   const fonts = typeface(base, custom, legend.font);
@@ -379,7 +389,7 @@ export async function paintAtlas(layout, faces, fonts = null, extra = null) {
       }
     } else if (f.decal) drawDecal(s, fonts, [px, py, w, h], f.decal, extra);
     else {
-      drawCell(s, fonts, [px, py, px + w, py + h], f.capRgb, f.legend, f.style ?? "center", f.colour ?? [230, 230, 230], f.worn, extra);
+      drawCell(s, fonts, [px, py, px + w, py + h], f.capRgb, f.legend, f.style ?? "center", f.colour ?? [230, 230, 230], f.worn, extra, f.bar);
       drawMarks(s, [px, py, px + w, py + h], f.marks, fonts, extra);
     }
   });

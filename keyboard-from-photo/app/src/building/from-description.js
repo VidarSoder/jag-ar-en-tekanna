@@ -382,10 +382,13 @@ export function toRef(description, library, { pitch = null, photo = null, camera
   const sink = c.keySinkMm;
   const drawing = {};
   const board = legendBoard(kb, library.legends);
+  // The bars on F and J: on the boards of the F12 age (a board that prints F12, or one of the standard arrays).
+  const bars = /^qmk:|^catalog:apple-(magic|macbook|aluminium|white)/.test(kb.layout?.ref ?? "") || kb.keys.some(({ legend: l }) => l?.main === "F12" || l?.extra?.[0] === "F12");
   kb.keys.forEach((key, i) => {
     const legend = key.legend || {};
     const told = legend.layout && !(board.apple && legend.layout === "fkey" && /^F\d+$/.test(legend.extra?.[0] ?? ""));   // pass 2's icons: set as Apple's others
-    drawing[String(i)] = { ...(told ? { style: legend.layout } : legendStyle(key, board)), ...("worn" in legend ? { worn: legend.worn } : {}) };
+    drawing[String(i)] = { ...(told ? { style: legend.layout } : legendStyle(key, board)), ...("worn" in legend ? { worn: legend.worn } : {}),
+      ...(bars && /^[FJ]$/.test(legend.main ?? "") && !key.artisan && !Object.keys(key.capSwap ?? {}).length ? { bar: true } : {}) };
   });
   return {
     keyboard: kb,
