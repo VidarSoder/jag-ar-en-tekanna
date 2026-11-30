@@ -657,6 +657,8 @@ def shadow_image(n=65):
 # ---------------------------------------------------------------------------------------------
 # The room's light (environment-image): directions in glTF's frame (y up, the camera toward +z,
 # the monitor toward -z), equirect as three.js reads it (u = 0.5 looks along +x).
+# The scene's own lights glow in colour, but what falls on the board is close to white and near 1
+# upward, so a cap shows the colour that was read and not the room's.
 
 def environment(w=512, h=256):
     py, px = np.mgrid[0:h, 0:w].astype(float)
@@ -674,20 +676,20 @@ def environment(w=512, h=256):
     c += np.array([0.020, 0.018, 0.030]) * np.clip(E / 90, 0, 1)[..., None]
     c += np.array([0.010, 0.006, 0.004]) * (E < 0)[..., None]             # the walnut below
     # The monitor (the screen's mean colour) and the glow round it on the wall.
-    c += np.array([0.20, 0.15, 0.55]) * (soft(az, -38, 38, 6) * soft(E, 4, 30, 4))[..., None] * 1.0
+    c += np.array([0.30, 0.29, 0.38]) * (soft(az, -38, 38, 6) * soft(E, 4, 30, 4))[..., None] * 1.0
     halo = np.exp(-((az / 70) ** 2 + ((E - 18) / 32) ** 2))
-    c += np.array([0.25, 0.18, 0.75]) * halo[..., None] * 0.06
+    c += np.array([0.34, 0.33, 0.44]) * halo[..., None] * 0.06
     # The light bar above the monitor: the key light, warm, a long thin source.
-    c += np.array([1.0, 0.88, 0.74]) * (soft(az, -26, 26, 5) * soft(E, 49, 57, 3))[..., None] * 14.0
+    c += np.array([1.0, 0.95, 0.89]) * (soft(az, -26, 26, 5) * soft(E, 49, 57, 3))[..., None] * 16.0
     # A soft ceiling and a soft fill from behind the viewer, so the keys' fronts read.
-    c += np.array([0.45, 0.45, 0.50]) * np.exp(-((E - 75) / 25) ** 2)[..., None]
+    c += np.array([1.0, 1.0, 1.0]) * np.exp(-((E - 80) / 40) ** 2)[..., None] * 1.0
     front = np.exp(-(((np.abs(az) - 180) / 45) ** 2 + ((E - 25) / 25) ** 2))
-    c += np.array([0.55, 0.55, 0.60]) * front[..., None]
-    # RGB accents low at either side: cyan on the left, magenta on the right.
-    c += np.array([0.02, 0.35, 0.65]) * np.exp(-(((az + 95) / 30) ** 2 + ((E - 8) / 14) ** 2))[..., None] * 0.9
-    c += np.array([0.65, 0.05, 0.42]) * np.exp(-(((az - 95) / 30) ** 2 + ((E - 8) / 14) ** 2))[..., None] * 0.9
+    c += np.array([0.80, 0.80, 0.82]) * front[..., None]
+    # The accents low at either side, only a hint of their colour: cyan on the left, magenta on the right.
+    c += np.array([0.36, 0.43, 0.48]) * np.exp(-(((az + 95) / 30) ** 2 + ((E - 8) / 14) ** 2))[..., None] * 0.9
+    c += np.array([0.48, 0.38, 0.44]) * np.exp(-(((az - 95) / 30) ** 2 + ((E - 8) / 14) ** 2))[..., None] * 0.9
     # The strip along the desk's back, a thin bright line just under the monitor.
-    c += rgb_at(np.clip(az / 120 + 0.5, 0, 1)) * (soft(az, -70, 70, 10) * soft(E, -3, 3, 2))[..., None] * 0.3
+    c += rgb_at(np.clip(az / 120 + 0.5, 0, 1)) * (soft(az, -70, 70, 10) * soft(E, -3, 3, 2))[..., None] * 0.12
     return c.astype(np.float32)
 
 

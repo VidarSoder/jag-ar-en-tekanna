@@ -113,6 +113,10 @@ the history.
 **2026-11-30, 01:20 (the faces decide between the groups).** Three-colour boards (Q6: blue numpad, navy space bar) and keys of
   the other group (K8's arrows, HHKB's dark digits) from the photo's faces: [colours.md](colours.md). References 0.8802 -> 0.8831.
 
+**2026-11-30, 21:15 (the room's light).** `environment()` in `publishing/make-setting.py` lit the caps dim (0.5 upward) and
+cyan/magenta from the sides, so beige showed grey and white showed purple. It is now close to white and about 0.94 upward;
+only `environment.hdr` was rewritten (`setting.glb` is as it was). Nine uploads and the seven examples compared by eye.
+
 **2026-11-30, 20:30.** The `deploy-sites` workflow is removed (the owner's choice: it never had its secrets and failed on every push).
 SeeTangent and SeeLab are deployed by hand, SeeKopp by Cloudflare's Git connection. SeeLab is live from 4881b94c.
 
