@@ -62,14 +62,20 @@ function ensureViewer() {
 function showRenderShot(url, ar = 4 / 3) {
   fadeToken++;
   renderShot.classList.remove("fading");
-  renderFrame.style.setProperty("--ar", ar.toFixed(4));
+  // Another picture's shape: the frame is put in anew with it, so no box on the page is seen changing (CLS 0).
+  const shape = (value) => {
+    const to = value.toFixed(4);
+    if (renderFrame.style.getPropertyValue("--ar") === to) return;
+    const focused = document.activeElement === renderFrame;
+    renderFrame.remove();
+    renderFrame.style.setProperty("--ar", to);
+    renderShot.append(renderFrame);
+    if (focused) renderFrame.focus({ preventScroll: true });
+  };
+  shape(ar);
   renderShot.hidden = false;
   viewEl.classList.add("shot-only");
-  renderImg.onload = () => {
-    if (renderImg.naturalWidth && renderImg.naturalHeight) {
-      renderFrame.style.setProperty("--ar", (renderImg.naturalWidth / renderImg.naturalHeight).toFixed(4));
-    }
-  };
+  renderImg.onload = () => { if (renderImg.naturalWidth && renderImg.naturalHeight) shape(renderImg.naturalWidth / renderImg.naturalHeight); };
   renderImg.src = url;
 }
 function hideRenderShot(fade = false) {
@@ -1419,7 +1425,7 @@ async function fromShared(id, { push = false, animate = false } = {}) {
         if (!stale() && activeSharedId === id && current?.previewOnly) {
           hydrateShared3d(id, { silent: true }).catch(() => {});
         }
-      }, 1200);
+      }, 500);
       return;
     }
     if (!photoOk) {
