@@ -412,8 +412,11 @@
    "profileRow": "R2",
    "legend": {
     "main": "E",
-    "altgr": "€",
-    "layout": "letter-kana"
+    "extra": [
+     "",
+     "€"
+    ],
+    "layout": "letter-numpad"
    }
   },
   {

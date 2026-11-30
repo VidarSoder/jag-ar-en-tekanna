@@ -290,8 +290,11 @@
   },
   "E": {
    "main": "E",
-   "altgr": "€",
-   "style": "letter-kana"
+   "extra": [
+    "",
+    "€"
+   ],
+   "style": "letter-numpad"
   },
   "Å": {
    "main": "Å",

@@ -575,7 +575,10 @@
    "h": 0.967,
    "profileRow": "uniform",
    "legend": {
-    "main": "Caps\nLock",
+    "main": "Caps",
+    "extra": [
+     "Lock"
+    ],
     "layout": "left-top"
    }
   },

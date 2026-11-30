@@ -301,8 +301,11 @@
    "style": "left-top"
   },
   "Caps Lock": {
-   "main": "Caps\nLock",
-   "style": "left-top"
+   "main": "Caps",
+   "style": "left-top",
+   "extra": [
+    "Lock"
+   ]
   },
   "J": {
    "main": "J",
