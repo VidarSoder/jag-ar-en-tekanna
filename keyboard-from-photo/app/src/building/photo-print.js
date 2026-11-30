@@ -105,7 +105,99 @@ export function decalTexture(photo, cam, plane, decal) {
     const alpha = Math.min(Math.max((norm(p, kase) - CLEAR[0]) / (CLEAR[1] - CLEAR[0]), 0), 1);
     data.set([Math.trunc(p[0]), Math.trunc(p[1]), Math.trunc(p[2]), Math.trunc(alpha * 255)], i * 4);
   });
+  // Only on a reading's own wide print (a homography; the references' decals are placed by hand), where the case is dark: on
+  // a light one the glints hardly show, and their glare looks like the case's own light.
+  if (cam.isHomography && !a && Math.max(w, h) >= GLINT_WIDE_MM && 0.2126 * kase[0] + 0.7152 * kase[1] + 0.0722 * kase[2] < GLINT_DARK) {
+    const [p0, p1] = [cam.project([cx, cy, plane(cy)]), cam.project([cx + 10, cy, plane(cy)])];
+    clearGlints(data, nw, nh, k, Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 10, kase);
+  }
   return { width: nw, height: nh, data };
+}
+
+const GLINT_WIDE_MM = 100, GLINT_DARK = 85;  // a case's whole strip, darker than this (0..255)
+const GLINT_MM = 0.9, GLINT_PHOTO_PX = 3;    // a speck is no longer than this (the larger of the two)
+const GLINT_NEAR_MM = 14, GLINT_FELLOWS = 8; // glints come many together: this many more specks within this
+const CLUMP_MM = 7, CLUMP_FELLOWS = 40;      // and where they are this many, run together into clumps this long
+const FIELD_FELLOWS = 450, FIELD_SOLID = 0.6; // and a whole field of them: with this many round it, and no more of it solid
+const RIM_MM = 1.2;                          // an edge of the strip's surroundings along its border is no thicker
+
+// How much of a blob is solid: its pixels whose neighbours d px off on all four sides are its own too.
+function solid(label, { id, x0, x1, y0, y1 }, w, h, d) {
+  const own = (x, y) => x >= 0 && x < w && y >= 0 && y < h && label[y * w + x] === id;
+  let n = 0, all = 0;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      if (!own(x, y)) continue;
+      all++;
+      if (own(x - d, y) && own(x + d, y) && own(x, y - d) && own(x, y + d)) n++;
+    }
+  }
+  return n / all;
+}
+
+// Clears what a rough case's plastic glitters with (specks by the dozen, alone or run together) and the edge of the keys' well
+// cut off along the print's front, from a decal's RGBA (w x h px, k px per mm, photo px per mm, the case's RGB). A logo, text
+// or lamp stays: longer than a speck, a speck without fellows, or darker than the case (a glint never is).
+export function clearGlints(data, w, h, k, photoPxPerMm, kase) {
+  const speck = Math.max(GLINT_MM, GLINT_PHOTO_PX / photoPxPerMm) * k;
+  const measure = (min) => {
+    const { label, boxes } = blobs(Uint8Array.from({ length: w * h }, (_, i) => (data[i * 4 + 3] >= min ? 1 : 0)), w, h);
+    const marks = boxes.map(([y0, y1, x0, x1], i) => ({ id: i + 1, x: (x0 + x1) / 2, y: (y0 + y1) / 2, y0, y1, x0, x1, size: Math.max(y1 - y0, x1 - x0), lift: 0 }));
+    for (let i = 0; i < w * h; i++) if (label[i]) marks[label[i] - 1].lift += data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2] - kase[0] - kase[1] - kase[2];
+    return { label, marks, light: marks.filter((m) => m.lift > 0) };
+  };
+  const all = measure(8), strong = measure(96);
+  // Counting a speck's fellows through a grid, for a noisy photo has tens of thousands of specks.
+  const near = GLINT_NEAR_MM * k, cell = (v) => Math.floor(v / near);
+  const grid = (specks) => {
+    const at = new Map();
+    for (const m of specks) { const c = cell(m.y) * 4096 + cell(m.x); if (at.has(c)) at.get(c).push(m); else at.set(c, [m]); }
+    return at;
+  };
+  // How many lie near the mark, counted no further than needed to say more than most.
+  const fellows = (m, at, most) => {
+    let n = 0;
+    for (let cy = cell(m.y) - 1; cy <= cell(m.y) + 1; cy++) {
+      for (let cx = cell(m.x) - 1; cx <= cell(m.x) + 1; cx++) {
+        if (cx < 0 || cy < 0) continue;
+        for (const o of at.get(cy * 4096 + cx) ?? []) if (Math.hypot(o.x - m.x, o.y - m.y) <= near && ++n > most) return n;
+      }
+    }
+    return n;
+  };
+  const small = all.light.filter((m) => m.size <= speck), points = strong.light.filter((m) => m.size <= speck);
+  const drop = new Uint8Array(all.marks.length + 1), glint = new Uint8Array(strong.marks.length + 1);
+  const smallAt = grid(small), pointsAt = grid(points);
+  for (const m of small) if (fellows(m, smallAt, GLINT_FELLOWS) > GLINT_FELLOWS) drop[m.id] = 1;
+  for (const m of strong.light) {
+    if (m.size <= speck) glint[m.id] = fellows(m, pointsAt, GLINT_FELLOWS) > GLINT_FELLOWS ? 1 : 0;
+    else if (m.size <= CLUMP_MM * k) glint[m.id] = fellows(m, pointsAt, CLUMP_FELLOWS) > CLUMP_FELLOWS ? 1 : 0;
+    else {
+      const round = points.filter((o) => o.x > m.x0 - near && o.x < m.x1 + near && o.y > m.y0 - near && o.y < m.y1 + near).length;
+      if (round > FIELD_FELLOWS && solid(strong.label, m, w, h, Math.max(1, Math.round(speck / 2))) < FIELD_SOLID) glint[m.id] = 1;
+    }
+  }
+  // Glare that stays keeps its grainy edge: cut off there, it would look like a spot of paint.
+  const stays = strong.light.filter((m) => !glint[m.id] && m.size > 2 * CLUMP_MM * k);
+  const beside = (m) => stays.some((o) => m.x > o.x0 - near && m.x < o.x1 + near && m.y > o.y0 - near && m.y < o.y1 + near);
+  for (const m of strong.light) if (glint[m.id] && m.size <= CLUMP_MM * k && beside(m)) glint[m.id] = 0;
+  for (const m of small) if (drop[m.id] && beside(m)) drop[m.id] = 0;
+  for (const m of all.marks) if (m.y1 === h && m.y1 - m.y0 <= RIM_MM * k) drop[m.id] = 1;
+  // What lies nearer a glint than anything that stays goes with it: walks out from both at once, one pixel a step.
+  const owner = new Uint8Array(w * h), reach = Math.ceil(speck);       // 1: stays, 2: goes
+  let front = [];
+  for (let i = 0; i < w * h; i++) if (strong.label[i]) { owner[i] = glint[strong.label[i]] ? 2 : 1; front.push(i); }
+  for (let step = 0; step < reach && front.length; step++) {
+    const next = [];
+    for (const p of front) {
+      const x = p % w;
+      for (const [q, ok] of [[p - 1, x > 0], [p + 1, x < w - 1], [p - w, p >= w], [p + w, p < w * (h - 1)]]) {
+        if (ok && all.label[q] && !owner[q]) { owner[q] = owner[p]; next.push(q); }
+      }
+    }
+    front = next;
+  }
+  for (let i = 0; i < w * h; i++) if (owner[i] === 2 || drop[all.label[i]]) data[i * 4 + 3] = 0;
 }
 
 // --- the print of special caps ----------------------------------------------------------------

@@ -16,6 +16,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildAll, makeKit } from "../app/src/building/build-keyboard.js";
 import { expand } from "../app/src/building/from-description.js";
+import { clearGlints } from "../app/src/building/photo-print.js";
 import { accentColours, alignerNet, apply, applyPassTwo, boardFrame, capBox, cutKey, detectCaseDecals, detectGapDecals, fit, halved, inverse, keyEntries, keysInStrip, keysNet, languageFromLetters, letterKeys, mediaRowIcons, personalColours, sampleStemColour, snap, topRow } from "../app/src/reading/letters.js";
 import { modelWeights } from "../app/src/reading/reader-net.js";
 
@@ -306,4 +307,29 @@ test("the photo's own F-row in a strip of case above the layout's is found, plai
   assert.equal(keysInStrip(keys, spans.slice(0, 5), -2, 0), null, "too few keys to tell");
   const logo = (u, v) => (u > 1 && u < 3 && v > -0.6 ? 0.2 : 0.8);
   assert.equal(keysInStrip(logo, spans, -2, 0), null, "a logo is not a row of keys");
+});
+
+test("a rough case's glints are cleared from its print; a logo, lone lamps and dark text stay", () => {
+  const w = 400, h = 100, k = 4, kase = [20, 20, 20];
+  const picture = () => {
+    const data = new Uint8ClampedArray(w * h * 4);
+    const box = (x0, y0, x1, y1, v, a = 255) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) data.set([v, v, v, a], (y * w + x) * 4); };
+    return { data, box, shown: (x0, y0, x1, y1) => { let n = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) n += data[(y * w + x) * 4 + 3] > 0; return n; } };
+  };
+  const p = picture();
+  p.box(20, 20, 80, 40, 220);                                              // a logo, 15 x 5 mm
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 5; j++) p.box(150 + i * 9, 20 + j * 9, 152 + i * 9, 22 + j * 9, 200);   // glitter
+  p.box(380, 20, 383, 23, 240);                                            // one lamp far from it
+  clearGlints(p.data, w, h, k, 10, kase);
+  assert.equal(p.shown(20, 20, 80, 40), 60 * 20, "the logo is whole");
+  assert.equal(p.shown(140, 10, 240, 70), 0, "the glitter is gone");
+  assert.equal(p.shown(375, 15, 390, 30), 9, "the lamp stays");
+  const q = picture();
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 5; j++) q.box(150 + i * 9, 20 + j * 9, 152 + i * 9, 22 + j * 9, 10);
+  clearGlints(q.data, w, h, k, 10, [200, 200, 200]);
+  assert.equal(q.shown(0, 0, w, h), 8 * 5 * 4, "small dark print on a light case stays");
+  const r = picture();
+  r.box(0, 96, 300, 100, 200);                                             // the edge of the keys' well, 1 mm along the front
+  clearGlints(r.data, w, h, k, 10, kase);
+  assert.equal(r.shown(0, 0, w, h), 0, "the rim is gone");
 });

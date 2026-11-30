@@ -19,6 +19,13 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 10:30 (no glints on dark cases' prints).** `photo-print.js` clearGlints: on a reading's own wide print (100 mm and
+  up) over a dark case (below 85 of 255), light specks with eight fellows, clumps among forty and whole glittering fields are
+  cleared, and the rim of the keys' well along the front. Glare that stays keeps its grain, or it looks like spots of paint. The
+  black Cherry G80s lose theirs (the US one keeps a few small clumps); logos and lamps stay. All 138 boards with a case print were
+  read and looked at: the others look as they did. A first version ran on every print:
+  it took the Lenovo's two lamp signs and cut light cases' glare hard, hence the limits. Counting fellows pair by pair was slow on noisy photos (kishsaver 3.3 to 7.6 s), so they are counted through a grid.
+
 **2026-11-30, 02:45 (no ghost keys on the case).** Where the layout's F-row lies a little under the photo's, the case print above
   the keys showed the tops of the photo's F-keys (Cherry G80, Model M, Apple Extended). `letters.js` keysInStrip finds where they begin:
   the print ends above them, and right of the row (logo, lamps) it stays whole. Only up to 0.9 u: a whole extra row (Bloomberg,

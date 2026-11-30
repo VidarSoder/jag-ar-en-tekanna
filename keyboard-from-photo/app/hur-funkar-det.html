@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="shell/base.css">
 <link rel="stylesheet" href="shell/about.css">
 <link rel="stylesheet" href="src/style.css">
-<script type="application/json" id="numbers" data-made="2026-11-30T01:30:38.000Z">{"gold": 322, "main": 236, "wide": 86, "references": 65, "meanIou": 0.9691, "corpus": 184, "mechanisms": 25, "tokens": 7413520886}</script>
+<script type="application/json" id="numbers" data-made="2026-11-30T09:26:32.000Z">{"gold": 322, "main": 236, "wide": 86, "references": 65, "meanIou": 0.9691, "corpus": 184, "mechanisms": 25, "tokens": 7423462440}</script>
 </head>
 <body class="about">
 <!--shell:top hur-funkar-det-->
@@ -150,21 +150,21 @@
       <div class="stat"><b>47</b><span>fria 3D-modeller att träna på</span></div>
     </div>
     <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
-    <p>Läsaren i webbläsaren (r8-msoup1, 16,9 MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen (t15, t18 och t19-s4000) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i 90 %, språket i 78 % och storleken i 94 % av fallen. Ovanpå den kör två modeller till i steg 2 (a1 och k13-soup, 15,1 MB): den ena rätar ut tangentbordet och passar in varje enskild tangent, och den andra läser varje tangent för sig – språkspecifika bokstäver som Å, Ä, Ö, Ø, Æ, Ü och ß, egna tangentfärger, regnbågs- och RGB-belysning, vred, klistermärken, logotyper och tryck på höljet, specialtangenter, saknade tangenter, slitet tryck och extra breda höljeskanter. Tangenternas färger avgörs av tre röster tillsammans: läsarens färger för bokstäver och övriga tangenter, tangentläsarens svar för varje tangent och den vanligaste färgen på tangentens ovansida i själva fotot. Det är inte rätt på alla tangentbord; ojämnt ljus, reflexer och färgat ljus lurar den ibland. På delade tangentbord passas varje halva in för sig, och där läses bara tangenternas färger och saknade tangenter, när halvan passar tydligt nog. På dina egna foton kan du också byta språk på tangenterna under antalet tangenter utan att tappa dina detaljer, öppna en sprängskiss över alla lager och ladda ner modellen som GLB, STL i millimeter för 3D-skrivare eller JSON. Delade tangentbord visas direkt som två förhandsvisningsbilder sida vid sida, medan 3D- och animationsmotorn laddas i bakgrunden så att du kan bläddra utan fördröjning. En ny modell tas i bruk först när den är bättre på våra mätpunkter.</p>
+    <p>Läsaren i webbläsaren (r8-msoup1, 16,9 MB) säger vilket tangentbord fotot visar, var det ligger och hur det ser ut. Den är en liten modell som har lärt sig av en stor: lärarmodellen (t15, t18 och t19-s4000) är för stor för en webbläsare, så den lilla tränades att svara som den på varje träningsfoto. På guldfotona, som ingen av dem tränats på, känner den igen layouten i 90 %, språket i 78 % och storleken i 94 % av fallen. Ovanpå den kör två modeller till i steg 2 (a1 och k13-soup, 15,1 MB): den ena rätar ut tangentbordet och passar in varje enskild tangent, och den andra läser varje tangent för sig – språkspecifika bokstäver som Å, Ä, Ö, Ø, Æ, Ü och ß, egna tangentfärger, regnbågs- och RGB-belysning, vred, klistermärken, logotyper och tryck på höljet, specialtangenter, saknade tangenter, slitet tryck och extra breda höljeskanter. Tangenternas färger avgörs av tre röster tillsammans: läsarens färger för bokstäver och övriga tangenter, tangentläsarens svar för varje tangent och den vanligaste färgen på tangentens ovansida i själva fotot. Trycket på höljet är fotots egna bildpunkter, där de skiljer sig från höljets färg; på mörka höljen sorteras ljusa prickar från blank plast bort, och fotots egna F-tangenter får inte följa med. Det är inte rätt på alla tangentbord; ojämnt ljus, reflexer och färgat ljus lurar den ibland. På delade tangentbord passas varje halva in för sig, och där läses bara tangenternas färger och saknade tangenter, när halvan passar tydligt nog. På dina egna foton kan du också byta språk på tangenterna under antalet tangenter utan att tappa dina detaljer, öppna en sprängskiss över alla lager och ladda ner modellen som GLB, STL i millimeter för 3D-skrivare eller JSON. Delade tangentbord visas direkt som två förhandsvisningsbilder sida vid sida, medan 3D- och animationsmotorn laddas i bakgrunden så att du kan bläddra utan fördröjning. En ny modell tas i bruk först när den är bättre på våra mätpunkter.</p>
   </section>
 
   <section>
     <h2>Siffrorna</h2>
     <p>Allt arbete med SeeTangent hittills, räknat ur projektets egna loggar.</p>
     <div class="stats">
-      <div class="stat"><b>7 413 520 886</b><span>tokens, varje anrop loggat</span></div>
-      <div class="stat"><b>195,3 h</b><span>arbetstid</span></div>
+      <div class="stat"><b>7 423 462 440</b><span>tokens, varje anrop loggat</span></div>
+      <div class="stat"><b>198,6 h</b><span>arbetstid</span></div>
     </div>
     <table>
       <tr><th>Modell</th><th>Anrop</th><th>Tokens</th></tr>
 <tr><th scope="row">claude-fable-5-2</th><td>75</td><td>13 335 172</td></tr>
 <tr><th scope="row">claude-haiku-5-5</th><td>10</td><td>141 375</td></tr>
-<tr><th scope="row">claude-opus-5-5</th><td>27 139</td><td>6 561 236 636</td></tr>
+<tr><th scope="row">claude-opus-5-5</th><td>27 186</td><td>6 571 178 190</td></tr>
 <tr><th scope="row">claude-sonnet-5-5</th><td>1 195</td><td>309 552 076</td></tr>
 <tr><th scope="row">Claude Opus 5.5 300K High</th><td>13</td><td>287 811 164</td></tr>
 <tr><th scope="row">Claude Opus 5.5 300K Low</th><td>3</td><td>72 341</td></tr>
