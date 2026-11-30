@@ -151,3 +151,14 @@ test("the gallery comes with its first page written in, and plainly when the lis
   const plain = await worker.fetch(new Request(`${SITE}/delade`), env);
   assert.equal(await plain.text(), "<html><head></head><main></main></html>");
 });
+
+test("the gallery's page is sent before its list has been read", async () => {
+  const env = fakeEnv();
+  env.ASSETS = { fetch: async () => new Response("<html><main>tom</main></html>") };
+  let answer; env.DELADE.list = () => new Promise((ok) => { answer = ok; });
+  const res = await worker.fetch(new Request(`${SITE}/delade`), env), reader = res.body.getReader(), text = new TextDecoder();
+  assert.equal(text.decode((await reader.read()).value), "<html><main>tom");
+  answer({ keys: [], list_complete: true });
+  let rest = ""; for (let r; !(r = await reader.read()).done;) rest += text.decode(r.value);
+  assert.ok(rest.startsWith("</main><script type=\"application/json\" id=\"first-page\">") && rest.endsWith("</html>"));
+});

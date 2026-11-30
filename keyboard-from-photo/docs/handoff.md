@@ -27,7 +27,7 @@ the history.
   and 24 s late files: only a dead network loses the details.
 - **The language picker is gone** (the owner: it finds the language by itself).
 - **Speed:** the build runs in a worker (`building/build-worker.js`; the page stood still 516 ms, now 0). `/delade` comes with its first page of shares
-  written in (worker.js galleryPage, `_routes.json`), main and gallery have names by content, links skip Cloudflare's `.html` redirect, Chrome makes
+  written in (worker.js galleryPage, `_routes.json`; the page is streamed before the list is read: first byte 0.06-0.11 s as the static page, against 0.06-0.25 when it waited), main and gallery have names by content, links skip Cloudflare's `.html` redirect, Chrome makes
   the page under the pointer ahead (`ahead.json`, Speculation-Rules). The dock is kept between flips and a flip's photo frame is put in anew: shift 0.15 -> 0.
   Measured on this Mac, live before against local after: open a tile 143-188 -> 80 ms, flips about 30 ms both. What is left: 200 ms when the 3D is first
   drawn (model-viewer's shaders). Nothing here is arithmetic a faster language would help.

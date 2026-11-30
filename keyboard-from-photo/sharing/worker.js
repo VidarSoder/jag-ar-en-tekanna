@@ -51,17 +51,26 @@ export default {
 };
 
 // The gallery with its first page of shares written into it and their photos asked for at once, so the tiles come with the
-// page instead of after it. The plain page when the list cannot be had.
+// page instead of after it. The page itself is sent before the list is read, so a list that has to be fetched never holds
+// up what is drawn first; without a list the page is the plain one, and gallery.js asks for it.
 async function galleryPage(request, env, ctx, url) {
   const listUrl = new Request(new URL("/api/delade", url.origin).toString(), { method: "GET" });
-  const [asset, page] = await Promise.all([env.ASSETS.fetch(request), cached(listUrl, ctx, () => list(env, null)).then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
-  if (asset.status !== 200 || !page) return asset;
-  const ahead = page.items.slice(0, 6).map(({ id }) => `<link rel="preload" as="image" href="api/delade/${id}/bild" fetchpriority="high">`).join("");
-  const data = `<script type="application/json" id="first-page">${JSON.stringify(page).replace(/</g, "\\u003c")}</script>`;
-  const html = (await asset.text()).replace("</head>", () => `${ahead}</head>`).replace("</main>", () => `</main>${data}`);
+  const reading = cached(listUrl, ctx, () => list(env, null)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const asset = await env.ASSETS.fetch(request);
+  if (asset.status !== 200) return asset;
+  const html = await asset.text(), at = html.lastIndexOf("</main>");
+  const firstPage = (page) => !page ? "" : page.items.slice(0, 6).map(({ id }) => `<link rel="preload" as="image" href="api/delade/${id}/bild" fetchpriority="high">`).join("")
+    + `<script type="application/json" id="first-page">${JSON.stringify(page).replace(/</g, "\\u003c")}</script>`;
+  const { readable, writable } = new TransformStream(), out = writable.getWriter(), bytes = new TextEncoder();
+  const send = (async () => {
+    await out.write(bytes.encode(html.slice(0, at)));
+    await out.write(bytes.encode("</main>" + firstPage(await reading) + html.slice(at + "</main>".length)));
+    await out.close();
+  })().catch(() => {});
+  ctx?.waitUntil?.(send);
   const headers = new Headers(asset.headers);
   for (const h of ["content-length", "etag", "last-modified"]) headers.delete(h);
-  return new Response(html, { status: 200, headers });
+  return new Response(readable, { status: 200, headers });
 }
 
 // Rewrite Open Graph / Twitter image tags on /?delad=<id> so pasted links show the shared keyboard photo.
