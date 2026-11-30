@@ -53,6 +53,7 @@ keyboard-from-photo/
 ├── app/                   the site: open index.html through any web server
 │   ├── index.html         the stage (shared markup), the examples; the shared header and footer
 │   ├── delade.html        Delade: the keyboards visitors shared (src/sharing/gallery.js)
+│   ├── 404.html  what a missing address answers with
 │   ├── hur-funkar-det.html, licenser.html  made by publishing/make-about.py from the records, never by hand
 │   ├── site.json          the shared header and footer's contents: logo, name, motto, menu, facts
 │   ├── src/main.js        reading an example (scan, trace, stamp), the photo's flight, the 3D build; one's own photo

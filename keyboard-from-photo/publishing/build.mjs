@@ -1,6 +1,6 @@
 // Build SeeTangent for shipping: app/ -> dist/ with the shared builder (web-shell/building), which
 // bundles, inlines, copies and writes the headers. What is SeeTangent's own is here: two bundles
-// (main.js, the page and the builder; reader-worker.js, the reader; gallery.js, Delade), the four pages, the server (sharing/worker.js), what is copied
+// (main.js, the page and the builder; reader-worker.js, the reader; gallery.js, Delade), the four pages and 404.html (without one Cloudflare answers a missing file with the front page, as if it were there), the server (sharing/worker.js), what is copied
 // (the examples, the standard keyboard, the reader's model, the vendored 3D viewer, the icons, and
 // what the in-browser builder fetches: the desk, its tables, layouts and legend fonts) and how long
 // each kind of file is cached.
@@ -19,7 +19,7 @@ buildSite({
   app: join(PART, "app"), dist: join(PART, "dist"),
   liveSite: "https://tangent-xgm.pages.dev/",
   entries: ["src/main.js", "src/reading/reader-worker.js", "src/building/build-worker.js", "src/sharing/gallery.js"],
-  pages: ["index.html", "delade.html", "hur-funkar-det.html", "licenser.html"],
+  pages: ["index.html", "delade.html", "hur-funkar-det.html", "licenser.html", "404.html"],
   // the server: shared keyboards (sharing/README.md); only /api/* reaches it
   worker: join(PART, "sharing", "worker.js"),
   // model-viewer is not bundled: it is loaded as it is, from its pinned folder (SHA256SUMS).

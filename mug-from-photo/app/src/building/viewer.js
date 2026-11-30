@@ -702,7 +702,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: SETTLED_PHI };
       // The turn goes the handle's way, so a handle on the left swings into view, not behind.
       // Settled low, as a product photo is taken, so the room shows behind the mug.
-      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: SETTLED_PHI };
+      const end = { theta: start.theta + 0.3 * (from.side >= 0 ? 1 : -1), phi: SETTLED_PHI };
       const spin = still.matches ? 0 : 0.00012; // radians per millisecond
 
       if (!animate || still.matches) {

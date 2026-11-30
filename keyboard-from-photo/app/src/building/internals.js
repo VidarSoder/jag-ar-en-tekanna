@@ -23,6 +23,7 @@
 //   inside.TRAVEL, inside.buildName(ref), inside.add(mesh, ref, keysMm, planeZ, area, outline)
 //   // -> { build, layers, zero, lines, subs, anatomy }
 
+import { CHICLET } from "../reading/describe.js";
 import { cos, dist, pyRound, radians, sin } from "./python-numbers.js";
 import { deck, insidePolygon, outlineDeck, prism, roundedRect, walls } from "./shapes.js";
 
@@ -90,6 +91,7 @@ function sheet(mesh, area, holes, zb, zt, mat, outline = null) {
 }
 
 // A PCB-style trace from a to b (mm): straight, then 45 degrees across, then straight.
+const STEEP = 1.0;   // mm a membrane trace may rise at one height
 function route([x1, y1], [x2, y2], z) {
   const dx = x2 - x1, dy = y2 - y1;
   const run = Math.min(Math.abs(dx), Math.abs(dy) * 0.8);
@@ -223,7 +225,8 @@ export function internalsOf(MECH) {
     for (const i of [...m.where.keys()].sort((a, b) => a - b)) of[String(i)] = m.where.get(i);
     const anatomy = { build, matrix: { rows: m.rows.size, cols: m.cols.size, of } };
     const subs = [];
-    const ctx = { mesh, present, zero, area, outline, layers, line, colours, paint, own, anatomy, subs, ...m };
+    const ctx = { mesh, present, zero, area, outline, layers, line, colours, paint, own, anatomy, subs,
+      followSlope: kb.keycaps?.profileGeometry?.note === CHICLET.note, ...m };   // a reading's flat caps on a whole keyboard's case
     if (build === "mx-plate-pcb") mx(ctx);
     else membrane(ctx, build);
     mesh.group = "case";
@@ -400,7 +403,7 @@ export function internalsOf(MECH) {
     }
   }
 
-  function membrane({ mesh, present, zero, area, outline, layers, rows, cols, centres, line, anatomy }, build) {
+  function membrane({ mesh, present, zero, area, outline, layers, rows, cols, centres, line, anatomy, followSlope }, build) {
     const spanOf = new Map(layers.map(([label, b, t]) => [label, [b, t]]));
     // The steel base plate (scissor boards), with a pair of hooks per key for its scissor.
     if (spanOf.has("layer:backplate")) {
@@ -437,7 +440,10 @@ export function internalsOf(MECH) {
       for (const members of (bottom ? rows : cols).values()) {
         const ms = members.map((i, n) => [centres.get(i), n])
           .sort((p, q) => (bottom ? p[0][0] - q[0][0] : q[0][1] - p[0][1]) || p[1] - q[1]).map(([c]) => c);
-        for (let n = 0; n + 1 < ms.length; n++) line(label, "line:silver", route(ms[n], ms[n + 1], zero(ms[n][1]) + t + 0.02));
+        // A long one on a sloping stack follows the slope: at one height it came up through flat caps.
+        const along = (p, q) => (!followSlope || Math.abs(zero(p[1]) - zero(q[1])) < STEEP ? route(p, q, zero(p[1]) + t + 0.02)
+          : route(p, q, 0).map((seg) => seg.map(([x, y]) => [x, y, zero(y) + t + 0.02])));
+        for (let n = 0; n + 1 < ms.length; n++) line(label, "line:silver", along(ms[n], ms[n + 1]));
       }
     }
     // The dome sheet (rubber dome boards): one silicone sheet the domes are moulded in.

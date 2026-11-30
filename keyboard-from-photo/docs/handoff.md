@@ -19,6 +19,15 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, evening (deadline polish, before the SweClockers entry).** Reviewed by agents (code, end to end, every board, every example):
+- The page: work that was overtaken no longer reports or draws; a missing share link says so; a broken file clears the stage; a page
+  served instead of a weight is refused (`fetch-again.js`) and there is a `404.html`; pass 2 never falls back to JavaScript.
+- The four live-read examples are out of the dock: they were visibly wrong next to their photos (the code and photos stay; put a
+  `data-live-example` button back in `index.html` when they read well). The three worst cup examples are out as well.
+- `internals.js`: the membrane's traces follow the slope under assumed flat caps (a silver line showed at the fn key on 22 of 64 boards).
+- Known, not fixed: the dished cap's top is a fan with flat normals (faint X creases); live reads draw only `main` (no shifted signs);
+  the gold's live boards (K65, Apex 7, GMMK) have white legends.
+
 **2026-11-30, 17:30 (the owner's Mac; merged with the next).** The owner's shared photo (8203955504941-88d5160af389, an Apple Wireless
   Keyboard) was read right (`catalog:apple-magic-keyboard-iso`, chiclet, scissor, floating) and **built wrong**: neither pass 2 nor the
   share path is at fault. The builder has no measures for chiclet caps (`keycap-profiles.json`: unknown, so OEM caps), never reads

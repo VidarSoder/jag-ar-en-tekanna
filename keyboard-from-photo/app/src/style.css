@@ -65,6 +65,7 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
 .share-view h2 { margin: 0; font-size: 22px; line-height: 1.2; }
 .share-view p { margin: 0; line-height: 1.45; }
 .share-small { font-size: 14px; opacity: 0.75; }
+.share-dialog .pill.primary { background: var(--ink); color: var(--on-ink); }
 .share-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: auto; padding-top: 6px; }
 #share-yes { min-width: 92px; justify-content: center; }
 .share-dialog[data-state="sending"] #share-yes { opacity: 0.6; pointer-events: none; }

@@ -1,7 +1,7 @@
 // app/src/fetch-again.js: a dropped file is asked for again, a missing one is not.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { asJson, fetchAgain } from "../app/src/fetch-again.js";
+import { asBytes, asJson, fetchAgain } from "../app/src/fetch-again.js";
 
 const answers = (...list) => {
   const asked = [];
@@ -28,4 +28,11 @@ test("a missing file fails at once, a dead network after the last try", async ()
   const dead = answers(dropped);
   await assert.rejects(fetchAgain("model.json", asJson, { waits }), /Failed to fetch/);
   assert.equal(dead.length, 4);
+});
+
+test("a page that answers in a file's place is no file, and is not asked for again", async () => {
+  let asked = 0;
+  globalThis.fetch = async () => { asked++; return new Response("<!doctype html>", { headers: { "content-type": "text/html; charset=utf-8" } }); };
+  await assert.rejects(fetchAgain("weights.bin", asBytes, { waits }), /a page, not a file/);
+  assert.equal(asked, 1);
 });

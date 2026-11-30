@@ -56,9 +56,9 @@
         <button type="button" class="pill" id="share" aria-label="Dela" aria-disabled="true" aria-haspopup="dialog" data-tip="Lägg till ett eget foto först, så kan du dela det"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span class="label">Dela</span></button>
       </div>
       <div class="photo" id="photo" hidden><button type="button" class="frame" id="frame" aria-label="Jämför med fotot" aria-pressed="false" disabled><svg id="trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none"></svg></button></div>
-      <p class="empty" id="empty">Släpp ett foto av ett tangentbord här, eller välj ett nedan.</p>
+      <p class="empty" id="empty">Lägg till ett foto av ett tangentbord, eller välj ett nedan.</p>
       <div class="status" id="status" aria-live="polite"><span id="status-text">Läser fotot</span><span class="pct" id="status-pct">0 %</span><i><b id="status-bar"></b></i></div>
-      <div class="notice" id="notice" role="alert" hidden><strong id="notice-title">Fotot gick inte att läsa</strong><span id="notice-text">Testa ett annat foto, eller ett av exemplen nedanför.</span><small id="notice-tip">Fotot har inte lämnat din dator.</small><button type="button" class="pill primary" id="notice-retry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Välj ett exempel</button></div>
+      <div class="notice" id="notice" role="alert" hidden><strong id="notice-title">Fotot gick inte att läsa</strong><span id="notice-text">Testa ett annat foto, eller ett av exemplen nedanför.</span><small id="notice-tip">Fotot har inte lämnat din enhet.</small><button type="button" class="pill primary" id="notice-retry">Välj ett exempel</button></div>
       <p class="hint">Dra för att vrida</p>
       <button type="button" class="pill round explode-btn" id="explode" aria-disabled="true" aria-pressed="false" aria-label="Visa sprängskiss" data-tip="Det finns inget tangentbord än"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5-8 4.5-8-4.5zM4 12l8 4.5 8-4.5M4 16.5L12 21l8-4.5"/></svg></button>
       <button type="button" class="pill round" id="rebuild" aria-disabled="true" aria-label="Bygg tangentbordet igen" data-tip="Det finns inget tangentbord än"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
@@ -85,10 +85,6 @@
       <button type="button" class="ex" data-example="ibm-model-m-uk" aria-label="IBM Model M (1391406), brittisk ISO"><img src="examples/ibm-model-m-uk/thumb.webp" alt="" width="48" height="48"></button>
       <button type="button" class="ex" data-example="apple-m0110-top" aria-label="Apple M0110, första Macintosh-tangentbordet (1984)"><img src="examples/apple-m0110-top/thumb.webp" alt="" width="48" height="48"></button>
       <button type="button" class="ex" data-example="logitech-mx-keys-top" aria-label="Logitech MX Keys, låg profil, 100 %"><img src="examples/logitech-mx-keys-top/thumb.webp" alt="" width="48" height="48"></button>
-      <button type="button" class="ex" data-live-example="corsair-k65-rgb-box" aria-label="Corsair K65 RGB med regnbågsljus (läses direkt i webbläsaren)"><img src="examples/live/corsair-k65-rgb-box/thumb.webp" alt="" width="48" height="48"></button>
-      <button type="button" class="ex" data-live-example="steelseries-apex-7-tkl-desk" aria-label="SteelSeries Apex 7 TKL med RGB-ljus (läses direkt i webbläsaren)"><img src="examples/live/steelseries-apex-7-tkl-desk/thumb.webp" alt="" width="48" height="48"></button>
-      <button type="button" class="ex" data-live-example="glorious-gmmk-parts" aria-label="Glorious GMMK med röd Esc och RGB-ljus (läses direkt i webbläsaren)"><img src="examples/live/glorious-gmmk-parts/thumb.webp" alt="" width="48" height="48"></button>
-      <button type="button" class="ex" data-live-example="tgs-jis-tkl-red-esc" aria-label="Japanskt beige TKL med röd Esc (läses direkt i webbläsaren)"><img src="examples/live/tgs-jis-tkl-red-esc/thumb.webp" alt="" width="48" height="48"></button>
     </div>
   </section>
 </main>
@@ -98,7 +94,7 @@
       <h2 id="share-title">Dela ditt tangentbord?</h2>
       <p>Fotot beskärs runt tangentbordet, förminskas till 768 pixlar och visas öppet under Delade tillsammans med en bild på 3D-modellen och det appen läste av: layout och färger. Inget annat sparas. Vi kollar först att fotot verkligen visar ett tangentbord.</p>
       <p class="share-small">Dela bara foton du själv har tagit, utan personer i bild. Du kan ta bort det när du vill, från den här webbläsaren.</p>
-      <div class="share-buttons"><button type="button" class="pill primary" id="share-yes">Dela</button><button type="button" class="pill" data-close>Avbryt</button></div>
+      <div class="share-buttons"><button type="button" class="pill primary" id="share-yes">Dela</button><button type="button" class="pill" data-close autofocus>Avbryt</button></div>
     </section>
     <section class="share-view" data-view="done">
       <h2>Tack, nu är det delat!</h2>

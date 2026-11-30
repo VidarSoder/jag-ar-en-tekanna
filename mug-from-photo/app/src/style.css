@@ -13,7 +13,7 @@
 .sharecard #share-text { height: 5.8em; } /* four lines, whatever the state says */
 .sharecard .share-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
 .sharecard > * { justify-self: stretch; } /* full width, centred text: a shorter title moves nothing */
-.sharecard .share-row .pill { width: 8.5em; justify-content: center; }
+.sharecard .share-row .pill { margin-top: 0; width: 8.5em; justify-content: center; }
 .sharecard small a { color: inherit; text-underline-offset: 2px; }
 
 @media (max-width: 639px) {

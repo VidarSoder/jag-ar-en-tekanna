@@ -149,6 +149,8 @@ async function keysGpu(graph, weights) {
   });
 }
 
+// A GPU that fails under a photo fails its pass 2 (the networks are made again for the next one): the JavaScript twins
+// take minutes for a board, while the page waits seconds and the next photo waits behind them. They are for the tests.
 export async function createLetterNets(alignerGraph, alignerWeights, keysGraph, keysWeights, { gpu = true } = {}) {
   const aligner = alignerNet(alignerGraph, alignerWeights), keys = keysNet(keysGraph, keysWeights);
   const [onGpu, keysOnGpu, placeOnGpu] = gpu ? await Promise.all([alignerGpu(alignerGraph, alignerWeights), keysGpu(keysGraph, keysWeights), createPlaceGpu()]) : [];
@@ -158,30 +160,16 @@ export async function createLetterNets(alignerGraph, alignerWeights, keysGraph, 
   await Promise.all([onGpu?.run(new Float32Array(3 * ch * cw)), keysOnGpu?.run(new Float32Array(3 * keysGraph.crop * keysGraph.crop)),
     placeOnGpu?.maxima([64, 64], [1], [[0, 0]], [[[0, 0]]])]).catch((err) => console.warn("WebGPU's first run failed", err));
   return {
-    keys, backend: onGpu ? "webgpu" : "javascript", place: placeOnGpu ?? null,
+    keys, backend: onGpu && keysOnGpu ? "webgpu" : "javascript", place: placeOnGpu ?? null,
     get lost() { return Boolean(onGpu?.lost || keysOnGpu?.lost || placeOnGpu?.lost); },
     // A key's crop (3×96×96 in 0..1) -> its main legend's logits.
     async read(rgb) { return (await this.readAll(rgb)).main; },
     async readAll(rgb) {
-      if (keysOnGpu && !keysOnGpu.lost) {
-        try {
-          const [pooled] = await keysOnGpu.run(rgb);
-          return keys.heads(pooled);
-        } catch (err) {
-          console.warn("WebGPU failed for the key reader, using JavaScript", err);
-        }
-      }
+      if (keysOnGpu) return keys.heads((await keysOnGpu.run(rgb))[0]);
       return keys.heads(keys.features(rgb));
     },
     async heat(rgb) {
-      if (onGpu && !onGpu.lost) {
-        try {
-          const [data] = await onGpu.run(rgb);
-          return { c: 1, h: Math.ceil(ch / STRIDE), w: Math.ceil(cw / STRIDE), data };
-        } catch (err) {
-          console.warn("WebGPU failed for the aligner, using JavaScript", err);
-        }
-      }
+      if (onGpu) return { c: 1, h: Math.ceil(ch / STRIDE), w: Math.ceil(cw / STRIDE), data: (await onGpu.run(rgb))[0] };
       return aligner.forward(rgb, ch, cw);
     },
   };

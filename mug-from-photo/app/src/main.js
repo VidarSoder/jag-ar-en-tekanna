@@ -157,6 +157,7 @@ function offerPhoto(sent, bitmap, gen) {
 function showPhotoOnStage(photo) {
   const layer = $("photo");
   layer.hidden = true;
+  layer.getBoundingClientRect(); // laid out as hidden now, or the change below counts as a shift
   viewEl.classList.remove("docked");
   frame.disabled = true;
   frame.style.transition = "none";

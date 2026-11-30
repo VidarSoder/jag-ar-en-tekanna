@@ -26,7 +26,8 @@ const network = async (base, name, priority) => {
 const once = (make) => {
   let made = null;
   return async (...how) => {
-    if (made && await made.then((net) => net.lost, () => true)) made = null;
+    const old = made;
+    if (old && await old.then((net) => net.lost, () => true) && made === old) made = null;
     const mine = (made ??= make(...how));
     mine.catch(() => { if (made === mine) made = null; });
     return mine;
@@ -44,7 +45,7 @@ const loadLetters = once(async (folder, priority = "auto") => {
 let kept = null;
 const named = (file) => `${file.name}|${file.size}|${file.lastModified}|${file.type}`;
 async function pixels(file) {
-  if (kept?.name === named(file)) return kept.image;
+  if (kept && file.name && kept.name === named(file)) return kept.image;   // a shared photo's Blob has no name to know it by
   kept = null;
   const image = await decode(file);
   kept = { name: named(file), image };
@@ -70,6 +71,7 @@ self.onmessage = async ({ data: { id, file, folder, warm, letters } }) => {
     try {
       const started = performance.now();
       const [nets, image] = await Promise.all([loadLetters(folder), pixels(file)]);
+      if (nets.backend !== "webgpu") throw new Error("pass 2 needs WebGPU");
       self.postMessage({ id, loaded: true });                // the page's wait for the answer starts here
       const said = await (letters.split ? readSplit : readPassTwo)(nets, image, letters);
       const wantsPhoto = Boolean(said.camera && (Object.values(said.personal ?? {}).some((p) => p.photoPrint) || (said.caseDecals ?? []).length));

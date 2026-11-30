@@ -18,4 +18,7 @@ export async function fetchAgain(url, read = (r) => r, { waits = WAITS, ...optio
 }
 
 export const asJson = (r) => r.json();
-export const asBytes = (r) => r.arrayBuffer();
+export const asBytes = (r) => {
+  if (/text\/html/.test(r.headers?.get("content-type") ?? "")) throw Object.assign(new Error(`${r.url}: a page, not a file`), { gone: true });
+  return r.arrayBuffer();
+};
