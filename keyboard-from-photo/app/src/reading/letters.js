@@ -1224,6 +1224,29 @@ export function refineCaseColour(flatRgb, w, h, rect, pxPerMm, keyBoxes, caseCol
   return null;
 }
 
+// Where the photo's own top row of keys begins in a strip of case above the layout's (units, v downwards), or null when the
+// strip is case all the way: rows of the strip where most of the keys' columns (spans, [u0, u1] each) show edges, up from
+// the strip's lower side. lumAt(u, v) is the photo's lightness there (0..1, or null outside it).
+export function keysInStrip(lumAt, spans, v0, v1) {
+  const STEP = 0.04, rows = [];
+  for (let v = v1; v >= v0; v -= STEP) {
+    rows.push({ v, ranges: spans.map(([a, b]) => {
+      let lo = 1, hi = 0, n = 0;
+      for (let u = a - 0.08; u <= b + 0.08; u += 0.06) { const l = lumAt(u, v); if (l == null) continue; n++; if (l < lo) lo = l; if (l > hi) hi = l; }
+      return n >= 8 ? hi - lo : 0;
+    }) });
+  }
+  if (rows.length < 8 || spans.length < 8) return null;
+  const plain = rows.slice(Math.floor(rows.length * 0.6)).flatMap((r) => r.ranges), thresh = Math.max(0.07, 2 * median(plain));
+  const isKeys = (r) => r.ranges.filter((x) => x >= thresh).length >= spans.length * 0.6;
+  let top = null, n = 0;
+  for (const r of rows) {
+    if (v1 - r.v > 1.6 || (top ?? v1 + 0.2) - r.v > 0.45) break;
+    if (isKeys(r)) { top = r.v; n++; }
+  }
+  return n >= 3 ? top : null;
+}
+
 // Detect high-contrast stickers, logos or badges on the keyboard's case bezel (outside all keys)
 // from the straightened board RGB, returning case.decals rectangles in mm. Only scans bezel strips
 // at least 9 mm deep so slim-bezel frames never false-trigger on rim shadows or glare.
@@ -1776,6 +1799,12 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
     // Sample a candidate expanded strip in flattened board coordinates: verify its border actually
     // matches the keyboard's case colour (rejecting desk/display-box/neighboring-board overhang)
     // and measure high-contrast hardware features (equalizer bars, clocks, screens, trackballs).
+    const lumAt = (u, v) => {
+      const [sx, sy] = apply(g, [[u, v]])[0], px = Math.round(sx), py = Math.round(sy);
+      if (px < 0 || px >= flatW || py < 0 || py >= flatH) return null;
+      const o = (py * flatW + px) * 3;
+      return (0.2126 * flat[o] + 0.7152 * flat[o + 1] + 0.0722 * flat[o + 2]) / 255;
+    };
     const inspectStrip = (u0, v0, u1, v1) => {
       const samples = [], border = [];
       const stepsX = 24, stepsY = 12;
@@ -1886,6 +1915,21 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
         }
         const minContrast = (side === "top" && nextB.top < 22) ? 0.03 : 0.05;
         if (inspectStrip(u0, v0, u1, v1).contrast >= minContrast) {
+          // The photo's F-row can lie a little above the layout's: its tops would be printed on the case as ghost legends. The
+          // strip then ends above them, and right of the row (a logo, lamps) it is kept whole.
+          if (side === "top") {
+            const first = placed.filter((k) => k.u[1] < gy0U + 0.5), fRow = first.filter((k) => k.role === "function");
+            const keysTop = fRow.length >= 8 ? keysInStrip(lumAt, first.map((k) => [k.u[0], k.u[0] + k.u[2]]), v0, v1) : null;
+            if (keysTop != null && v1 - keysTop <= 0.9) {
+              const above = (keysTop - v0) * PITCH_MM - 1.5, split = Math.max(...first.map((k) => k.u[0] + k.u[2])) + 0.2, beside = (u1 - split) * PITCH_MM;
+              if (above >= 6 || beside >= 2 * PITCH_MM) {
+                const at = (a, b, h) => ({ kind: "sticker", atMm: [+(((a + b) / 2 - activeExtentU[0]) * PITCH_MM).toFixed(2), +(cyMm + hMm / 2 - h / 2).toFixed(2)], sizeMm: [+((b - a) * PITCH_MM).toFixed(2), +h.toFixed(2)] });
+                if (above >= 6) wideDecals.push(at(u0, beside >= 2 * PITCH_MM ? split : u1, above));
+                if (beside >= 2 * PITCH_MM) wideDecals.push(at(split, u1, hMm));
+                continue;
+              }
+            }
+          }
           wideDecals.push({ kind: "sticker", atMm: [+cxMm.toFixed(2), +cyMm.toFixed(2)], sizeMm: [+wMm.toFixed(2), +hMm.toFixed(2)] });
         }
       }

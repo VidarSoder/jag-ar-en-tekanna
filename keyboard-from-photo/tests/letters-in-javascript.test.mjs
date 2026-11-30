@@ -16,7 +16,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildAll, makeKit } from "../app/src/building/build-keyboard.js";
 import { expand } from "../app/src/building/from-description.js";
-import { accentColours, alignerNet, apply, applyPassTwo, boardFrame, capBox, cutKey, detectCaseDecals, detectGapDecals, fit, halved, inverse, keyEntries, keysNet, languageFromLetters, letterKeys, mediaRowIcons, personalColours, sampleStemColour, snap, topRow } from "../app/src/reading/letters.js";
+import { accentColours, alignerNet, apply, applyPassTwo, boardFrame, capBox, cutKey, detectCaseDecals, detectGapDecals, fit, halved, inverse, keyEntries, keysInStrip, keysNet, languageFromLetters, letterKeys, mediaRowIcons, personalColours, sampleStemColour, snap, topRow } from "../app/src/reading/letters.js";
 import { modelWeights } from "../app/src/reading/reader-net.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -294,4 +294,16 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   const { description: contrastOut, changed: contrastChanged } = applyPassTwo(darkOnDark, {}, expand, kit.library);
   assert.equal(contrastChanged, true);
   assert.equal(contrastOut.keycaps.colourway.alpha.legend, "#f2f2f0", "dark-on-dark base colourway flips to readable light legend");
+});
+
+test("the photo's own F-row in a strip of case above the layout's is found, plain case and whole-strip print are not", () => {
+  const spans = Array.from({ length: 13 }, (_, i) => [i * 1.1, i * 1.1 + 1]);
+  // Case at 0.8, keys darker from v = -0.4 downwards (v downwards, the strip is -2 .. 0), with gaps between them.
+  const keys = (u, v) => (v < -0.4 ? 0.8 : u - Math.floor(u / 1.1) * 1.1 <= 1 ? 0.3 : 0.8);
+  const top = keysInStrip(keys, spans, -2, 0);
+  assert.ok(top != null && Math.abs(top + 0.4) <= 0.06, `keys begin at ${top}`);
+  assert.equal(keysInStrip(() => 0.8, spans, -2, 0), null, "plain case");
+  assert.equal(keysInStrip(keys, spans.slice(0, 5), -2, 0), null, "too few keys to tell");
+  const logo = (u, v) => (u > 1 && u < 3 && v > -0.6 ? 0.2 : 0.8);
+  assert.equal(keysInStrip(logo, spans, -2, 0), null, "a logo is not a row of keys");
 });

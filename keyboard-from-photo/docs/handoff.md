@@ -19,6 +19,13 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 02:45 (no ghost keys on the case).** Where the layout's F-row lies a little under the photo's, the case print above
+  the keys showed the tops of the photo's F-keys (Cherry G80, Model M, Apple Extended). `letters.js` keysInStrip finds where they begin:
+  the print ends above them, and right of the row (logo, lamps) it stays whole. Only up to 0.9 u: a whole extra row (Bloomberg,
+  Seven-S) is real and stays. Changes 23 of the 93 boards with a case print above the keys, each looked at: Dell gains a faint colour seam by its
+  lamps, Olivetti's speckled plate fades, the half lamp panels of the Model Ms stay halves; the others gain. System76's print stays
+  as it was (nothing left to keep).
+
 **2026-11-30, 02:00 (caps the photo contradicts are dropped; checked live).** [colours.md](colours.md) says what changed. Live
   checks of 8eebce19: without WebGPU and in Firefox it reads (layout and language only), bad files and HEIC in Firefox get a Swedish
   notice, sharing's errors (422, 503, 500, offline) too, layout shift 0 on 1280 and 820 wide but for the compare view, which
