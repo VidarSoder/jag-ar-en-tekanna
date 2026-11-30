@@ -19,6 +19,27 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 15:30 (full-size Macs; on branch `claude/kind-austin-175899`, not deployed).** The owner's phone photo of a Mac keyboard
+  built a PC board. That photo has not been seen; this is what reproduces.
+- **Cause:** Mac modifiers come only from a layout's own legends (`catalog:apple-*`), and the reader's 181 layout names hold no full-size
+  Apple board. Compact Macs (Magic, Wireless, MacBook, iPad; Swedish too) read right in step 1, without WebGPU as well; every full-size
+  one (Magic with numpad, aluminium, Pro, A1048) reads `qmk:fullsize_ansi/iso` and got Ctrl, Windows, Alt Gr. `media_row` gives modern ones
+  the F-row icons but never touches modifiers.
+- **Fix:** three full-size Apple layouts (`make-layouts.py`: magic-keyboard, aluminium with a half-height F-row, white, all `-numpad-ansi/-iso`),
+  and `letters.js` macLayout: a board read as the PC full size is tried as each against the aligner's marks, and taken only when
+  nearly every key has a cap, nearly every cap a key, and the numpad has its own minus and plus. Pass 2 then runs again as that board
+  (`layoutRef`); the reader's own `ref` stays, so sharing and the language do as before.
+- **Checked** on 417 photos (322 gold, 52 private, 43 fresh), 121 read as a PC full size: it fires on six, all Macs (the four above,
+  Logitech's K750 for Apple, and fresh photo 082, a Swedish Pro Keyboard); no other board's path changes. Corners moved 1-3 %: aluminium, Pro,
+  A1048 and 082 always (A1048 as the Magic one 3 of 15 times), the Magic with zhuyin 8 of 15, K750 8 of 15, Logitech's MX Keys (a near miss) never.
+  About 0.6 s more on a full-size read on the Air, not measured on a phone.
+- **Not covered:** phones without WebGPU (pass 2 never runs; a full-size Mac stays PC there), Japanese Macs, the iMac G3's board, and
+  the older Apple boards. The lasting fix is full-size Apple names in the next reader's vocabulary.
+- **The merge with main stops:** the ledger's merge driver refuses since the ledger was sharded (da764fe3): git gives it only the last
+  shard, which does not start at genesis. The merge was aborted, not worked around. The code merges with two small conflicts (`main.js`
+  lettersOf: keep main's lines and the `layout:` in the console.info; `make-about.py`: main's paragraph with the sentence on Apple's boards);
+  put together so in a scratch copy, the nine photos tried read the same. `app/hur-funkar-det.html` is not regenerated here.
+
 **2026-11-30, 10:30 (no glints on dark cases' prints).** `photo-print.js` clearGlints: on a reading's own wide print (100 mm and
   up) over a dark case (below 85 of 255), light specks with eight fellows, clumps among forty and whole glittering fields are
   cleared, and the rim of the keys' well along the front. Glare that stays keeps its grain, or it looks like spots of paint. The
