@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Delningsbild</title>
+<!-- The share image (Open Graph / Twitter), 1200x630: an example on its desk. Rendered to
+     app/og.jpg by make-icons.sh through the mug's capture.mjs; served from the repository's root. -->
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("../../web-shell/site/fonts/instrument-serif-regular.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../../web-shell/site/fonts/instrument-serif-italic.woff2") format("woff2"); }
+  * { margin: 0; box-sizing: border-box; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(70% 90% at 68% 55%, #fffdf9, #f1e9dd); color: #1d1916;
+    font: 16px/1.3 system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .brand { position: absolute; left: 70px; top: 58px; display: flex; align-items: center; gap: 18px; }
+  .logo { width: 76px; height: 76px; }
+  h1 { font: 400 88px/0.95 "Instrument Serif", Georgia, serif; letter-spacing: -0.015em; }
+  h1 em { font-style: italic; }
+  p { position: absolute; left: 70px; bottom: 56px; font: 400 40px/1.12 "Instrument Serif", Georgia, serif; color: #3a332d; }
+  .how { position: absolute; right: 70px; bottom: 62px; font-size: 22px; color: #6d655b; }
+  model-viewer { position: absolute; left: 70px; top: 170px; width: 1060px; height: 340px; border-radius: 28px; overflow: hidden; background: #000; --poster-color: transparent; }
+</style>
+</head>
+<body>
+  <div class="brand"><img class="logo" src="../app/icon.svg" alt=""><h1>See<em>Tangent</em></h1></div>
+  <model-viewer id="viewer" src="../app/examples/swedish-office-grey/model.glb" environment-image="../app/scene/environment.hdr" exposure="1" tone-mapping="neutral" shadow-intensity="0" interaction-prompt="none" animation-name="build" field-of-view="22deg" camera-target="0m 0.012m 0m" camera-orbit="-10deg 36deg 0.58m" max-camera-orbit="auto auto 3m" min-field-of-view="5deg" min-camera-orbit="auto auto 0.2m"></model-viewer>
+  <p>Ett foto in, ett 3D-tangentbord ut.</p>
+  <div class="how">Tangent för tangent, direkt i webbläsaren</div>
+  <script type="module" src="../app/vendor/model-viewer@3.5.0/model-viewer.min.js"></script>
+  <script type="module">
+    const v = document.getElementById("viewer"), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    if (!v.loaded) await new Promise((r) => v.addEventListener("load", r, { once: true }));
+    v.play({ repetitions: 1 }); v.currentTime = Math.max(0, v.duration - 0.02); v.pause(); v.jumpCameraToGoal();
+    await wait(1500);
+    window.ready = true;
+  </script>
+</body>
+</html>

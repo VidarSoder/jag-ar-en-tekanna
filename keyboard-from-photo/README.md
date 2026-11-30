@@ -129,7 +129,8 @@ keyboard-from-photo/
 │   ├── make-standard.py   description/standard/ -> app/standard/ (on the desk)
 │   ├── make-setting.py    the gaming desk, in code (two CC0 textures) -> app/scene/
 │   ├── make-about.py      the two generated pages and their pictures, from the records
-│   └── make-icons.sh      the icons and the share image from icon.svg
+│   ├── share-card.html    the share image as a page (og.jpg): an example on its desk
+│   └── make-icons.sh      the icons from icon.svg, the share image from share-card.html
 ├── description/           keyboard/1: the JSON Schema, examples and their check (own README)
 ├── training/              what training needs: openly licensed 3D models of keycaps, cases and keyboards
 │                          (sources/models3d.json, every licence; the files in data/, git-ignored) (own README)
