@@ -19,6 +19,11 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 02:00 (caps the photo contradicts are dropped; checked live).** [colours.md](colours.md) says what changed. Live
+  checks of 8eebce19: without WebGPU and in Firefox it reads (layout and language only), bad files and HEIC in Firefox get a Swedish
+  notice, sharing's errors (422, 503, 500, offline) too, layout shift 0 on 1280 and 820 wide but for the compare view, which
+  moves on the visitor's own click. Compare whole builds (`diff -rq dist`), not `main.js`: the reader is in `reader-worker.js`.
+
 **2026-11-30, 01:20 (the faces decide between the groups).** Three-colour boards (Q6: blue numpad, navy space bar) and keys of
   the other group (K8's arrows, HHKB's dark digits) from the photo's faces: [colours.md](colours.md). References 0.8802 -> 0.8831.
 

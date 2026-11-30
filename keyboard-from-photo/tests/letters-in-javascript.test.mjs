@@ -198,6 +198,13 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   assert.deepEqual([27, 34].map((i) => q6[i]), ["#4f6685", "#4f6685"]);
   assert.equal(personalColours(q6Caps, {}, three, "#222726", "#444e50", null, q6Faces([0.18, 0.19, 0.27])).caps[27], "#222726");
 
+  // A cap of its own that the photo contradicts is dropped (a white space bar read black); one it shows stays.
+  const whites = [...[...Array(20).keys()].map(() => "alpha"), ...Array(8).fill("modifier"), "space"].map((role, index) => ({ index, role, u: [index % 10, Math.floor(index / 10), 1, 1] }));
+  const spaceRead = Object.fromEntries(whites.map((k) => [k.index, k.role === "space" ? "#2a2a2c" : "#e6e6e6"]));
+  const whiteFaces = (space) => Object.fromEntries(whites.map((k) => [k.index, k.role === "space" ? space : [0.88, 0.88, 0.88]]));
+  assert.deepEqual(personalColours(spaceRead, {}, whites, "#e6e6e6", "#e6e6e6", null, whiteFaces([0.9, 0.9, 0.9])).caps, {});
+  assert.deepEqual(Object.keys(personalColours(spaceRead, {}, whites, "#e6e6e6", "#e6e6e6", null, whiteFaces([0.17, 0.17, 0.18])).caps), ["28"]);
+
   // Real MX stem sampling on a missing-key crop
   const blueCrop = new Float32Array(3 * 96 * 96);
   for (let i = 0; i < 96 * 96; i++) { blueCrop[i] = 0.14; blueCrop[96 * 96 + i] = 0.46; blueCrop[2 * 96 * 96 + i] = 0.80; }

@@ -1005,6 +1005,22 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
     }
   }
 
+  // A cap of its own that the photo contradicts (a white space bar read black, glare on a black cap): its face lies with
+  // its group's. Keys in the other group's colour stay: two groups can lie too near in a photo to tell (IBM's F1 to F4).
+  if (faces) {
+    for (const alpha of [true, false]) {
+      const ns = idx.map((_, n) => n).filter((n) => faces[idx[n]] && ALPHA_ROLES.has(roleByIdx.get(idx[n])) === alpha);
+      const plain = ns.filter((n) => !caps[idx[n]]);
+      if (plain.length < 6 || plain.length < ns.length * 0.6) continue;
+      const faceG = [0, 1, 2].map((ch) => median(plain.map((n) => faces[idx[n]][ch]))), own = alpha ? alphaTarget : modTarget, other = alpha ? modTarget : alphaTarget;
+      for (const n of ns) {
+        if (!caps[idx[n]] || meanAbs3(faces[idx[n]], faceG) >= 0.06) continue;
+        const cap = parseRgb01(caps[idx[n]]);
+        if (meanAbs3(cap, own) >= 0.2 && meanAbs3(cap, other) >= 0.03) delete caps[idx[n]];
+      }
+    }
+  }
+
   // Per-key custom legend ink colours + global vivid backlit/chromatic legend colour (e.g. Razer
   // green RGB or coral-red legends on baby-blue keycaps).
   const legends = {};
