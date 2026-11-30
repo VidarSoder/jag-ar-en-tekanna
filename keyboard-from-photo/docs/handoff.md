@@ -113,6 +113,10 @@ the history.
 **2026-11-30, 01:20 (the faces decide between the groups).** Three-colour boards (Q6: blue numpad, navy space bar) and keys of
   the other group (K8's arrows, HHKB's dark digits) from the photo's faces: [colours.md](colours.md). References 0.8802 -> 0.8831.
 
+**2026-11-30, 22:25 (last checks).** The share image from `publishing/share-card.html`; the download menu fits a short window
+(`web-shell/site/stage.css`); about and licence pages no longer name examples that are not on the page. Left: SeeLab has no share image or
+404 page; SeeKopp's notice for an unreadable file does not say why.
+
 **2026-11-30, 21:45 (colour reads).** `twoTones`, `samePalette`, rows off the photo (`offRows`) and `asInPhoto` in `letters.js`: how and the
 numbers are in `docs/colours.md`. 40 photos and the changed references looked at beside their photos: none worse. Still wrong: Acer's
 light F-keys and space bar, Macintosh Plus's brown Shift, Optimus's amber F8 is the photo's.

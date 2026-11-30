@@ -56,7 +56,7 @@ function tokenUse() {
 // The encoders a model may be trained from (training/model.py and train-reading.py BACKBONES).
 const BACKBONES = { mnv3l: "MobileNetV3-Large", mnv4s: "MobileNetV4-Conv-Small", repvit_m0_9: "RepViT-M0.9" };
 const VARIANTS = [
-  [/^app$/, "Appen idag: utskärningsmodellen, sedan passningen"],
+  [/^app$/, "Appens första version: utskärningsmodellen, sedan passningen"],
   [/^cutout:cutouts-(.+)$/, "Utskärningsmodell $1, sedan passningen"],
   [/^hint:(.+)±(\d+):cutout:cutouts-(.+)$/, "Utskärning $3, läsmodellen $1 gissar vinkeln, passningen putsar (±$2°)"],
   [/^fit-on-gold-cutout$/, "Passningen på facitmasken"],

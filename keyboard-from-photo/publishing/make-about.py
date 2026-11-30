@@ -196,7 +196,7 @@ def about(made):
   <section class="hero">
     <p class="kicker">Hur funkar det</p>
     <h1>Från ett foto till ett 3D-tangentbord, tangent för tangent.</h1>
-    <p class="lede">SeeTangent läser ditt tangentbord direkt i webbläsaren, tangent för tangent: layout, språk, färgschema, enskilda accenttangenter, RGB-belysning, vred och specialtangenter. Exemplen i första delen av raden på startsidan är byggda för hand som facit, och de sista fyra provläses direkt i din webbläsare precis som dina egna foton.</p>
+    <p class="lede">SeeTangent läser ditt tangentbord direkt i webbläsaren, tangent för tangent: layout, språk, färgschema, enskilda accenttangenter, RGB-belysning, vred och specialtangenter. Exemplen på startsidan är byggda för hand som facit. Dina egna foton läses direkt i din webbläsare.</p>
     <div class="stats">
       {stat(sv(len(everything)), "tangentbord i guldsetet, fritt licensierade foton")}
       {stat(sv(len(refs)), "byggda i 3D från sina foton, tangent för tangent")}
@@ -212,7 +212,7 @@ def about(made):
   </nav>
 
   <section class="part p1">
-    <header class="chapter c1" id="sa-funkar-det"><span class="big">1</span><div><p class="kicker">Del 1 av 3</p><h2>Så funkar det</h2><p>Fem steg från ett foto till ett tangentbord du kan vrida på. Här med kontorstangentbordet bland exemplen.</p></div></header>
+    <header class="chapter c1" id="sa-funkar-det"><span class="big">1</span><div><p class="kicker">Del 1 av 3</p><h2>Så funkar det</h2><p>Fem steg från ett foto till ett tangentbord du kan vrida på. Här med ett svart kontorstangentbord.</p></div></header>
     <ol class="steps">
       <li class="step"><figure class="shot"><img src="about/1-photo.webp" alt="Exempelfotot: ett svart kontorstangentbord på ett bord" width="520" height="520" decoding="async"></figure><div><h3><span class="no">1</span>Fotot</h3><p class="sum">Ett vanligt foto av ett tangentbord, ovanifrån eller snett.</p><p class="fact">{e(step_entry["credit"])}, {e(step_entry["license"])}.</p></div></li>
       <li class="step"><figure class="shot"><img src="about/2-outline.webp" alt="Samma foto där allt utom tangentbordet är nedtonat, med konturen inritad" width="520" height="520" decoding="async"></figure><div><h3><span class="no">2</span>Konturen</h3><p class="sum">Tangentbordet skärs ut ur fotot, utan sladd.</p><p class="fact">I guldsetet granskas varje kontur för hand; {sv(polygons)} av {sv(len(everything))} fick ritas om där fotot lurade ögat (vitt mot vitt, trä mot trä).</p></div></li>
@@ -275,7 +275,7 @@ def licences(made):
     if live_path.exists():
         examples = examples + json.loads(live_path.read_text())
     rows = "\n".join(
-        f'<tr><th scope="row">{e(x["name"])}<small>{e(x["credit"])}</small></th><td>{e(x["license"])}</td><td><a href="{e(x["source"])}" rel="noopener" target="_blank">Källa</a></td></tr>'
+        f'<tr><th scope="row">{e(x["name"].removesuffix(" (provas direkt)"))}<small>{e(x["credit"])}</small></th><td>{e({"Public domain": "Allmän egendom"}.get(x["license"], x["license"]))}</td><td><a href="{e(x["source"])}" rel="noopener" target="_blank">Källa</a></td></tr>'
         for x in examples)
     page = head("Källor och licenser", "Varifrån SeeTangents foton, typsnitt och verktyg kommer, deras licenser, och hur ditt foto hanteras.", "licenser.html")
     page += f"""<meta name="made" content="{made}">

@@ -160,6 +160,12 @@
 .save-options span { display: grid; gap: 1px; font-size: 14px; font-weight: 650; }
 .save-options small { font-size: 12px; font-weight: 450; color: var(--muted); }
 .save-options p { padding: 6px 10px 4px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 2px; }
+/* A short window: the menu stays inside the stage, which clips it. */
+@media (max-height: 720px) {
+  .save-options button { padding-block: 4px; }
+  .save-options .print-row { margin-top: 0; padding-block: 4px 2px; }
+  .save-options p { display: none; }
+}
 
 
 /* The corner slot is always there: an upload target until a photo docks into it. */
