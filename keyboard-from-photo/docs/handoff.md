@@ -32,13 +32,16 @@ the history.
 - **Checked** on 417 photos (322 gold, 52 private, 43 fresh), 121 read as a PC full size: it fires on six, all Macs (the four above,
   Logitech's K750 for Apple, and fresh photo 082, a Swedish Pro Keyboard); no other board's path changes. Corners moved 1-3 %: aluminium, Pro,
   A1048 and 082 always (A1048 as the Magic one 3 of 15 times), the Magic with zhuyin 8 of 15, K750 8 of 15, Logitech's MX Keys (a near miss) never.
-  About 0.6 s more on a full-size read on the Air, not measured on a phone.
+  About 0.6 s more on a full-size read on the Air; a Mac's costs 1.2-2.3 s and the rest of pass 2 again (K750: 6.1 s in all). **Not measured
+  on a phone: time a full-size Mac there before deploying** (`LETTERS_WAIT` is 18 s).
+- **Looked at built** in the app: aluminium, the Magic with zhuyin and K750, beside their photos (bottom row, F-row, numpad right; K750 gets F16-F19
+  where it has a lamp panel, and lost its Ctrl/Windows row). Layout shift 0 on the aluminium one. Pro, A1048 and 082 by their key lists only.
 - **Not covered:** phones without WebGPU (pass 2 never runs; a full-size Mac stays PC there), Japanese Macs, the iMac G3's board, and
   the older Apple boards. The lasting fix is full-size Apple names in the next reader's vocabulary.
 - **The merge with main stops:** the ledger's merge driver refuses since the ledger was sharded (da764fe3): git gives it only the last
-  shard, which does not start at genesis. The merge was aborted, not worked around. The code merges with two small conflicts (`main.js`
+  shard ("entry 0: seq is 65951, expected 0"), so any merge where both sides changed the ledger stops. The merge was aborted, not worked around. The code merges with two small conflicts (`main.js`
   lettersOf: keep main's lines and the `layout:` in the console.info; `make-about.py`: main's paragraph with the sentence on Apple's boards);
-  put together so in a scratch copy, the nine photos tried read the same. `app/hur-funkar-det.html` is not regenerated here.
+  put together so in a scratch copy, the eight photos tried get the same layouts. Regenerate `app/hur-funkar-det.html` after the merge (make-about.py's text changed).
 
 **2026-11-30, 10:30 (no glints on dark cases' prints).** `photo-print.js` clearGlints: on a reading's own wide print (100 mm and
   up) over a dark case (below 85 of 255), light specks with eight fellows, clumps among forty and whole glittering fields are
