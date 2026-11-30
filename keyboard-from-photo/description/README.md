@@ -21,10 +21,12 @@ description/
 │   ├── make-layouts.py      writes the two files below; NAMES_BY_LANGUAGE holds a language's own key names (German
 │   │                        DIN: ⇧ ↵ alone, Strg, Entf, Pos 1; the numpad's "." in English), APPLE_F_ICONS the icons
 │   │                        Apple's F1, F2 and F7-F12 print over the F number
-│   ├── layouts.json         51 key arrays: the standard ones (QMK community layout names: fullsize, tkl, 75, 65, 60,
+│   ├── layouts.json         57 key arrays: the standard ones (QMK community layout names: fullsize, tkl, 75, 65, 60,
 │   │                        hhkb, ortho 4x12; ANSI and ISO; full size and TKL also without Windows keys, the classic
 │   │                        101/102-key boards) and Apple's (catalog:apple-magic-keyboard-ansi/-iso,
-│   │                        catalog:apple-macbook-ansi/-iso: the 14.5 u boards since 2021, measured on a gold photo),
+│   │                        catalog:apple-macbook-ansi/-iso: the 14.5 u boards since 2021, measured on a gold photo;
+│   │                        catalog:apple-{magic-keyboard,aluminium,white}-numpad-ansi/-iso: the full-size ones, which
+│   │                        the reader has no name for and pass 2 tells by the caps' places),
 │   │                        each key with its ISO/IEC 9995 position or id; a key's own legend (Apple's modifiers)
 │   │                        stands where the language tables have none; JIS full size and TKL (2026-11-10); and 27 of
 │   │                        QMK's community layouts (`community`: tsangan, winkeyless, split Backspace, arrow and F13

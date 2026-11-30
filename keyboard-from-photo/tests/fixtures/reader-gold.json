@@ -162,6 +162,25 @@
     },
     "keycaps": {
      "profile": "chiclet",
+     "profileGeometry": {
+      "basis": "approximation",
+      "note": "Flat chiclet caps as the references' scissor boards have; assumed from the profile the reader named.",
+      "dishDepthMm": 0,
+      "bottomMm": {
+       "w": 15.6,
+       "d": 15.6
+      },
+      "topMm": {
+       "w": 15.2,
+       "d": 15.2
+      },
+      "rows": {
+       "uniform": {
+        "heightMm": 2.2,
+        "topTiltDeg": 0
+       }
+      }
+     },
      "legends": {
       "language": "sv-SE"
      },
@@ -186,7 +205,8 @@
     },
     "case": {
      "colour": "#cbccce",
-     "keyExposure": "framed"
+     "keyExposure": "framed",
+     "keySinkMm": 1
     },
     "provenanceDefault": {
      "source": "inferred",
@@ -356,6 +376,25 @@
     },
     "keycaps": {
      "profile": "chiclet",
+     "profileGeometry": {
+      "basis": "approximation",
+      "note": "Flat chiclet caps as the references' scissor boards have; assumed from the profile the reader named.",
+      "dishDepthMm": 0,
+      "bottomMm": {
+       "w": 15.6,
+       "d": 15.6
+      },
+      "topMm": {
+       "w": 15.2,
+       "d": 15.2
+      },
+      "rows": {
+       "uniform": {
+        "heightMm": 2.2,
+        "topTiltDeg": 0
+       }
+      }
+     },
      "legends": {
       "language": "sv-SE"
      },
@@ -380,7 +419,8 @@
     },
     "case": {
      "colour": "#2a2b2a",
-     "keyExposure": "framed"
+     "keyExposure": "framed",
+     "keySinkMm": 1
     },
     "provenanceDefault": {
      "source": "inferred",

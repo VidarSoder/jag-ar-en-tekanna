@@ -258,6 +258,63 @@ def apple(iso, laptop):
     return rows_named(keys, {0: "R5", 1: "R1", 2: "R2", 3: "R3", 4: "R4", 5: "R4", 5.5: "R4"})
 
 
+def apple_nav(x, first):
+    """The six keys right of the letters on Apple's full-size boards, and the arrows."""
+    return [mac("fn" if first == "fn" else "ins", x, 1, 1, 1, first), mac("home", x + 1, 1, 1, 1, "↖", role="nav"), mac("pgup", x + 2, 1, 1, 1, "⇞", role="nav"),
+            mac("del", x, 2, 1, 1, "⌦", role="nav"), mac("end", x + 1, 2, 1, 1, "↘", role="nav"), mac("pgdn", x + 2, 2, 1, 1, "⇟", role="nav"),
+            mac("up", x + 1, 4, 1, 1, "▲", role="nav"), mac("left", x, 5, 1, 1, "◀", role="nav"),
+            mac("down", x + 1, 5, 1, 1, "▼", role="nav"), mac("right", x + 2, 5, 1, 1, "▶", role="nav")]
+
+
+def apple_pad(x):
+    """Apple's numpad: clear = / *, then minus and plus of 1 u, an enter 2 u tall."""
+    pad = [("numlk", "⌧"), ("kpequal", "="), ("kpslash", "/"), ("kpstar", "*")], [("kp7", "7"), ("kp8", "8"), ("kp9", "9"), ("kpminus", "-")], \
+          [("kp4", "4"), ("kp5", "5"), ("kp6", "6"), ("kpplus", "+")], [("kp1", "1"), ("kp2", "2"), ("kp3", "3")]
+    keys = [mac(n, x + i, y, 1, 1, legend, role="numpad") for y, row in enumerate(pad, start=1) for i, (n, legend) in enumerate(row)]
+    return keys + [mac("kpenter", x + 3, 4, 1, 2, "⌅", role="numpad"), mac("kp0", x, 5, 2, 1, "0", role="numpad"), k("kpdot", x + 2, 5, role="numpad")]
+
+
+def apple_numpad(iso, aluminium):
+    """Apple's full-size chiclet boards: the compact board's letters, control 1.5 u, option 1.25 u and a 1.5 u command each
+    side of a 6 u space bar, F13-F15 over fn, home and page up, the inverted T, and F16-F19 over a numpad with clear, = / *
+    on its first row and 1 u minus and plus. The aluminium one of 2007 (A1243) has a half-height row of 14 equal keys (esc,
+    F1-F12, eject), measured on the reference apple-keyboard-aluminium-numpad; the Magic Keyboard with Numeric Keypad (A1843)
+    a full-height one with a 1.5 u esc (gold's magic-keyboard-numpad-zhuyin). Not in the reader's vocabulary (2026-11-30):
+    pass 2 takes it by the caps' places (letters.js macLayout)."""
+    w, h, left = (14.5 / 14, 0.5, 0) if aluminium else (1, 1, 0.5)
+    keys = [mac("esc", 0, 0, round(w + left, 4), h, "esc")]
+    keys += [{**apple_f(n), "x": round(left + n * w, 4), "w": round(w, 4), "h": h} for n in range(1, 13)]
+    keys += [mac("eject", left + 13 * w, 0, round(w, 4), h, "⏏")]
+    keys += [mac(f"f{13 + i}", 15 + i, 0, 1, h, f"F{13 + i}", role="function") for i in range(3)]
+    keys += [mac(f"f{16 + i}", 18.5 + i, 0, 1, h, f"F{16 + i}", role="function") for i in range(4)]
+    rest = [q for q in apple(iso, laptop=False) if q["y"] in (1, 2, 3, 4)]
+    rest += [mac("lctrl", 0, 5, 1.5, 1, "ctrl"), mac("lalt", 1.5, 5, 1.25, 1, "⌥"), mac("lgui", 2.75, 5, 1.5, 1, "⌘"),
+             k("A03", 4.25, 5, 6, role="space"),
+             mac("rgui", 10.25, 5, 1.5, 1, "⌘"), mac("ralt", 11.75, 5, 1.25, 1, "⌥"), mac("rctrl", 13, 5, 1.5, 1, "ctrl")]
+    rest = rows_named(rest + apple_nav(15, "fn") + apple_pad(18.5), {1: "R1", 2: "R2", 3: "R3", 4: "R4", 5: "R4"})
+    return rows_named(keys, {0: "R5"}) + [{**q, "y": round(q["y"] - 1 + h, 4)} for q in rest]
+
+
+def apple_numpad_white(iso):
+    """Apple's white and clear full-size boards before the aluminium ones (the Pro Keyboard M7803, the Keyboard A1048): the
+    usual 15 u letters with Apple's names, control 1.5 u, option 1.25 u and a 1.5 u command each side of a 6.5 u space bar,
+    a full-height row of a 1.5 u esc, F1-F12 (plain) and a 1.5 u F13, F14-F16 over help, home and page up, and the volume
+    keys over the numpad. Measured on the references apple-keyboard-a1048 and apple-pro-keyboard. Named by pass 2 alone, as
+    apple_numpad."""
+    names = MAC_NAMES[iso]
+    main = number_row(1) + top_row(2, iso) + home_row(3, iso) + bottom_letters(4, iso)
+    keys = [{**q, "legend": {"main": names[q["id"]]}} if q.get("id") in names else q for q in main]
+    keys += [mac("esc", 0, 0, 1.5, 1, "esc")] + [k(f"K{n:02d}", 0.5 + n, 0, role="function") for n in range(1, 13)]
+    keys += [mac("f13", 13.5, 0, 1.5, 1, "F13", role="function")]
+    keys += [mac("lctrl", 0, 5, 1.5, 1, "ctrl"), mac("lalt", 1.5, 5, 1.25, 1, "⌥"), mac("lgui", 2.75, 5, 1.5, 1, "⌘"),
+             k("A03", 4.25, 5, 6.5, role="space"),
+             mac("rgui", 10.75, 5, 1.5, 1, "⌘"), mac("ralt", 12.25, 5, 1.25, 1, "⌥"), mac("rctrl", 13.5, 5, 1.5, 1, "ctrl")]
+    keys += [mac(f"f{14 + i}", 15.6 + i, 0, 1, 1, f"F{14 + i}", role="function") for i in range(3)]
+    keys += apple_nav(15.6, "help")
+    keys += [mac(n, 19.2 + i, 0, 1, 1, legend, role="nav") for i, (n, legend) in enumerate((("voldown", "🔉"), ("volup", "🔊"), ("mute", "🔇"), ("eject", "⏏")))]
+    return rows_named(keys + apple_pad(19.2), {0: "R5", 1: "R1", 2: "R2", 3: "R3", 4: "R4", 5: "R4"})
+
+
 def jis_key(name, x, y, w, legend, role="modifier", **extra):
     """A JIS board's own key: the usual id where there is one, with what Japanese boards print on it (the
     language tables hold only the alphanumeric positions; the shared names table is English)."""
@@ -354,6 +411,11 @@ def community(name):
 
 
 LAYOUTS.update({f"qmk:{name}": community(name) for name in COMMUNITY})
+# Apple's full-size boards (2026-11-30), pass 2's to name; after the rest, so no layout above moves.
+for _standard in ("ansi", "iso"):
+    LAYOUTS[f"catalog:apple-magic-keyboard-numpad-{_standard}"] = apple_numpad(_standard == "iso", aluminium=False)
+    LAYOUTS[f"catalog:apple-aluminium-numpad-{_standard}"] = apple_numpad(_standard == "iso", aluminium=True)
+    LAYOUTS[f"catalog:apple-white-numpad-{_standard}"] = apple_numpad_white(_standard == "iso")
 
 
 # --- the legends -----------------------------------------------------------------------------

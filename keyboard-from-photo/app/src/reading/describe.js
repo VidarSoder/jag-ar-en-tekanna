@@ -36,12 +36,24 @@ const NO_ESC_ACCENT = /^catalog:|alice|numpad|split_3x5|^kle:/;
 // by the letters (letters.js) is another only if it is another here.
 export const SAME_LANGUAGE = { "fi-FI": "sv-SE", nordic: "sv-SE" };
 
+// The profile table has no measures for chiclet caps (keycap-profiles.json: unknown, so the builder draws OEM caps), and
+// the default case is a mechanical board's (18 to 26 mm, the caps sunk 3 mm). A scissor board read as chiclet gets the
+// flat caps the references with scissors are drawn with, and a loose one whose keys float over a slab (Apple's Magic, Wireless
+// and aluminium keyboards) a thin case, between the references' (4-8 mm in front, 11-18 at the back); a laptop's deck is
+// framed and keeps its height. Assumed, not measured. The rim is left as it is: pass 2 straightens the photo by it.
+export const CHICLET = { basis: "approximation", note: "Flat chiclet caps as the references' scissor boards have; assumed from the profile the reader named.",
+  dishDepthMm: 0, bottomMm: { w: 15.6, d: 15.6 }, topMm: { w: 15.2, d: 15.2 }, rows: { uniform: { heightMm: 2.2, topTiltDeg: 0 } } };
+const SLAB = { keySinkMm: 1, heightMm: { front: 5, back: 11 } };
+const chicletOf = (profile, build) => profile === "chiclet" && build === "scissor-membrane";
+const chicletCase = (exposure) => (exposure === "floating" ? SLAB : { keySinkMm: SLAB.keySinkMm });
+
 // picked: the name each head picked; colours: #rrggbb per colour name; vocab: vocab.json's
 // mechanism and refForm (shipped with the model); run: the training run it came from.
 export function describe(picked, colours, vocab, run) {
   const ref = picked.ref;                                   // the layout decides the keys; standard and size follow it
   const { size, standard: std } = vocab.refForm[ref] ?? { size: "other", standard: "none" };
   const accent = NO_ESC_ACCENT.test(ref) ? null : accentShown(colours);
+  const chiclet = chicletOf(picked.profile, picked.build);
   return {
     schema: "keyboard/1", name: "Läst från fotot",
     form: { size, arrangement: ref.includes("ortho") ? "ortholinear" : std !== "none" ? "row-stagger" : "unknown",
@@ -51,12 +63,12 @@ export function describe(picked, colours, vocab, run) {
     ...(picked.split === "split" ? { split: {} } : {}),
     layout: { standard: std, ref },
     ...(accent ? { keysMode: "patch", keys: [{ at: [0.5, 0.5], colour: { cap: accent } }] } : {}),
-    keycaps: { profile: picked.profile, legends: { language: std !== "none" ? picked.language : "en-US" },
+    keycaps: { profile: picked.profile, ...(chiclet ? { profileGeometry: structuredClone(CHICLET) } : {}), legends: { language: std !== "none" ? picked.language : "en-US" },
       colourway: { alpha: { cap: colours.alphaCap, legend: colours.alphaLegend },
         modifier: { cap: colours.modifierCap, legend: colours.alphaLegend } } },
     internals: { mechanism: vocab.mechanism[picked.build], resolution: { step: "cues", build: picked.build,
       note: "The reader's guess from how the board looks." } },
-    case: { colour: colours.case, keyExposure: picked.exposure },
+    case: { colour: colours.case, keyExposure: picked.exposure, ...(chiclet ? structuredClone(chicletCase(picked.exposure)) : {}) },
     provenanceDefault: { source: "inferred", by: "model",
       note: `Read by the reader (training/runs/${run}); key positions from the layout library, the rest the builder's defaults.` },
   };
@@ -181,12 +193,17 @@ export function applyKitConfig(baseDesc, config, refForm = {}) {
     mechanism: config.mechanism,
     resolution: { step: "manual", build, note: "Chosen in the in-browser 3D kit." },
   };
+  const chiclet = chicletOf(config.profile, build), was = next.keycaps.profileGeometry?.note === CHICLET.note;   // the reading's chiclet sizes go with the profile
+  if (chiclet) next.keycaps.profileGeometry = structuredClone(CHICLET);
+  else if (was) delete next.keycaps.profileGeometry;
+  if (chiclet || was) for (const field of ["keySinkMm", "heightMm"]) delete next.case?.[field];
   if (config.switchStem) next.switches = { ...(next.switches ?? {}), stemColour: config.switchStem };
   next.case = {
     ...(next.case ?? {}),
     colour: config.caseColour,
     keyExposure: config.exposure,
     finish: config.finish,
+    ...(chiclet ? structuredClone(chicletCase(config.exposure)) : {}),
   };
   return next;
 }

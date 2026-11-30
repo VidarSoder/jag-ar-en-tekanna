@@ -19,6 +19,39 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 17:30 (the owner's Mac; merged with the next).** The owner's shared photo (8203955504941-88d5160af389, an Apple Wireless
+  Keyboard) was read right (`catalog:apple-magic-keyboard-iso`, chiclet, scissor, floating) and **built wrong**: neither pass 2 nor the
+  share path is at fault. The builder has no measures for chiclet caps (`keycap-profiles.json`: unknown, so OEM caps), never reads
+  `keyExposure`, and gives every case 18-26 mm and an 8 mm rim. (The full-size Macs below are another fault, found on the way.)
+- **Fix (`describe.js` only):** a scissor board read as chiclet gets the references' flat caps (`profileGeometry`, 2.2 mm) and a 1 mm sink; a
+  floating one a thin case too (5-11 mm). Assumed, not measured, and said so. The rim is unchanged, so pass 2 reads as before. The
+  profile table and the builder are not touched: the training renders draw as they did.
+- **Looked at:** the owner's photo (half-height F-row found too), MX Keys, the ThinkPad USB; all 46 chiclet scissor gold boards build without error.
+  Not looked at: the other chiclet boards built, and the end-to-end outline scores (chain.py uses describe()): **run them on the GPU box
+  before deploying**.
+- **Left:** the wide rim (it moves pass 2's frame), the aluminium strip and tube at the back, cmd/alt words, the backspace arrow, the
+  blank eject key, and caps and cases for chiclet on rubber domes and for low-profile boards.
+
+**2026-11-30, 15:30 (full-size Macs; from branch `claude/kind-austin-175899`).** The owner's phone photo of a Mac keyboard
+  built a PC board. That photo has not been seen; this is what reproduces.
+- **Cause:** Mac modifiers come only from a layout's own legends (`catalog:apple-*`), and the reader's 181 layout names hold no full-size
+  Apple board. Compact Macs (Magic, Wireless, MacBook, iPad; Swedish too) read right in step 1, without WebGPU as well; every full-size
+  one (Magic with numpad, aluminium, Pro, A1048) reads `qmk:fullsize_ansi/iso` and got Ctrl, Windows, Alt Gr. `media_row` gives modern ones
+  the F-row icons but never touches modifiers.
+- **Fix:** three full-size Apple layouts (`make-layouts.py`: magic-keyboard, aluminium with a half-height F-row, white, all `-numpad-ansi/-iso`),
+  and `letters.js` macLayout: a board read as the PC full size is tried as each against the aligner's marks, and taken only when
+  nearly every key has a cap, nearly every cap a key, and the numpad has its own minus and plus. Pass 2 then runs again as that board
+  (`layoutRef`); the reader's own `ref` stays, so sharing and the language do as before.
+- **Checked** on 417 photos (322 gold, 52 private, 43 fresh), 121 read as a PC full size: it fires on six, all Macs (the four above,
+  Logitech's K750 for Apple, and fresh photo 082, a Swedish Pro Keyboard); no other board's path changes. Corners moved 1-3 %: aluminium, Pro,
+  A1048 and 082 always (A1048 as the Magic one 3 of 15 times), the Magic with zhuyin 8 of 15, K750 8 of 15, Logitech's MX Keys (a near miss) never.
+  About 0.6 s more on a full-size read on the Air; a Mac's costs 1.2-2.3 s and the rest of pass 2 again (K750: 6.1 s in all). **Not measured
+  on a phone: time a full-size Mac there before deploying** (`LETTERS_WAIT` is 18 s).
+- **Looked at built** in the app: aluminium, the Magic with zhuyin and K750, beside their photos (bottom row, F-row, numpad right; K750 gets F16-F19
+  where it has a lamp panel, and lost its Ctrl/Windows row). Layout shift 0 on the aluminium one. Pro, A1048 and 082 by their key lists only.
+- **Not covered:** phones without WebGPU (pass 2 never runs; a full-size Mac stays PC there), Japanese Macs, the iMac G3's board, and
+  the older Apple boards. The lasting fix is full-size Apple names in the next reader's vocabulary.
+
 **2026-11-30, 15:00 (the half-read K260, the language picker gone, the gallery's speed, new photos).**
 - **Half reads:** the page asked for the reader's names (`model.json`) a second time per photo; one dropped request skipped pass 2 and
   the language silently (reproduced on 496d7320 by dropping just that request). The names now come with the reading (reader-worker.js), and

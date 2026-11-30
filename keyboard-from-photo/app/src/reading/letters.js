@@ -487,31 +487,32 @@ async function place(marks, u, pitch, gpu = null, cell = STRIDE) {
   return [[pitch * sx, 0, tx], [0, pitch * sy, ty], [0, 0, 1]];
 }
 
-export async function fit(marks, centresU, pxPerMm, { tolerance = 0.3, gpu = null } = {}) {
+// start: a homography (layout units -> board px) to refine too, before the ones the search finds (search false: alone).
+export async function fit(marks, centresU, pxPerMm, { tolerance = 0.3, gpu = null, start: seed = null, search = true } = {}) {
   const pitch = PITCH_MM * pxPerMm;
   if (marks.length < 4) return [null, 0];
   const low = [0, 1].map((a) => Math.min(...centresU.map((p) => p[a])));
   const u = centresU.map(([x, y]) => [x - low[0], y - low[1]]);
-  const start = await place(marks, u, pitch, gpu);
+  const start = search ? await place(marks, u, pitch, gpu) : null;
   let best = [-1, null];
-  for (const dx of [-1, 0, 1]) {
-    for (const dy of [-1, 0, 1]) {
-      let g = mul(start, [[1, 0, dx], [0, 1, dy], [0, 0, 1]]);
-      let [j, d] = nearest(apply(g, u), marks);
-      const held = u.filter((_, i) => d[i] < 0.25 * pitch);
-      if (held.length < 6) continue;
-      const middle = [0, 1].map((a) => held.reduce((s, p) => s + p[a], 0) / held.length);
-      for (const radius of [5, 9, 14, 99]) {
-        for (const reach of [0.4, 0.3]) {
-          [j, d] = nearest(apply(g, u), marks);
-          const ok = u.map((p, i) => d[i] < reach * pitch && Math.hypot(p[0] - middle[0], p[1] - middle[1]) <= radius);
-          if (ok.filter(Boolean).length >= 6) g = homography(u.filter((_, i) => ok[i]), u.map((_, i) => marks[j[i]]).filter((_, i) => ok[i]));
-        }
+  const grown = [5, 9, 14, 99], starts = [];                 // refined from the middle outwards; a given one also all at once
+  if (seed) for (const radii of [[99], grown]) starts.push([mul(seed, [[1, 0, low[0]], [0, 1, low[1]], [0, 0, 1]]), radii]);
+  if (start) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) starts.push([mul(start, [[1, 0, dx], [0, 1, dy], [0, 0, 1]]), grown]);
+  for (let [g, radii] of starts) {
+    let [j, d] = nearest(apply(g, u), marks);
+    const held = u.filter((_, i) => d[i] < 0.25 * pitch);
+    if (held.length < 6) continue;
+    const middle = [0, 1].map((a) => held.reduce((s, p) => s + p[a], 0) / held.length);
+    for (const radius of radii) {
+      for (const reach of [0.4, 0.3]) {
+        [j, d] = nearest(apply(g, u), marks);
+        const ok = u.map((p, i) => d[i] < reach * pitch && Math.hypot(p[0] - middle[0], p[1] - middle[1]) <= radius);
+        if (ok.filter(Boolean).length >= 6) g = homography(u.filter((_, i) => ok[i]), u.map((_, i) => marks[j[i]]).filter((_, i) => ok[i]));
       }
-      const q = apply(g, u);
-      const both = nearest(q, marks)[1].filter((v) => v < tolerance * pitch).length + nearest(marks, q)[1].filter((v) => v < tolerance * pitch).length;
-      if (both > best[0]) best = [both, g];
     }
+    const q = apply(g, u);
+    const both = nearest(q, marks)[1].filter((v) => v < tolerance * pitch).length + nearest(marks, q)[1].filter((v) => v < tolerance * pitch).length;
+    if (both > best[0]) best = [both, g];
   }
   const g = best[1];
   if (!g) return [null, 0];
@@ -710,6 +711,51 @@ export function accentColours(reads, alphaCap) {
     for (const n of g) out[idx[n]] = colour;
   }
   return out;
+}
+
+// Which of the job's other layouts (build-keyboard.js planPassTwo) the photo's caps say the board is, with where it lies
+// in the photo (placedInPhoto), or null. The reader has no name for Apple's full-size boards and reads them as the PC
+// one, whose bottom row, function row and numpad lie elsewhere, so their caps fit Apple's layouts far better. Those that
+// fit nearly (better than the layout the reader named) are tried on the board straightened as each: nearly every key
+// must have a cap there, nearly every cap a key, and the numpad its own minus and plus, where a PC board has one tall
+// plus (Logitech's MX Keys are Apple's all but there). The best of them. On the 417 gold, private and fresh photos
+// (2026-11-30) only Macs' boards are.
+const ALT_NEAR = 0.8, ALT_SHARE = 0.9, ALT_GAIN = 0.05, ALT_MARKS = 60;
+function stands(marks, g, entries, pxPerMm, share, least) {
+  if (!g || share < least) return 0;
+  const reach = 0.3 * PITCH_MM * pxPerMm, pad = entries.filter((k) => k.role === "numpad" && /^[-+]$/.test(k.layoutMain));
+  if (pad.length !== 2 || nearest(apply(g, pad.map((k) => k.centreU)), marks)[1].some((d) => d >= reach)) return 0;
+  const keyed = Array.from(nearest(marks, apply(g, entries.map((k) => k.centreU)))[1]).filter((d) => d < reach).length / marks.length;
+  return keyed < least ? 0 : share + keyed;
+}
+export async function macLayout(nets, picture, cornersPx, frame, marks, alternatives, placed, g, share) {
+  if (marks.length < ALT_MARKS || !alternatives.length) return null;
+  const letter = (entries) => entries.find((k) => k.layoutMain === "G")?.centreU;
+  const over = (h, from, to) => (h && letter(from) && letter(to)      // h moved so that the letters of the one lie on the other's
+    ? mul(h, [[1, 0, letter(from)[0] - letter(to)[0]], [0, 1, letter(from)[1] - letter(to)[1]], [0, 0, 1]]) : null);
+  const tries = [];
+  for (const alt of alternatives) {
+    const entries = keyEntries(alt.keys), centres = entries.map((k) => k.centreU);
+    const [h, found] = await fit(marks, centres, frame.pxPerMm, { gpu: nets.place, start: over(g, placed, entries) });
+    tries.push({ alt, entries, centres, h, found });
+  }
+  const first = tries.reduce((a, b) => (b.found > a.found ? b : a));
+  let best = null, high = 0;
+  for (const t of tries) {
+    if (t !== first) {                                       // where the best of them lies, this one may too
+      const [h, found] = await fit(marks, t.centres, frame.pxPerMm, { start: over(first.h, first.entries, t.entries), search: false });
+      if (found > t.found) Object.assign(t, { h, found });
+    }
+    if (t.found < share + ALT_GAIN || !stands(marks, t.h, t.entries, frame.pxPerMm, t.found, ALT_NEAR)) continue;
+    const own = boardFrame(cornersPx, t.alt.caseMm), there = peaks(await nets.heat(boardCanvas(picture, own)));
+    const [h, found] = await fit(there, t.centres, own.pxPerMm, { gpu: nets.place, start: mul(own.hu, mul(inverse(frame.hu), t.h)) });
+    const value = stands(there, h, t.entries, own.pxPerMm, found, ALT_SHARE);
+    if (value > high) {
+      best = { ...t.alt, placedInPhoto: mul(inverse(own.hu), h) };
+      high = value;
+    }
+  }
+  return best;
 }
 
 // Port of eval/end-to-end/media_row.py: Apple / Keychron / Logitech media icons on F1-F12.
@@ -1463,7 +1509,8 @@ const MISSING_SURE = 0.80, FIT_TRUST = 0.45, PHOTO_TRUST = 0.55;
 const STICKER_SURE = 0.68, CUSTOM_SURE = 0.62, REGULAR_CUSTOM_SURE = 0.78, WORN_SURE = 0.86, MARK_SURE = 0.68, ENCODER_SURE = 0.55, CORNER_ENCODER_SURE = 0.35, MAX_WORN_KEYS = 8;
 const PRIME_ARTISAN_SLOTS = /^(ESC|F13)$/i;
 const NAV_ARTISAN_SLOTS = /^(PRTSC|SCRLK|PAUSE|INS|DEL|DELETE|HOME|END|PGUP|PGDN|UP|DOWN|LEFT|RIGHT|ENTER|RETURN)$/i;
-export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU = null, caseColour = null, alphaCap = null, modCap = null, alphaLegend = null, iso = false }) {
+export async function readPassTwo(nets, image, job) {
+  const { corners, keys, caseMm, extentU = null, caseColour = null, alphaCap = null, modCap = null, alphaLegend = null, iso = false, alternatives = [], placedInPhoto = null } = job;
   const times = {}, clock = (name, t) => { times[name] = Math.round(performance.now() - t); return performance.now(); };
   let t = performance.now();
   const picture = { width: image.width, height: image.height, data: image.data, step: 4 };
@@ -1474,8 +1521,14 @@ export async function readPassTwo(nets, image, { corners, keys, caseMm, extentU 
   const marks = peaks(await nets.heat(canvas));
   t = clock("aligner", t);
   const entries = keyEntries(keys), placed = entries.filter((k) => k.state !== "empty");
-  const [g, share] = await fit(marks, placed.map((k) => k.centreU), frame.pxPerMm, { gpu: nets.place });
+  const [g, share] = await fit(marks, placed.map((k) => k.centreU), frame.pxPerMm, { gpu: nets.place, start: placedInPhoto && mul(frame.hu, placedInPhoto) });
   t = clock("fit", t);
+  const mac = await macLayout(nets, picture, cornersPx, frame, marks, alternatives, placed, g, share);
+  t = clock("alternatives", t);
+  if (mac) {                                                 // the whole pass again as that board
+    const { ref, ...as } = mac;
+    return { ...await readPassTwo(nets, image, { ...job, ...as, alternatives: [] }), layoutRef: ref };
+  }
   if (!g) return { language: null, letters: [], accents: {}, legendColours: {}, isRainbowRgb: false, personal: {}, controls: [], mediaIcons: {}, missing: {}, stemColour: null, caseColour: null, extraBezelMm: null, caseDecals: [], halfRow: null, camera: null, marks: marks.length, share: 0, times };
   const offsets = snap(g, placed.map((k) => k.centreU), marks, frame.pxPerMm);
   const [, snapDist] = marks.length ? nearest(apply(g, placed.map((k) => k.centreU)), marks) : [[], placed.map(() => Infinity)];
@@ -1982,6 +2035,7 @@ export function applyPassTwo(description, passTwo, expandFn, library) {
   const hasCaseCol = Boolean(passTwo.caseColour);
   const hasWayCol = Boolean(passTwo.refinedAlpha || passTwo.refinedMod || passTwo.refinedLegend);
   const hasHalf = Boolean(passTwo.halfRow?.due);
+  if (passTwo.layoutRef) description = { ...description, layout: { ...description.layout, ref: passTwo.layoutRef } };
   const [expanded] = expandFn(description, library);
   const hasBadSpace = expanded.keys.some((k) => (k.w ?? 1) >= 4 && k.legend?.main === "Alt Gr");
   // Layouts like catalog:commodore-64 hardcode per-key colour.cap on every key (e.g. brown C64 caps),
@@ -2024,7 +2078,7 @@ export function applyPassTwo(description, passTwo, expandFn, library) {
     || checkLowContrast(passTwo.refinedMod ?? baseWay.modifier?.cap, passTwo.refinedLegend ?? baseWay.modifier?.legend ?? baseWay.alpha?.legend),
   );
   if (!hasAccents && !hasLegCol && !hasPersonal && !hasControls && !hasMedia && !hasMissing && !hasDecals && !hasBezel && !hasCaseCol && !hasWayCol && !hasHalf && !hasBadSpace && !hasLibCapOverride && !hasLowContrast) {
-    return { description, changed: false, needsPhoto: false, summary: "" };
+    return { description, changed: Boolean(passTwo.layoutRef), needsPhoto: false, summary: "" };
   }
   const next = JSON.parse(JSON.stringify(expanded));
   // Fix 96% layout spacebars mis-tagged as "Alt Gr" in layouts.json.

@@ -14,10 +14,10 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildAll, makeKit } from "../app/src/building/build-keyboard.js";
+import { buildAll, makeKit, planPassTwo } from "../app/src/building/build-keyboard.js";
 import { expand } from "../app/src/building/from-description.js";
 import { clearGlints } from "../app/src/building/photo-print.js";
-import { accentColours, alignerNet, apply, applyPassTwo, boardFrame, capBox, cutKey, detectCaseDecals, detectGapDecals, fit, halved, inverse, keyEntries, keysInStrip, keysNet, languageFromLetters, letterKeys, mediaRowIcons, personalColours, sampleStemColour, snap, topRow } from "../app/src/reading/letters.js";
+import { accentColours, alignerNet, apply, applyPassTwo, boardCanvas, boardFrame, CANVAS, capBox, cutKey, detectCaseDecals, detectGapDecals, fit, halved, inverse, keyEntries, keysInStrip, keysNet, languageFromLetters, letterKeys, macLayout, mediaRowIcons, peaks, personalColours, sampleStemColour, snap, STRIDE, topRow } from "../app/src/reading/letters.js";
 import { modelWeights } from "../app/src/reading/reader-net.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -125,6 +125,58 @@ test("on the traced gold photos: the same keys, case, fit, letter keys and langu
     assert.equal(languageFromLetters(read), p.lettersSay, p.photo);
   }
   assert.equal(gpuInFloat32.calls, 2 * gold.photos.length);
+});
+
+test("a full-size Mac read as the PC board is told by where its caps lie; a PC board, also one that is nearly Apple's, is not", async () => {
+  const L = join(PART, "description", "layouts");
+  const kit = await makeKit({ profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
+    layouts: json(join(L, "layouts.json")), legends: json(join(L, "legends.json")), products: json(join(L, "products.json")) });
+  const [{ description: read }] = gold.photos;
+  const described = { ...read, keys: undefined, keysMode: undefined, legends: { ...read.legends, language: "sv" },
+    layout: { ...read.layout, ref: "qmk:fullsize_iso", standard: "iso", form: "fullsize" } };
+  const plan = await planPassTwo(described, kit), placed = keyEntries(plan.keys).filter((k) => k.state !== "empty");
+  assert.deepEqual(plan.alternatives.map((a) => a.ref), ["magic-keyboard", "aluminium", "white"].map((n) => `catalog:apple-${n}-numpad-iso`));
+  assert.deepEqual((await planPassTwo({ ...described, layout: { ...described.layout, ref: "qmk:tkl_f13_iso" } }, kit)).alternatives, []);
+
+  // a photo of a board: a light speck where the aligner would mark a cap, and a heat map that is its light
+  const told = async (centresMm, caseMm, asked) => {
+    const scale = 1600 / caseMm[0], W = 1640, H = Math.round(caseMm[1] * scale) + 40, data = new Uint8ClampedArray(W * H * 4).fill(128);
+    for (const [cx, cy] of centresMm) {
+      for (let y = -12; y <= 12; y++) for (let x = -12; x <= 12; x++) {
+        const i = ((Math.round(cy * scale) + 20 + y) * W + Math.round(cx * scale) + 20 + x) * 4;
+        data.fill(Math.max(128, 255 - 10 * Math.hypot(x, y)), i, i + 3);
+      }
+    }
+    const picture = { width: W, height: H, data, step: 4 }, corners = [[20, 20], [W - 20, 20], [W - 20, H - 20], [20, H - 20]];
+    const heat = async (tensor) => {
+      const w = CANVAS[0] / STRIDE, h = CANVAS[1] / STRIDE, data = new Float32Array(w * h), grey = tensor[tensor.length / 3 - 1];
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        for (let j = 0; j < STRIDE; j++) for (let i = 0; i < STRIDE; i++) data[y * w + x] += tensor[(y * STRIDE + j) * CANVAS[0] + x * STRIDE + i] - grey;
+      }
+      const high = data.reduce((m, v) => Math.max(m, v), 0);
+      return { w, h, data: data.map((v) => 12 * v / high - 6) };
+    };
+    const frame = boardFrame(corners, plan.caseMm), marks = peaks(await heat(boardCanvas(picture, frame)));
+    const mm = frame.pxPerMm, g = [[19.05 * mm, 0, frame.rect[0][0] - plan.extentU[0] * 19.05 * mm], [0, 19.05 * mm, frame.rect[0][1] - plan.extentU[1] * 19.05 * mm], [0, 0, 1]];
+    const at = apply(g, placed.map((k) => k.centreU)), share = at.filter((q) => marks.some((m) => Math.hypot(m[0] - q[0], m[1] - q[1]) < 0.3 * 19.05 * mm)).length / at.length;
+    return [await macLayout({ heat, place: null }, picture, corners, frame, marks, [asked], placed, g, share), share];
+  };
+  const inMm = (p) => keyEntries(p.keys).filter((k) => k.state !== "empty").map((k) => ({ ...k, mm: [(k.centreU[0] - p.extentU[0]) * 19.05, (k.centreU[1] - p.extentU[1]) * 19.05] }));
+  const [magic, aluminium] = plan.alternatives, centres = (p) => inMm(p).map((k) => k.mm);
+  const [none, whole] = await told(centres(plan), plan.caseMm, aluminium);
+  assert.ok(whole > 0.95, `the PC board's caps are found where they are (${whole})`);
+  assert.equal(none, null, "the PC board");
+  assert.equal((await told(centres(aluminium), aluminium.caseMm, aluminium))[0]?.ref, aluminium.ref);
+  const pad = inMm(magic).filter((k) => k.role === "numpad" && /^[-+]$/.test(k.layoutMain)), one = [0, 1].map((a) => (pad[0].mm[a] + pad[1].mm[a]) / 2);
+  assert.equal(pad.length, 2);
+  const tall = inMm(magic).filter((k) => !pad.some((p) => p.index === k.index)).map((k) => k.mm);
+  assert.equal((await told([...tall, one], magic.caseMm, magic))[0], null, "Apple's all but the numpad's plus");
+
+  const { description: mac, changed } = applyPassTwo(described, { layoutRef: "catalog:apple-aluminium-numpad-iso" }, expand, kit.library);
+  assert.ok(changed);
+  const legends = expand(mac, kit.library)[0].keys.map((k) => k.legend?.main);
+  for (const want of ["⌘", "⌥"]) assert.ok(legends.some((l) => l?.includes(want)), want);
+  assert.ok(!legends.some((l) => /⊞|Alt Gr|Win/.test(l ?? "")));
 });
 
 test("exported keys model outputs all 6 personal heads and pass-2 magic builds stickers, personal colours, stem colour, decals and photo skin", async () => {

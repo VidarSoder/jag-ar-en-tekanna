@@ -537,6 +537,7 @@ async function fromPhoto(file) {
 // stickers/novelties/artisans (photo-printed), wear, rotary encoders, missing keycaps, media icons & case decals.
 // The answer is waited for from when their networks (15 MB) are here, and those for a slow network's while.
 const LETTERS_WAIT = 18000, LETTERS_LOAD = 45000;
+const ALTERNATIVES_WAIT = 6000;   // more for a board that may be another layout (a full-size Mac is read twice), ms
 const lettersDue = (reading) => reading.backend === "webgpu";
 const applyLetters = (description, r, ...how) => (r.split ? applySplit : applyPassTwo)(description, r, ...how);
 function lettersOf(file, reading, plan) {
@@ -546,6 +547,7 @@ function lettersOf(file, reading, plan) {
     corners: reading.reading.corners, keys: plan.keys,
     caseMm: plan.caseMm,
     extentU: plan.extentU ?? null,
+    alternatives: plan.alternatives ?? [],
     caseColour: reading.reading.colours?.case ?? null,
     alphaCap: reading.reading.colours?.alphaCap ?? null,
     modCap: reading.reading.colours?.modifierCap ?? null,
@@ -554,9 +556,9 @@ function lettersOf(file, reading, plan) {
   };
   let loaded;
   const ready = new Promise((resolve) => { loaded = resolve; });
-  const late = Promise.race([ready.then(() => "reading"), wait(LETTERS_LOAD)]).then((state) => state && wait(LETTERS_WAIT)).then(() => null);
+  const late = Promise.race([ready.then(() => "reading"), wait(LETTERS_LOAD)]).then((state) => state && wait(LETTERS_WAIT + (plan.alternatives?.length ? ALTERNATIVES_WAIT : 0))).then(() => null);
   const said = lettersInBrowser(file, job, loaded).then((r) => {
-    console.info("pass2:", { lang: r.language, accents: Object.keys(r.accents ?? {}).length, legends: Object.keys(r.legendColours ?? {}).length,
+    console.info("pass2:", { lang: r.language, layout: r.layoutRef ?? null, accents: Object.keys(r.accents ?? {}).length, legends: Object.keys(r.legendColours ?? {}).length,
       personal: Object.keys(r.personal ?? {}).length, decals: (r.caseDecals ?? []).length, media: Object.keys(r.mediaIcons ?? {}).length,
       missing: Object.keys(r.missing ?? {}).length, halfRow: r.halfRow?.due ?? false, marks: r.marks, share: +r.share.toFixed(3), ms: r.ms, times: r.times });
     return split ? { ...r, split } : r;

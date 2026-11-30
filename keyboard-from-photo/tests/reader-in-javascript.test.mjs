@@ -117,6 +117,25 @@ test("compact browser GLB shares switch meshes, keeps all nodes and animation, a
   assert.ok(gSlim.meshes.length < gFull.meshes.length - 80, "identical switches should share one mesh");
 });
 
+test("a scissor board read as chiclet gets flat caps, a floating one a thin case; the kit takes them away with the profile", () => {
+  const vocab = JSON.parse(readFileSync(join(PART, "training", "reader", "vocab.json"), "utf8"));
+  const picked = { ref: "catalog:apple-magic-keyboard-iso", language: "sv-SE", profile: "chiclet", build: "scissor-membrane", split: "unibody", exposure: "floating" };
+  const colours = { case: "#e0dede", alphaCap: "#eeeced", alphaLegend: "#2f3031", modifierCap: "#f1eff0", accentCap: "#655e6f" };
+  const mac = describe(picked, colours, vocab, "test");
+  assert.equal(mac.keycaps.profileGeometry.rows.uniform.heightMm, 2.2);
+  assert.deepEqual(mac.case.heightMm, { front: 5, back: 11 });
+  assert.ok(mac.case.keySinkMm < 2.2, "the caps stand above the case");
+  assert.equal(mac.case.bezelMm, undefined);                  // pass 2 straightens the photo by the rim
+  const laptop = describe({ ...picked, exposure: "framed" }, colours, vocab, "test");
+  assert.deepEqual([laptop.case.heightMm, laptop.case.keySinkMm], [undefined, 1]);
+  for (const other of [{ profile: "oem" }, { build: "mx-plate-pcb" }]) {
+    const d = describe({ ...picked, ...other }, colours, vocab, "test");
+    assert.deepEqual([d.keycaps.profileGeometry, d.case.heightMm, d.case.keySinkMm], [undefined, undefined, undefined]);
+  }
+  const edited = applyKitConfig(mac, { ...kitConfigOf(mac), profile: "oem" }, vocab.refForm);
+  assert.deepEqual([edited.keycaps.profileGeometry, edited.case.heightMm, edited.case.keySinkMm], [undefined, undefined, undefined]);
+});
+
 test("3D kit config edits layout, profile, mechanism, finish, colours and builds standalone GLB", async () => {
   const L = join(PART, "description", "layouts");
   const kit = await makeKit({ profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),

@@ -90,6 +90,8 @@ export async function buildKeyboard(description, kit, options = {}) {
 }
 
 // Fast metadata-only layout plan for pass 2 (avoids building a throwaway first GLB/atlas just to get caseMm/extentU).
+// alternatives: the same for layouts the reader has no name for that the photo's caps may tell (letters.js macLayout):
+// Apple's full-size board, which it reads as the PC one.
 export async function planPassTwo(description, kit) {
   const refName = description.layout?.ref;
   const own = description.keys?.length && (description.keysMode ?? "complete") === "complete";
@@ -97,12 +99,16 @@ export async function planPassTwo(description, kit) {
     const products = await kit.fetchProducts();
     kit.library.products = products.layouts ?? products;
   }
-  const input = toRef(description, kit.library);
-  const [l, b, r, f] = input.case.extentU;
+  const planOf = (d) => {
+    const input = toRef(d, kit.library), [l, b, r, f] = input.case.extentU;
+    return { keys: input.keyboard.keys, extentU: input.case.extentU, caseMm: [(r - l) * input.pitchMm, (f - b) * input.pitchMm] };
+  };
+  const standard = own ? null : /^qmk:fullsize_(ansi|iso)$/.exec(refName ?? "")?.[1];
+  const refs = standard ? ["magic-keyboard", "aluminium", "white"].map((name) => `catalog:apple-${name}-numpad-${standard}`) : [];
   return {
-    keys: input.keyboard.keys,
-    extentU: input.case.extentU,
-    caseMm: [(r - l) * input.pitchMm, (f - b) * input.pitchMm],
+    ...planOf(description),
+    alternatives: refs.filter((ref) => Object.hasOwn(kit.library.layouts, ref))
+      .map((ref) => ({ ref, ...planOf({ ...description, layout: { ...description.layout, ref } }) })),
   };
 }
 
