@@ -371,8 +371,8 @@ function cells(points, [ny, nx], cell) {
   return out;
 }
 
-// The FFT correlation of _place, summed directly: each layout cell's distance to each mark cell, as a Gaussian of the
-// same sigma round it (the FFT's blur), on the same wrapped grid; the first highest cell, as numpy's argmax finds it.
+// The 0.35T correlation of _place, summed directly: each layout cell's distance to each mark cell, as a Gaussian of the
+// same sigma round it (the 0.35T's blur), on the same wrapped grid; the first highest cell, as numpy's argmax finds it.
 // With gpu (place-gpu.js), the GPU finds each scale's highest value and only the scales near the top are summed here.
 async function place(marks, u, pitch, gpu = null, cell = STRIDE) {
   const span = [0, 1].map((a) => Math.max(...u.map((p) => p[a])) * pitch * 1.2);
@@ -965,6 +965,41 @@ export function personalColours(capReads, legendReads, entries, alphaCap, modCap
         for (let i = 0; i < group.length; i++) for (const n of [...strong]) if (meanAbs3(face(n), face(group[i])) < 0.05) { group.push(n); strong.delete(n); }
         if (group.length < 3) continue;
         const hex = hexOf(...[0, 1, 2].map((ch) => median(group.map((n) => face(n)[ch]))));
+        for (const n of group) caps[idx[n]] = hex;
+      }
+    }
+  }
+
+  // What the photo's faces say of the two groups' keys, where the key reader says no other.
+  if (faces) {
+    const face = (n) => faces[idx[n]], med3 = (ns) => [0, 1, 2].map((ch) => median(ns.map((n) => face(n)[ch])));
+    const letters = alphaIdxs.filter((n) => face(n) && !caps[idx[n]]);
+    const mods = idx.map((_, n) => n).filter((n) => face(n) && roleByIdx.get(idx[n]) === "modifier" && !caps[idx[n]]);
+    if (letters.length >= 12 && mods.length >= 4) {
+      const faceA = med3(letters), faceM = med3(mods), alphaHex = hexOf(alphaTarget[0], alphaTarget[1], alphaTarget[2]), modHex = hexOf(modTarget[0], modTarget[1], modTarget[2]);
+      // A key read nearer the other group whose face is clearly that group's is its (Q6's navy space bar, an HHKB's dark
+      // digits under white letters).
+      if (meanAbs3(faceA, faceM) >= 0.10 && meanAbs3(alphaTarget, modTarget) >= 0.05) {
+        const apart = meanAbs3(faceA, faceM) >= 0.25 && meanAbs3(alphaTarget, modTarget) >= 0.25;   // the letters only where uneven light cannot take one group for the other
+        for (let n = 0; n < idx.length; n++) {
+          const role = roleByIdx.get(idx[n]);
+          if (!face(n) || caps[idx[n]] || role === "modifier") continue;
+          const toA = meanAbs3(c[n], baseAlpha), toM = meanAbs3(c[n], modRef), faceToA = meanAbs3(face(n), faceA), faceToM = meanAbs3(face(n), faceM);
+          if (ALPHA_ROLES.has(role)) { if (apart && toM < 0.8 * toA && faceToM < 0.35 * faceToA) caps[idx[n]] = modHex; }
+          else if (toA < 0.8 * toM && faceToA < 0.35 * faceToM) caps[idx[n]] = alphaHex;
+        }
+      }
+      // A third colour the key reader takes for the letters' (Q6's blue numpad and F-keys, read dark grey): six keys or
+      // more whose faces share a hue apart from both groups'.
+      const other = new Set(idx.map((_, n) => n).filter((n) => face(n) && !ALPHA_ROLES.has(roleByIdx.get(idx[n])) && roleByIdx.get(idx[n]) !== "modifier"
+        && (!caps[idx[n]] || caps[idx[n]] === alphaHex) && chromaOf(face(n)) >= 0.14 && chromaOf(face(n)) - chromaOf(faceA) >= 0.06
+        && meanAbs3(face(n), faceA) >= 0.10 && meanAbs3(face(n), faceM) >= 0.08));
+      while (other.size) {
+        const group = [other.values().next().value];
+        other.delete(group[0]);
+        for (let i = 0; i < group.length; i++) for (const n of [...other]) if (meanAbs3(face(n), face(group[i])) < 0.05) { group.push(n); other.delete(n); }
+        if (group.length < 6 || group.filter((n) => caps[idx[n]]).length < group.length / 2) continue;
+        const hex = hexOf(...med3(group));
         for (const n of group) caps[idx[n]] = hex;
       }
     }

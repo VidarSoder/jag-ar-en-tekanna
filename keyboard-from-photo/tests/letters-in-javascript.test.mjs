@@ -188,6 +188,16 @@ test("exported keys model outputs all 6 personal heads and pass-2 magic builds s
   const greyFaces = Object.fromEntries(fakeEntries.map(({ index: i }) => [i, [0.9, 0.9, 0.91]]));
   assert.equal(personalColours(twoTone, {}, fakeEntries, "#dee5e8", "#80a7ba", null, greyFaces).refinedMod, null);
 
+  // A space bar read between the groups whose face is the letters' takes their colour; a blue numpad read dark grey takes
+  // its faces' blue, and the letters' colour where its faces are theirs.
+  const three = [...[...Array(20).keys()].map(() => "alpha"), ...Array(6).fill("modifier"), "space", ...Array(8).fill("numpad")].map((role, index) => ({ index, role, u: [index % 10, Math.floor(index / 10), 1, 1] }));
+  const q6Caps = Object.fromEntries(three.map((k) => [k.index, { alpha: "#252629", modifier: "#267979", space: "#3c3f51", numpad: "#36383e" }[k.role]]));
+  const q6Faces = (numpad) => Object.fromEntries(three.map((k) => [k.index, { alpha: [0.18, 0.19, 0.27], modifier: [0.17, 0.5, 0.58], space: [0.19, 0.21, 0.3], numpad }[k.role]]));
+  const q6 = personalColours(q6Caps, {}, three, "#222726", "#444e50", null, q6Faces([0.31, 0.4, 0.52])).caps;
+  assert.equal(q6[26], "#222726");
+  assert.deepEqual([27, 34].map((i) => q6[i]), ["#4f6685", "#4f6685"]);
+  assert.equal(personalColours(q6Caps, {}, three, "#222726", "#444e50", null, q6Faces([0.18, 0.19, 0.27])).caps[27], "#222726");
+
   // Real MX stem sampling on a missing-key crop
   const blueCrop = new Float32Array(3 * 96 * 96);
   for (let i = 0; i < 96 * 96; i++) { blueCrop[i] = 0.14; blueCrop[96 * 96 + i] = 0.46; blueCrop[2 * 96 * 96 + i] = 0.80; }

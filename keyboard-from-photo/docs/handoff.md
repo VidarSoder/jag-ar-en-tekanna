@@ -19,6 +19,9 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-30, 01:20 (the faces decide between the groups).** Three-colour boards (Q6: blue numpad, navy space bar) and keys of
+  the other group (K8's arrows, HHKB's dark digits) from the photo's faces: [colours.md](colours.md). References 0.8802 -> 0.8831.
+
 **2026-11-30, 00:35 (colours from the photo's faces; how to deploy).**
 - **Deploy by hand.** `deploy-sites` fails on every run (no `CLOUDFLARE_API_TOKEN` secret; the owner adds it), so a push does
   not put SeeTangent or SeeLab live. Build in a clean worktree at the commit, then `wrangler pages deploy ../dist` from

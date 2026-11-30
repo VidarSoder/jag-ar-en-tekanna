@@ -31,6 +31,13 @@ move (62 boards offline, both 0.8802 and 0.0590).
   Bloomberg's amber and red).
 - Three keys or more with one strong face colour under neutral letters become caps (022's orange keys).
 
+Later the same night, the same faces decide between the two groups and find a third (references 62 boards offline: 0.8802 -> 0.8831 within
+0.12, error 0.0590 -> 0.0584; Keychron Q6 0.796 -> 0.903, K8 0.517 -> 0.575; 24 of 373 boards change, looked at: none worse):
+
+- A key read nearer the other group whose face is clearly that group's is its (Q6's navy space bar, K8's arrows). Letters only where the groups
+  lie far apart (0.25): in closer ones uneven light takes one for the other (352's digits, the Toshiba).
+- Six keys or more taken for the letters' whose faces share a hue of their own become a third colour (Q6's blue numpad).
+
 ## How to fix each
 
 - **Washed-out colours:** take the cap's face from the photo. The colour most common on the cap's top, over a group, is a
