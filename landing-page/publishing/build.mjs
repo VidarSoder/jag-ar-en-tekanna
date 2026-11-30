@@ -13,6 +13,6 @@ buildSite({
   app: join(PART, "app"), dist: join(PART, "dist"),
   liveSite: "https://seelab.pages.dev/",
   entries: ["src/main.js"],
-  pages: ["index.html"],
-  copy: ["icon.svg"],
+  pages: ["index.html", "404.html"],
+  copy: ["icon.svg", "og.jpg"],
 });

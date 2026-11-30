@@ -471,15 +471,16 @@ for (const choice of saveMenu.querySelectorAll("[data-format]")) {
 addEventListener("pointerdown", (e) => !saveMenu.contains(e.target) && openSaveMenu(false));
 addEventListener("keydown", (e) => e.key === "Escape" && openSaveMenu(false));
 
-// capture/load-photo.js fails with "unreadable-heic" when the browser cannot decode the photo.
+// capture/load-photo.js fails with one of these when the browser cannot decode the photo.
 const HEIC_HELP = "den här webbläsaren kan inte öppna iPhones HEIC-bilder. Öppna sidan i Safari, eller spara fotot som JPEG först (på iPhone: Inställningar → Kamera → Format → Mest kompatibelt)";
+const UNREADABLE_HELP = { "unreadable-heic": HEIC_HELP, "unreadable-photo": "den här webbläsaren kan inte öppna bilden. Spara den som JPEG eller PNG och försök igen" };
 
 function run(task) {
   task().catch((err) => {
     console.error(err);
     $("status").classList.remove("on"); $("photo").hidden = true; setActions(last ? "ready-photo" : "empty");
-    notice(err.message === "unreadable-heic" ? HEIC_HELP : "något gick fel. Försök igen, eller prova ett annat foto", false);
-    reportFailure({ kind: err.message === "unreadable-heic" ? "oppnas-inte" : "fel", error: err });
+    notice(UNREADABLE_HELP[err.message] ?? "något gick fel. Försök igen, eller prova ett annat foto", false);
+    reportFailure({ kind: UNREADABLE_HELP[err.message] ? "oppnas-inte" : "fel", error: err });
   });
 }
 

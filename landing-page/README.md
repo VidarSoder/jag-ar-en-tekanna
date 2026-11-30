@@ -16,12 +16,15 @@ landing-page/
 ├── dev-server.py          the page locally (port 4820), or --dist the built one
 ├── app/
 │   ├── index.html         two cards, one per tool; the shared header and footer
+│   ├── 404.html           a missing address (without one Cloudflare answers with the front page)
+│   ├── og.jpg             the share image, from publishing/share-card.html
 │   ├── site.json          the shared header and footer's contents (web-shell/building/chrome.mjs)
 │   ├── icon.svg           SeeLab's mark: an eye
 │   └── src/
 │       ├── style.css      the two cards
 │       └── main.js        empty: the page is links (the shared builder wants one entry)
 └── publishing/
+    ├── share-card.html    the share image as a page, from the two tools' own (1200x630; served from the repository's root)
     └── build.mjs          app/ -> dist/ (web-shell's builder)
 ```
 
